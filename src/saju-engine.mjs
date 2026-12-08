@@ -59,6 +59,10 @@ export const CITY_PRESETS = {
   SINGAPORE: { label: 'Singapore', tz: 'Asia/Singapore', lon: 103.8198, isKorea: false },
   MANILA: { label: 'Manila, Philippines', tz: 'Asia/Manila', lon: 120.9842, isKorea: false },
   KUALA_LUMPUR: { label: 'Kuala Lumpur, Malaysia', tz: 'Asia/Kuala_Lumpur', lon: 101.6869, isKorea: false },
+  PARIS: { label: 'Paris, France', tz: 'Europe/Paris', lon: 2.3522, isKorea: false },
+  BERLIN: { label: 'Berlin, Germany', tz: 'Europe/Berlin', lon: 13.405, isKorea: false },
+  TOKYO: { label: 'Tokyo, Japan', tz: 'Asia/Tokyo', lon: 139.6917, isKorea: false },
+  HONOLULU: { label: 'Honolulu, Hawaii', tz: 'Pacific/Honolulu', lon: -157.8583, isKorea: false },
 };
 
 // Official KASI Historical Korean Daylight Saving Time intervals (local wall-clock time)

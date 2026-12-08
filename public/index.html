@@ -566,6 +566,48 @@ section{padding:var(--sec) var(--pad);position:relative}
 .bump-desc{font-size:13.5px;line-height:1.6;color:#a4a4a1}
 .paywall-box .btn{width:100%;max-width:420px;height:58px}
 .paywall-note{margin-top:16px;font-size:12.5px;color:#8b8b88;line-height:1.6}
+.restore-bar{margin-top:26px;padding-top:22px;border-top:var(--line-dark);display:grid;gap:12px}
+.restore-label{font-size:11.5px;letter-spacing:.08em;color:#a4a4a1}
+.restore-row{display:flex;flex-wrap:wrap;gap:10px}
+.restore-row input{
+  flex:1;
+  min-width:200px;
+  height:44px;
+  border:0;
+  border-bottom:1px solid rgba(255,255,255,.32);
+  background:transparent;
+  color:#fff;
+  font-size:13.5px;
+  font-family:var(--sans);
+  outline:none;
+}
+.restore-row .btn{width:auto;max-width:none;height:44px;padding:0 22px;font-size:11px}
+.opener-studio{margin-top:34px;padding:28px 0 8px;border-top:var(--line);display:grid;gap:14px}
+.opener-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.opener-controls select{
+  height:40px;
+  border:0;
+  border-bottom:1px solid var(--ink);
+  background:transparent;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:14px;
+  outline:none;
+}
+.opener-textarea{
+  width:100%;
+  min-height:84px;
+  border:var(--line);
+  padding:14px 16px;
+  background:#fafaf9;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.6;
+  resize:vertical;
+  outline:none;
+}
+.diag-head-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
 
 /* Unlocked Add-Ons & Viral Share Loop */
 .unlocked-extras{display:none;margin-top:48px;padding-top:40px;border-top:1px solid var(--ink)}
@@ -835,9 +877,12 @@ footer{
 </section>
 
 <section class="ruled" id="diagnostic">
-  <div class="diag-head">
-    <div class="eyebrow fade" id="diagEyebrow">60-Second Observatory Diagnostic</div>
-    <h2 class="fade"><span class="rise" id="diagHeading">Enter your birth coordinates.</span></h2>
+  <div class="diag-head diag-head-top" style="max-width:none">
+    <div>
+      <div class="eyebrow fade" id="diagEyebrow">60-Second Observatory Diagnostic</div>
+      <h2 class="fade"><span class="rise" id="diagHeading">Enter your birth coordinates.</span></h2>
+    </div>
+    <button type="button" id="btnSampleDemo" class="btn ghost fade" style="height:44px;padding:0 22px;font-size:11px">Try Sample Coordinates</button>
   </div>
 
   <div class="mode-tabs fade" role="tablist">
@@ -957,6 +1002,16 @@ footer{
       <div class="insight-open">
         <div class="insight-label" id="freeInsightLabel"></div>
         <p class="insight-body" id="freeInsightBody"></p>
+        <div class="opener-studio">
+          <div class="opener-controls">
+            <span class="insight-label" id="openerEyebrow" style="margin:0">ELEMENT-CALIBRATED MESSAGE STUDIO (FREE TOOL)</span>
+            <select id="openerTopicSelect" aria-label="Choose situation"></select>
+          </div>
+          <textarea id="openerDraft" class="opener-textarea" rows="3"></textarea>
+          <div>
+            <button type="button" id="btnCopyOpener" class="btn ghost" style="height:42px;padding:0 22px;font-size:11px">Copy Message Opener</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -993,6 +1048,13 @@ footer{
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8H13.5M13.5 8L9.5 4M13.5 8L9.5 12" stroke="currentColor" stroke-width="1.3"/></svg>
       </button>
       <div class="paywall-note" id="paywallGuarantee">Unblurs on this screen within 0.5 seconds of checkout confirmation with permanent archive access.</div>
+      <div class="restore-bar">
+        <div class="restore-label" id="restoreLabel">Purchased on another device? Enter Gumroad Order or Sale ID:</div>
+        <div class="restore-row">
+          <input type="text" id="restoreInput" placeholder="GEM-SP_... or Gumroad Sale ID">
+          <button type="button" id="btnRestorePurchase" class="btn light">Restore Dossier</button>
+        </div>
+      </div>
     </div>
 
     <div id="unlockedExtras" class="unlocked-extras">
@@ -1187,7 +1249,8 @@ window.addEventListener('resize', paintWords);
 
 const CITY_KEYS = [
   'SEOUL', 'NEW_YORK', 'LOS_ANGELES', 'CHICAGO', 'TORONTO', 'VANCOUVER',
-  'LONDON', 'SYDNEY', 'MELBOURNE', 'SINGAPORE', 'MANILA', 'KUALA_LUMPUR'
+  'LONDON', 'PARIS', 'BERLIN', 'SYDNEY', 'MELBOURNE', 'SINGAPORE',
+  'TOKYO', 'MANILA', 'KUALA_LUMPUR', 'HONOLULU'
 ];
 const DEFAULT_CITIES_EN = {
   SEOUL: 'Seoul, South Korea',
@@ -1197,11 +1260,15 @@ const DEFAULT_CITIES_EN = {
   TORONTO: 'Toronto, Canada',
   VANCOUVER: 'Vancouver, Canada',
   LONDON: 'London, UK',
+  PARIS: 'Paris, France (CET)',
+  BERLIN: 'Berlin, Germany (CET)',
   SYDNEY: 'Sydney, Australia',
   MELBOURNE: 'Melbourne, Australia',
   SINGAPORE: 'Singapore',
+  TOKYO: 'Tokyo, Japan (JST)',
   MANILA: 'Manila, Philippines',
   KUALA_LUMPUR: 'Kuala Lumpur, Malaysia',
+  HONOLULU: 'Honolulu, Hawaii (HST)',
 };
 
 const citySelectA = document.getElementById('cityA');
@@ -1251,7 +1318,8 @@ const hookKey = params.get('hook');
 const TEXT_IDS = [
   'headerRole', 'headerSub', 'inviteStrong', 'inviteBody', 'heroSub',
   'ctaPrimary', 'ctaSecondary', 'fact1Dt', 'fact1Dd', 'fact2Dt', 'fact2Dd', 'fact3Dt', 'fact3Dd',
-  'practiceEyebrow', 'practiceSign', 'diagEyebrow', 'diagHeading',
+  'practiceEyebrow', 'practiceSign', 'diagEyebrow', 'diagHeading', 'btnSampleDemo',
+  'openerEyebrow', 'openerCopyBtn', 'restoreLabel', 'restoreBtn',
   'tabSoloTitle', 'tabCoupleTitle', 'person1Title', 'person1Note',
   'labelNameA', 'labelCityA', 'labelDateA', 'labelTimeA', 'unknownTimeA',
   'person2Title', 'person2Note', 'labelNameB', 'labelCityB', 'labelDateB', 'labelTimeB', 'unknownTimeB',
@@ -1694,9 +1762,75 @@ if (params.has('unlocked')) {
     ].join('|'));
     document.getElementById('shareUrlInput').value = `${window.location.origin}/?lang=${currentLang}&partner=${encodeURIComponent(token)}#diagnostic`;
   }
-} else if (params.has('autorun')) {
+} else if (params.has('autorun') || params.has('demo')) {
   setTimeout(() => document.getElementById('sajuForm').requestSubmit(), 60);
 }
+
+function syncOpenerOptionsAndDraft() {
+  const topicSel = document.getElementById('openerTopicSelect');
+  const draftEl = document.getElementById('openerDraft');
+  if (!topicSel || !draftEl || !i18n) return;
+  const prevIdx = Math.max(0, topicSel.selectedIndex);
+  const topics = i18n.openerTopics || ['Reconnecting cleanly', 'Defusing distance', 'Setting a calm boundary'];
+  topicSel.innerHTML = '';
+  topics.forEach((label, idx) => topicSel.add(new Option(label, String(idx), idx === prevIdx, idx === prevIdx)));
+  const elKey = latestChartA?.chartA?.archetype?.dayMasterElement || 'Fire';
+  const list = i18n.openersByElement?.[elKey] || i18n.openersByElement?.Fire || [];
+  draftEl.value = list[Number(topicSel.value) || 0] || '';
+  const copyBtn = document.getElementById('btnCopyOpener');
+  if (copyBtn && i18n.openerCopyBtn) copyBtn.textContent = i18n.openerCopyBtn;
+  const restoreInp = document.getElementById('restoreInput');
+  if (restoreInp && i18n.restorePlaceholder) restoreInp.placeholder = i18n.restorePlaceholder;
+  const restoreBtn = document.getElementById('btnRestorePurchase');
+  if (restoreBtn && i18n.restoreBtn) restoreBtn.textContent = i18n.restoreBtn;
+}
+
+syncOpenerOptionsAndDraft();
+
+document.getElementById('openerTopicSelect').addEventListener('change', () => {
+  if (!i18n) return;
+  const elKey = latestChartA?.chartA?.archetype?.dayMasterElement || 'Fire';
+  const list = i18n.openersByElement?.[elKey] || [];
+  document.getElementById('openerDraft').value = list[Number(document.getElementById('openerTopicSelect').value) || 0] || '';
+});
+
+document.getElementById('btnCopyOpener').addEventListener('click', async () => {
+  const draftEl = document.getElementById('openerDraft');
+  draftEl.select();
+  try {
+    await navigator.clipboard.writeText(draftEl.value);
+    document.getElementById('btnCopyOpener').textContent = (i18n && i18n.openerCopiedBtn) || 'Copied';
+    setTimeout(() => {
+      document.getElementById('btnCopyOpener').textContent = (i18n && i18n.openerCopyBtn) || 'Copy Message Opener';
+    }, 1800);
+  } catch {}
+});
+
+document.getElementById('btnSampleDemo').addEventListener('click', async () => {
+  document.getElementById('nameA').value = currentLang === 'ko' ? '서연' : 'Claire';
+  document.getElementById('dateA').value = '1995-07-14';
+  document.getElementById('timeA').value = '21:10';
+  document.getElementById('unknownA').checked = false;
+  document.getElementById('timeA').disabled = false;
+  citySelectA.value = currentLang === 'ko' ? 'SEOUL' : 'NEW_YORK';
+  isReportUnlocked = false;
+  await runAnalysis(true);
+  syncOpenerOptionsAndDraft();
+});
+
+document.getElementById('btnRestorePurchase').addEventListener('click', async () => {
+  const val = document.getElementById('restoreInput').value.trim();
+  if (!val || val.length < 8) {
+    document.getElementById('restoreInput').focus();
+    return;
+  }
+  activeUnlockToken = val;
+  isReportUnlocked = true;
+  await runAnalysis(false);
+});
+
+langSelect.addEventListener('change', () => setTimeout(syncOpenerOptionsAndDraft, 50));
+document.getElementById('sajuForm').addEventListener('submit', () => setTimeout(syncOpenerOptionsAndDraft, 180));
 </script>
 </body>
 </html>

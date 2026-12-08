@@ -21,6 +21,46 @@
   "practiceSign": "Seoul Pillars Observatory",
   "diagEyebrow": "60-Second Observatory Diagnostic",
   "diagHeading": "Enter your birth coordinates.",
+  "btnSampleDemo": "Try Sample Coordinates",
+  "openerEyebrow": "ELEMENT-CALIBRATED MESSAGE STUDIO (FREE TOOL)",
+  "openerTopicLabel": "Choose current moment",
+  "openerTopics": [
+    "Reconnecting cleanly after quiet days",
+    "Defusing week-three emotional pullback",
+    "Setting a calm, high-value boundary"
+  ],
+  "openerCopyBtn": "Copy Message Opener",
+  "openerCopiedBtn": "Copied",
+  "openersByElement": {
+    "Wood": [
+      "I caught myself deep in a project this week and thought of our last conversation. Free for coffee Thursday evening?",
+      "I value momentum when it feels easy for both of us. Take your space this week and let me know when you are ready to plan properly.",
+      "I enjoy where this is heading, and clean consistency matters more to me than constant texting. Let us keep plans intentional."
+    ],
+    "Fire": [
+      "Something reminded me of that laugh we shared last week. No rush, just wanted to send good warmth your way today.",
+      "I like real spark without guessing games. If your week is overloaded, tell me straight and we can reset next week.",
+      "I bring full presence when I show up, and I look for the same clarity back. Let me know what pace feels honest for you."
+    ],
+    "Earth": [
+      "Hope your week has been steady. I found a quiet spot I think you would appreciate if you are free this weekend.",
+      "I prefer calm clarity over reading between lines. Let us check in when we both have unhurried time to talk.",
+      "Reliability is what builds real trust for me. If plans need to shift, a quick heads-up early always goes a long way."
+    ],
+    "Metal": [
+      "One specific detail you mentioned last time stayed on my mind. Would love to continue that conversation over a drink.",
+      "I respect directness, so I would rather pause cleanly than force half-present conversation. Reach out when your schedule clears.",
+      "I keep my circle selective because I value mutual follow-through. Let us only lock plans we both genuinely want to keep."
+    ],
+    "Water": [
+      "Crossing paths with a quiet moment tonight reminded me of your perspective. How has your headspace been this week?",
+      "I sensed the rhythm shifted a bit, and there is zero pressure from my side. Whenever you feel grounded, I am open to talking.",
+      "Emotional honesty makes everything effortless for me. Tell me directly what you need rather than holding it in."
+    ]
+  },
+  "restoreLabel": "Purchased on another device? Enter Gumroad Order or Sale ID:",
+  "restorePlaceholder": "GEM-SP_... or Gumroad Sale ID",
+  "restoreBtn": "Restore Dossier",
   "tabSoloTitle": "Solo: Dohwasal Attraction",
   "tabCoupleTitle": "Couple: Hongyeon Red Thread",
   "halfPriceSuffix": "$6.45 (50% Off)",
@@ -145,7 +185,11 @@
     "MELBOURNE": "Melbourne, Australia",
     "SINGAPORE": "Singapore",
     "MANILA": "Manila, Philippines",
-    "KUALA_LUMPUR": "Kuala Lumpur, Malaysia"
+    "KUALA_LUMPUR": "Kuala Lumpur, Malaysia",
+    "PARIS": "Paris, France (CET)",
+    "BERLIN": "Berlin, Germany (CET)",
+    "TOKYO": "Tokyo, Japan (JST)",
+    "HONOLULU": "Honolulu, Hawaii (HST)"
   },
   "polarity": { "Yang": "Yang", "Yin": "Yin" },
   "elements": { "Wood": "Wood", "Fire": "Fire", "Earth": "Earth", "Metal": "Metal", "Water": "Water" },
