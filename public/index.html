@@ -1283,6 +1283,18 @@
         }),
       }).then((r) => r.json()).catch(() => ({ ok: true, checkoutMode: 'instant_sandbox' }));
 
+      try {
+        localStorage.setItem('sp_pending_chart', JSON.stringify({
+          mode: currentMode,
+          lang: currentLang,
+          inA: parseInput('A'),
+          inB: currentMode === 'couple' ? parseInput('B') : null,
+          includeCalendar,
+          includeVault,
+          orderId: res.orderId || null,
+        }));
+      } catch {}
+
       if (res.checkoutUrl) {
         window.location.href = res.checkoutUrl;
         return;
@@ -1375,7 +1387,47 @@
       } catch {}
     }
 
-    if (params.has('autorun')) {
+    if (params.has('unlocked')) {
+      try {
+        const savedRaw = localStorage.getItem('sp_pending_chart');
+        if (savedRaw) {
+          const saved = JSON.parse(savedRaw);
+          if (saved.lang && saved.lang !== currentLang) await loadLanguage(saved.lang, false);
+          if (saved.mode) setMode(saved.mode);
+          if (saved.inA) {
+            document.getElementById('nameA').value = saved.inA.name || '';
+            document.getElementById('dateA').value = `${saved.inA.year}-${String(saved.inA.month).padStart(2, '0')}-${String(saved.inA.day).padStart(2, '0')}`;
+            document.getElementById('timeA').value = `${String(saved.inA.hour ?? 12).padStart(2, '0')}:${String(saved.inA.minute ?? 0).padStart(2, '0')}`;
+            if (saved.inA.cityKey) citySelectA.value = saved.inA.cityKey;
+            document.getElementById('unknownA').checked = !saved.inA.birthTimeKnown;
+            document.getElementById('timeA').disabled = !saved.inA.birthTimeKnown;
+          }
+          if (saved.inB) {
+            document.getElementById('nameB').value = saved.inB.name || '';
+            document.getElementById('dateB').value = `${saved.inB.year}-${String(saved.inB.month).padStart(2, '0')}-${String(saved.inB.day).padStart(2, '0')}`;
+            document.getElementById('timeB').value = `${String(saved.inB.hour ?? 12).padStart(2, '0')}:${String(saved.inB.minute ?? 0).padStart(2, '0')}`;
+            if (saved.inB.cityKey) citySelectB.value = saved.inB.cityKey;
+            document.getElementById('unknownB').checked = !saved.inB.birthTimeKnown;
+            document.getElementById('timeB').disabled = !saved.inB.birthTimeKnown;
+          }
+          document.getElementById('bumpCalendar').checked = Boolean(saved.includeCalendar);
+          document.getElementById('bumpVault').checked = Boolean(saved.includeVault);
+        }
+      } catch {}
+      isReportUnlocked = true;
+      await runAnalysis(true);
+      if (latestChartA) {
+        const { inA } = latestChartA;
+        const token = btoa([
+          encodeURIComponent(inA.name),
+          `${inA.year}-${String(inA.month).padStart(2, '0')}-${String(inA.day).padStart(2, '0')}`,
+          `${String(inA.hour).padStart(2, '0')}:${String(inA.minute).padStart(2, '0')}`,
+          inA.cityKey,
+          inA.birthTimeKnown ? '1' : '0',
+        ].join('|'));
+        document.getElementById('shareUrlInput').value = `${window.location.origin}/?lang=${currentLang}&partner=${encodeURIComponent(token)}`;
+      }
+    } else if (params.has('autorun')) {
       setTimeout(() => document.getElementById('sajuForm').requestSubmit(), 60);
     }
   </script>
