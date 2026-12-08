@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator 30% Revenue-Share Program | SEOUL PILLARS</title>
+  <meta name="description" content="Partner with Seoul Pillars: 30% instant creator revenue share for K-culture, relationship psychology, and astrology creators.">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #FFFFFF; color: #0A0A0A; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; font-size: 14px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 720px; margin: 0 auto; padding: 32px 20px 72px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid #0A0A0A; margin-bottom: 32px; }
+    .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-decoration: none; color: #0A0A0A; text-transform: uppercase; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #525252; margin-bottom: 8px; }
+    h1 { font-size: 28px; line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 12px; }
+    .lead { font-size: 15px; color: #525252; margin: 0 0 28px; padding-bottom: 20px; border-bottom: 1px solid #E5E5E5; }
+    .card { border: 1px solid #0A0A0A; background: #FAFAFA; padding: 20px; margin-bottom: 24px; }
+    label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #525252; margin: 12px 0 6px; }
+    input, select { width: 100%; border: 1px solid #0A0A0A; background: #FFFFFF; padding: 11px 12px; font-size: 14px; font-family: inherit; }
+    .btn { margin-top: 16px; width: 100%; background: #B91C1C; color: #FFFFFF; border: 1px solid #B91C1C; padding: 13px 18px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+    .out { margin-top: 14px; padding: 12px; border: 1px solid #E5E5E5; background: #FFFFFF; font-size: 13px; word-break: break-all; display: none; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #E5E5E5; margin-bottom: 24px; }
+    .metric { padding: 16px; border-right: 1px solid #E5E5E5; }
+    .metric:last-child { border-right: none; }
+    .metric b { display: block; font-size: 20px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <a class="brand" href="/">SEOUL PILLARS</a>
+      <span class="eyebrow" style="margin:0">CREATOR AFFILIATE DESK</span>
+    </div>
+    <div class="eyebrow">30% INSTANT REVENUE SHARE</div>
+    <h1>Turn Your Korean Saju &amp; Red-Thread Video Into Recurring Creator Payouts</h1>
+    <p class="lead">Built for K-drama, astrology, relationship psychology, and lifestyle creators across TikTok, Instagram Reels, YouTube Shorts, and Reddit. Generate your tracked creator link in ten seconds.</p>
+
+    <div class="metrics">
+      <div class="metric"><span class="eyebrow">COMMISSION</span><b>30%</b></div>
+      <div class="metric"><span class="eyebrow">BLENDED AOV</span><b>$13.40</b></div>
+      <div class="metric"><span class="eyebrow">AVG PAYOUT / SALE</span><b>$4.02</b></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">INSTANT TRACKED LINK GENERATOR</div>
+      <label for="handle">Your Creator Handle (Letters &amp; Numbers)</label>
+      <input id="handle" type="text" placeholder="e.g. seoulmina">
+      <label for="hook">Select Video Hook Landing Match</label>
+      <select id="hook">
+        <option value="h4">Couple Red-Thread Compatibility Test (h4)</option>
+        <option value="h3">Dohwasal Unspoken Attraction Score (h3)</option>
+        <option value="h1">Why Chatbots Misread Your Korean Birth Chart (h1)</option>
+        <option value="h2">The Week-Three Romantic Pullback Pattern (h2)</option>
+        <option value="h5">2027 Jeong-Mi Peak Romantic Month Calendar (h5)</option>
+      </select>
+      <button type="button" class="btn" id="genBtn">Generate My Tracked Bio Link</button>
+      <div class="out" id="outBox"></div>
+    </div>
+  </div>
+  <script>
+    document.getElementById('genBtn').addEventListener('click', () => {
+      const raw = (document.getElementById('handle').value || 'creator').toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'creator';
+      const hook = document.getElementById('hook').value;
+      const origin = window.location.origin;
+      const link = origin + '/?hook=' + encodeURIComponent(hook) + '&utm_source=influencer&utm_medium=influencer&utm_campaign=gem-seoulpillars-d1&utm_content=aff-' + encodeURIComponent(raw);
+      const box = document.getElementById('outBox');
+      box.style.display = 'block';
+      box.textContent = link;
+      navigator.clipboard?.writeText(link).catch(() => {});
+    });
+  </script>
+</body>
+</html>

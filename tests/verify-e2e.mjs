@@ -15,12 +15,15 @@ const APP_ROOT = path.resolve(__dirname, '..');
 const FILES_TO_LINT = [
   path.join(APP_ROOT, 'public', 'index.html'),
   path.join(APP_ROOT, 'public', 'ceo-deck.html'),
+  path.join(APP_ROOT, 'public', 'partners.html'),
+  path.join(APP_ROOT, 'public', 'guides', 'index.html'),
   path.join(APP_ROOT, 'src', 'report-generator.mjs'),
   path.join(APP_ROOT, 'src', 'gapja-60-catalog.mjs'),
   path.join(APP_ROOT, 'src', 'email-templates.mjs'),
   path.join(APP_ROOT, 'src', 'share-card-svg.mjs'),
   path.resolve(APP_ROOT, '..', 'PRODUCT_SPEC.md'),
   path.resolve(APP_ROOT, '..', 'marketing', 'SHORTFORM_5_HOOKS_AND_ADS.md'),
+  path.resolve(APP_ROOT, '..', 'marketing', 'DAY1_MULTICHANNEL_EXECUTION.md'),
 ];
 
 const EMOJI_RE = /\p{Extended_Pictographic}/u;
