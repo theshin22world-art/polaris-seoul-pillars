@@ -35,11 +35,16 @@ export async function onRequest(context) {
       );
       const redactReport = (rep) => {
         if (isUnlocked) return rep;
+        const placeholder =
+          lang === 'ko'
+            ? '결제 확인 즉시 이 자리에 본인의 일주와 오행 구조에 맞춘 피해야 할 인연 신호, 상대가 먼저 다가오게 만드는 행동 스위치, 2027년 정확한 인연 시기와 만남 경로 전체 본문이 대기 없이 열립니다.'
+            : 'Immediately upon checkout confirmation, your full personalized chapter unblurs right here with your specific partner match signals, chase-flipping strategy, and exact 2027 peak romantic months.';
         return {
           ...rep,
           lockedSections: rep.lockedSections.map((s) => ({
             ...s,
-            body: `${s.body.slice(0, 56)}... [Full clinical chapter unlocks upon checkout verification]`,
+            teaser: s.teaser || `${s.body.slice(0, 56)}...`,
+            body: placeholder,
           })),
         };
       };

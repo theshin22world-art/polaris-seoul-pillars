@@ -88,7 +88,10 @@ try {
   }).then((r) => r.json());
   assert.equal(soloKoRes.ok, true);
   assert.equal(soloKoRes.report.lang, 'ko');
-  assert.ok(soloKoRes.report.headline.includes('도화살 인력 지수'));
+  assert.ok(soloKoRes.report.headline.includes('도화살 매력 지수'));
+  assert.equal(soloKoRes.report.freeSections.length, 3);
+  assert.equal(soloKoRes.report.lockedSections.length, 4);
+  assert.ok(soloKoRes.report.lockedSections[0].teaser.length > 20);
 
   // Tampered webhook must be rejected (401)
   const badWh = await fetch(`${base}/api/webhook/payment`, {
