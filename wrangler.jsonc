@@ -1,5 +1,9 @@
 {
   "name": "polaris-seoul-pillars",
-  "compatibility_date": "2026-12-01",
-  "pages_build_output_dir": "public"
+  "main": "worker.mjs",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  }
 }

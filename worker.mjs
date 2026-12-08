@@ -1,0 +1,85 @@
+// Cloudflare Workers Static Assets Entrypoint for SEOUL PILLARS (polaris-seoul-pillars)
+// Works seamlessly with Cloudflare Workers Git Builds (`npx wrangler deploy` -> polaris-seoul-pillars.*.workers.dev)
+
+import { onRequest } from './functions/api/[[path]].js';
+
+const GALLERY_HTML = `<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEOUL PILLARS | PC & Mobile Full Screenshots</title>
+  <style>
+    body { margin: 0; padding: 32px 20px; background: #FFFFFF; color: #0A0A0A; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid #0A0A0A; margin-bottom: 28px; }
+    h1 { font-size: 20px; margin: 0; letter-spacing: 0.04em; }
+    .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 10px 16px; border: 1px solid #0A0A0A; background: #0A0A0A; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .btn.alt { background: #FFFFFF; color: #0A0A0A; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
+    .card { border: 1px solid #E5E5E5; padding: 20px; }
+    .label { font-size: 14px; font-weight: 700; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #E5E5E5; }
+    img { width: 100%; height: auto; display: block; border: 1px solid #E5E5E5; }
+    .mobile-img { max-width: 420px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <h1>SEOUL PILLARS (북극성) 전체 화면 디자인 검수 갤러리</h1>
+      <div class="links">
+        <a class="btn" href="/">실제 작동 홈페이지 열기 (Solo)</a>
+        <a class="btn alt" href="/?hook=h4">커플 홍연 궁합 모드 열기</a>
+        <a class="btn alt" href="/guides/index.html">영문 SEO 가이드 12편</a>
+        <a class="btn alt" href="/ceo-deck">대표 10초 직관 결정 보드</a>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="label">1. 모바일 전체 화면 캡처 (390px 기준 상단부터 푸터까지)</div>
+        <img class="mobile-img" src="/screenshots/mobile-full-390.png" alt="Mobile Full Screenshot" />
+      </div>
+      <div class="card">
+        <div class="label">2. PC 데스크톱 전체 화면 캡처 (1280px 기준 솔로 도화살 퍼널)</div>
+        <img src="/screenshots/pc-full-1280.png" alt="PC Full Screenshot" />
+      </div>
+      <div class="card">
+        <div class="label">3. PC 데스크톱 커플 홍연 궁합 화면 캡처 (1280px 기준)</div>
+        <img src="/screenshots/pc-couple-1280.png" alt="PC Couple Screenshot" />
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+
+    if (url.pathname.startsWith('/api/') || url.pathname === '/health') {
+      return onRequest({ request, env, ctx });
+    }
+
+    if (url.pathname === '/gallery') {
+      return new Response(request.method === 'HEAD' ? null : GALLERY_HTML, {
+        status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' },
+      });
+    }
+
+    if (url.pathname === '/ceo-deck' && env?.ASSETS) {
+      return env.ASSETS.fetch(new Request(new URL('/ceo-deck.html', request.url), request));
+    }
+
+    if (url.pathname === '/partners' && env?.ASSETS) {
+      return env.ASSETS.fetch(new Request(new URL('/partners.html', request.url), request));
+    }
+
+    if (env?.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+
+    return new Response('Not Found', { status: 404 });
+  },
+};

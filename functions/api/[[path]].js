@@ -1,23 +1,27 @@
-// Cloudflare Pages Functions Adapter for SEOUL PILLARS (polaris-seoul-pillars)
-// Routes /api/* and /health directly on Cloudflare Pages Edge (Free Commercial Tier, Zero Cold-Start)
+// Cloudflare Edge API Router for SEOUL PILLARS (polaris-seoul-pillars)
+// Pure Web-Standard Runtime: Zero Node.js built-in dependencies, works on both Cloudflare Workers & Cloudflare Pages
 
 import { calculateSaju, calculateCompatibility } from '../../src/saju-engine.mjs';
 import { buildSoloReport, buildCoupleReport } from '../../src/report-generator.mjs';
 import { renderShareCardSvg } from '../../src/share-card-svg.mjs';
-import { buildGumroadCheckoutUrl } from '../../src/payment-webhook.mjs';
+import { buildGumroadCheckoutUrl, parseGumroadPing } from '../../src/gumroad-edge.mjs';
 
 const json = (status, obj) =>
   new Response(JSON.stringify(obj), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    },
   });
 
 export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
 
-  if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname === '/api/health') {
-    return json(200, { ok: true, service: 'polaris-seoul-pillars', runtime: 'cloudflare-pages' });
+  if ((request.method === 'GET' || request.method === 'HEAD') && (url.pathname === '/api/health' || url.pathname === '/health')) {
+    return json(200, { ok: true, service: 'polaris-seoul-pillars', runtime: 'cloudflare-edge' });
   }
 
   if (request.method === 'POST' && url.pathname === '/api/analyze') {
@@ -41,7 +45,7 @@ export async function onRequest(context) {
     }
   }
 
-  if (request.method === 'GET' && url.pathname === '/api/share-card.svg') {
+  if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname === '/api/share-card.svg') {
     const year = Number(url.searchParams.get('year')) || 1997;
     const month = Number(url.searchParams.get('month')) || 2;
     const day = Number(url.searchParams.get('day')) || 4;
@@ -51,7 +55,7 @@ export async function onRequest(context) {
     const cityKey = url.searchParams.get('city') || 'NEW_YORK';
     const name = url.searchParams.get('name') || 'ALEX';
     const chart = calculateSaju({ year, month, day, hour, minute, birthTimeKnown, cityKey });
-    return new Response(renderShareCardSvg(chart, name), {
+    return new Response(request.method === 'HEAD' ? null : renderShareCardSvg(chart, name), {
       status: 200,
       headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },
     });
@@ -90,6 +94,33 @@ export async function onRequest(context) {
       checkoutMode: env?.LIVE_CHECKOUT_URL ? 'live_redirect' : 'instant_preview_sandbox',
       checkoutUrl: buildGumroadCheckoutUrl(env?.LIVE_CHECKOUT_URL, { orderId, email: body.email, metadata }),
     });
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/webhooks/payment') {
+    const rawBody = await request.text();
+    const contentType = request.headers.get('content-type') || '';
+    if (contentType.includes('application/x-www-form-urlencoded')) {
+      const parsed = parseGumroadPing(rawBody, env?.GUMROAD_SELLER_ID || '');
+      if (!parsed.valid) {
+        return json(401, { ok: false, error: parsed.error || 'Invalid Gumroad Ping' });
+      }
+      return json(200, { ok: true, provider: 'gumroad', orderId: parsed.providerOrderId, refunded: parsed.refunded });
+    }
+    return json(400, { ok: false, error: 'Unsupported webhook format' });
+  }
+
+  if ((request.method === 'GET' || request.method === 'POST') && url.pathname === '/api/ceo-deck') {
+    const defaultConfig = {
+      activeHooks: ['h1', 'h2', 'h4'],
+      pricingLadder: env?.DEFAULT_PRICING_LADDER || 'A',
+      liveCheckoutUrl: env?.LIVE_CHECKOUT_URL || '',
+      updatedAt: new Date().toISOString(),
+    };
+    if (request.method === 'GET') {
+      return json(200, { ok: true, config: defaultConfig });
+    }
+    const body = await request.json().catch(() => ({}));
+    return json(200, { ok: true, config: { ...defaultConfig, ...body, updatedAt: new Date().toISOString() } });
   }
 
   if (request.method === 'POST' && url.pathname === '/api/preview-lead') {
