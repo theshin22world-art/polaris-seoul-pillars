@@ -14,12 +14,15 @@ const APP_ROOT = path.resolve(__dirname, '..');
 // 1. Strict Constitution Linter (Zero emojis, em-dashes, text arrows, angle-bracket quotes)
 const FILES_TO_LINT = [
   path.join(APP_ROOT, 'public', 'index.html'),
+  path.join(APP_ROOT, 'public', 'edition-b.html'),
+  path.join(APP_ROOT, 'public', 'js', 'sp-checkout-drawer.js'),
   path.join(APP_ROOT, 'public', 'ceo-deck.html'),
   path.join(APP_ROOT, 'public', 'partners.html'),
   path.join(APP_ROOT, 'public', 'guides', 'index.html'),
   path.join(APP_ROOT, 'public', 'lang', 'ko.json'),
   path.join(APP_ROOT, 'public', 'lang', 'en.json'),
   path.join(APP_ROOT, 'src', 'report-generator.mjs'),
+  path.join(APP_ROOT, 'src', 'edition-b-generator.mjs'),
   path.join(APP_ROOT, 'src', 'gapja-60-catalog.mjs'),
   path.join(APP_ROOT, 'src', 'email-templates.mjs'),
   path.join(APP_ROOT, 'src', 'share-card-svg.mjs'),
@@ -92,6 +95,26 @@ try {
   assert.equal(soloKoRes.report.freeSections.length, 3);
   assert.equal(soloKoRes.report.lockedSections.length, 4);
   assert.ok(soloKoRes.report.lockedSections[0].teaser.length > 20);
+
+  const edBHtml = await fetch(`${base}/edition-b`).then((r) => r.text());
+  assert.ok(edBHtml.includes('16-Chapter') && edBHtml.includes('sp-checkout-drawer.js'));
+
+  const edBRes = await fetch(`${base}/api/analyze`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      edition: 'b',
+      situation: 'reunion',
+      mode: 'couple',
+      lang: 'en',
+      personA: { name: 'Claire', year: 1996, month: 5, day: 14, hour: 19, minute: 20, cityKey: 'NEW_YORK' },
+      personB: { name: 'Liam', year: 1994, month: 11, day: 8, hour: 12, minute: 0, birthTimeKnown: false, cityKey: 'LOS_ANGELES' },
+    }),
+  }).then((r) => r.json());
+  assert.equal(edBRes.ok, true);
+  assert.equal(edBRes.editionB.elementBars.length, 5);
+  assert.equal(edBRes.editionB.freeChapters.length, 4);
+  assert.equal(edBRes.editionB.lockedChapters.length, 12);
 
   // Tampered webhook must be rejected (401)
   const badWh = await fetch(`${base}/api/webhook/payment`, {

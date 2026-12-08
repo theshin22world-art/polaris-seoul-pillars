@@ -56,7 +56,8 @@ const GALLERY_HTML = `<!DOCTYPE html>
 function withSecurityHeaders(resp) {
   const headers = new Headers(resp.headers);
   headers.set('X-Content-Type-Options', 'nosniff');
-  headers.set('X-Frame-Options', 'DENY');
+  headers.delete('X-Frame-Options');
+  headers.set('Content-Security-Policy', "frame-ancestors 'self' https://gumroad.com https://*.gumroad.com");
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
 }
@@ -82,6 +83,25 @@ export default {
 
     if (url.pathname === '/ceo-deck' && env?.ASSETS) {
       return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL('/ceo-deck.html', request.url), request)));
+    }
+
+    if ((url.pathname === '/start' || url.pathname === '/start/') && env?.ASSETS) {
+      const cookie = request.headers.get('cookie') || '';
+      let arm = cookie.includes('sp_ab=b') ? 'b' : cookie.includes('sp_ab=a') ? 'a' : (Math.random() < 0.5 ? 'a' : 'b');
+      const dest = new URL(arm === 'b' ? '/edition-b' : '/', request.url);
+      dest.search = url.search;
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: dest.toString(),
+          'Set-Cookie': `sp_ab=${arm}; Path=/; Max-Age=2592000; SameSite=Lax`,
+          'Cache-Control': 'no-store',
+        },
+      });
+    }
+
+    if ((url.pathname === '/edition-b' || url.pathname === '/edition-b/') && env?.ASSETS) {
+      return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL('/edition-b.html', request.url), request)));
     }
 
     if (url.pathname === '/partners' && env?.ASSETS) {

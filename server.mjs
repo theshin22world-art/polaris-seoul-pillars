@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { calculateSaju, calculateCompatibility } from './src/saju-engine.mjs';
 import { buildSoloReport, buildCoupleReport } from './src/report-generator.mjs';
+import { buildEditionBReport } from './src/edition-b-generator.mjs';
 import { renderShareCardSvg } from './src/share-card-svg.mjs';
 import { verifyStripeWebhook, verifyHmacSignature, parseGumroadPing, buildGumroadCheckoutUrl, recordConfirmedSale } from './src/payment-webhook.mjs';
 
@@ -85,19 +86,63 @@ export function createAppServer() {
             })),
           };
         };
+        const redactEditionB = (eb) => {
+          if (isUnlocked) return eb;
+          const placeholder =
+            lang === 'ko'
+              ? '결제 확인 즉시 이 자리에 본인의 일주와 오행 밸런스에 맞춘 상대방의 숨은 속마음, 연락·재회 골든타임, 2027년 월별 인연 D-Day 처방 전체 본문이 0.5초 만에 열립니다.'
+              : 'Immediately upon checkout confirmation, this chapter unblurs right here with your personalized Red-Thread verdict, secret-mind decode, action rules, and exact 2027 monthly timing.';
+          return {
+            ...eb,
+            lockedChapters: eb.lockedChapters.map((c) => ({
+              ...c,
+              body: placeholder,
+            })),
+          };
+        };
         const chartA = calculateSaju(body.personA || { year: 1997, month: 2, day: 4, hour: 14, minute: 30 });
         if (body.mode === 'couple' && body.personB) {
           const chartB = calculateSaju(body.personB);
           const comp = calculateCompatibility(chartA, chartB);
+          const rawCouple = buildCoupleReport(chartA, chartB, comp, body.personA?.name, body.personB?.name, lang);
+          const editionB =
+            body.edition === 'b'
+              ? redactEditionB(
+                  buildEditionBReport({
+                    chartA,
+                    chartB,
+                    compatibility: comp,
+                    baseReport: rawCouple,
+                    situation: body.situation,
+                    nameA: body.personA?.name || 'You',
+                    nameB: body.personB?.name || 'Partner',
+                    lang,
+                  })
+                )
+              : undefined;
           return sendJson(res, 200, {
             ok: true,
             chartA,
             chartB,
             compatibility: comp,
-            report: redactReport(buildCoupleReport(chartA, chartB, comp, body.personA?.name, body.personB?.name, lang)),
+            report: redactReport(rawCouple),
+            editionB,
           });
         }
-        return sendJson(res, 200, { ok: true, chartA, report: redactReport(buildSoloReport(chartA, lang)) });
+        const rawSolo = buildSoloReport(chartA, lang);
+        const editionBSolo =
+          body.edition === 'b'
+            ? redactEditionB(
+                buildEditionBReport({
+                  chartA,
+                  baseReport: rawSolo,
+                  situation: body.situation,
+                  nameA: body.personA?.name || 'You',
+                  lang,
+                })
+              )
+            : undefined;
+        return sendJson(res, 200, { ok: true, chartA, report: redactReport(rawSolo), editionB: editionBSolo });
       } catch (err) {
         return sendJson(res, 400, { ok: false, error: err.message });
       }
@@ -297,11 +342,13 @@ export function createAppServer() {
 
     // Serve public static files
     if (req.method === 'GET') {
-      const cleanPath = url.pathname === '/' ? 'index.html' : url.pathname.replace(/^\/+/, '');
-      const target = path.resolve(PUBLIC_DIR, cleanPath);
-      if (target.startsWith(PUBLIC_DIR) && fs.existsSync(target) && fs.statSync(target).isFile()) {
-        res.writeHead(200, { 'Content-Type': MIME[path.extname(target)] || 'application/octet-stream' });
-        return fs.createReadStream(target).pipe(res);
+      const cleanPath = url.pathname === '/' ? 'index.html' : url.pathname.replace(/^\/+|\/+$/g, '');
+      const candidates = [path.resolve(PUBLIC_DIR, cleanPath), path.resolve(PUBLIC_DIR, `${cleanPath}.html`), path.resolve(PUBLIC_DIR, cleanPath, 'index.html')];
+      for (const target of candidates) {
+        if (target.startsWith(PUBLIC_DIR) && fs.existsSync(target) && fs.statSync(target).isFile()) {
+          res.writeHead(200, { 'Content-Type': MIME[path.extname(target)] || 'application/octet-stream' });
+          return fs.createReadStream(target).pipe(res);
+        }
       }
     }
 

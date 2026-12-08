@@ -1269,6 +1269,7 @@ html[lang="ko"] .hero h1{font-size:clamp(34px,8.8vw,58px);line-height:1.18}
       <h4 id="footCol3">EDITIONS</h4>
       <a href="/?lang=en" id="footLinkEn">English Edition</a>
       <a href="/?lang=ko" id="footLinkKo">Korean Edition</a>
+      <a href="/edition-b">Edition B (16-Chapter US Funnel)</a>
     </div>
   </div>
   <div class="giant" aria-hidden="true">PILLARS</div>
@@ -1279,6 +1280,7 @@ html[lang="ko"] .hero h1{font-size:clamp(34px,8.8vw,58px);line-height:1.18}
 </footer>
 
 <script type="module">
+import { openSeoulPillarsCheckout, broadcastIframeUnlockIfEmbedded } from '/js/sp-checkout-drawer.js';
 document.documentElement.classList.add('js');
 
 const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -1667,6 +1669,10 @@ document.getElementById('btnUnlockNow').addEventListener('click', async () => {
   const includeVault = document.getElementById('bumpVault').checked;
   const email = document.getElementById('userEmail').value.trim();
 
+  const trackedUtm = {
+    ...utmPayload,
+    utm_content: utmPayload.utm_content && utmPayload.utm_content !== 'direct' ? `edA-${utmPayload.utm_content}` : 'edition-a',
+  };
   const res = await fetch('/api/checkout-intent', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -1676,7 +1682,7 @@ document.getElementById('btnUnlockNow').addEventListener('click', async () => {
       includeCalendar,
       includeVault,
       email,
-      utm: utmPayload,
+      utm: trackedUtm,
     }),
   }).then((r) => r.json()).catch(() => ({ ok: true, checkoutMode: 'instant_sandbox' }));
 
@@ -1693,7 +1699,27 @@ document.getElementById('btnUnlockNow').addEventListener('click', async () => {
   } catch {}
 
   if (res.checkoutUrl) {
-    window.location.href = res.checkoutUrl;
+    openSeoulPillarsCheckout({
+      lang: currentLang,
+      dossierTitle: latestReport?.headline || '',
+      priceDisplay: document.getElementById('totalPriceDisplay')?.textContent || '$9.90',
+      orderId: res.orderId || '',
+      checkoutUrl: res.checkoutUrl,
+      onUnlocked: async (verifiedToken) => {
+        activeUnlockToken = verifiedToken;
+        isReportUnlocked = true;
+        await runAnalysis(false);
+        const { inA } = latestChartA;
+        const token = btoa([
+          encodeURIComponent(inA.name),
+          `${inA.year}-${String(inA.month).padStart(2, '0')}-${String(inA.day).padStart(2, '0')}`,
+          `${String(inA.hour).padStart(2, '0')}:${String(inA.minute).padStart(2, '0')}`,
+          inA.cityKey,
+          inA.birthTimeKnown ? '1' : '0',
+        ].join('|'));
+        document.getElementById('shareUrlInput').value = `${window.location.origin}/?lang=${currentLang}&partner=${encodeURIComponent(token)}#diagnostic`;
+      },
+    });
     return;
   }
 
@@ -1815,6 +1841,7 @@ if (params.has('unlocked')) {
   if (verifiedToken) {
     activeUnlockToken = verifiedToken;
     isReportUnlocked = true;
+    broadcastIframeUnlockIfEmbedded(verifiedToken);
   } else {
     isReportUnlocked = false;
   }
