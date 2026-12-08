@@ -1227,6 +1227,7 @@ let i18n = null;
 const langCache = {};
 let halfPriceInvite = false;
 let isReportUnlocked = false;
+let activeUnlockToken = '';
 let latestReport = null;
 let latestChartA = null;
 
@@ -1434,6 +1435,7 @@ async function runAnalysis(scrollToResult = true) {
 
   const payload = { mode: currentMode, lang: currentLang, personA: inA };
   if (inB) payload.personB = inB;
+  if (isReportUnlocked && activeUnlockToken) payload.unlockToken = activeUnlockToken;
 
   const data = await fetch('/api/analyze', {
     method: 'POST',
@@ -1646,10 +1648,14 @@ if (params.has('partner')) {
 }
 
 if (params.has('unlocked')) {
+  let verifiedToken = params.get('sale_id') || params.get('order_id') || '';
   try {
     const savedRaw = localStorage.getItem('sp_pending_chart');
     if (savedRaw) {
       const saved = JSON.parse(savedRaw);
+      if (!verifiedToken && saved.orderId && String(saved.orderId).startsWith('GEM-SP_')) {
+        verifiedToken = saved.orderId;
+      }
       if (saved.lang && saved.lang !== currentLang) await loadLanguage(saved.lang, false);
       if (saved.mode) setMode(saved.mode);
       if (saved.inA) {
@@ -1668,13 +1674,16 @@ if (params.has('unlocked')) {
         document.getElementById('unknownB').checked = !saved.inB.birthTimeKnown;
         document.getElementById('timeB').disabled = !saved.inB.birthTimeKnown;
       }
-      document.getElementById('bumpCalendar').checked = Boolean(saved.includeCalendar);
-      document.getElementById('bumpVault').checked = Boolean(saved.includeVault);
     }
   } catch {}
-  isReportUnlocked = true;
+  if (verifiedToken) {
+    activeUnlockToken = verifiedToken;
+    isReportUnlocked = true;
+  } else {
+    isReportUnlocked = false;
+  }
   await runAnalysis(true);
-  if (latestChartA) {
+  if (isReportUnlocked && latestChartA) {
     const { inA } = latestChartA;
     const token = btoa([
       encodeURIComponent(inA.name),

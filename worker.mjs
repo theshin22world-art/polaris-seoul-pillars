@@ -53,37 +53,45 @@ const GALLERY_HTML = `<!DOCTYPE html>
 </body>
 </html>`;
 
+function withSecurityHeaders(resp) {
+  const headers = new Headers(resp.headers);
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('X-Frame-Options', 'DENY');
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname.startsWith('/api/') || url.pathname === '/health') {
-      return onRequest({ request, env, ctx });
+      return withSecurityHeaders(await onRequest({ request, env, ctx }));
     }
 
     if (url.pathname === '/gallery') {
-      return new Response(request.method === 'HEAD' ? null : GALLERY_HTML, {
+      return withSecurityHeaders(new Response(request.method === 'HEAD' ? null : GALLERY_HTML, {
         status: 200,
         headers: { 'Content-Type': 'text/html; charset=utf-8' },
-      });
+      }));
     }
 
     if ((url.pathname === '/guides' || url.pathname === '/guides/') && env?.ASSETS) {
-      return env.ASSETS.fetch(new Request(new URL('/guides/index.html', request.url), request));
+      return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL('/guides/index.html', request.url), request)));
     }
 
     if (url.pathname === '/ceo-deck' && env?.ASSETS) {
-      return env.ASSETS.fetch(new Request(new URL('/ceo-deck.html', request.url), request));
+      return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL('/ceo-deck.html', request.url), request)));
     }
 
     if (url.pathname === '/partners' && env?.ASSETS) {
-      return env.ASSETS.fetch(new Request(new URL('/partners.html', request.url), request));
+      return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL('/partners.html', request.url), request)));
     }
 
     if (env?.ASSETS) {
-      return env.ASSETS.fetch(request);
+      return withSecurityHeaders(await env.ASSETS.fetch(request));
     }
 
-    return new Response('Not Found', { status: 404 });
+    return withSecurityHeaders(new Response('Not Found', { status: 404 }));
   },
 };
