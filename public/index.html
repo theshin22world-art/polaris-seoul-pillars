@@ -847,7 +847,7 @@ footer{
     </button>
     <button type="button" id="tabCouple" class="mode-tab" data-mode="couple">
       <span id="tabCoupleTitle">Couple: Hongyeon Red Thread</span>
-      <span class="mode-price" id="coupleTabPrice">$12.90</span>
+      <span class="mode-price" id="coupleTabPrice">$9.90</span>
     </button>
   </div>
 
@@ -968,28 +968,28 @@ footer{
           <div class="eyebrow" id="paywallEyebrow">Private Dossier Acquisition</div>
           <div class="paywall-title" id="paywallTitle">Unlock all four clinical chapters immediately.</div>
         </div>
-        <div class="paywall-price-now" id="totalPriceDisplay">$14.80</div>
+        <div class="paywall-price-now" id="totalPriceDisplay">$9.90</div>
       </div>
 
       <div class="bump-list">
         <label class="bump-row">
-          <input type="checkbox" id="bumpCalendar" checked>
+          <input type="checkbox" id="bumpCalendar" checked disabled>
           <div>
-            <div class="bump-title" id="bumpCalendarTitle">Add 2027 Month-by-Month Peach Blossom &amp; Caution Calendar (+$4.90)</div>
+            <div class="bump-title" id="bumpCalendarTitle">Included: 2027 Month-by-Month Peach Blossom &amp; Caution Calendar (Complimentary)</div>
             <div class="bump-desc" id="bumpCalendarDesc">Pinpoints exact 2027 Lunar New Year, Valentine, and Ipchu turning windows so you move on high-leverage weeks.</div>
           </div>
         </label>
         <label class="bump-row">
-          <input type="checkbox" id="bumpVault">
+          <input type="checkbox" id="bumpVault" checked disabled>
           <div>
-            <div class="bump-title" id="bumpVaultTitle">Add 3-Person Compatibility Vault &amp; Half-Price Partner Pass (+$6.90)</div>
-            <div class="bump-desc" id="bumpVaultDesc">Compare up to three romantic prospects privately and generate a 50% off mutual Red-Thread invite link.</div>
+            <div class="bump-title" id="bumpVaultTitle">Included: Red-Thread Partner Synastry Invite Pass (Complimentary)</div>
+            <div class="bump-desc" id="bumpVaultDesc">Share your private coordinates link with a partner or crush to cross-compare both Four Pillars charts.</div>
           </div>
         </label>
       </div>
 
       <button type="button" id="btnUnlockNow" class="btn light">
-        <span id="btnUnlockText">Unlock Full Dossier ($14.80)</span>
+        <span id="btnUnlockText">Unlock Full Dossier ($9.90)</span>
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8H13.5M13.5 8L9.5 4M13.5 8L9.5 12" stroke="currentColor" stroke-width="1.3"/></svg>
       </button>
       <div class="paywall-note" id="paywallGuarantee">Unblurs on this screen within 0.5 seconds of checkout confirmation with permanent archive access.</div>
@@ -1344,14 +1344,11 @@ document.getElementById('unknownB').addEventListener('change', (e) => {
 });
 
 function getBasePrice() {
-  if (currentMode === 'solo') return 9.90;
-  return halfPriceInvite ? 6.45 : 12.90;
+  return 9.90;
 }
 
 function updateTotalPrice() {
-  let total = getBasePrice();
-  if (document.getElementById('bumpCalendar').checked) total += 4.90;
-  if (document.getElementById('bumpVault').checked) total += 6.90;
+  const total = getBasePrice();
   const formatted = `$${total.toFixed(2)}`;
   document.getElementById('totalPriceDisplay').textContent = formatted;
   const prefix = (i18n && i18n.btnUnlockPrefix) ? i18n.btnUnlockPrefix : 'Unlock Full Dossier';
