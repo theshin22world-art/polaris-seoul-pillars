@@ -1,0 +1,11 @@
+{
+  "name": "polaris-seoul-pillars",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build:seo": "node src/seo-guides-generator.mjs",
+    "test": "node tests/verify-200.mjs && node tests/verify-e2e.mjs"
+  }
+}

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POLARIS CEO 10-SECOND INTUITION DECK</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+      color: #0A0A0A;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Inter", "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #0A0A0A;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #525252;
+    }
+    .seal {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 3px 8px;
+      border: 1px solid #B91C1C;
+      color: #B91C1C;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    .lead {
+      font-size: 14px;
+      color: #525252;
+      margin: 0 0 24px;
+    }
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid #0A0A0A;
+      margin-bottom: 24px;
+    }
+    .step-tab {
+      background: #FFFFFF;
+      color: #525252;
+      border: none;
+      border-right: 1px solid #E5E5E5;
+      padding: 12px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .step-tab:last-child { border-right: none; }
+    .step-tab.active {
+      background: #0A0A0A;
+      color: #FFFFFF;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #525252;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 16px;
+    }
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .option-item {
+      border: 1px solid #E5E5E5;
+      background: #FFFFFF;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      transition: border-color 0.12s ease;
+    }
+    .option-item:hover { border-color: #525252; }
+    .option-item.selected {
+      border: 2px solid #0A0A0A;
+      background: #FAFAFA;
+      padding: 13px 15px;
+    }
+    .opt-meta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #525252;
+      margin-bottom: 4px;
+    }
+    .opt-headline {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0A0A0A;
+      margin-bottom: 4px;
+    }
+    .opt-sub {
+      font-size: 13px;
+      color: #525252;
+    }
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border: 1px solid #0A0A0A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .option-item.selected .check-box {
+      background: #0A0A0A;
+      color: #FFFFFF;
+    }
+    .preview-strip {
+      border-top: 1px solid #E5E5E5;
+      border-bottom: 1px solid #E5E5E5;
+      padding: 14px 0;
+      margin-bottom: 20px;
+    }
+    .shot-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .shot-btn {
+      background: #FFFFFF;
+      border: 1px solid #E5E5E5;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #525252;
+    }
+    .shot-btn.active {
+      border-color: #0A0A0A;
+      color: #0A0A0A;
+    }
+    .shot-frame {
+      max-height: 360px;
+      overflow-y: auto;
+      border: 1px solid #E5E5E5;
+      background: #FAFAFA;
+      padding: 8px;
+    }
+    .shot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .memo-input {
+      width: 100%;
+      border: 1px solid #0A0A0A;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 16px;
+    }
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid #0A0A0A;
+    }
+    .nav-btn {
+      background: #FFFFFF;
+      color: #0A0A0A;
+      border: 1px solid #0A0A0A;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit-btn {
+      background: #B91C1C;
+      color: #FFFFFF;
+      border: 1px solid #B91C1C;
+      padding: 12px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      flex: 1;
+    }
+    .status-line {
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0A0A0A;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="eyebrow">POLARIS / CEO 10-SECOND INTUITION DECK</span>
+      <span class="seal">GEMINI POLARIS</span>
+    </div>
+
+    <h1>전유진 대표 전용 10초 원클릭 직관 결정 보드</h1>
+    <p class="lead">긴 텍스트 응답 대신 터치 3번으로 탐색전 주력 광고 훅, 초기 가격 사다리, 영문 도메인 우선순위를 즉시 확정합니다.</p>
+
+    <div class="step-tabs">
+      <button type="button" class="step-tab active" data-step="0">01. 광고 첫 3초 훅</button>
+      <button type="button" class="step-tab" data-step="1">02. 가격 사다리</button>
+      <button type="button" class="step-tab" data-step="2">03. 도메인 및 시안</button>
+    </div>
+
+    <div class="panel active" id="panel-0">
+      <div class="section-label">CARD 01 OF 03 / SELECT TOP 2 HOOKS</div>
+      <h2 class="section-title">1차 탐색전에 먼저 태울 첫 3초 훅 2개를 터치해 주십시오</h2>
+      <div class="option-list" id="hook-list">
+        <div class="option-item selected" data-hook="h1">
+          <div>
+            <div class="opt-meta">H1 / CATEGORY STEAL + KASI PRECISION</div>
+            <div class="opt-headline">"Why generic AI misreads your Korean birth chart, and who is actually wired for your nervous system."</div>
+            <div class="opt-sub">무료 챗봇의 입춘 절기 및 서머타임 오차를 3초 분할 화면으로 증명해 신뢰재 확신 선점</div>
+          </div>
+          <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        </div>
+        <div class="option-item selected" data-hook="h2">
+          <div>
+            <div class="opt-meta">H2 / ZERO MARKETING DEFICIT TRIGGER</div>
+            <div class="opt-headline">"Why emotionally unavailable people chase you while the ones you want pull back after week three."</div>
+            <div class="opt-sub">연애 반복 실패의 결핍(마이너스에서 0 회귀 본능)을 찌른 뒤 배우자궁 충돌 점수로 즉시 연결</div>
+          </div>
+          <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        </div>
+        <div class="option-item" data-hook="h3">
+          <div>
+            <div class="opt-meta">H3 / ESTEEM &amp; DOHWASAL MAGNETISM</div>
+            <div class="opt-headline">"In Korean Four Pillars, Dohwasal measures the exact attraction field you project without speaking."</div>
+            <div class="opt-sub">상위 욕구(매력 우월감과 자기 정체성 과시) 자극 및 생시 미상 3주 보정 60초 진단 유도</div>
+          </div>
+          <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        </div>
+        <div class="option-item" data-hook="h4">
+          <div>
+            <div class="opt-meta">H4 / HONGYEON COUPLE &amp; 50% VIRAL LOOP</div>
+            <div class="opt-headline">"Enter two birth dates to verify whether your bond is a Red-Thread lock or a high-voltage clash."</div>
+            <div class="opt-sub">썸·커플 두 생일 즉시 대조 후 상대방 반값 리포트 공유 카드로 광고비 1회당 2회 결제 유도</div>
+          </div>
+          <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        </div>
+        <div class="option-item" data-hook="h5">
+          <div>
+            <div class="opt-meta">H5 / 2027 LUNAR NEW YEAR DEADLINE</div>
+            <div class="opt-headline">"2027 flips your romantic pillar on February 4: find your exact peak attraction month now."</div>
+            <div class="opt-sub">2027 설날 및 밸런타인 시즌 시의성 결합 + 월별 도화살 캘린더 오더범프 전환 극대화</div>
+          </div>
+          <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-1">
+      <div class="section-label">CARD 02 OF 03 / PRICING LADDER SWITCH</div>
+      <h2 class="section-title">개막 첫 주 기본 가격 사다리를 선택해 주십시오 (병목 시 자동 전환 가능)</h2>
+      <div class="option-list" id="ladder-list">
+        <div class="option-item selected" data-ladder="A">
+          <div>
+            <div class="opt-meta">LADDER A / LOW-FRICTION ENTRY + 0.5S ONE-CLICK UPSELL (추천)</div>
+            <div class="opt-headline">입구 본품 $4.99 즉시 해금 + 결제 직후 2027 연애 달력·속궁합 번들 +$8.99 원클릭 추가</div>
+            <div class="opt-sub">초반 충동결제 진입장벽을 절반으로 낮춰 픽셀 학습 모수를 빠르게 확보하며 업셀 결합 시 $13.98 달성</div>
+          </div>
+          <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        </div>
+        <div class="option-item" data-ladder="B">
+          <div>
+            <div class="opt-meta">LADDER B / DIRECT CORE DOSSIER + CHECKBOX ORDER BUMPS</div>
+            <div class="opt-headline">솔로 $9.90 / 커플 $12.90 직결 + 결제창 체크박스 달력(+$4.90) 및 3인 궁합 금고(+$6.90)</div>
+            <div class="opt-sub">단일 결제만으로 건당 순기여마진 $7.70 이상을 즉시 방어하는 고마진 직결 구조</div>
+          </div>
+          <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-2">
+      <div class="section-label">CARD 03 OF 03 / DOMAIN &amp; FULL SCREENSHOT CHECK</div>
+      <h2 class="section-title">선호 영문 도메인 1개 선택 및 전체 화면 시안 최종 점검</h2>
+      <div class="option-list" id="domain-list">
+        <div class="option-item selected" data-domain="seoulpillars.com">
+          <div>
+            <div class="opt-meta">CANDIDATE 01 / EDITORIAL AUTHORITY</div>
+            <div class="opt-headline">seoulpillars.com</div>
+            <div class="opt-sub">브랜드명 SEOUL PILLARS와 1:1 일치하며 미신 느낌 없이 세련된 서울 에디토리얼 권위 전달</div>
+          </div>
+          <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        </div>
+        <div class="option-item" data-domain="myksaju.com">
+          <div>
+            <div class="opt-meta">CANDIDATE 02 / DIRECT SEARCH INTENT</div>
+            <div class="opt-headline">myksaju.com</div>
+            <div class="opt-sub">K-Saju 오가닉 검색어 직관성 극대화 및 숏폼 음성 언급 시 철자 기억 용이</div>
+          </div>
+          <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        </div>
+        <div class="option-item" data-domain="redthread.co">
+          <div>
+            <div class="opt-meta">CANDIDATE 03 / ROMANTIC COMPATIBILITY FOCUS</div>
+            <div class="opt-headline">redthread.co</div>
+            <div class="opt-sub">서구권 Z세대에게 익숙한 Red Thread(홍연) 운명 서사 중심의 짧은 도메인</div>
+          </div>
+          <div class="check-box"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        </div>
+      </div>
+
+      <div class="preview-strip">
+        <div class="section-label">FULL SCREENSHOT PREVIEW (DOC-1208-GEM-TZWR)</div>
+        <div class="shot-bar">
+          <button type="button" class="shot-btn active" data-img="/screenshots/mobile-full-390.png">Mobile 390px</button>
+          <button type="button" class="shot-btn" data-img="/screenshots/pc-full-1280.png">PC Solo 1280px</button>
+          <button type="button" class="shot-btn" data-img="/screenshots/pc-couple-1280.png">PC Couple 1280px</button>
+        </div>
+        <div class="shot-frame">
+          <img id="shot-preview" src="/screenshots/mobile-full-390.png" alt="SEOUL PILLARS Preview">
+        </div>
+      </div>
+
+      <input type="text" id="ceo-memo" class="memo-input" placeholder="선택 메모 1줄 (비워두셔도 즉시 반영됩니다)">
+    </div>
+
+    <div class="footer-bar">
+      <button type="button" class="nav-btn" id="prev-btn">이전 카드</button>
+      <button type="button" class="nav-btn" id="next-btn">다음 카드</button>
+      <button type="button" class="submit-btn" id="save-btn">10초 선택 확정 및 북극성 반영</button>
+    </div>
+    <div class="status-line" id="status-line"></div>
+  </div>
+
+  <script>
+    let step = 0;
+    const tabs = Array.from(document.querySelectorAll('.step-tab'));
+    const panels = [0, 1, 2].map((i) => document.getElementById('panel-' + i));
+
+    function setStep(next) {
+      step = Math.max(0, Math.min(2, next));
+      tabs.forEach((t, idx) => t.classList.toggle('active', idx === step));
+      panels.forEach((p, idx) => p.classList.toggle('active', idx === step));
+    }
+
+    tabs.forEach((t) => t.addEventListener('click', () => setStep(Number(t.dataset.step))));
+    document.getElementById('prev-btn').addEventListener('click', () => setStep(step - 1));
+    document.getElementById('next-btn').addEventListener('click', () => setStep(step + 1));
+
+    document.querySelectorAll('#hook-list .option-item').forEach((el) => {
+      el.addEventListener('click', () => el.classList.toggle('selected'));
+    });
+
+    function bindSingleSelect(containerSelector) {
+      const items = Array.from(document.querySelectorAll(containerSelector + ' .option-item'));
+      items.forEach((el) => {
+        el.addEventListener('click', () => {
+          items.forEach((other) => other.classList.remove('selected'));
+          el.classList.add('selected');
+        });
+      });
+    }
+    bindSingleSelect('#ladder-list');
+    bindSingleSelect('#domain-list');
+
+    document.querySelectorAll('.shot-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.shot-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('shot-preview').src = btn.dataset.img;
+      });
+    });
+
+    fetch('/api/ceo-deck')
+      .then((r) => r.json())
+      .then((data) => {
+        if (!data || !data.decision) return;
+        const d = data.decision;
+        if (Array.isArray(d.topHooks) && d.topHooks.length) {
+          document.querySelectorAll('#hook-list .option-item').forEach((el) => {
+            el.classList.toggle('selected', d.topHooks.includes(el.dataset.hook));
+          });
+        }
+        if (d.pricingLadder) {
+          document.querySelectorAll('#ladder-list .option-item').forEach((el) => {
+            el.classList.toggle('selected', el.dataset.ladder === d.pricingLadder);
+          });
+        }
+        if (d.domainCandidate) {
+          document.querySelectorAll('#domain-list .option-item').forEach((el) => {
+            el.classList.toggle('selected', el.dataset.domain === d.domainCandidate);
+          });
+        }
+        if (d.memo) document.getElementById('ceo-memo').value = d.memo;
+      })
+      .catch(() => {});
+
+    document.getElementById('save-btn').addEventListener('click', async () => {
+      const topHooks = Array.from(document.querySelectorAll('#hook-list .option-item.selected')).map((e) => e.dataset.hook);
+      const ladderEl = document.querySelector('#ladder-list .option-item.selected');
+      const domainEl = document.querySelector('#domain-list .option-item.selected');
+      const payload = {
+        topHooks: topHooks.length ? topHooks : ['h1', 'h2'],
+        pricingLadder: ladderEl ? ladderEl.dataset.ladder : 'A',
+        domainCandidate: domainEl ? domainEl.dataset.domain : 'seoulpillars.com',
+        memo: document.getElementById('ceo-memo').value.trim(),
+      };
+      const statusEl = document.getElementById('status-line');
+      statusEl.textContent = '저장 중...';
+      try {
+        const res = await fetch('/api/ceo-deck', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }).then((r) => r.json());
+        statusEl.textContent = res.ok
+          ? '확정 완료: 훅(' + payload.topHooks.join(', ').toUpperCase() + ') / 사다리 ' + payload.pricingLadder + ' / 도메인 ' + payload.domainCandidate + ' 설정이 북극성 엔진에 즉시 반영되었습니다.'
+          : '저장 오류: ' + (res.error || '확인 필요');
+      } catch (e) {
+        statusEl.textContent = '네트워크 오류: ' + e.message;
+      }
+    });
+  </script>
+</body>
+</html>

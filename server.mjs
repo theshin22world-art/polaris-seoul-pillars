@@ -1,0 +1,290 @@
+// SEOUL PILLARS: Zero-Dependency Production HTTP & Funnel API Server
+// Supports instant static serving, server-side Saju diagnostic API, preview-lead capture (for D+1/D+3 recovery),
+// and checkout-intent creation (plugs into live Stripe/PG checkout session once PG tagged product is provisioned).
+
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { calculateSaju, calculateCompatibility } from './src/saju-engine.mjs';
+import { buildSoloReport, buildCoupleReport } from './src/report-generator.mjs';
+import { renderShareCardSvg } from './src/share-card-svg.mjs';
+import { verifyStripeWebhook, verifyHmacSignature, recordConfirmedSale } from './src/payment-webhook.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PUBLIC_DIR = path.join(__dirname, 'public');
+const SRC_DIR = path.join(__dirname, 'src');
+const DATA_DIR = path.join(__dirname, 'data');
+const SCREENSHOTS_DIR = path.resolve(__dirname, '..', 'screenshots');
+
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+};
+
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', (chunk) => {
+      raw += chunk;
+      if (raw.length > 65536) req.destroy(new Error('Payload too large'));
+    });
+    req.on('end', () => {
+      try {
+        resolve(raw ? JSON.parse(raw) : {});
+      } catch (e) {
+        reject(e);
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function sendJson(res, status, obj) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify(obj));
+}
+
+export function createAppServer() {
+  return http.createServer(async (req, res) => {
+    const url = new URL(req.url || '/', 'http://localhost');
+    const isRead = req.method === 'GET' || req.method === 'HEAD';
+
+    if (isRead && url.pathname === '/health') {
+      return sendJson(res, 200, { ok: true, service: 'seoul-pillars', productTag: '[GEMINI-북극성]' });
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/analyze') {
+      try {
+        const body = await readJsonBody(req);
+        const chartA = calculateSaju(body.personA || { year: 1997, month: 2, day: 4, hour: 14, minute: 30 });
+        if (body.mode === 'couple' && body.personB) {
+          const chartB = calculateSaju(body.personB);
+          const comp = calculateCompatibility(chartA, chartB);
+          return sendJson(res, 200, {
+            ok: true,
+            chartA,
+            chartB,
+            compatibility: comp,
+            report: buildCoupleReport(chartA, chartB, comp, body.personA?.name, body.personB?.name),
+          });
+        }
+        return sendJson(res, 200, { ok: true, chartA, report: buildSoloReport(chartA) });
+      } catch (err) {
+        return sendJson(res, 400, { ok: false, error: err.message });
+      }
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/preview-lead') {
+      try {
+        const body = await readJsonBody(req);
+        if (body.email && body.email.includes('@')) {
+          const row = JSON.stringify({ ts: new Date().toISOString(), mode: body.mode, email: body.email, archetype: body.archetype, utm: body.utm || {} }) + '\n';
+          fs.appendFileSync(path.join(DATA_DIR, 'preview-leads.jsonl'), row, 'utf8');
+        }
+        return sendJson(res, 200, { ok: true });
+      } catch {
+        return sendJson(res, 200, { ok: false });
+      }
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/share-card.svg') {
+      const year = Number(url.searchParams.get('year')) || 1997;
+      const month = Number(url.searchParams.get('month')) || 2;
+      const day = Number(url.searchParams.get('day')) || 4;
+      const hour = Number(url.searchParams.get('hour') ?? 14);
+      const minute = Number(url.searchParams.get('minute') ?? 30);
+      const birthTimeKnown = url.searchParams.get('known') !== '0';
+      const cityKey = url.searchParams.get('city') || 'NEW_YORK';
+      const name = url.searchParams.get('name') || 'ALEX';
+      const chart = calculateSaju({ year, month, day, hour, minute, birthTimeKnown, cityKey });
+      const svg = renderShareCardSvg(chart, name);
+      res.writeHead(200, { 'Content-Type': 'image/svg+xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+      return res.end(svg);
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/webhook/payment') {
+      let raw = '';
+      for await (const chunk of req) raw += chunk;
+      const stripeSig = req.headers['stripe-signature'];
+      const genericSig = req.headers['x-signature'];
+      const secret = process.env.PAYMENT_WEBHOOK_SECRET || '';
+      const valid = stripeSig
+        ? verifyStripeWebhook(raw, stripeSig, secret)
+        : verifyHmacSignature(raw, genericSig, secret);
+      if (!valid) return sendJson(res, 401, { ok: false, error: 'Invalid webhook signature' });
+      const payload = JSON.parse(raw);
+      const result = recordConfirmedSale(DATA_DIR, {
+        providerOrderId: payload.orderId || payload.id,
+        skuTag: payload.skuTag,
+        grossUsd: payload.grossUsd,
+        feeUsd: payload.feeUsd || 0,
+        email: payload.email || '',
+      });
+      return sendJson(res, 200, { ok: true, ...result });
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/checkout-intent') {
+      try {
+        const body = await readJsonBody(req);
+        const ceoDecisionPath = path.join(DATA_DIR, 'ceo-decisions.json');
+        let activeLadder = body.pricingLadder || 'B';
+        if (!body.pricingLadder && fs.existsSync(ceoDecisionPath)) {
+          try {
+            activeLadder = JSON.parse(fs.readFileSync(ceoDecisionPath, 'utf8')).pricingLadder || 'B';
+          } catch {}
+        }
+        let totalUsd;
+        if (activeLadder === 'A') {
+          const entry = body.halfPriceInvite ? 3.49 : 4.99;
+          const postUpsell = body.includeOneClickBundle ? 8.99 : 0;
+          totalUsd = Number((entry + postUpsell).toFixed(2));
+        } else {
+          const base = body.mode === 'couple' ? (body.halfPriceInvite ? 6.45 : 12.90) : 9.90;
+          totalUsd = Number((base + (body.includeCalendar ? 4.90 : 0) + (body.includeVault ? 6.90 : 0)).toFixed(2));
+        }
+        // Order ID prefixed with GEM- per RULES.md Section 14 (hq-pay automatic team revenue attribution)
+        const orderSuffix = `${Date.now().toString(36).toUpperCase()}_${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+        const orderId = `GEM-SP_${orderSuffix}`;
+        const skuTag = `[GEMINI] SEOUL_PILLARS_${String(body.mode || 'solo').toUpperCase()}_${activeLadder}`;
+        const rawUtm = body.utm && typeof body.utm === 'object' ? body.utm : {};
+        const metadata = {
+          utm_source: String(rawUtm.utm_source || body.utm_source || 'direct').slice(0, 40),
+          utm_medium: String(rawUtm.utm_medium || body.utm_medium || 'organic').slice(0, 40),
+          utm_campaign: String(rawUtm.utm_campaign || body.utm_campaign || 'gem-seoulpillars-d1').slice(0, 60),
+          utm_content: String(rawUtm.utm_content || body.utm_content || 'direct').slice(0, 60),
+        };
+        const intent = {
+          id: orderId,
+          orderId,
+          ts: new Date().toISOString(),
+          skuTag,
+          pricingLadder: activeLadder,
+          totalUsd,
+          includeCalendar: Boolean(body.includeCalendar),
+          includeVault: Boolean(body.includeVault),
+          includeOneClickBundle: Boolean(body.includeOneClickBundle),
+          metadata,
+          checkoutMode: process.env.LIVE_CHECKOUT_URL ? 'live_redirect' : 'instant_preview_sandbox',
+          checkoutUrl: process.env.LIVE_CHECKOUT_URL || null,
+        };
+        fs.appendFileSync(path.join(DATA_DIR, 'checkout-intents.jsonl'), JSON.stringify(intent) + '\n', 'utf8');
+        return sendJson(res, 200, { ok: true, ...intent });
+      } catch (err) {
+        return sendJson(res, 400, { ok: false, error: err.message });
+      }
+    }
+
+    // Order #36 + GEMINI.md Sec 3: CEO 10-Second One-Click Intuition Deck (/ceo-deck & /api/ceo-deck)
+    if (isRead && url.pathname === '/ceo-deck') {
+      const deckFile = path.join(PUBLIC_DIR, 'ceo-deck.html');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      return req.method === 'HEAD' ? res.end() : fs.createReadStream(deckFile).pipe(res);
+    }
+
+    if (url.pathname === '/api/ceo-deck') {
+      const ceoDecisionPath = path.join(DATA_DIR, 'ceo-decisions.json');
+      if (req.method === 'GET') {
+        const decision = fs.existsSync(ceoDecisionPath)
+          ? JSON.parse(fs.readFileSync(ceoDecisionPath, 'utf8'))
+          : null;
+        return sendJson(res, 200, { ok: true, decision });
+      }
+      if (req.method === 'POST') {
+        try {
+          const body = await readJsonBody(req);
+          const decision = {
+            updatedAt: new Date().toISOString(),
+            topHooks: Array.isArray(body.topHooks) ? body.topHooks.slice(0, 5) : ['h1', 'h2'],
+            pricingLadder: body.pricingLadder === 'A' ? 'A' : 'B',
+            domainCandidate: String(body.domainCandidate || 'seoulpillars.com'),
+            memo: String(body.memo || '').slice(0, 300),
+          };
+          fs.writeFileSync(ceoDecisionPath, JSON.stringify(decision, null, 2) + '\n', 'utf8');
+          return sendJson(res, 200, { ok: true, decision });
+        } catch (err) {
+          return sendJson(res, 400, { ok: false, error: err.message });
+        }
+      }
+    }
+
+    // Serve /screenshots/*.png and /gallery for CEO design review inspection
+    if (req.method === 'GET' && url.pathname === '/gallery') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEOUL PILLARS Design Review Gallery</title>
+        <style>body{font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif;background:#FFFFFF;color:#0A0A0A;margin:0;padding:24px;}
+        .nav{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid #0A0A0A;}
+        .nav a{display:inline-block;padding:9px 14px;font-size:13px;font-weight:700;text-decoration:none;border:1px solid #0A0A0A;color:#0A0A0A;background:#FFFFFF;}
+        .nav a.primary{background:#B91C1C;border-color:#B91C1C;color:#FFFFFF;}
+        h1{font-size:20px;margin:0 0 6px;} p{font-size:13px;color:#525252;margin:0 0 24px;}
+        .grid{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;}
+        .col{background:#FAFAFA;border:1px solid #E5E5E5;padding:14px;max-width:100%;}
+        .col h2{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 10px;}
+        img{display:block;max-width:100%;height:auto;border:1px solid #E5E5E5;}</style></head>
+        <body>
+        <div class="nav">
+          <a class="primary" href="/">실제 작동 홈페이지 열기 (60초 퍼널)</a>
+          <a href="/?hook=h4">커플 홍연 모드 직접 체험</a>
+          <a href="/ceo-deck">대표 전용 10초 직관 결정 보드</a>
+        </div>
+        <h1>SEOUL PILLARS (북극성) 전체 화면 디자인 검수 갤러리</h1>
+        <p>상단 버튼을 누르면 실제 작동하는 라이브 홈페이지를 스마트폰과 PC에서 바로 체험하실 수 있으며, 아래는 처음부터 끝까지 촬영한 전체 화면 캡처본 3종입니다.</p>
+        <div class="grid">
+          <div class="col" style="width:360px;"><h2>01. Mobile Full Page (390 x 4692)</h2><img src="/screenshots/mobile-full-390.png" alt="Mobile Full"></div>
+          <div class="col" style="width:540px;"><h2>02. PC Full Page (1280 x 3191)</h2><img src="/screenshots/pc-full-1280.png" alt="PC Full"></div>
+          <div class="col" style="width:540px;"><h2>03. PC Couple Mode (?hook=h4, 1280 x 3629)</h2><img src="/screenshots/pc-couple-1280.png" alt="PC Couple"></div>
+        </div></body></html>`);
+    }
+
+    if (isRead && url.pathname.startsWith('/screenshots/')) {
+      const rel = path.basename(url.pathname);
+      const target = path.join(SCREENSHOTS_DIR, rel);
+      if (fs.existsSync(target) && target.startsWith(SCREENSHOTS_DIR)) {
+        const stat = fs.statSync(target);
+        res.writeHead(200, {
+          'Content-Type': 'image/png',
+          'Content-Length': stat.size,
+          'Cache-Control': 'public, max-age=300',
+        });
+        return req.method === 'HEAD' ? res.end() : fs.createReadStream(target).pipe(res);
+      }
+    }
+
+    // Serve /src/*.mjs modules for instant browser calculation
+    if (req.method === 'GET' && url.pathname.startsWith('/src/')) {
+      const rel = path.basename(url.pathname);
+      const target = path.join(SRC_DIR, rel);
+      if (fs.existsSync(target) && target.startsWith(SRC_DIR)) {
+        res.writeHead(200, { 'Content-Type': MIME[path.extname(target)] || 'text/plain' });
+        return fs.createReadStream(target).pipe(res);
+      }
+    }
+
+    // Serve public static files
+    if (req.method === 'GET') {
+      const cleanPath = url.pathname === '/' ? 'index.html' : url.pathname.replace(/^\/+/, '');
+      const target = path.resolve(PUBLIC_DIR, cleanPath);
+      if (target.startsWith(PUBLIC_DIR) && fs.existsSync(target) && fs.statSync(target).isFile()) {
+        res.writeHead(200, { 'Content-Type': MIME[path.extname(target)] || 'application/octet-stream' });
+        return fs.createReadStream(target).pipe(res);
+      }
+    }
+
+    sendJson(res, 404, { ok: false, error: 'Not found' });
+  });
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const port = Number(process.env.PORT) || 4173;
+  const server = createAppServer();
+  server.listen(port, '127.0.0.1', () => {
+    console.log(`SEOUL PILLARS server listening on http://127.0.0.1:${port}`);
+  });
+}

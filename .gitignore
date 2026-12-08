@@ -1,0 +1,6 @@
+node_modules/
+.env*
+data/*.jsonl
+data/*.log
+data/live-preview-url.json
+.wrangler/

@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEOUL PILLARS | Astronomical K-Saju &amp; Red Thread Atelier</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: #FFFFFF; color: #0A0A0A; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Pretendard", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #0A0A0A;
+      background: #FFFFFF;
+    }
+    .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Architectural Header */
+    .topbar {
+      border-bottom: 1px solid #E5E5E5;
+      padding: 16px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0A0A0A;
+    }
+    .seal-mark {
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid #B91C1C;
+      color: #B91C1C;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0;
+      line-height: 1;
+    }
+    .brand-name {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .topbar-meta {
+      font-size: 11px;
+      color: #737373;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Viral Partner Invite Banner */
+    .invite-banner {
+      display: none;
+      border-bottom: 1px solid #0A0A0A;
+      background: #FAFAFA;
+      padding: 12px 0;
+      font-size: 13px;
+    }
+    .invite-banner.active { display: block; }
+
+    /* Hero Editorial Block */
+    .hero {
+      padding: 44px 0 32px;
+      border-bottom: 1px solid #E5E5E5;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #525252;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      max-width: 680px;
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: #525252;
+      max-width: 640px;
+    }
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #E5E5E5;
+      margin-top: 28px;
+      padding-top: 18px;
+      gap: 16px;
+    }
+    .proof-item-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #737373;
+      margin-bottom: 4px;
+    }
+    .proof-item-val {
+      font-size: 13px;
+      color: #0A0A0A;
+      font-weight: 500;
+    }
+
+    /* Funnel Form Section */
+    .funnel-section { padding: 36px 0; }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid #0A0A0A;
+      margin-bottom: 28px;
+    }
+    .mode-tab {
+      appearance: none;
+      background: #FFFFFF;
+      color: #0A0A0A;
+      border: none;
+      padding: 14px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .mode-tab + .mode-tab { border-left: 1px solid #0A0A0A; }
+    .mode-tab.active {
+      background: #0A0A0A;
+      color: #FFFFFF;
+    }
+    .mode-price {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .person-block {
+      border: 1px solid #E5E5E5;
+      padding: 24px;
+    }
+    .person-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #E5E5E5;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .person-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .person-note {
+      font-size: 12px;
+      color: #737373;
+    }
+    .fields-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #525252;
+    }
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="date"],
+    .field input[type="time"],
+    .field select {
+      height: 42px;
+      border: 1px solid #D4D4D4;
+      background: #FFFFFF;
+      color: #0A0A0A;
+      padding: 0 12px;
+      font-size: 14px;
+      font-family: inherit;
+      border-radius: 0;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: #0A0A0A; }
+    .field input:disabled { background: #F5F5F5; color: #A3A3A3; }
+
+    .checkbox-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #525252;
+      cursor: pointer;
+      user-select: none;
+      margin-top: 4px;
+    }
+    .checkbox-line input {
+      width: 15px;
+      height: 15px;
+      accent-color: #0A0A0A;
+    }
+
+    .submit-bar {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-primary {
+      appearance: none;
+      width: 100%;
+      height: 50px;
+      background: #0A0A0A;
+      color: #FFFFFF;
+      border: 1px solid #0A0A0A;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: #262626; }
+    .btn-vermilion {
+      background: #B91C1C;
+      border-color: #B91C1C;
+    }
+    .btn-vermilion:hover { background: #991B1B; }
+    .micro-guarantee {
+      font-size: 12px;
+      color: #737373;
+      text-align: center;
+    }
+
+    /* Results & Diagnostic Output */
+    .results-wrap {
+      display: none;
+      border-top: 2px solid #0A0A0A;
+      padding: 40px 0 64px;
+    }
+    .results-wrap.visible { display: block; }
+
+    .telemetry-bar {
+      border: 1px solid #E5E5E5;
+      background: #FAFAFA;
+      padding: 12px 16px;
+      font-size: 12px;
+      color: #525252;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .telemetry-strong { color: #0A0A0A; font-weight: 600; }
+
+    /* Shareable 60-Gapja Archetype Card */
+    .archetype-card {
+      border: 1px solid #0A0A0A;
+      padding: 28px;
+      margin-bottom: 28px;
+      background: #FFFFFF;
+    }
+    .archetype-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid #E5E5E5;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    .archetype-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #737373;
+      margin-bottom: 6px;
+    }
+    .archetype-headline {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .archetype-sub {
+      font-size: 14px;
+      color: #525252;
+      margin-top: 6px;
+    }
+    .score-badge {
+      text-align: right;
+      min-width: 96px;
+    }
+    .score-num {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      color: #0A0A0A;
+    }
+    .score-unit {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #737373;
+      margin-top: 4px;
+    }
+
+    /* Four Pillars Matrix */
+    .pillars-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #737373;
+      margin-bottom: 10px;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid #E5E5E5;
+      margin-bottom: 20px;
+    }
+    .pillar-cell {
+      padding: 16px 12px;
+      text-align: center;
+    }
+    .pillar-cell + .pillar-cell { border-left: 1px solid #E5E5E5; }
+    .pillar-col-name {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #737373;
+      margin-bottom: 8px;
+    }
+    .pillar-hanja {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .pillar-en {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0A0A0A;
+    }
+    .pillar-meta {
+      font-size: 11px;
+      color: #737373;
+      margin-top: 2px;
+    }
+
+    /* Free Unlocked Insight */
+    .insight-open {
+      border-left: 2px solid #0A0A0A;
+      padding: 4px 0 4px 18px;
+      margin: 24px 0 32px;
+    }
+    .insight-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0A0A0A;
+      margin-bottom: 6px;
+    }
+    .insight-body {
+      font-size: 15px;
+      color: #262626;
+    }
+
+    /* Locked Sections & 0.5s Instant Unblur */
+    .locked-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .locked-card {
+      border: 1px solid #E5E5E5;
+      padding: 22px 24px;
+      position: relative;
+      background: #FFFFFF;
+    }
+    .locked-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .locked-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #737373;
+    }
+    .lock-status {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #B91C1C;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .locked-card.unlocked .lock-status { color: #0A0A0A; }
+    .locked-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .locked-copy {
+      font-size: 15px;
+      color: #262626;
+      filter: blur(6px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .locked-card.unlocked .locked-copy {
+      filter: blur(0);
+      user-select: text;
+      pointer-events: auto;
+    }
+
+    /* Paywall & Order Bump Gate */
+    .paywall-box {
+      border: 1.5px solid #0A0A0A;
+      padding: 28px;
+      background: #FFFFFF;
+    }
+    .paywall-box.hidden { display: none; }
+    .paywall-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      border-bottom: 1px solid #E5E5E5;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+    .paywall-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .paywall-price-now {
+      font-size: 24px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .bump-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .bump-row {
+      border: 1px solid #D4D4D4;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .bump-row input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: #0A0A0A;
+    }
+    .bump-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0A0A0A;
+    }
+    .bump-desc {
+      font-size: 13px;
+      color: #525252;
+      margin-top: 2px;
+    }
+
+    /* Post-Purchase Calendar & Viral Share Drawer */
+    .unlocked-extras {
+      display: none;
+      margin-top: 28px;
+      border: 1px solid #0A0A0A;
+      padding: 24px;
+    }
+    .unlocked-extras.visible { display: block; }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+      margin-bottom: 24px;
+    }
+    .cal-cell {
+      border: 1px solid #E5E5E5;
+      padding: 14px;
+    }
+    .cal-month {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .cal-copy { font-size: 13px; color: #525252; }
+
+    .share-bar {
+      border-top: 1px solid #E5E5E5;
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .share-input-group {
+      display: flex;
+      gap: 8px;
+    }
+    .share-input-group input {
+      flex: 1;
+      height: 40px;
+      border: 1px solid #D4D4D4;
+      padding: 0 12px;
+      font-size: 13px;
+      color: #0A0A0A;
+      background: #FAFAFA;
+    }
+    .btn-outline {
+      appearance: none;
+      height: 40px;
+      padding: 0 18px;
+      background: #FFFFFF;
+      color: #0A0A0A;
+      border: 1px solid #0A0A0A;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: #0A0A0A; color: #FFFFFF; }
+
+    .footer {
+      border-top: 1px solid #E5E5E5;
+      padding: 28px 0 44px;
+      font-size: 12px;
+      color: #737373;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .topbar-inner { flex-wrap: wrap; gap: 6px; }
+      .topbar-meta { font-size: 10px; }
+      .hero { padding: 26px 0 22px; }
+      .hero-title { font-size: 24px; }
+      .proof-strip { grid-template-columns: 1fr; gap: 12px; }
+      .mode-tab { padding: 12px 10px; font-size: 11px; flex-direction: column; align-items: flex-start; gap: 4px; }
+      .person-block { padding: 18px 16px; }
+      .fields-row { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+      .pillar-cell:nth-child(3) { border-left: none; border-top: 1px solid #E5E5E5; }
+      .pillar-cell:nth-child(4) { border-top: 1px solid #E5E5E5; }
+      .paywall-box { padding: 20px 16px; }
+      .paywall-header { flex-direction: column; gap: 6px; }
+      .calendar-grid { grid-template-columns: 1fr; }
+      .archetype-card { padding: 20px 16px; }
+      .archetype-top { flex-direction: column; }
+      .score-badge { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand">
+        <span class="seal-mark">印</span>
+        <span class="brand-name">Seoul Pillars</span>
+      </a>
+      <div class="topbar-meta">Astronomical KASI Ephemeris Engine v1.0</div>
+    </div>
+  </header>
+
+  <div id="inviteBanner" class="invite-banner">
+    <div class="container">
+      <strong>Red-Thread Partner Invite Detected:</strong> Your partner shared their Four Pillars chart. Enter your birth details below to unlock mutual compatibility at 50% off ($6.45).
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow" id="heroEyebrow">Korean Four Pillars Behavioral Diagnostics</div>
+      <h1 class="hero-title" id="heroTitle">Why generic AI misreads your birth chart, and who is actually wired for your nervous system.</h1>
+      <p class="hero-sub" id="heroSub">
+        Free chatbots use January 1 or lunar approximations and miss Korean Daylight Saving shifts. Seoul Pillars computes exact geocentric solar longitude to the minute to decode your Dohwasal attraction field and 2027 Hongyeon Red-Thread timing in 60 seconds.
+      </p>
+      <div class="proof-strip">
+        <div>
+          <div class="proof-item-label">Ephemeris Precision</div>
+          <div class="proof-item-val">200/200 Solar-Term &amp; Historical DST Verified</div>
+        </div>
+        <div>
+          <div class="proof-item-label">Birth Time Flexibility</div>
+          <div class="proof-item-val">Exact Solar Hour or 3-Pillar Unknown Mode</div>
+        </div>
+        <div>
+          <div class="proof-item-label">Instant Delivery</div>
+          <div class="proof-item-val">0.5-Second On-Screen Unlock &amp; Backup Link</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="funnel-section">
+      <div class="mode-tabs" role="tablist">
+        <button type="button" id="tabSolo" class="mode-tab active" data-mode="solo">
+          <span>Solo: Dohwasal Attraction</span>
+          <span class="mode-price">$9.90</span>
+        </button>
+        <button type="button" id="tabCouple" class="mode-tab" data-mode="couple">
+          <span>Couple: Hongyeon Red Thread</span>
+          <span class="mode-price" id="coupleTabPrice">$12.90</span>
+        </button>
+      </div>
+
+      <form id="sajuForm" class="form-grid">
+        <div class="person-block">
+          <div class="person-header">
+            <span class="person-title">01. Your Birth Coordinates</span>
+            <span class="person-note">Solar (Gregorian) calendar</span>
+          </div>
+          <div class="fields-row">
+            <div class="field">
+              <label for="nameA">First Name or Alias</label>
+              <input type="text" id="nameA" value="Alex" required maxlength="32">
+            </div>
+            <div class="field">
+              <label for="cityA">Birth City / Timezone</label>
+              <select id="cityA"></select>
+            </div>
+          </div>
+          <div class="fields-row">
+            <div class="field">
+              <label for="dateA">Date of Birth</label>
+              <input type="date" id="dateA" value="1997-02-04" required>
+            </div>
+            <div class="field">
+              <label for="timeA">Time of Birth</label>
+              <input type="time" id="timeA" value="14:30">
+            </div>
+          </div>
+          <label class="checkbox-line">
+            <input type="checkbox" id="unknownA">
+            <span>Exact birth time unknown (activate 3-Pillar solar-day calibration)</span>
+          </label>
+        </div>
+
+        <div id="partnerBlock" class="person-block" style="display: none;">
+          <div class="person-header">
+            <span class="person-title">02. Partner or Crush Coordinates</span>
+            <span class="person-note">For Hongyeon Red-Thread lock analysis</span>
+          </div>
+          <div class="fields-row">
+            <div class="field">
+              <label for="nameB">Partner Name or Initials</label>
+              <input type="text" id="nameB" value="Jordan" maxlength="32">
+            </div>
+            <div class="field">
+              <label for="cityB">Partner Birth City / Timezone</label>
+              <select id="cityB"></select>
+            </div>
+          </div>
+          <div class="fields-row">
+            <div class="field">
+              <label for="dateB">Partner Date of Birth</label>
+              <input type="date" id="dateB" value="1996-08-19">
+            </div>
+            <div class="field">
+              <label for="timeB">Partner Time of Birth</label>
+              <input type="time" id="timeB" value="20:15">
+            </div>
+          </div>
+          <label class="checkbox-line">
+            <input type="checkbox" id="unknownB">
+            <span>Partner exact birth time unknown</span>
+          </label>
+        </div>
+
+        <div class="person-block">
+          <div class="fields-row" style="margin-bottom: 0;">
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="userEmail">Backup Delivery Email (Optional for Free Preview)</label>
+              <input type="email" id="userEmail" placeholder="you@example.com (receives permanent archive link &amp; 2027 transit alert)">
+            </div>
+          </div>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" class="btn-primary">
+            <span>Calculate Astronomical Four Pillars</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+          </button>
+          <div class="micro-guarantee">Free diagnostic reveals your exact Four Pillars, 60-Gapja Archetype, and Primary Attraction Paradox immediately.</div>
+        </div>
+      </form>
+    </section>
+
+    <section id="resultsWrap" class="results-wrap">
+      <div id="telemetryBar" class="telemetry-bar"></div>
+
+      <div class="archetype-card">
+        <div class="archetype-top">
+          <div>
+            <div class="archetype-kicker" id="resKicker">60-GAPJA SIGNATURE ARCHETYPE</div>
+            <h2 class="archetype-headline" id="resHeadline"></h2>
+            <p class="archetype-sub" id="resSub"></p>
+          </div>
+          <div class="score-badge">
+            <div class="score-num" id="resScore"></div>
+            <div class="score-unit" id="resScoreLabel">DOHWASAL INDEX</div>
+          </div>
+        </div>
+
+        <div class="pillars-label" id="pillarsOwnerLabel">ASTRONOMICAL FOUR PILLARS MATRIX</div>
+        <div class="pillars-grid" id="pillarsGridA"></div>
+
+        <div id="partnerPillarsWrap" style="display: none;">
+          <div class="pillars-label" id="pillarsPartnerLabel">PARTNER FOUR PILLARS MATRIX</div>
+          <div class="pillars-grid" id="pillarsGridB"></div>
+        </div>
+
+        <div class="insight-open">
+          <div class="insight-label" id="freeInsightLabel"></div>
+          <p class="insight-body" id="freeInsightBody"></p>
+        </div>
+      </div>
+
+      <div id="lockedList" class="locked-list"></div>
+
+      <div id="paywallBox" class="paywall-box">
+        <div class="paywall-header">
+          <div>
+            <div class="eyebrow" style="margin-bottom: 4px;">Instant Full Dossier Access</div>
+            <div class="paywall-title" id="paywallTitle">Unlock All 4 Clinical Sections in 0.5 Seconds</div>
+          </div>
+          <div class="paywall-price-now" id="totalPriceDisplay">$9.90</div>
+        </div>
+
+        <div class="bump-list">
+          <label class="bump-row">
+            <input type="checkbox" id="bumpCalendar" checked>
+            <div>
+              <div class="bump-title">Add 2027 Month-by-Month Peach Blossom &amp; Danger Date Calendar (+$4.90)</div>
+              <div class="bump-desc">Pinpoints exact 2027 Lunar New Year, Valentine, and Ipchu turning windows so you act on high-leverage weeks.</div>
+            </div>
+          </label>
+          <label class="bump-row">
+            <input type="checkbox" id="bumpVault">
+            <div>
+              <div class="bump-title">Add 3-Person Compatibility Vault &amp; Half-Price Partner Pass (+$6.90)</div>
+              <div class="bump-desc">Compare up to three romantic prospects privately and send a 50% off mutual Red-Thread unlock card.</div>
+            </div>
+          </label>
+        </div>
+
+        <button type="button" id="btnUnlockNow" class="btn-primary btn-vermilion">
+          <span id="btnUnlockText">Unlock Full Report Instantly ($14.80)</span>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="3.5" y="7" width="9" height="6.5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M5.5 7V5C5.5 3.62 6.62 2.5 8 2.5C9.38 2.5 10.5 3.62 10.5 5V7" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+        </button>
+        <div class="micro-guarantee" style="margin-top: 10px;">
+          Unblurs on this screen within 0.5 seconds of checkout confirmation and dispatches permanent backup copy to your email.
+        </div>
+      </div>
+
+      <div id="unlockedExtras" class="unlocked-extras">
+        <div id="calendarSection" style="display: none;">
+          <div class="eyebrow">2027 Jeong-Mi Year Transit Add-On</div>
+          <h3 style="font-size: 18px; font-weight: 700;">Month-by-Month Romantic Timing Windows</h3>
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </div>
+
+        <div class="share-bar">
+          <div class="eyebrow">Viral Red-Thread Partner Loop</div>
+          <p style="font-size: 14px; color: #262626;">
+            Send this private coordinates link to your partner or crush. When they enter their birth date, they unlock your mutual Hongyeon Red-Thread report at 50% off ($6.45).
+          </p>
+          <div class="share-input-group">
+            <input type="text" id="shareUrlInput" readonly>
+            <button type="button" id="btnCopyShare" class="btn-outline">Copy Link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <div>SEOUL PILLARS ATELIER. Astronomical Ephemeris Behavioral Diagnostics.</div>
+    <div>Zero generic LLM guesswork. KASI Solar-Longitude Calibrated.</div>
+  </footer>
+
+  <script type="module">
+    import { CITY_PRESETS, calculateSaju, calculateCompatibility } from '/src/saju-engine.mjs';
+    import { buildSoloReport, buildCoupleReport } from '/src/report-generator.mjs';
+
+    const citySelectA = document.getElementById('cityA');
+    const citySelectB = document.getElementById('cityB');
+    for (const [key, info] of Object.entries(CITY_PRESETS)) {
+      citySelectA.add(new Option(info.label, key, key === 'NEW_YORK', key === 'NEW_YORK'));
+      citySelectB.add(new Option(info.label, key, key === 'NEW_YORK', key === 'NEW_YORK'));
+    }
+
+    let currentMode = 'solo';
+    let halfPriceInvite = false;
+    let latestReport = null;
+    let latestChartA = null;
+
+    // Dynamic Ad-Hook to Landing-Headline Synchronizer (?hook=h1..h5)
+    const AD_HOOKS = {
+      h1: {
+        mode: 'solo',
+        eyebrow: 'Astronomical Ephemeris vs Generic AI',
+        title: 'Why generic AI misreads your birth chart, and who is actually wired for your nervous system.',
+      },
+      h2: {
+        mode: 'solo',
+        eyebrow: 'Dohwasal Attachment Diagnostics',
+        title: 'Why emotionally unavailable people chase you while the ones you want pull back after week three.',
+      },
+      h3: {
+        mode: 'solo',
+        eyebrow: 'Korean Peach Blossom Magnetism',
+        title: 'In Korean Four Pillars, Dohwasal measures the exact attraction field you project without speaking.',
+      },
+      h4: {
+        mode: 'couple',
+        eyebrow: 'Hongyeon Red-Thread Compatibility',
+        title: 'Enter two birth dates to verify whether your bond is a Red-Thread lock or a high-voltage clash.',
+      },
+      h5: {
+        mode: 'solo',
+        eyebrow: '2027 Jeong-Mi Year Transit Forecast',
+        title: '2027 flips your romantic pillar on February 4: find your exact peak attraction month now.',
+      },
+    };
+
+    // Check viral partner invite query param (?partner=Name|YYYY-MM-DD|HH:MM|CITY|known) & Rule 17 Mandatory UTM Tracking
+    const params = new URLSearchParams(window.location.search);
+    const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+    const utmPayload = {};
+    for (const k of UTM_KEYS) {
+      const fromUrl = params.get(k);
+      if (fromUrl) {
+        try { sessionStorage.setItem('sp_' + k, fromUrl); } catch {}
+        utmPayload[k] = fromUrl;
+      } else {
+        try {
+          const saved = sessionStorage.getItem('sp_' + k);
+          if (saved) utmPayload[k] = saved;
+        } catch {}
+      }
+    }
+    const hookKey = params.get('hook');
+    if (hookKey && AD_HOOKS[hookKey]) {
+      document.getElementById('heroEyebrow').textContent = AD_HOOKS[hookKey].eyebrow;
+      document.getElementById('heroTitle').textContent = AD_HOOKS[hookKey].title;
+      setMode(AD_HOOKS[hookKey].mode);
+    }
+    if (params.has('autorun')) {
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => document.getElementById('sajuForm').requestSubmit(), 60);
+      });
+    }
+    if (params.has('partner')) {
+      try {
+        const raw = atob(params.get('partner'));
+        const [pName, pDate, pTime, pCity, pKnown] = raw.split('|');
+        if (pDate) {
+          halfPriceInvite = true;
+          document.getElementById('inviteBanner').classList.add('active');
+          document.getElementById('coupleTabPrice').textContent = '$6.45 (50% Off)';
+          document.getElementById('nameB').value = pName || 'Partner';
+          document.getElementById('dateB').value = pDate;
+          if (pTime) document.getElementById('timeB').value = pTime;
+          if (pCity && CITY_PRESETS[pCity]) citySelectB.value = pCity;
+          document.getElementById('unknownB').checked = pKnown === '0';
+          document.getElementById('timeB').disabled = pKnown === '0';
+          setMode('couple');
+        }
+      } catch {}
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('tabSolo').classList.toggle('active', mode === 'solo');
+      document.getElementById('tabCouple').classList.toggle('active', mode === 'couple');
+      document.getElementById('partnerBlock').style.display = mode === 'couple' ? 'block' : 'none';
+      updateTotalPrice();
+    }
+
+    document.getElementById('tabSolo').addEventListener('click', () => setMode('solo'));
+    document.getElementById('tabCouple').addEventListener('click', () => setMode('couple'));
+
+    document.getElementById('unknownA').addEventListener('change', (e) => {
+      document.getElementById('timeA').disabled = e.target.checked;
+    });
+    document.getElementById('unknownB').addEventListener('change', (e) => {
+      document.getElementById('timeB').disabled = e.target.checked;
+    });
+
+    function getBasePrice() {
+      if (currentMode === 'solo') return 9.90;
+      return halfPriceInvite ? 6.45 : 12.90;
+    }
+
+    function updateTotalPrice() {
+      let total = getBasePrice();
+      if (document.getElementById('bumpCalendar').checked) total += 4.90;
+      if (document.getElementById('bumpVault').checked) total += 6.90;
+      const formatted = `$${total.toFixed(2)}`;
+      document.getElementById('totalPriceDisplay').textContent = formatted;
+      document.getElementById('btnUnlockText').textContent = `Unlock Full Report Instantly (${formatted})`;
+    }
+
+    document.getElementById('bumpCalendar').addEventListener('change', updateTotalPrice);
+    document.getElementById('bumpVault').addEventListener('change', updateTotalPrice);
+
+    function parseInput(suffix) {
+      const dateStr = document.getElementById(`date${suffix}`).value || '1997-02-04';
+      const [year, month, day] = dateStr.split('-').map(Number);
+      const timeStr = document.getElementById(`time${suffix}`).value || '12:00';
+      const [hour, minute] = timeStr.split(':').map(Number);
+      const birthTimeKnown = !document.getElementById(`unknown${suffix}`).checked;
+      const cityKey = document.getElementById(`city${suffix}`).value;
+      const name = document.getElementById(`name${suffix}`).value.trim() || (suffix === 'A' ? 'You' : 'Partner');
+      return { name, year, month, day, hour, minute, birthTimeKnown, cityKey };
+    }
+
+    function renderPillarsGrid(container, pillars) {
+      const cols = [
+        { label: 'Hour Pillar', p: pillars.hour },
+        { label: 'Day Master', p: pillars.day },
+        { label: 'Month Pillar', p: pillars.month },
+        { label: 'Year Pillar', p: pillars.year },
+      ];
+      container.innerHTML = cols.map(({ label, p }) => {
+        if (!p) {
+          return `
+            <div class="pillar-cell">
+              <div class="pillar-col-name">${label}</div>
+              <div class="pillar-hanja" style="color:#A3A3A3;">未詳</div>
+              <div class="pillar-en" style="color:#737373;">Solar 3-Pillar</div>
+              <div class="pillar-meta">Time Omitted</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="pillar-cell">
+            <div class="pillar-col-name">${label}</div>
+            <div class="pillar-hanja">${p.hanja}</div>
+            <div class="pillar-en">${p.en}</div>
+            <div class="pillar-meta">${p.stem.polarity} ${p.stem.element} / ${p.branch.animal}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLockedSections(sections) {
+      const lockSvg = `
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <rect x="2.5" y="5.2" width="7" height="5" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M4 5.2V3.8C4 2.7 4.9 1.8 6 1.8C7.1 1.8 8 2.7 8 3.8V5.2" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      `;
+      document.getElementById('lockedList').innerHTML = sections.map((sec) => `
+        <article class="locked-card" data-sec="${sec.id}">
+          <div class="locked-meta">
+            <span class="locked-kicker">${sec.label}</span>
+            <span class="lock-status">${lockSvg} <span class="lock-word">LOCKED</span></span>
+          </div>
+          <h3 class="locked-title">${sec.title}</h3>
+          <p class="locked-copy">${sec.body}</p>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('sajuForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const inA = parseInput('A');
+      const chartA = calculateSaju(inA);
+      latestChartA = { inA, chartA };
+
+      const dstNote = chartA.meta.dstApplied ? 'Historical DST Subtracted (-60m)' : 'Standard Meridian Verified';
+      document.getElementById('telemetryBar').innerHTML = `
+        <span>Solar Longitude: <span class="telemetry-strong">${chartA.meta.solarLongitude} deg</span></span>
+        <span>${dstNote}</span>
+        <span>True Solar Offset: <span class="telemetry-strong">${chartA.meta.lonCorrectionMin} min</span></span>
+      `;
+
+      renderPillarsGrid(document.getElementById('pillarsGridA'), chartA.pillars);
+      document.getElementById('pillarsOwnerLabel').textContent = `${inA.name.toUpperCase()} : FOUR PILLARS MATRIX`;
+
+      if (currentMode === 'solo') {
+        latestReport = buildSoloReport(chartA);
+        document.getElementById('partnerPillarsWrap').style.display = 'none';
+        document.getElementById('resKicker').textContent = `60-GAPJA ARCHETYPE : ${chartA.archetype.code.toUpperCase()}`;
+        document.getElementById('resScore').textContent = chartA.dohwasal.score;
+        document.getElementById('resScoreLabel').textContent = 'DOHWASAL INDEX';
+      } else {
+        const inB = parseInput('B');
+        const chartB = calculateSaju(inB);
+        const comp = calculateCompatibility(chartA, chartB);
+        latestReport = buildCoupleReport(chartA, chartB, comp, inA.name, inB.name);
+        document.getElementById('partnerPillarsWrap').style.display = 'block';
+        document.getElementById('pillarsPartnerLabel').textContent = `${inB.name.toUpperCase()} : FOUR PILLARS MATRIX`;
+        renderPillarsGrid(document.getElementById('pillarsGridB'), chartB.pillars);
+        document.getElementById('resKicker').textContent = 'HONGYEON RED-THREAD SYNASTRY';
+        document.getElementById('resScore').textContent = comp.score;
+        document.getElementById('resScoreLabel').textContent = 'RED-THREAD SCORE';
+      }
+
+      document.getElementById('resHeadline').textContent = latestReport.headline;
+      document.getElementById('resSub').textContent = latestReport.subheadline;
+      document.getElementById('freeInsightLabel').textContent = latestReport.freeInsight.label;
+      document.getElementById('freeInsightBody').textContent = latestReport.freeInsight.body;
+
+      renderLockedSections(latestReport.lockedSections);
+      document.getElementById('paywallBox').classList.remove('hidden');
+      document.getElementById('unlockedExtras').classList.remove('visible');
+      updateTotalPrice();
+
+      const resultsEl = document.getElementById('resultsWrap');
+      resultsEl.classList.add('visible');
+      if (!params.has('autorun')) {
+        resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // Log preview lead asynchronously for D+1 / D+3 abandoned cart sequence if email provided
+      const email = document.getElementById('userEmail').value.trim();
+      fetch('/api/preview-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: currentMode, email, archetype: chartA.archetype.code, utm: utmPayload }),
+      }).catch(() => {});
+    });
+
+    // 0.5-Second Instant Blur Unlock Flow (Checkout Intent + Immediate Unblur Preview/Fulfillment)
+    document.getElementById('btnUnlockNow').addEventListener('click', async () => {
+      if (!latestReport || !latestChartA) return;
+      const includeCalendar = document.getElementById('bumpCalendar').checked;
+      const includeVault = document.getElementById('bumpVault').checked;
+      const email = document.getElementById('userEmail').value.trim();
+
+      const res = await fetch('/api/checkout-intent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: currentMode,
+          halfPriceInvite,
+          includeCalendar,
+          includeVault,
+          email,
+          utm: utmPayload,
+        }),
+      }).then((r) => r.json()).catch(() => ({ ok: true, checkoutMode: 'instant_sandbox' }));
+
+      if (res.checkoutUrl) {
+        window.location.href = res.checkoutUrl;
+        return;
+      }
+
+      // Instant 0.5s screen unblur
+      document.querySelectorAll('.locked-card').forEach((card) => {
+        card.classList.add('unlocked');
+        const word = card.querySelector('.lock-word');
+        if (word) word.textContent = 'UNLOCKED';
+      });
+      document.getElementById('paywallBox').classList.add('hidden');
+
+      const calSec = document.getElementById('calendarSection');
+      if (includeCalendar) {
+        calSec.style.display = 'block';
+        document.getElementById('calendarGrid').innerHTML = latestReport.calendarAddon.map((w) => `
+          <div class="cal-cell">
+            <div class="cal-month">${w.month}</div>
+            <div class="cal-copy">${w.focus}</div>
+          </div>
+        `).join('');
+      } else {
+        calSec.style.display = 'none';
+      }
+
+      const { inA } = latestChartA;
+      const token = btoa([
+        inA.name,
+        `${inA.year}-${String(inA.month).padStart(2, '0')}-${String(inA.day).padStart(2, '0')}`,
+        `${String(inA.hour).padStart(2, '0')}:${String(inA.minute).padStart(2, '0')}`,
+        inA.cityKey,
+        inA.birthTimeKnown ? '1' : '0',
+      ].join('|'));
+      document.getElementById('shareUrlInput').value = `${window.location.origin}/?partner=${encodeURIComponent(token)}`;
+      document.getElementById('unlockedExtras').classList.add('visible');
+    });
+
+    document.getElementById('btnCopyShare').addEventListener('click', async () => {
+      const inp = document.getElementById('shareUrlInput');
+      inp.select();
+      try {
+        await navigator.clipboard.writeText(inp.value);
+        document.getElementById('btnCopyShare').textContent = 'Copied';
+        setTimeout(() => { document.getElementById('btnCopyShare').textContent = 'Copy Link'; }, 1800);
+      } catch {}
+    });
+  </script>
+</body>
+</html>

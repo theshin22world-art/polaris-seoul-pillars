@@ -1,0 +1,99 @@
+// Cloudflare Pages Functions Adapter for SEOUL PILLARS (polaris-seoul-pillars)
+// Routes /api/* and /health directly on Cloudflare Pages Edge (Free Commercial Tier, Zero Cold-Start)
+
+import { calculateSaju, calculateCompatibility } from '../../src/saju-engine.mjs';
+import { buildSoloReport, buildCoupleReport } from '../../src/report-generator.mjs';
+import { renderShareCardSvg } from '../../src/share-card-svg.mjs';
+
+const json = (status, obj) =>
+  new Response(JSON.stringify(obj), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+
+export async function onRequest(context) {
+  const { request, env } = context;
+  const url = new URL(request.url);
+
+  if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname === '/api/health') {
+    return json(200, { ok: true, service: 'polaris-seoul-pillars', runtime: 'cloudflare-pages' });
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/analyze') {
+    try {
+      const body = await request.json();
+      const chartA = calculateSaju(body.personA || { year: 1997, month: 2, day: 4, hour: 14, minute: 30 });
+      if (body.mode === 'couple' && body.personB) {
+        const chartB = calculateSaju(body.personB);
+        const comp = calculateCompatibility(chartA, chartB);
+        return json(200, {
+          ok: true,
+          chartA,
+          chartB,
+          compatibility: comp,
+          report: buildCoupleReport(chartA, chartB, comp, body.personA?.name, body.personB?.name),
+        });
+      }
+      return json(200, { ok: true, chartA, report: buildSoloReport(chartA) });
+    } catch (err) {
+      return json(400, { ok: false, error: err.message });
+    }
+  }
+
+  if (request.method === 'GET' && url.pathname === '/api/share-card.svg') {
+    const year = Number(url.searchParams.get('year')) || 1997;
+    const month = Number(url.searchParams.get('month')) || 2;
+    const day = Number(url.searchParams.get('day')) || 4;
+    const hour = Number(url.searchParams.get('hour') ?? 14);
+    const minute = Number(url.searchParams.get('minute') ?? 30);
+    const birthTimeKnown = url.searchParams.get('known') !== '0';
+    const cityKey = url.searchParams.get('city') || 'NEW_YORK';
+    const name = url.searchParams.get('name') || 'ALEX';
+    const chart = calculateSaju({ year, month, day, hour, minute, birthTimeKnown, cityKey });
+    return new Response(renderShareCardSvg(chart, name), {
+      status: 200,
+      headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },
+    });
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/checkout-intent') {
+    const body = await request.json().catch(() => ({}));
+    const activeLadder = body.pricingLadder || env?.DEFAULT_PRICING_LADDER || 'A';
+    const totalUsd =
+      activeLadder === 'A'
+        ? Number(((body.halfPriceInvite ? 3.49 : 4.99) + (body.includeOneClickBundle ? 8.99 : 0)).toFixed(2))
+        : Number(
+            (
+              (body.mode === 'couple' ? (body.halfPriceInvite ? 6.45 : 12.9) : 9.9) +
+              (body.includeCalendar ? 4.9 : 0) +
+              (body.includeVault ? 6.9 : 0)
+            ).toFixed(2)
+          );
+    const orderSuffix = `${Date.now().toString(36).toUpperCase()}_${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+    const orderId = `GEM-SP_${orderSuffix}`;
+    const rawUtm = body.utm && typeof body.utm === 'object' ? body.utm : {};
+    const metadata = {
+      utm_source: String(rawUtm.utm_source || 'direct').slice(0, 40),
+      utm_medium: String(rawUtm.utm_medium || 'organic').slice(0, 40),
+      utm_campaign: String(rawUtm.utm_campaign || 'gem-seoulpillars-d1').slice(0, 60),
+      utm_content: String(rawUtm.utm_content || 'direct').slice(0, 60),
+    };
+    return json(200, {
+      ok: true,
+      id: orderId,
+      orderId,
+      skuTag: `[GEMINI] SEOUL_PILLARS_${String(body.mode || 'solo').toUpperCase()}_${activeLadder}`,
+      pricingLadder: activeLadder,
+      totalUsd,
+      metadata,
+      checkoutMode: env?.LIVE_CHECKOUT_URL ? 'live_redirect' : 'instant_preview_sandbox',
+      checkoutUrl: env?.LIVE_CHECKOUT_URL || null,
+    });
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/preview-lead') {
+    return json(200, { ok: true });
+  }
+
+  return json(404, { ok: false, error: 'API route not found' });
+}
