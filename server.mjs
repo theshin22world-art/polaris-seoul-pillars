@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { calculateSaju, calculateCompatibility } from './src/saju-engine.mjs';
 import { buildSoloReport, buildCoupleReport } from './src/report-generator.mjs';
 import { renderShareCardSvg } from './src/share-card-svg.mjs';
-import { verifyStripeWebhook, verifyHmacSignature, recordConfirmedSale } from './src/payment-webhook.mjs';
+import { verifyStripeWebhook, verifyHmacSignature, parseGumroadPing, buildGumroadCheckoutUrl, recordConfirmedSale } from './src/payment-webhook.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -113,6 +113,13 @@ export function createAppServer() {
     if (req.method === 'POST' && url.pathname === '/api/webhook/payment') {
       let raw = '';
       for await (const chunk of req) raw += chunk;
+      const contentType = String(req.headers['content-type'] || '');
+      if (contentType.includes('application/x-www-form-urlencoded')) {
+        const gr = parseGumroadPing(raw, process.env.GUMROAD_SELLER_ID || '');
+        if (!gr.valid) return sendJson(res, 401, { ok: false, error: gr.error || 'Invalid Gumroad Ping' });
+        const result = recordConfirmedSale(DATA_DIR, gr);
+        return sendJson(res, 200, { ok: true, provider: 'gumroad', ...result });
+      }
       const stripeSig = req.headers['stripe-signature'];
       const genericSig = req.headers['x-signature'];
       const secret = process.env.PAYMENT_WEBHOOK_SECRET || '';
@@ -173,7 +180,7 @@ export function createAppServer() {
           includeOneClickBundle: Boolean(body.includeOneClickBundle),
           metadata,
           checkoutMode: process.env.LIVE_CHECKOUT_URL ? 'live_redirect' : 'instant_preview_sandbox',
-          checkoutUrl: process.env.LIVE_CHECKOUT_URL || null,
+          checkoutUrl: buildGumroadCheckoutUrl(process.env.LIVE_CHECKOUT_URL, { orderId, email: body.email, metadata }),
         };
         fs.appendFileSync(path.join(DATA_DIR, 'checkout-intents.jsonl'), JSON.stringify(intent) + '\n', 'utf8');
         return sendJson(res, 200, { ok: true, ...intent });

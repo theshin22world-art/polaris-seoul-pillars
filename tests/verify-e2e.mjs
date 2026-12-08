@@ -130,6 +130,30 @@ try {
   assert.equal(ladderACheckout.metadata.utm_campaign, 'gem-seoulpillars-d1');
   assert.equal(ladderACheckout.metadata.utm_content, 'hook-h1');
 
+  // Gumroad Ping x-www-form-urlencoded Verification & Idempotency Test
+  process.env.GUMROAD_SELLER_ID = 'seller_gem_test_01';
+  const grForm = new URLSearchParams({
+    seller_id: 'seller_gem_test_01',
+    sale_id: `gr_sale_${Date.now()}`,
+    product_name: 'SEOUL_PILLARS_COUPLE',
+    price: '1290',
+    gumroad_fee: '179',
+    email: 'buyer@example.com',
+    'url_params[order_id]': ladderACheckout.orderId,
+    'url_params[utm_source]': 'instagram',
+    'url_params[utm_campaign]': 'gem-seoulpillars-d1',
+  }).toString();
+
+  const grRes = await fetch(`${base}/api/webhook/payment`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: grForm,
+  }).then((r) => r.json());
+  assert.equal(grRes.ok, true);
+  assert.equal(grRes.provider, 'gumroad');
+  assert.equal(grRes.duplicate, false);
+  delete process.env.GUMROAD_SELLER_ID;
+
   console.log('E2E_VERIFICATION_SUCCESS: 8-file constitution linter + 60-Gapja catalog + Ad guillotine + SVG share poster + CEO 10s Deck + Ladder A/B + HMAC webhook idempotency all passed.');
 } finally {
   delete process.env.PAYMENT_WEBHOOK_SECRET;

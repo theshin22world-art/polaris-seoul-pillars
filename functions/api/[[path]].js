@@ -4,6 +4,7 @@
 import { calculateSaju, calculateCompatibility } from '../../src/saju-engine.mjs';
 import { buildSoloReport, buildCoupleReport } from '../../src/report-generator.mjs';
 import { renderShareCardSvg } from '../../src/share-card-svg.mjs';
+import { buildGumroadCheckoutUrl } from '../../src/payment-webhook.mjs';
 
 const json = (status, obj) =>
   new Response(JSON.stringify(obj), {
@@ -87,7 +88,7 @@ export async function onRequest(context) {
       totalUsd,
       metadata,
       checkoutMode: env?.LIVE_CHECKOUT_URL ? 'live_redirect' : 'instant_preview_sandbox',
-      checkoutUrl: env?.LIVE_CHECKOUT_URL || null,
+      checkoutUrl: buildGumroadCheckoutUrl(env?.LIVE_CHECKOUT_URL, { orderId, email: body.email, metadata }),
     });
   }
 
