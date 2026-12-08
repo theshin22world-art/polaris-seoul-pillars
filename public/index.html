@@ -59,6 +59,37 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #0A0A0A;
+      padding: 0 8px;
+      height: 30px;
+      background: #FFFFFF;
+    }
+    .lang-switcher svg {
+      flex-shrink: 0;
+      color: #0A0A0A;
+    }
+    .lang-select {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #0A0A0A;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding-right: 4px;
+      cursor: pointer;
+      outline: none;
+    }
 
     /* Viral Partner Invite Banner */
     .invite-banner {
@@ -622,13 +653,27 @@
         <span class="seal-mark">印</span>
         <span class="brand-name">Seoul Pillars</span>
       </a>
-      <div class="topbar-meta">Astronomical KASI Ephemeris Engine v1.0</div>
+      <div class="topbar-right">
+        <div class="topbar-meta" id="topbarMeta">Astronomical KASI Ephemeris Engine v1.0</div>
+        <label class="lang-switcher" for="langSelect">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.2"/>
+            <ellipse cx="8" cy="8" rx="3" ry="6.2" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M2 8H14" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ko">한국어</option>
+          </select>
+        </label>
+      </div>
     </div>
   </header>
 
   <div id="inviteBanner" class="invite-banner">
     <div class="container">
-      <strong>Red-Thread Partner Invite Detected:</strong> Your partner shared their Four Pillars chart. Enter your birth details below to unlock mutual compatibility at 50% off ($6.45).
+      <strong id="inviteStrong">Red-Thread Partner Invite Detected:</strong>
+      <span id="inviteBody">Your partner shared their Four Pillars chart. Enter your birth details below to unlock mutual compatibility at 50% off ($6.45).</span>
     </div>
   </div>
 
@@ -641,16 +686,16 @@
       </p>
       <div class="proof-strip">
         <div>
-          <div class="proof-item-label">Ephemeris Precision</div>
-          <div class="proof-item-val">200/200 Solar-Term &amp; Historical DST Verified</div>
+          <div class="proof-item-label" id="proof1Label">Ephemeris Precision</div>
+          <div class="proof-item-val" id="proof1Val">200/200 Solar-Term &amp; Historical DST Verified</div>
         </div>
         <div>
-          <div class="proof-item-label">Birth Time Flexibility</div>
-          <div class="proof-item-val">Exact Solar Hour or 3-Pillar Unknown Mode</div>
+          <div class="proof-item-label" id="proof2Label">Birth Time Flexibility</div>
+          <div class="proof-item-val" id="proof2Val">Exact Solar Hour or 3-Pillar Unknown Mode</div>
         </div>
         <div>
-          <div class="proof-item-label">Instant Delivery</div>
-          <div class="proof-item-val">0.5-Second On-Screen Unlock &amp; Backup Link</div>
+          <div class="proof-item-label" id="proof3Label">Instant Delivery</div>
+          <div class="proof-item-val" id="proof3Val">0.5-Second On-Screen Unlock &amp; Backup Link</div>
         </div>
       </div>
     </section>
@@ -658,11 +703,11 @@
     <section class="funnel-section">
       <div class="mode-tabs" role="tablist">
         <button type="button" id="tabSolo" class="mode-tab active" data-mode="solo">
-          <span>Solo: Dohwasal Attraction</span>
+          <span id="tabSoloTitle">Solo: Dohwasal Attraction</span>
           <span class="mode-price">$9.90</span>
         </button>
         <button type="button" id="tabCouple" class="mode-tab" data-mode="couple">
-          <span>Couple: Hongyeon Red Thread</span>
+          <span id="tabCoupleTitle">Couple: Hongyeon Red Thread</span>
           <span class="mode-price" id="coupleTabPrice">$12.90</span>
         </button>
       </div>
@@ -670,83 +715,83 @@
       <form id="sajuForm" class="form-grid">
         <div class="person-block">
           <div class="person-header">
-            <span class="person-title">01. Your Birth Coordinates</span>
-            <span class="person-note">Solar (Gregorian) calendar</span>
+            <span class="person-title" id="person1Title">01. Your Birth Coordinates</span>
+            <span class="person-note" id="person1Note">Solar (Gregorian) calendar</span>
           </div>
           <div class="fields-row">
             <div class="field">
-              <label for="nameA">First Name or Alias</label>
+              <label for="nameA" id="labelNameA">First Name or Alias</label>
               <input type="text" id="nameA" value="Alex" required maxlength="32">
             </div>
             <div class="field">
-              <label for="cityA">Birth City / Timezone</label>
+              <label for="cityA" id="labelCityA">Birth City / Timezone</label>
               <select id="cityA"></select>
             </div>
           </div>
           <div class="fields-row">
             <div class="field">
-              <label for="dateA">Date of Birth</label>
+              <label for="dateA" id="labelDateA">Date of Birth</label>
               <input type="date" id="dateA" value="1997-02-04" required>
             </div>
             <div class="field">
-              <label for="timeA">Time of Birth</label>
+              <label for="timeA" id="labelTimeA">Time of Birth</label>
               <input type="time" id="timeA" value="14:30">
             </div>
           </div>
           <label class="checkbox-line">
             <input type="checkbox" id="unknownA">
-            <span>Exact birth time unknown (activate 3-Pillar solar-day calibration)</span>
+            <span id="unknownTimeA">Exact birth time unknown (activate 3-Pillar solar-day calibration)</span>
           </label>
         </div>
 
         <div id="partnerBlock" class="person-block" style="display: none;">
           <div class="person-header">
-            <span class="person-title">02. Partner or Crush Coordinates</span>
-            <span class="person-note">For Hongyeon Red-Thread lock analysis</span>
+            <span class="person-title" id="person2Title">02. Partner or Crush Coordinates</span>
+            <span class="person-note" id="person2Note">For Hongyeon Red-Thread lock analysis</span>
           </div>
           <div class="fields-row">
             <div class="field">
-              <label for="nameB">Partner Name or Initials</label>
+              <label for="nameB" id="labelNameB">Partner Name or Initials</label>
               <input type="text" id="nameB" value="Jordan" maxlength="32">
             </div>
             <div class="field">
-              <label for="cityB">Partner Birth City / Timezone</label>
+              <label for="cityB" id="labelCityB">Partner Birth City / Timezone</label>
               <select id="cityB"></select>
             </div>
           </div>
           <div class="fields-row">
             <div class="field">
-              <label for="dateB">Partner Date of Birth</label>
+              <label for="dateB" id="labelDateB">Partner Date of Birth</label>
               <input type="date" id="dateB" value="1996-08-19">
             </div>
             <div class="field">
-              <label for="timeB">Partner Time of Birth</label>
+              <label for="timeB" id="labelTimeB">Partner Time of Birth</label>
               <input type="time" id="timeB" value="20:15">
             </div>
           </div>
           <label class="checkbox-line">
             <input type="checkbox" id="unknownB">
-            <span>Partner exact birth time unknown</span>
+            <span id="unknownTimeB">Partner exact birth time unknown</span>
           </label>
         </div>
 
         <div class="person-block">
           <div class="fields-row" style="margin-bottom: 0;">
             <div class="field" style="grid-column: 1 / -1;">
-              <label for="userEmail">Backup Delivery Email (Optional for Free Preview)</label>
+              <label for="userEmail" id="labelEmail">Backup Delivery Email (Optional for Free Preview)</label>
               <input type="email" id="userEmail" placeholder="you@example.com (receives permanent archive link &amp; 2027 transit alert)">
             </div>
           </div>
         </div>
 
         <div class="submit-bar">
-          <button type="submit" class="btn-primary">
-            <span>Calculate Astronomical Four Pillars</span>
+          <button type="submit" id="btnSubmitForm" class="btn-primary">
+            <span id="btnCalculateText">Calculate Astronomical Four Pillars</span>
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
             </svg>
           </button>
-          <div class="micro-guarantee">Free diagnostic reveals your exact Four Pillars, 60-Gapja Archetype, and Primary Attraction Paradox immediately.</div>
+          <div class="micro-guarantee" id="calcGuarantee">Free diagnostic reveals your exact Four Pillars, 60-Gapja Archetype, and Primary Attraction Paradox immediately.</div>
         </div>
       </form>
     </section>
@@ -786,7 +831,7 @@
       <div id="paywallBox" class="paywall-box">
         <div class="paywall-header">
           <div>
-            <div class="eyebrow" style="margin-bottom: 4px;">Instant Full Dossier Access</div>
+            <div class="eyebrow" id="paywallEyebrow" style="margin-bottom: 4px;">Instant Full Dossier Access</div>
             <div class="paywall-title" id="paywallTitle">Unlock All 4 Clinical Sections in 0.5 Seconds</div>
           </div>
           <div class="paywall-price-now" id="totalPriceDisplay">$9.90</div>
@@ -796,15 +841,15 @@
           <label class="bump-row">
             <input type="checkbox" id="bumpCalendar" checked>
             <div>
-              <div class="bump-title">Add 2027 Month-by-Month Peach Blossom &amp; Danger Date Calendar (+$4.90)</div>
-              <div class="bump-desc">Pinpoints exact 2027 Lunar New Year, Valentine, and Ipchu turning windows so you act on high-leverage weeks.</div>
+              <div class="bump-title" id="bumpCalendarTitle">Add 2027 Month-by-Month Peach Blossom &amp; Danger Date Calendar (+$4.90)</div>
+              <div class="bump-desc" id="bumpCalendarDesc">Pinpoints exact 2027 Lunar New Year, Valentine, and Ipchu turning windows so you act on high-leverage weeks.</div>
             </div>
           </label>
           <label class="bump-row">
             <input type="checkbox" id="bumpVault">
             <div>
-              <div class="bump-title">Add 3-Person Compatibility Vault &amp; Half-Price Partner Pass (+$6.90)</div>
-              <div class="bump-desc">Compare up to three romantic prospects privately and send a 50% off mutual Red-Thread unlock card.</div>
+              <div class="bump-title" id="bumpVaultTitle">Add 3-Person Compatibility Vault &amp; Half-Price Partner Pass (+$6.90)</div>
+              <div class="bump-desc" id="bumpVaultDesc">Compare up to three romantic prospects privately and send a 50% off mutual Red-Thread unlock card.</div>
             </div>
           </label>
         </div>
@@ -816,26 +861,27 @@
             <path d="M5.5 7V5C5.5 3.62 6.62 2.5 8 2.5C9.38 2.5 10.5 3.62 10.5 5V7" stroke="currentColor" stroke-width="1.4"/>
           </svg>
         </button>
-        <div class="micro-guarantee" style="margin-top: 10px;">
+        <div class="micro-guarantee" id="paywallGuarantee" style="margin-top: 10px;">
           Unblurs on this screen within 0.5 seconds of checkout confirmation and dispatches permanent backup copy to your email.
         </div>
       </div>
 
       <div id="unlockedExtras" class="unlocked-extras">
         <div id="calendarSection" style="display: none;">
-          <div class="eyebrow">2027 Jeong-Mi Year Transit Add-On</div>
-          <h3 style="font-size: 18px; font-weight: 700;">Month-by-Month Romantic Timing Windows</h3>
+          <div class="eyebrow" id="calEyebrow">2027 Jeong-Mi Year Transit Add-On</div>
+          <h3 id="calHeading" style="font-size: 18px; font-weight: 700;">Month-by-Month Romantic Timing Windows</h3>
           <div id="calendarGrid" class="calendar-grid"></div>
         </div>
 
         <div class="share-bar">
-          <div class="eyebrow">Viral Red-Thread Partner Loop</div>
-          <p style="font-size: 14px; color: #262626;">
+          <div class="eyebrow" id="shareEyebrow">Viral Red-Thread Partner Loop</div>
+          <p id="shareDesc" style="font-size: 14px; color: #262626;">
             Send this private coordinates link to your partner or crush. When they enter their birth date, they unlock your mutual Hongyeon Red-Thread report at 50% off ($6.45).
           </p>
           <div class="share-input-group">
             <input type="text" id="shareUrlInput" readonly>
             <button type="button" id="btnCopyShare" class="btn-outline">Copy Link</button>
+            <button type="button" id="btnOpenCardSvg" class="btn-outline">View 60-Gapja Card</button>
           </div>
         </div>
       </div>
@@ -843,56 +889,58 @@
   </main>
 
   <footer class="container footer">
-    <div>SEOUL PILLARS ATELIER. Astronomical Ephemeris Behavioral Diagnostics.</div>
-    <div>Zero generic LLM guesswork. KASI Solar-Longitude Calibrated.</div>
+    <div id="footerLeft">SEOUL PILLARS ATELIER. Astronomical Ephemeris Behavioral Diagnostics.</div>
+    <div id="footerRight">Zero generic LLM guesswork. KASI Solar-Longitude Calibrated.</div>
   </footer>
 
   <script type="module">
-    import { CITY_PRESETS, calculateSaju, calculateCompatibility } from '/src/saju-engine.mjs';
-    import { buildSoloReport, buildCoupleReport } from '/src/report-generator.mjs';
+    const CITY_KEYS = [
+      'SEOUL', 'NEW_YORK', 'LOS_ANGELES', 'CHICAGO', 'TORONTO', 'VANCOUVER',
+      'LONDON', 'SYDNEY', 'MELBOURNE', 'SINGAPORE', 'MANILA', 'KUALA_LUMPUR'
+    ];
+    const DEFAULT_CITIES_EN = {
+      SEOUL: 'Seoul, South Korea',
+      NEW_YORK: 'New York, USA',
+      LOS_ANGELES: 'Los Angeles, USA',
+      CHICAGO: 'Chicago, USA',
+      TORONTO: 'Toronto, Canada',
+      VANCOUVER: 'Vancouver, Canada',
+      LONDON: 'London, UK',
+      SYDNEY: 'Sydney, Australia',
+      MELBOURNE: 'Melbourne, Australia',
+      SINGAPORE: 'Singapore',
+      MANILA: 'Manila, Philippines',
+      KUALA_LUMPUR: 'Kuala Lumpur, Malaysia',
+    };
 
     const citySelectA = document.getElementById('cityA');
     const citySelectB = document.getElementById('cityB');
-    for (const [key, info] of Object.entries(CITY_PRESETS)) {
-      citySelectA.add(new Option(info.label, key, key === 'NEW_YORK', key === 'NEW_YORK'));
-      citySelectB.add(new Option(info.label, key, key === 'NEW_YORK', key === 'NEW_YORK'));
+    const langSelect = document.getElementById('langSelect');
+
+    function populateCityOptions(cityDict = DEFAULT_CITIES_EN, defaultKey = 'NEW_YORK') {
+      const prevA = citySelectA.value || defaultKey;
+      const prevB = citySelectB.value || defaultKey;
+      citySelectA.innerHTML = '';
+      citySelectB.innerHTML = '';
+      for (const key of CITY_KEYS) {
+        const label = cityDict[key] || DEFAULT_CITIES_EN[key];
+        citySelectA.add(new Option(label, key, key === prevA, key === prevA));
+        citySelectB.add(new Option(label, key, key === prevB, key === prevB));
+      }
     }
+    populateCityOptions(DEFAULT_CITIES_EN, 'NEW_YORK');
 
     let currentMode = 'solo';
+    let currentLang = 'en';
+    let i18n = null;
+    const langCache = {};
     let halfPriceInvite = false;
+    let isReportUnlocked = false;
     let latestReport = null;
     let latestChartA = null;
+    let latestChartB = null;
+    let latestComp = null;
 
-    // Dynamic Ad-Hook to Landing-Headline Synchronizer (?hook=h1..h5)
-    const AD_HOOKS = {
-      h1: {
-        mode: 'solo',
-        eyebrow: 'Astronomical Ephemeris vs Generic AI',
-        title: 'Why generic AI misreads your birth chart, and who is actually wired for your nervous system.',
-      },
-      h2: {
-        mode: 'solo',
-        eyebrow: 'Dohwasal Attachment Diagnostics',
-        title: 'Why emotionally unavailable people chase you while the ones you want pull back after week three.',
-      },
-      h3: {
-        mode: 'solo',
-        eyebrow: 'Korean Peach Blossom Magnetism',
-        title: 'In Korean Four Pillars, Dohwasal measures the exact attraction field you project without speaking.',
-      },
-      h4: {
-        mode: 'couple',
-        eyebrow: 'Hongyeon Red-Thread Compatibility',
-        title: 'Enter two birth dates to verify whether your bond is a Red-Thread lock or a high-voltage clash.',
-      },
-      h5: {
-        mode: 'solo',
-        eyebrow: '2027 Jeong-Mi Year Transit Forecast',
-        title: '2027 flips your romantic pillar on February 4: find your exact peak attraction month now.',
-      },
-    };
-
-    // Check viral partner invite query param (?partner=Name|YYYY-MM-DD|HH:MM|CITY|known) & Rule 17 Mandatory UTM Tracking
     const params = new URLSearchParams(window.location.search);
     const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
     const utmPayload = {};
@@ -909,34 +957,108 @@
       }
     }
     const hookKey = params.get('hook');
-    if (hookKey && AD_HOOKS[hookKey]) {
-      document.getElementById('heroEyebrow').textContent = AD_HOOKS[hookKey].eyebrow;
-      document.getElementById('heroTitle').textContent = AD_HOOKS[hookKey].title;
-      setMode(AD_HOOKS[hookKey].mode);
+
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el && val !== undefined) el.textContent = val;
     }
-    if (params.has('autorun')) {
-      window.addEventListener('DOMContentLoaded', () => {
-        setTimeout(() => document.getElementById('sajuForm').requestSubmit(), 60);
-      });
+
+    async function loadLanguage(lang, rerenderResults = true) {
+      const normalized = lang === 'ko' ? 'ko' : 'en';
+      if (!langCache[normalized]) {
+        const res = await fetch(`/lang/${normalized}.json`);
+        langCache[normalized] = await res.json();
+      }
+      currentLang = normalized;
+      i18n = langCache[normalized];
+      langSelect.value = normalized;
+      document.documentElement.lang = normalized;
+      try { localStorage.setItem('sp_lang', normalized); } catch {}
+
+      document.title = i18n.pageTitle;
+      setText('topbarMeta', i18n.topbarMeta);
+      setText('inviteStrong', i18n.inviteStrong);
+      setText('inviteBody', i18n.inviteBody);
+
+      if (hookKey && i18n.hooks && i18n.hooks[hookKey]) {
+        setText('heroEyebrow', i18n.hooks[hookKey].eyebrow);
+        setText('heroTitle', i18n.hooks[hookKey].title);
+      } else {
+        setText('heroEyebrow', i18n.heroEyebrow);
+        setText('heroTitle', i18n.heroTitle);
+      }
+      setText('heroSub', i18n.heroSub);
+      setText('proof1Label', i18n.proof1Label);
+      setText('proof1Val', i18n.proof1Val);
+      setText('proof2Label', i18n.proof2Label);
+      setText('proof2Val', i18n.proof2Val);
+      setText('proof3Label', i18n.proof3Label);
+      setText('proof3Val', i18n.proof3Val);
+
+      setText('tabSoloTitle', i18n.tabSoloTitle);
+      setText('tabCoupleTitle', i18n.tabCoupleTitle);
+      if (halfPriceInvite) {
+        setText('coupleTabPrice', i18n.halfPriceSuffix);
+      }
+
+      setText('person1Title', i18n.person1Title);
+      setText('person1Note', i18n.person1Note);
+      setText('labelNameA', i18n.labelNameA);
+      setText('labelCityA', i18n.labelCityA);
+      setText('labelDateA', i18n.labelDateA);
+      setText('labelTimeA', i18n.labelTimeA);
+      setText('unknownTimeA', i18n.unknownTimeA);
+
+      setText('person2Title', i18n.person2Title);
+      setText('person2Note', i18n.person2Note);
+      setText('labelNameB', i18n.labelNameB);
+      setText('labelCityB', i18n.labelCityB);
+      setText('labelDateB', i18n.labelDateB);
+      setText('labelTimeB', i18n.labelTimeB);
+      setText('unknownTimeB', i18n.unknownTimeB);
+
+      setText('labelEmail', i18n.labelEmail);
+      const emailEl = document.getElementById('userEmail');
+      if (emailEl && i18n.placeholderEmail) emailEl.placeholder = i18n.placeholderEmail;
+
+      setText('btnCalculateText', i18n.btnCalculate);
+      setText('calcGuarantee', i18n.calcGuarantee);
+
+      setText('paywallEyebrow', i18n.paywallEyebrow);
+      setText('paywallTitle', i18n.paywallTitle);
+      setText('bumpCalendarTitle', i18n.bumpCalendarTitle);
+      setText('bumpCalendarDesc', i18n.bumpCalendarDesc);
+      setText('bumpVaultTitle', i18n.bumpVaultTitle);
+      setText('bumpVaultDesc', i18n.bumpVaultDesc);
+      setText('paywallGuarantee', i18n.paywallGuarantee);
+      setText('calEyebrow', i18n.calEyebrow);
+      setText('calHeading', i18n.calHeading);
+      setText('shareEyebrow', i18n.shareEyebrow);
+      setText('shareDesc', i18n.shareDesc);
+      setText('btnCopyShare', i18n.btnCopy);
+      setText('btnOpenCardSvg', i18n.btnCardSvg);
+      setText('footerLeft', i18n.footerLeft);
+      setText('footerRight', i18n.footerRight);
+
+      populateCityOptions(i18n.cities, normalized === 'ko' && !latestChartA ? 'SEOUL' : (citySelectA.value || 'NEW_YORK'));
+      if (normalized === 'ko' && document.getElementById('nameA').value === 'Alex') {
+        document.getElementById('nameA').value = '유진';
+        citySelectA.value = 'SEOUL';
+      } else if (normalized === 'en' && document.getElementById('nameA').value === '유진') {
+        document.getElementById('nameA').value = 'Alex';
+        citySelectA.value = 'NEW_YORK';
+      }
+
+      updateTotalPrice();
+
+      if (rerenderResults && latestChartA) {
+        await runAnalysis(false);
+      }
     }
-    if (params.has('partner')) {
-      try {
-        const raw = atob(params.get('partner'));
-        const [pName, pDate, pTime, pCity, pKnown] = raw.split('|');
-        if (pDate) {
-          halfPriceInvite = true;
-          document.getElementById('inviteBanner').classList.add('active');
-          document.getElementById('coupleTabPrice').textContent = '$6.45 (50% Off)';
-          document.getElementById('nameB').value = pName || 'Partner';
-          document.getElementById('dateB').value = pDate;
-          if (pTime) document.getElementById('timeB').value = pTime;
-          if (pCity && CITY_PRESETS[pCity]) citySelectB.value = pCity;
-          document.getElementById('unknownB').checked = pKnown === '0';
-          document.getElementById('timeB').disabled = pKnown === '0';
-          setMode('couple');
-        }
-      } catch {}
-    }
+
+    langSelect.addEventListener('change', (e) => {
+      loadLanguage(e.target.value, true);
+    });
 
     function setMode(mode) {
       currentMode = mode;
@@ -967,7 +1089,8 @@
       if (document.getElementById('bumpVault').checked) total += 6.90;
       const formatted = `$${total.toFixed(2)}`;
       document.getElementById('totalPriceDisplay').textContent = formatted;
-      document.getElementById('btnUnlockText').textContent = `Unlock Full Report Instantly (${formatted})`;
+      const prefix = (i18n && i18n.btnUnlockPrefix) ? i18n.btnUnlockPrefix : 'Unlock Full Report Instantly';
+      document.getElementById('btnUnlockText').textContent = `${prefix} (${formatted})`;
     }
 
     document.getElementById('bumpCalendar').addEventListener('change', updateTotalPrice);
@@ -980,16 +1103,18 @@
       const [hour, minute] = timeStr.split(':').map(Number);
       const birthTimeKnown = !document.getElementById(`unknown${suffix}`).checked;
       const cityKey = document.getElementById(`city${suffix}`).value;
-      const name = document.getElementById(`name${suffix}`).value.trim() || (suffix === 'A' ? 'You' : 'Partner');
+      const fallbackName = currentLang === 'ko' ? (suffix === 'A' ? '본인' : '상대방') : (suffix === 'A' ? 'You' : 'Partner');
+      const name = document.getElementById(`name${suffix}`).value.trim() || fallbackName;
       return { name, year, month, day, hour, minute, birthTimeKnown, cityKey };
     }
 
     function renderPillarsGrid(container, pillars) {
+      const t = i18n || {};
       const cols = [
-        { label: 'Hour Pillar', p: pillars.hour },
-        { label: 'Day Master', p: pillars.day },
-        { label: 'Month Pillar', p: pillars.month },
-        { label: 'Year Pillar', p: pillars.year },
+        { label: t.colHour || 'Hour Pillar', p: pillars.hour },
+        { label: t.colDay || 'Day Master', p: pillars.day },
+        { label: t.colMonth || 'Month Pillar', p: pillars.month },
+        { label: t.colYear || 'Year Pillar', p: pillars.year },
       ];
       container.innerHTML = cols.map(({ label, p }) => {
         if (!p) {
@@ -997,23 +1122,29 @@
             <div class="pillar-cell">
               <div class="pillar-col-name">${label}</div>
               <div class="pillar-hanja" style="color:#A3A3A3;">未詳</div>
-              <div class="pillar-en" style="color:#737373;">Solar 3-Pillar</div>
-              <div class="pillar-meta">Time Omitted</div>
+              <div class="pillar-en" style="color:#737373;">${t.unknownPillarSub || 'Solar 3-Pillar'}</div>
+              <div class="pillar-meta">${t.unknownPillarMeta || 'Time Omitted'}</div>
             </div>
           `;
         }
+        const polLabel = t.polarity?.[p.stem.polarity] || p.stem.polarity;
+        const elLabel = t.elements?.[p.stem.element] || p.stem.element;
+        const aniLabel = t.animals?.[p.branch.animal] || p.branch.animal;
+        const subText = currentLang === 'ko' && p.ko ? `${p.ko} (${p.en})` : p.en;
         return `
           <div class="pillar-cell">
             <div class="pillar-col-name">${label}</div>
             <div class="pillar-hanja">${p.hanja}</div>
-            <div class="pillar-en">${p.en}</div>
-            <div class="pillar-meta">${p.stem.polarity} ${p.stem.element} / ${p.branch.animal}</div>
+            <div class="pillar-en">${subText}</div>
+            <div class="pillar-meta">${polLabel} ${elLabel} / ${aniLabel}</div>
           </div>
         `;
       }).join('');
     }
 
-    function renderLockedSections(sections) {
+    function renderLockedSections(sections, unlocked = false) {
+      const t = i18n || {};
+      const word = unlocked ? (t.unlockWord || 'UNLOCKED') : (t.lockWord || 'LOCKED');
       const lockSvg = `
         <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
           <rect x="2.5" y="5.2" width="7" height="5" stroke="currentColor" stroke-width="1.2"/>
@@ -1021,10 +1152,10 @@
         </svg>
       `;
       document.getElementById('lockedList').innerHTML = sections.map((sec) => `
-        <article class="locked-card" data-sec="${sec.id}">
+        <article class="locked-card${unlocked ? ' unlocked' : ''}" data-sec="${sec.id}">
           <div class="locked-meta">
             <span class="locked-kicker">${sec.label}</span>
-            <span class="lock-status">${lockSvg} <span class="lock-word">LOCKED</span></span>
+            <span class="lock-status">${lockSvg} <span class="lock-word">${word}</span></span>
           </div>
           <h3 class="locked-title">${sec.title}</h3>
           <p class="locked-copy">${sec.body}</p>
@@ -1032,39 +1163,58 @@
       `).join('');
     }
 
-    document.getElementById('sajuForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
+    async function runAnalysis(scrollToResult = true) {
+      const t = i18n || {};
       const inA = parseInput('A');
-      const chartA = calculateSaju(inA);
-      latestChartA = { inA, chartA };
+      const inB = currentMode === 'couple' ? parseInput('B') : null;
+      const btnText = document.getElementById('btnCalculateText');
+      if (btnText) btnText.textContent = t.btnCalculating || 'Computing Solar Longitude...';
 
-      const dstNote = chartA.meta.dstApplied ? 'Historical DST Subtracted (-60m)' : 'Standard Meridian Verified';
+      const payload = { mode: currentMode, lang: currentLang, personA: inA };
+      if (inB) payload.personB = inB;
+
+      const data = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }).then((r) => r.json());
+
+      if (btnText) btnText.textContent = t.btnCalculate || 'Calculate Astronomical Four Pillars';
+      if (!data.ok) return;
+
+      const chartA = data.chartA;
+      latestChartA = { inA, chartA };
+      latestChartB = data.chartB || null;
+      latestComp = data.compatibility || null;
+      latestReport = data.report;
+
+      const dstNote = chartA.meta.dstApplied
+        ? (t.telemetryDstOn || 'Historical DST Subtracted (-60m)')
+        : (t.telemetryDstOff || 'Standard Meridian Verified');
+      const degUnit = currentLang === 'ko' ? '도' : ' deg';
+      const minUnit = t.telemetryMin || 'min';
       document.getElementById('telemetryBar').innerHTML = `
-        <span>Solar Longitude: <span class="telemetry-strong">${chartA.meta.solarLongitude} deg</span></span>
+        <span>${t.telemetrySolar || 'Solar Longitude'}: <span class="telemetry-strong">${chartA.meta.solarLongitude}${degUnit}</span></span>
         <span>${dstNote}</span>
-        <span>True Solar Offset: <span class="telemetry-strong">${chartA.meta.lonCorrectionMin} min</span></span>
+        <span>${t.telemetryOffset || 'True Solar Offset'}: <span class="telemetry-strong">${chartA.meta.lonCorrectionMin} ${minUnit}</span></span>
       `;
 
+      const matrixSuffix = t.matrixSuffix || 'FOUR PILLARS MATRIX';
       renderPillarsGrid(document.getElementById('pillarsGridA'), chartA.pillars);
-      document.getElementById('pillarsOwnerLabel').textContent = `${inA.name.toUpperCase()} : FOUR PILLARS MATRIX`;
+      document.getElementById('pillarsOwnerLabel').textContent = `${inA.name.toUpperCase()} : ${matrixSuffix}`;
 
       if (currentMode === 'solo') {
-        latestReport = buildSoloReport(chartA);
         document.getElementById('partnerPillarsWrap').style.display = 'none';
-        document.getElementById('resKicker').textContent = `60-GAPJA ARCHETYPE : ${chartA.archetype.code.toUpperCase()}`;
+        document.getElementById('resKicker').textContent = `${t.kickerSoloPrefix || '60-GAPJA ARCHETYPE'} : ${chartA.archetype.code.toUpperCase()}`;
         document.getElementById('resScore').textContent = chartA.dohwasal.score;
-        document.getElementById('resScoreLabel').textContent = 'DOHWASAL INDEX';
-      } else {
-        const inB = parseInput('B');
-        const chartB = calculateSaju(inB);
-        const comp = calculateCompatibility(chartA, chartB);
-        latestReport = buildCoupleReport(chartA, chartB, comp, inA.name, inB.name);
+        document.getElementById('resScoreLabel').textContent = t.scoreUnitSolo || 'DOHWASAL INDEX';
+      } else if (data.chartB && data.compatibility) {
         document.getElementById('partnerPillarsWrap').style.display = 'block';
-        document.getElementById('pillarsPartnerLabel').textContent = `${inB.name.toUpperCase()} : FOUR PILLARS MATRIX`;
-        renderPillarsGrid(document.getElementById('pillarsGridB'), chartB.pillars);
-        document.getElementById('resKicker').textContent = 'HONGYEON RED-THREAD SYNASTRY';
-        document.getElementById('resScore').textContent = comp.score;
-        document.getElementById('resScoreLabel').textContent = 'RED-THREAD SCORE';
+        document.getElementById('pillarsPartnerLabel').textContent = `${inB.name.toUpperCase()} : ${matrixSuffix}`;
+        renderPillarsGrid(document.getElementById('pillarsGridB'), data.chartB.pillars);
+        document.getElementById('resKicker').textContent = t.kickerCouple || 'HONGYEON RED-THREAD SYNASTRY';
+        document.getElementById('resScore').textContent = data.compatibility.score;
+        document.getElementById('resScoreLabel').textContent = t.scoreUnitCouple || 'RED-THREAD SCORE';
       }
 
       document.getElementById('resHeadline').textContent = latestReport.headline;
@@ -1072,27 +1222,48 @@
       document.getElementById('freeInsightLabel').textContent = latestReport.freeInsight.label;
       document.getElementById('freeInsightBody').textContent = latestReport.freeInsight.body;
 
-      renderLockedSections(latestReport.lockedSections);
-      document.getElementById('paywallBox').classList.remove('hidden');
-      document.getElementById('unlockedExtras').classList.remove('visible');
+      renderLockedSections(latestReport.lockedSections, isReportUnlocked);
+      if (isReportUnlocked) {
+        document.getElementById('paywallBox').classList.add('hidden');
+        document.getElementById('unlockedExtras').classList.add('visible');
+        if (document.getElementById('bumpCalendar').checked) {
+          document.getElementById('calendarSection').style.display = 'block';
+          document.getElementById('calendarGrid').innerHTML = latestReport.calendarAddon.map((w) => `
+            <div class="cal-cell">
+              <div class="cal-month">${w.month}</div>
+              <div class="cal-copy">${w.focus}</div>
+            </div>
+          `).join('');
+        }
+      } else {
+        document.getElementById('paywallBox').classList.remove('hidden');
+        document.getElementById('unlockedExtras').classList.remove('visible');
+      }
       updateTotalPrice();
 
       const resultsEl = document.getElementById('resultsWrap');
       resultsEl.classList.add('visible');
-      if (!params.has('autorun')) {
+      if (scrollToResult && !params.has('autorun')) {
         resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+    }
 
-      // Log preview lead asynchronously for D+1 / D+3 abandoned cart sequence if email provided
+    document.getElementById('sajuForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      isReportUnlocked = false;
+      await runAnalysis(true);
+
       const email = document.getElementById('userEmail').value.trim();
-      fetch('/api/preview-lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode: currentMode, email, archetype: chartA.archetype.code, utm: utmPayload }),
-      }).catch(() => {});
+      if (latestChartA) {
+        fetch('/api/preview-lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: currentMode, email, archetype: latestChartA.chartA.archetype.code, utm: utmPayload }),
+        }).catch(() => {});
+      }
     });
 
-    // 0.5-Second Instant Blur Unlock Flow (Checkout Intent + Immediate Unblur Preview/Fulfillment)
+    // 0.5-Second Instant Blur Unlock Flow
     document.getElementById('btnUnlockNow').addEventListener('click', async () => {
       if (!latestReport || !latestChartA) return;
       const includeCalendar = document.getElementById('bumpCalendar').checked;
@@ -1117,12 +1288,8 @@
         return;
       }
 
-      // Instant 0.5s screen unblur
-      document.querySelectorAll('.locked-card').forEach((card) => {
-        card.classList.add('unlocked');
-        const word = card.querySelector('.lock-word');
-        if (word) word.textContent = 'UNLOCKED';
-      });
+      isReportUnlocked = true;
+      renderLockedSections(latestReport.lockedSections, true);
       document.getElementById('paywallBox').classList.add('hidden');
 
       const calSec = document.getElementById('calendarSection');
@@ -1139,14 +1306,15 @@
       }
 
       const { inA } = latestChartA;
-      const token = btoa([
-        inA.name,
+      const rawPartner = [
+        encodeURIComponent(inA.name),
         `${inA.year}-${String(inA.month).padStart(2, '0')}-${String(inA.day).padStart(2, '0')}`,
         `${String(inA.hour).padStart(2, '0')}:${String(inA.minute).padStart(2, '0')}`,
         inA.cityKey,
         inA.birthTimeKnown ? '1' : '0',
-      ].join('|'));
-      document.getElementById('shareUrlInput').value = `${window.location.origin}/?partner=${encodeURIComponent(token)}`;
+      ].join('|');
+      const token = btoa(rawPartner);
+      document.getElementById('shareUrlInput').value = `${window.location.origin}/?lang=${currentLang}&partner=${encodeURIComponent(token)}`;
       document.getElementById('unlockedExtras').classList.add('visible');
     });
 
@@ -1155,10 +1323,61 @@
       inp.select();
       try {
         await navigator.clipboard.writeText(inp.value);
-        document.getElementById('btnCopyShare').textContent = 'Copied';
-        setTimeout(() => { document.getElementById('btnCopyShare').textContent = 'Copy Link'; }, 1800);
+        document.getElementById('btnCopyShare').textContent = (i18n && i18n.btnCopied) || 'Copied';
+        setTimeout(() => { document.getElementById('btnCopyShare').textContent = (i18n && i18n.btnCopy) || 'Copy Link'; }, 1800);
       } catch {}
     });
+
+    document.getElementById('btnOpenCardSvg').addEventListener('click', () => {
+      if (!latestChartA) return;
+      const { inA } = latestChartA;
+      const q = new URLSearchParams({
+        year: String(inA.year),
+        month: String(inA.month),
+        day: String(inA.day),
+        hour: String(inA.hour),
+        minute: String(inA.minute),
+        known: inA.birthTimeKnown ? '1' : '0',
+        city: inA.cityKey,
+        name: inA.name,
+      });
+      window.open(`/api/share-card.svg?${q.toString()}`, '_blank', 'noopener');
+    });
+
+    // Initialize language (?lang=ko|en or localStorage, default en for global ad traffic)
+    let initialLang = params.get('lang');
+    if (!initialLang) {
+      try { initialLang = localStorage.getItem('sp_lang'); } catch {}
+    }
+    await loadLanguage(initialLang === 'ko' ? 'ko' : 'en', false);
+
+    if (hookKey && i18n?.hooks?.[hookKey]) {
+      setMode(i18n.hooks[hookKey].mode);
+    }
+
+    if (params.has('partner')) {
+      try {
+        const raw = atob(params.get('partner'));
+        const [pNameEnc, pDate, pTime, pCity, pKnown] = raw.split('|');
+        const pName = decodeURIComponent(pNameEnc || '');
+        if (pDate) {
+          halfPriceInvite = true;
+          document.getElementById('inviteBanner').classList.add('active');
+          document.getElementById('coupleTabPrice').textContent = (i18n && i18n.halfPriceSuffix) || '$6.45 (50% Off)';
+          document.getElementById('nameB').value = pName || 'Partner';
+          document.getElementById('dateB').value = pDate;
+          if (pTime) document.getElementById('timeB').value = pTime;
+          if (pCity && CITY_KEYS.includes(pCity)) citySelectB.value = pCity;
+          document.getElementById('unknownB').checked = pKnown === '0';
+          document.getElementById('timeB').disabled = pKnown === '0';
+          setMode('couple');
+        }
+      } catch {}
+    }
+
+    if (params.has('autorun')) {
+      setTimeout(() => document.getElementById('sajuForm').requestSubmit(), 60);
+    }
   </script>
 </body>
 </html>

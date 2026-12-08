@@ -27,6 +27,7 @@ export async function onRequest(context) {
   if (request.method === 'POST' && url.pathname === '/api/analyze') {
     try {
       const body = await request.json();
+      const lang = body.lang === 'ko' ? 'ko' : 'en';
       const chartA = calculateSaju(body.personA || { year: 1997, month: 2, day: 4, hour: 14, minute: 30 });
       if (body.mode === 'couple' && body.personB) {
         const chartB = calculateSaju(body.personB);
@@ -36,10 +37,10 @@ export async function onRequest(context) {
           chartA,
           chartB,
           compatibility: comp,
-          report: buildCoupleReport(chartA, chartB, comp, body.personA?.name, body.personB?.name),
+          report: buildCoupleReport(chartA, chartB, comp, body.personA?.name, body.personB?.name, lang),
         });
       }
-      return json(200, { ok: true, chartA, report: buildSoloReport(chartA) });
+      return json(200, { ok: true, chartA, report: buildSoloReport(chartA, lang) });
     } catch (err) {
       return json(400, { ok: false, error: err.message });
     }

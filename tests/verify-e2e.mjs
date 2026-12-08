@@ -17,6 +17,8 @@ const FILES_TO_LINT = [
   path.join(APP_ROOT, 'public', 'ceo-deck.html'),
   path.join(APP_ROOT, 'public', 'partners.html'),
   path.join(APP_ROOT, 'public', 'guides', 'index.html'),
+  path.join(APP_ROOT, 'public', 'lang', 'ko.json'),
+  path.join(APP_ROOT, 'public', 'lang', 'en.json'),
   path.join(APP_ROOT, 'src', 'report-generator.mjs'),
   path.join(APP_ROOT, 'src', 'gapja-60-catalog.mjs'),
   path.join(APP_ROOT, 'src', 'email-templates.mjs'),
@@ -71,6 +73,22 @@ try {
     }),
   }).then((r) => r.json());
   assert.equal(soloRes.ok, true);
+
+  const koPack = await fetch(`${base}/lang/ko.json`).then((r) => r.json());
+  assert.equal(koPack.langCode, 'ko');
+
+  const soloKoRes = await fetch(`${base}/api/analyze`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      mode: 'solo',
+      lang: 'ko',
+      personA: { name: '유진', year: 1997, month: 2, day: 4, hour: 14, minute: 30, cityKey: 'SEOUL' },
+    }),
+  }).then((r) => r.json());
+  assert.equal(soloKoRes.ok, true);
+  assert.equal(soloKoRes.report.lang, 'ko');
+  assert.ok(soloKoRes.report.headline.includes('도화살 인력 지수'));
 
   // Tampered webhook must be rejected (401)
   const badWh = await fetch(`${base}/api/webhook/payment`, {

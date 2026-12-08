@@ -64,6 +64,7 @@ export function createAppServer() {
     if (req.method === 'POST' && url.pathname === '/api/analyze') {
       try {
         const body = await readJsonBody(req);
+        const lang = body.lang === 'ko' ? 'ko' : 'en';
         const chartA = calculateSaju(body.personA || { year: 1997, month: 2, day: 4, hour: 14, minute: 30 });
         if (body.mode === 'couple' && body.personB) {
           const chartB = calculateSaju(body.personB);
@@ -73,10 +74,10 @@ export function createAppServer() {
             chartA,
             chartB,
             compatibility: comp,
-            report: buildCoupleReport(chartA, chartB, comp, body.personA?.name, body.personB?.name),
+            report: buildCoupleReport(chartA, chartB, comp, body.personA?.name, body.personB?.name, lang),
           });
         }
-        return sendJson(res, 200, { ok: true, chartA, report: buildSoloReport(chartA) });
+        return sendJson(res, 200, { ok: true, chartA, report: buildSoloReport(chartA, lang) });
       } catch (err) {
         return sendJson(res, 400, { ok: false, error: err.message });
       }

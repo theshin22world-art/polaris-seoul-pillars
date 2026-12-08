@@ -68,6 +68,10 @@ export default {
       });
     }
 
+    if ((url.pathname === '/guides' || url.pathname === '/guides/') && env?.ASSETS) {
+      return env.ASSETS.fetch(new Request(new URL('/guides/index.html', request.url), request));
+    }
+
     if (url.pathname === '/ceo-deck' && env?.ASSETS) {
       return env.ASSETS.fetch(new Request(new URL('/ceo-deck.html', request.url), request));
     }
