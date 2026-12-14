@@ -7,6 +7,7 @@ import { buildEditionBReport } from '../../src/edition-b-generator.mjs';
 import { buildSeraNoirReport, answerSeraQuestion } from '../../src/sera-noir-engine.mjs';
 import { buildMzbReport } from '../../src/mzb-engine.mjs';
 import { buildReunionReport } from '../../src/reunion-engine.mjs';
+import { buildMarriageReport } from '../../src/marriage-engine.mjs';
 import { handleGlobalPlatformEdge } from '../../src/global-platform-api.mjs';
 import { renderShareCardSvg } from '../../src/share-card-svg.mjs';
 import { buildGumroadCheckoutUrl, parseGumroadPing } from '../../src/gumroad-edge.mjs';
@@ -26,7 +27,7 @@ export async function onRequest(context) {
   const url = new URL(request.url);
 
   if ((request.method === 'GET' || request.method === 'HEAD') && (url.pathname === '/api/health' || url.pathname === '/health')) {
-    return json(200, { ok: true, service: 'polaris-seoul-pillars', runtime: 'cloudflare-edge', flagships: ['mzb-880066', 'sera-880058', 'reunion-880063'] });
+    return json(200, { ok: true, service: 'polaris-seoul-pillars', runtime: 'cloudflare-edge', flagships: ['mzb-880066', 'sera-880058', 'reunion-880063', 'marriage-880039'] });
   }
 
   if (url.pathname.startsWith('/api/platform/')) {
@@ -99,6 +100,16 @@ export async function onRequest(context) {
     try {
       const body = await request.json();
       const report = buildReunionReport(body);
+      return json(200, { ok: true, report });
+    } catch (err) {
+      return json(400, { ok: false, error: err.message });
+    }
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/marriage/report') {
+    try {
+      const body = await request.json();
+      const report = buildMarriageReport(body);
       return json(200, { ok: true, report });
     } catch (err) {
       return json(400, { ok: false, error: err.message });

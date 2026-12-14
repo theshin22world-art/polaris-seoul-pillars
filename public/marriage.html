@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>운명의 결혼사주 | 사주가 점지한 배우자와 결혼 적기</title>
+  <meta name="description" content="실제 만세력 일간과 배우자궁(일지), 용신, 2026-2030 세운 합·충으로 정밀 분석하는 운명의 결혼사주. 점지된 배우자의 외모·직업·경제력부터 결혼 적기와 스쳐가는 인연까지." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="운명의 결혼사주 : 사주가 점지한 나의 배우자" />
+  <meta property="og:description" content="어떤 사람과 언제 결혼하게 될지, 실제 사주 명식과 배우자궁으로 정밀 해독합니다." />
+  <meta property="og:image" content="/assets/yongyong/marriage_hero.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <link rel="stylesheet" href="/css/global-platform.css" />
+  <link rel="stylesheet" href="/css/marriage.css" />
+  <script src="/js/global-platform.js" defer></script>
+</head>
+<body class="mg-body" data-locale="ko">
+  <svg width="0" height="0" class="mg-svg-defs" aria-hidden="true">
+    <defs>
+      <linearGradient id="mgGoldGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F5DCA8" />
+        <stop offset="40%" stop-color="#E5C158" />
+        <stop offset="75%" stop-color="#C9A961" />
+        <stop offset="100%" stop-color="#8A6D2E" />
+      </linearGradient>
+      <symbol id="mgIconStar" viewBox="0 0 20 20">
+        <path d="M10 1.6L12.45 6.85L18.2 7.55L13.95 11.5L15.08 17.2L10 14.38L4.92 17.2L6.05 11.5L1.8 7.55L7.55 6.85L10 1.6Z" fill="url(#mgGoldGrad)" />
+      </symbol>
+      <symbol id="mgIconDiamond" viewBox="0 0 16 16">
+        <path d="M8 1L10.2 5.8L15 8L10.2 10.2L8 15L5.8 10.2L1 8L5.8 5.8L8 1Z" fill="url(#mgGoldGrad)" />
+      </symbol>
+      <symbol id="mgIconLock" viewBox="0 0 24 24">
+        <rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9" />
+        <path d="M8 11V7.5C8 5.29 9.79 3.5 12 3.5C14.21 3.5 16 5.29 16 7.5V11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+        <circle cx="12" cy="16" r="1.4" fill="currentColor" />
+      </symbol>
+      <symbol id="mgIconCheck" viewBox="0 0 20 20">
+        <circle cx="10" cy="10" r="8.5" fill="rgba(201,169,97,0.16)" stroke="#C9A961" stroke-width="1.3" />
+        <path d="M6.2 10.2L8.8 12.8L13.9 7.5" fill="none" stroke="#F5DCA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="mgIconBack" viewBox="0 0 24 24">
+        <path d="M15 18L9 12L15 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="mgIconClose" viewBox="0 0 24 24">
+        <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="mg-app-shell" id="marriageAppShell">
+    <div class="mg-sticky-top">
+      <div id="gpControlBar" class="gp-control-bar"></div>
+
+      <header class="mg-topbar" id="mgTopbar">
+        <div class="mg-topbar-left">
+          <button type="button" class="mg-back-circle" id="btnTopBack" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24"><use href="#mgIconBack"></use></svg>
+          </button>
+          <span class="mg-topbar-brand" id="mgBrandTitle">운명의 결혼사주</span>
+        </div>
+
+        <div class="mg-topbar-right">
+          <span class="mg-step-pill" id="mgFormStepPill" hidden>1 / 6</span>
+          <button type="button" class="mg-edit-pill" id="btnEditProfile" hidden>다시 입력</button>
+        </div>
+      </header>
+
+      <div class="mg-progress-track" id="mgProgressTrack" hidden>
+        <div class="mg-progress-fill" id="mgProgressFill"></div>
+      </div>
+    </div>
+
+    <section class="mg-stage is-active" id="stageIntro" data-stage="intro">
+      <div class="mg-hero-frame">
+        <div class="mg-hero-art-box">
+          <img
+            src="/assets/yongyong/marriage_hero.png"
+            alt="운명의 결혼사주"
+            class="mg-hero-img"
+            id="mgIntroHeroImg"
+          />
+          <div class="mg-hero-vignette"></div>
+        </div>
+
+        <div class="mg-hero-copy">
+          <div class="mg-eyebrow-pill">
+            <svg width="11" height="11" viewBox="0 0 16 16"><use href="#mgIconDiamond"></use></svg>
+            <span id="introBadgeText">정통 명리 배우자궁 정밀 해독</span>
+          </div>
+          <h1 class="mg-gold-title mg-hero-h1" id="introMainTitle">운명의 결혼사주</h1>
+          <div class="mg-vn-bubble mg-intro-bubble" id="introWhisperBubble">
+            "어떤 사람이랑 결혼할지 궁금해?"
+          </div>
+        </div>
+      </div>
+
+      <div class="mg-pad-section">
+        <div class="mg-sec-header">
+          <span class="mg-sec-kicker" id="introCarouselKicker">6 CHAPTER PREVIEW</span>
+          <h2 class="mg-gold-title mg-sec-h2" id="introCarouselTitle">사주에 기록된 내 결혼의 모든 것</h2>
+          <p class="mg-sec-sub" id="introCarouselSub">카드를 좌우로 넘기거나 터치해 6가지 핵심 풀이를 확인해 보세요</p>
+        </div>
+
+        <div class="mg-carousel3d-scene" id="introCarouselScene">
+          <div class="mg-carousel3d-ring" id="introCarouselRing"></div>
+        </div>
+
+        <div class="mg-carousel-dots" id="introCarouselDots"></div>
+      </div>
+
+      <div class="mg-pad-section mg-reviews-wrap">
+        <div class="mg-reviews-header">
+          <div class="mg-reviews-title-row">
+            <h2 class="mg-gold-title mg-sec-h2" id="introReviewsTitle">리뷰</h2>
+            <div class="mg-stars-inline" aria-label="5.0 rating">
+              <svg width="14" height="14" viewBox="0 0 20 20"><use href="#mgIconStar"></use></svg>
+              <svg width="14" height="14" viewBox="0 0 20 20"><use href="#mgIconStar"></use></svg>
+              <svg width="14" height="14" viewBox="0 0 20 20"><use href="#mgIconStar"></use></svg>
+              <svg width="14" height="14" viewBox="0 0 20 20"><use href="#mgIconStar"></use></svg>
+              <svg width="14" height="14" viewBox="0 0 20 20"><use href="#mgIconStar"></use></svg>
+              <span class="mg-rating-num">4.9</span>
+            </div>
+          </div>
+          <span class="mg-verified-pill" id="introReviewsVerified">실제 사주 명식 열람 후기</span>
+        </div>
+
+        <div class="mg-review-list" id="introReviewList"></div>
+
+        <div class="mg-pagination-row">
+          <button type="button" class="mg-page-btn" id="btnIntroRevPrev" aria-label="Previous page">
+            <svg width="15" height="15" viewBox="0 0 24 24"><use href="#mgIconBack"></use></svg>
+          </button>
+          <span class="mg-page-indicator" id="introRevPageIndicator">1 / 3</span>
+          <button type="button" class="mg-page-btn is-next" id="btnIntroRevNext" aria-label="Next page">
+            <svg width="15" height="15" viewBox="0 0 24 24"><use href="#mgIconBack"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mg-sticky-cta-dock">
+        <button type="button" class="mg-gold-cta" id="btnStartForm">
+          <span id="introCtaLabel">내 결혼사주 확인하기</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="mg-stage" id="stageForm" data-stage="form">
+      <div class="mg-form-salon-strip">
+        <img src="/assets/yongyong/marriage_hero.png" alt="" class="mg-form-strip-img" />
+        <div class="mg-form-strip-fade"></div>
+        <div class="mg-vn-bubble mg-form-bubble" id="formCounselorBubble">
+          차근차근 알려줘. 배우자궁을 정확히 짚어줄게.
+        </div>
+      </div>
+
+      <div class="mg-form-container">
+        <h2 class="mg-gold-title mg-form-q" id="formQuestionHeading">성별을 선택해주세요</h2>
+        <p class="mg-form-hint" id="formQuestionHint"></p>
+
+        <div class="mg-form-dynamic" id="formStepMount"></div>
+        <div class="mg-form-err" id="formErrorBox" hidden></div>
+
+        <div class="mg-form-actions">
+          <button type="button" class="mg-ghost-btn" id="btnFormPrev">이전</button>
+          <button type="button" class="mg-gold-cta mg-form-next-btn" id="btnFormNext">다음</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mg-stage" id="stageLoading" data-stage="loading">
+      <div class="mg-loading-box">
+        <div class="mg-astro-dial">
+          <div class="mg-dial-ring r1"></div>
+          <div class="mg-dial-ring r2"></div>
+          <div class="mg-dial-core">
+            <svg width="28" height="28" viewBox="0 0 16 16"><use href="#mgIconDiamond"></use></svg>
+          </div>
+        </div>
+        <h2 class="mg-gold-title mg-loading-title" id="loadingHeadline">배우자궁과 혼인 대운을 대조하고 있어요...</h2>
+        <p class="mg-loading-sub" id="loadingSubtext">일간 · 일지 십성 · 용신 · 2026-2030 세운 합충 정밀 계산 중</p>
+        <div class="mg-loading-bar">
+          <div class="mg-loading-bar-fill" id="loadingBarFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mg-stage" id="stageResult" data-stage="result">
+      <div id="resultStoryboardRoot"></div>
+      <div class="mg-unlocked-dossier" id="unlockedDossierRoot" hidden></div>
+
+      <div class="mg-sticky-cta-dock mg-result-dock" id="resultStickyDock">
+        <div class="mg-dock-meta" id="resultDockMeta">
+          <span class="mg-dock-kicker" id="resultDockKicker">전 6장 · 24개 정밀 풀이 완본</span>
+          <strong class="mg-dock-price" id="resultDockPrice">33,900원</strong>
+        </div>
+        <button type="button" class="mg-gold-cta mg-dock-cta" id="btnOpenMarriageCheckout">
+          <span id="resultCtaLabel">점지된 배우자 · 결혼 적기 전체 열기</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="mg-modal-backdrop" id="marriagePaywallBackdrop" hidden>
+    <div class="mg-paywall-sheet" role="dialog" aria-modal="true" aria-labelledby="mgPwTitle">
+      <button type="button" class="mg-sheet-close" id="btnCloseMarriageSheet" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24"><use href="#mgIconClose"></use></svg>
+      </button>
+      <div class="mg-eyebrow-pill">
+        <svg width="11" height="11" viewBox="0 0 16 16"><use href="#mgIconDiamond"></use></svg>
+        <span id="mgPwBadge">즉시 블러 해제 · 보관함 영구 저장</span>
+      </div>
+      <h3 class="mg-gold-title mg-sheet-title" id="mgPwTitle">운명의 결혼사주 전 6장 완본 열기</h3>
+      <p class="mg-sheet-desc" id="mgPwDesc">점지된 배우자의 외모·직업·연소득·성씨 초성부터 정확한 결혼 적기 연월과 6장 전체 정밀 본문이 0.5초 만에 열립니다.</p>
+
+      <div class="mg-tier-stack" id="mgPwTierStack">
+        <label class="mg-tier-option is-selected" data-pkg="single">
+          <input type="radio" name="mgTier" value="single" checked />
+          <div class="mg-tier-text">
+            <div class="mg-tier-name" id="mgPwSingleName">운명의 결혼사주 단품 (전 6장)</div>
+            <div class="mg-tier-sub" id="mgPwSingleSub">배우자 상세 + 결혼 적기 + 자산 레이더 + 스쳐가는 인연 6인</div>
+          </div>
+          <div class="mg-tier-price">
+            <del id="mgPwSingleOrig">58,000원</del>
+            <strong id="mgPwSingleNow">33,900원</strong>
+          </div>
+        </label>
+
+        <label class="mg-tier-option" data-pkg="bundle">
+          <input type="radio" name="mgTier" value="bundle" />
+          <div class="mg-tier-text">
+            <div class="mg-tier-name" id="mgPwBundleName">결혼사주 + 평생 총운 · 애정운 올인원 패키지</div>
+            <div class="mg-tier-sub" id="mgPwBundleSub">결혼사주 완본 + 연애·총운 프리미엄 리포트 통합 해금</div>
+          </div>
+          <div class="mg-tier-price">
+            <del id="mgPwBundleOrig">96,000원</del>
+            <strong id="mgPwBundleNow">52,900원</strong>
+          </div>
+        </label>
+      </div>
+
+      <button type="button" class="mg-gold-cta" id="btnFallbackInstantUnlock">
+        <span id="mgPwConfirmLabel">결제하고 0.5초 만에 전체 리포트 열기</span>
+      </button>
+      <p class="mg-sheet-footnote" id="mgPwFootnote">미열람 시 7일 이내 환불 보장 · 추가 정기결제 없음</p>
+    </div>
+  </div>
+
+  <script type="module" src="/js/marriage-app.js"></script>
+</body>
+</html>

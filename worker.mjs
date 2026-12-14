@@ -77,13 +77,14 @@ export default {
         mappedAsset = '/yongyong-home';
       } else if (p === '/reunion' || p.startsWith('/bot/880063')) {
         mappedAsset = '/reunion';
+      } else if (p === '/marriage' || p.startsWith('/bot/880039') || p.startsWith('/bot/880005') || p.startsWith('/bot/880053')) {
+        mappedAsset = '/marriage';
       } else if (
         p === '/mzb' ||
         p.startsWith('/bot/880066') ||
         p.startsWith('/bot/880010') ||
         p.startsWith('/bot/880033') ||
-        p.startsWith('/bot/880008') ||
-        p.startsWith('/bot/880005')
+        p.startsWith('/bot/880008')
       ) {
         mappedAsset = '/mzb';
       } else if (p === '/sera' || p.startsWith('/bot/880058') || p.startsWith('/bot/880060') || p.startsWith('/bot/880064')) {

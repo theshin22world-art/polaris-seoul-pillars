@@ -1537,7 +1537,9 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
         (botId.includes('mzb')
           ? '/bot/880066/result?unlocked=1'
           : botId.includes('reunion')
-          ? '/bot/880066/intro?topic=reunion&unlocked=1'
+          ? '/bot/880063/result?unlocked=1'
+          : botId.includes('marriage')
+          ? '/bot/880039/result?unlocked=1'
           : '/sera.html?unlocked=1');
 
       const order = {
@@ -1600,9 +1602,11 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
       }
 
       const thumb = botId.includes('mzb')
-        ? '/img/eave.webp'
+        ? '/assets/yongyong/mzb_hero.png'
         : botId.includes('reunion')
-        ? '/assets/sera/cracked_heart.jpg'
+        ? '/assets/yongyong/reunion_hero.png'
+        : botId.includes('marriage')
+        ? '/assets/yongyong/marriage_hero.png'
         : '/assets/sera/hero_match.jpg';
 
       vault.items = [

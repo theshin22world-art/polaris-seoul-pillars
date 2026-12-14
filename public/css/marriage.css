@@ -1,0 +1,1742 @@
+/* ==========================================================================
+   운명의 결혼사주 (Bot 880039 & /marriage)
+   Luxury Dark Champagne-Gold Visual-Novel Salon Theme
+   ========================================================================== */
+
+:root {
+  --mg-backdrop: #050403;
+  --mg-canvas: #000000;
+  --mg-surface: #0A0A0A;
+  --mg-card: #0A0805;
+  --mg-card-elev: #110E09;
+  --mg-gold: #C9A961;
+  --mg-gold-bright: #F5DCA8;
+  --mg-gold-mid: #E5C158;
+  --mg-gold-deep: #8A6D2E;
+  --mg-border-gold: rgba(201, 169, 97, 0.38);
+  --mg-border-soft: rgba(201, 169, 97, 0.2);
+  --mg-glow-amber: rgba(229, 193, 88, 0.14);
+  --mg-bubble-bg: #EAE5DC;
+  --mg-bubble-ink: #1A1612;
+  --mg-text: #F4EFE6;
+  --mg-text-muted: rgba(244, 239, 230, 0.7);
+  --mg-text-dim: rgba(244, 239, 230, 0.45);
+  --mg-serif: 'Noto Serif KR', Georgia, serif;
+  --mg-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.mg-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+html,
+body.mg-body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--mg-backdrop);
+  color: var(--mg-text);
+  font-family: var(--mg-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.mg-app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 448px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--mg-canvas);
+  box-shadow: 0 0 72px rgba(0, 0, 0, 0.92), 0 0 1px rgba(201, 169, 97, 0.35);
+  padding-bottom: 108px;
+}
+
+/* Gold Gradient Title Utility */
+.mg-gold-title {
+  margin: 0;
+  font-family: var(--mg-serif);
+  background: linear-gradient(180deg, #F5DCA8 0%, #E5C158 35%, #C9A961 65%, #8A6D2E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #E5C158;
+}
+
+/* Primary Gold CTA Button */
+.mg-gold-cta {
+  width: 100%;
+  border: 1px solid rgba(255, 244, 212, 0.55);
+  border-radius: 14px;
+  padding: 15.5px 20px;
+  font-family: var(--mg-sans);
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #1A1208;
+  background: linear-gradient(180deg, #FBEBC0 0%, #F5DCA8 25%, #E5C158 55%, #A8894C 100%);
+  box-shadow: 0 6px 24px rgba(229, 193, 88, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.mg-gold-cta:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 8px 28px rgba(229, 193, 88, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.mg-gold-cta:active {
+  transform: scale(0.986);
+}
+
+/* Oval Visual-Novel Speech Bubble */
+.mg-vn-bubble {
+  display: inline-block;
+  border-radius: 999px;
+  background: var(--mg-bubble-bg);
+  color: var(--mg-bubble-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.42;
+  padding: 10px 20px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(201, 169, 97, 0.45);
+  letter-spacing: -0.015em;
+}
+
+/* Luxury Gold Shimmer Card */
+.mg-shimmer-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(229, 193, 88, 0.14) 0%, rgba(10, 8, 5, 0) 68%),
+    var(--mg-card);
+  border: 1px solid var(--mg-border-gold);
+  border-radius: 18px;
+  padding: 20px 18px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+
+/* Sticky Top Header + GlobalPlatform Control Bar */
+.mg-sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 65;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.mg-sticky-top .gp-control-bar {
+  position: relative;
+  top: auto;
+  background: linear-gradient(90deg, #070604 0%, #120e08 50%, #070604 100%);
+  border-bottom: 1px solid rgba(201, 169, 97, 0.22);
+}
+
+.mg-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(201, 169, 97, 0.16);
+}
+
+.mg-topbar-left,
+.mg-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.mg-back-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 169, 97, 0.36);
+  background: rgba(15, 12, 8, 0.9);
+  color: #F5DCA8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.mg-back-circle:hover {
+  background: rgba(201, 169, 97, 0.18);
+  border-color: #E5C158;
+}
+
+.mg-topbar-brand {
+  font-family: var(--mg-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #F5DCA8;
+  letter-spacing: -0.01em;
+}
+
+.mg-step-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(201, 169, 97, 0.14);
+  border: 1px solid rgba(201, 169, 97, 0.42);
+  color: #F5DCA8;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.mg-edit-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(201, 169, 97, 0.14);
+  border: 1px solid rgba(201, 169, 97, 0.42);
+  color: #F5DCA8;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.mg-edit-pill:hover {
+  background: rgba(201, 169, 97, 0.28);
+}
+
+.mg-progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(201, 169, 97, 0.15);
+  overflow: hidden;
+}
+
+.mg-progress-fill {
+  height: 100%;
+  width: 16.66%;
+  background: #C9A961;
+  box-shadow: 0 0 10px rgba(229, 193, 88, 0.7);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Stage Transitions */
+.mg-stage {
+  display: none;
+}
+
+.mg-stage.is-active {
+  display: block;
+  animation: mgFadeIn 0.32s ease-out;
+}
+
+@keyframes mgFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   STAGE 1: INTRO HERO & 3D ROTATING 6-CARD CAROUSEL
+   ========================================================================== */
+.mg-hero-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.mg-hero-art-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.9;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(201, 169, 97, 0.26) 0%, rgba(20, 15, 9, 0.88) 54%, #000000 100%);
+  overflow: hidden;
+}
+
+.mg-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+}
+
+.mg-hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0.14) 45%,
+    rgba(0, 0, 0, 0.86) 82%,
+    #000000 100%
+  );
+}
+
+.mg-hero-copy {
+  position: relative;
+  margin-top: -116px;
+  padding: 0 20px 18px;
+  text-align: center;
+  z-index: 2;
+}
+
+.mg-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(16, 12, 7, 0.85);
+  border: 1px solid rgba(201, 169, 97, 0.45);
+  color: #F5DCA8;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.mg-hero-h1 {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.9));
+}
+
+.mg-intro-bubble {
+  margin-top: 14px;
+}
+
+.mg-pad-section {
+  padding: 24px 18px;
+}
+
+.mg-sec-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.mg-sec-kicker {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--mg-gold);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.mg-sec-h2 {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.34;
+}
+
+.mg-sec-sub {
+  margin: 7px 0 0;
+  font-size: 12.5px;
+  color: var(--mg-text-muted);
+  line-height: 1.5;
+}
+
+/* 3D Rotating 6-Card Carousel (perspective: 1200px, rotateY(i*60deg) translateZ(185px)) */
+.mg-carousel3d-scene {
+  position: relative;
+  width: 100%;
+  height: 248px;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  margin: 10px 0 14px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.mg-carousel3d-scene.is-tall {
+  height: 356px;
+}
+
+.mg-carousel3d-ring {
+  position: relative;
+  width: 184px;
+  height: 216px;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mg-carousel3d-scene.is-tall .mg-carousel3d-ring {
+  width: 204px;
+  height: 326px;
+}
+
+.mg-c3d-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(229, 193, 88, 0.2) 0%, rgba(10, 8, 5, 0) 70%),
+    linear-gradient(180deg, #130F09 0%, #090704 100%);
+  border: 1px solid rgba(201, 169, 97, 0.48);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.82);
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backface-visibility: visible;
+  cursor: pointer;
+}
+
+.mg-c3d-num {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--mg-gold);
+}
+
+.mg-c3d-icon-ring {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  margin: 6px auto;
+  background: rgba(201, 169, 97, 0.12);
+  border: 1px solid rgba(201, 169, 97, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F5DCA8;
+}
+
+.mg-c3d-title {
+  margin: 0;
+  font-family: var(--mg-serif);
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #F5DCA8;
+  text-align: center;
+}
+
+.mg-c3d-sub {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--mg-text-muted);
+  text-align: center;
+}
+
+.mg-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.mg-cdot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(201, 169, 97, 0.26);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.mg-cdot.is-active {
+  width: 22px;
+  background: linear-gradient(90deg, #F5DCA8, #C9A961);
+}
+
+/* ==========================================================================
+   VERIFIED READER REVIEWS (12-Zodiac Dark Circular SVG Avatars + 1/3 Paging)
+   ========================================================================== */
+.mg-reviews-wrap {
+  border-top: 1px solid rgba(201, 169, 97, 0.14);
+}
+
+.mg-reviews-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.mg-reviews-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mg-stars-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.mg-rating-num {
+  margin-left: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #F5DCA8;
+}
+
+.mg-verified-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(201, 169, 97, 0.12);
+  border: 1px solid rgba(201, 169, 97, 0.34);
+  color: #E5C158;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mg-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.mg-review-card {
+  background: var(--mg-card);
+  border: 1px solid rgba(201, 169, 97, 0.25);
+  border-radius: 15px;
+  padding: 14px 15px;
+}
+
+.mg-review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.mg-review-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mg-zodiac-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #1E180D, #080604);
+  border: 1px solid rgba(201, 169, 97, 0.48);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mg-review-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #F5DCA8;
+}
+
+.mg-review-ilju {
+  font-size: 11px;
+  color: var(--mg-text-dim);
+  margin-top: 1px;
+}
+
+.mg-review-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #C9A961;
+  background: rgba(201, 169, 97, 0.1);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.mg-review-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--mg-text-muted);
+}
+
+.mg-pagination-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.mg-page-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 169, 97, 0.35);
+  background: rgba(201, 169, 97, 0.08);
+  color: #F5DCA8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mg-page-btn.is-next svg {
+  transform: rotate(180deg);
+}
+
+.mg-page-indicator {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #E5C158;
+  letter-spacing: 0.06em;
+}
+
+/* Sticky Bottom CTA Dock */
+.mg-sticky-cta-dock {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 448px;
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.94) 30%, #000000 100%);
+  z-index: 55;
+}
+
+/* ==========================================================================
+   STAGE 2: 6-STEP INPUT WIZARD
+   ========================================================================== */
+.mg-form-salon-strip {
+  position: relative;
+  width: 100%;
+  height: 212px;
+  background: radial-gradient(circle at 50% 25%, rgba(201, 169, 97, 0.22), #050403 80%);
+  overflow: hidden;
+}
+
+.mg-form-strip-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  opacity: 0.84;
+}
+
+.mg-form-strip-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.72) 72%, #000000 100%);
+}
+
+.mg-form-bubble {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 36px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+
+.mg-form-container {
+  padding: 16px 22px 36px;
+}
+
+.mg-form-q {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.mg-form-hint {
+  margin: 0 0 22px;
+  font-size: 13px;
+  color: var(--mg-text-muted);
+  line-height: 1.5;
+}
+
+.mg-form-dynamic {
+  min-height: 176px;
+}
+
+.mg-toggle-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.mg-gold-toggle {
+  padding: 16px 14px;
+  border-radius: 13px;
+  border: 1px solid rgba(201, 169, 97, 0.3);
+  background: #0C0A07;
+  color: var(--mg-text-muted);
+  font-family: var(--mg-sans);
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.mg-gold-toggle.is-selected {
+  border-color: #E5C158;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(229, 193, 88, 0.24), rgba(20, 15, 8, 0.92)),
+    #141009;
+  color: #F5DCA8;
+  box-shadow: 0 0 20px rgba(229, 193, 88, 0.18);
+}
+
+.mg-text-input {
+  width: 100%;
+  padding: 15px 16px;
+  border-radius: 13px;
+  border: 1px solid rgba(201, 169, 97, 0.36);
+  background: #0B0906;
+  color: #FFFFFF;
+  font-family: var(--mg-sans);
+  font-size: 18px;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mg-text-input::placeholder {
+  color: rgba(244, 239, 230, 0.28);
+}
+
+.mg-text-input:focus {
+  border-color: #E5C158;
+  box-shadow: 0 0 0 3px rgba(229, 193, 88, 0.14);
+}
+
+.mg-text-input:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.mg-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 13px 15px;
+  border-radius: 13px;
+  border: 1px solid rgba(201, 169, 97, 0.36);
+  background: #0B0906;
+  color: #FFFFFF;
+  font-family: var(--mg-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+}
+
+.mg-textarea:focus {
+  border-color: #E5C158;
+}
+
+.mg-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.mg-quick-chip {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 169, 97, 0.32);
+  background: rgba(201, 169, 97, 0.08);
+  color: #EAD8B1;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.mg-quick-chip:hover,
+.mg-quick-chip.is-selected {
+  border-color: #E5C158;
+  background: rgba(229, 193, 88, 0.22);
+  color: #FFF6DF;
+}
+
+.mg-form-err {
+  margin-top: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #F87171;
+}
+
+.mg-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.mg-ghost-btn {
+  width: 84px;
+  flex-shrink: 0;
+  padding: 15.5px 10px;
+  border-radius: 13px;
+  border: 1px solid rgba(201, 169, 97, 0.28);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--mg-text-muted);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   STAGE 2.5: 1.1s DARK-GOLD ASTRONOMICAL CALCULATION LOADING
+   ========================================================================== */
+.mg-loading-box {
+  padding: 86px 26px 60px;
+  text-align: center;
+}
+
+.mg-astro-dial {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mg-dial-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(229, 193, 88, 0.5);
+  animation: mgSpin 6s linear infinite;
+}
+
+.mg-dial-ring.r2 {
+  inset: 14px;
+  border-style: solid;
+  border-color: rgba(201, 169, 97, 0.35);
+  animation-direction: reverse;
+  animation-duration: 4s;
+}
+
+.mg-dial-core {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 193, 88, 0.25), #090704);
+  border: 1px solid rgba(229, 193, 88, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(229, 193, 88, 0.3);
+}
+
+@keyframes mgSpin {
+  to { transform: rotate(360deg); }
+}
+
+.mg-loading-title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.42;
+}
+
+.mg-loading-sub {
+  margin: 10px 0 24px;
+  font-size: 12.5px;
+  color: var(--mg-text-muted);
+}
+
+.mg-loading-bar {
+  width: 100%;
+  max-width: 280px;
+  height: 4px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: rgba(201, 169, 97, 0.16);
+  overflow: hidden;
+}
+
+.mg-loading-bar-fill {
+  height: 100%;
+  width: 12%;
+  background: linear-gradient(90deg, #C9A961, #F5DCA8);
+  transition: width 0.25s ease-out;
+}
+
+/* ==========================================================================
+   STAGE 3: VISUAL-NOVEL STORYBOARD RESULT
+   ========================================================================== */
+.mg-scene0-hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+}
+
+.mg-scene0-art {
+  position: relative;
+  width: 100%;
+  height: 392px;
+  background: radial-gradient(circle at 50% 28%, rgba(201, 169, 97, 0.26), #000000 82%);
+}
+
+.mg-scene0-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+}
+
+.mg-scene0-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.45) 56%, #000000 100%);
+}
+
+.mg-scene0-bubbles {
+  position: absolute;
+  top: 22px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  z-index: 3;
+}
+
+.mg-scene0-bubbles .mg-vn-bubble:nth-child(2) {
+  align-self: flex-end;
+}
+
+.mg-scene0-foot {
+  position: relative;
+  margin-top: -86px;
+  padding: 0 20px 26px;
+  text-align: center;
+  z-index: 3;
+}
+
+.mg-scene0-h2 {
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.32;
+  margin-bottom: 10px;
+}
+
+.mg-scene0-whisper {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--mg-text-muted);
+}
+
+/* Chapter Blocks */
+.mg-ch-section {
+  padding: 26px 18px 8px;
+}
+
+.mg-ch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--mg-gold);
+  margin-bottom: 6px;
+}
+
+.mg-ch-title {
+  font-size: 21.5px;
+  font-weight: 800;
+  line-height: 1.34;
+  margin-bottom: 14px;
+}
+
+/* Spouse Portrait Frame + Lock Overlay */
+.mg-spouse-portrait-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 169, 97, 0.42);
+  background: radial-gradient(circle at 50% 30%, rgba(201, 169, 97, 0.24), #090704 82%);
+  margin-bottom: 16px;
+}
+
+.mg-spouse-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  display: block;
+  transition: filter 0.45s ease, transform 0.45s ease;
+}
+
+.mg-spouse-portrait-wrap.is-locked .mg-spouse-img {
+  filter: blur(15px) brightness(0.76);
+  transform: scale(1.06);
+}
+
+.mg-portrait-lock-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.64) 100%);
+}
+
+.mg-lock-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 238, 194, 0.65);
+  background: linear-gradient(180deg, #FBEBC0 0%, #E5C158 60%, #A8894C 100%);
+  color: #1A1208;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.72), 0 0 18px rgba(229, 193, 88, 0.35);
+}
+
+/* Attribute Rows */
+.mg-attr-table {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.mg-attr-row {
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(201, 169, 97, 0.2);
+}
+
+.mg-attr-k {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--mg-gold);
+  margin-bottom: 5px;
+}
+
+.mg-attr-v {
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--mg-text);
+}
+
+/* Blur Lock Text Mask */
+.mg-blur-mask {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mg-blur-mask .mg-blur-inner {
+  filter: blur(6.5px);
+  opacity: 0.78;
+  pointer-events: none;
+  transition: filter 0.35s ease, opacity 0.35s ease;
+}
+
+.mg-blur-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(229, 193, 88, 0.16);
+  border: 1px solid rgba(229, 193, 88, 0.42);
+  color: #F5DCA8;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   CHAPTER 2: REAL 4-PILLAR MANSE-RYEOK GRID & FIVE-ELEMENT ORB MEDALLIONS
+   ========================================================================== */
+.mg-ilju-banner {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(201, 169, 97, 0.09);
+  border: 1px solid rgba(201, 169, 97, 0.32);
+  margin-bottom: 16px;
+}
+
+.mg-ilju-emblem {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #241C0F, #070503);
+  border: 1.5px solid #C9A961;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 18px rgba(201, 169, 97, 0.24);
+}
+
+.mg-ilju-meta-k {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mg-gold);
+}
+
+.mg-ilju-meta-v {
+  font-family: var(--mg-serif);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #F5DCA8;
+  margin-top: 2px;
+}
+
+.mg-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.mg-pillar-col {
+  background: #0D0A06;
+  border: 1px solid rgba(201, 169, 97, 0.26);
+  border-radius: 14px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.mg-pillar-col.is-day {
+  border-color: #E5C158;
+  background: radial-gradient(ellipse at 50% 0%, rgba(229, 193, 88, 0.16), #0D0A06 75%);
+  box-shadow: 0 0 16px rgba(229, 193, 88, 0.14);
+}
+
+.mg-pcol-head {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--mg-gold);
+  margin-bottom: 8px;
+}
+
+.mg-orb-tile {
+  padding: 8px 4px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 7px;
+}
+
+.mg-orb-tile:last-child {
+  margin-bottom: 0;
+}
+
+.mg-orb-medallion {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 5px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mg-serif);
+  font-size: 18px;
+  font-weight: 900;
+  border: 1.4px solid rgba(255, 255, 255, 0.25);
+}
+
+.mg-orb-medallion.wood {
+  background: radial-gradient(circle at 35% 30%, #38A169, #133A25 78%);
+  border-color: #68D391;
+  color: #E6FFFA;
+  box-shadow: 0 0 14px rgba(56, 161, 105, 0.35);
+}
+
+.mg-orb-medallion.fire {
+  background: radial-gradient(circle at 35% 30%, #E53E3E, #4A1212 78%);
+  border-color: #FC8181;
+  color: #FFF5F5;
+  box-shadow: 0 0 14px rgba(229, 62, 62, 0.38);
+}
+
+.mg-orb-medallion.earth {
+  background: radial-gradient(circle at 35% 30%, #D69E2E, #4A3208 78%);
+  border-color: #F6E05E;
+  color: #FFFFF0;
+  box-shadow: 0 0 14px rgba(214, 158, 46, 0.36);
+}
+
+.mg-orb-medallion.metal {
+  background: radial-gradient(circle at 35% 30%, #CBD5E0, #3A424E 78%);
+  border-color: #EDF2F7;
+  color: #FFFFFF;
+  box-shadow: 0 0 14px rgba(203, 213, 224, 0.32);
+}
+
+.mg-orb-medallion.water {
+  background: radial-gradient(circle at 35% 30%, #3182CE, #102A4C 78%);
+  border-color: #63B3ED;
+  color: #EBF8FF;
+  box-shadow: 0 0 14px rgba(49, 130, 206, 0.38);
+}
+
+.mg-orb-medallion.unknown {
+  background: radial-gradient(circle at 35% 30%, #2A241B, #0D0B08 80%);
+  border-style: dashed;
+  border-color: rgba(201, 169, 97, 0.42);
+  color: rgba(245, 220, 168, 0.65);
+  font-size: 14px;
+}
+
+.mg-orb-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: #F4EFE6;
+}
+
+.mg-orb-tengod {
+  font-size: 10px;
+  color: var(--mg-text-dim);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Five-Element Distribution Strip */
+.mg-el-bar-strip {
+  display: flex;
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  margin-bottom: 8px;
+}
+
+.mg-el-seg.wood { background: #38A169; }
+.mg-el-seg.fire { background: #E53E3E; }
+.mg-el-seg.earth { background: #D69E2E; }
+.mg-el-seg.metal { background: #CBD5E0; }
+.mg-el-seg.water { background: #3182CE; }
+
+.mg-el-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--mg-text-muted);
+}
+
+/* ==========================================================================
+   CHAPTER 3: WEALTH PORTFOLIO RADAR & 5-BAR RESPONSIBILITY GAUGE
+   ========================================================================== */
+.mg-income-counter-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(201, 169, 97, 0.1);
+  border: 1px solid rgba(201, 169, 97, 0.36);
+  margin-bottom: 16px;
+}
+
+.mg-counter-val {
+  font-family: var(--mg-serif);
+  font-size: 21px;
+  font-weight: 900;
+  color: #F5DCA8;
+}
+
+.mg-svg-chart-wrap {
+  position: relative;
+  width: 100%;
+  padding: 10px 4px;
+  text-align: center;
+}
+
+.mg-svg-chart-wrap.is-locked svg {
+  filter: blur(8px);
+  opacity: 0.72;
+}
+
+.mg-chart-lock-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mg-resp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.mg-resp-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #F4EFE6;
+  margin-bottom: 5px;
+}
+
+.mg-resp-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.mg-resp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8A6D2E 0%, #C9A961 45%, #F5DCA8 100%);
+  box-shadow: 0 0 12px rgba(229, 193, 88, 0.4);
+}
+
+.mg-resp-list.is-locked .mg-resp-fill,
+.mg-resp-list.is-locked .mg-resp-score {
+  filter: blur(5px);
+}
+
+/* ==========================================================================
+   CHAPTER 4, 5 & 6: TIMING PEAK, PASSING LOVERS 3D & CAUTION PRESCRIPTION
+   ========================================================================== */
+.mg-peak-date-box {
+  text-align: center;
+  padding: 18px 14px;
+  border-radius: 14px;
+  background: radial-gradient(circle, rgba(229, 193, 88, 0.18) 0%, rgba(15, 12, 7, 0.92) 80%);
+  border: 1px solid rgba(229, 193, 88, 0.44);
+  margin-bottom: 16px;
+}
+
+.mg-peak-kicker {
+  font-size: 12px;
+  color: var(--mg-text-muted);
+  margin-bottom: 6px;
+}
+
+.mg-peak-ym {
+  font-family: var(--mg-serif);
+  font-size: 28px;
+  font-weight: 900;
+  color: #F5DCA8;
+  letter-spacing: 0.02em;
+}
+
+.mg-peak-ym.is-blurred {
+  filter: blur(9px);
+  user-select: none;
+}
+
+.mg-passing-card {
+  padding: 12px;
+  justify-content: flex-start;
+  gap: 7px;
+}
+
+.mg-passing-thumb {
+  width: 100%;
+  height: 106px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, rgba(201, 169, 97, 0.25), #090705);
+  border: 1px solid rgba(201, 169, 97, 0.32);
+  flex-shrink: 0;
+}
+
+.mg-passing-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.mg-passing-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #F5DCA8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mg-passing-age {
+  font-size: 11px;
+  color: var(--mg-gold);
+  font-weight: 700;
+}
+
+.mg-passing-why {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--mg-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mg-passing-secret {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(201, 169, 97, 0.26);
+  font-size: 10.5px;
+  color: #EAD8B1;
+}
+
+.mg-passing-secret.is-blurred {
+  filter: blur(4.5px);
+}
+
+/* 4 Gold-Bordered Caution Prescription Boxes */
+.mg-rx-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 11px;
+  margin-top: 14px;
+}
+
+.mg-rx-box {
+  padding: 14px 15px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(28, 22, 12, 0.72), rgba(10, 8, 5, 0.96));
+  border: 1px solid rgba(201, 169, 97, 0.42);
+}
+
+.mg-rx-box-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #F5DCA8;
+  margin-bottom: 6px;
+}
+
+.mg-rx-box-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mg-text-muted);
+}
+
+/* USP, 24-Item TOC & FAQ Accordion */
+.mg-usp-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mg-usp-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--mg-card);
+  border: 1px solid rgba(201, 169, 97, 0.25);
+}
+
+.mg-toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.mg-toc-card {
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: var(--mg-card);
+  border: 1px solid rgba(201, 169, 97, 0.28);
+}
+
+.mg-toc-head {
+  font-family: var(--mg-serif);
+  font-size: 15px;
+  font-weight: 800;
+  color: #F5DCA8;
+  margin-bottom: 8px;
+}
+
+.mg-toc-sublist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 10px;
+  font-size: 12px;
+  color: var(--mg-text-muted);
+}
+
+.mg-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mg-faq-item {
+  border-radius: 13px;
+  background: var(--mg-card);
+  border: 1px solid rgba(201, 169, 97, 0.24);
+  overflow: hidden;
+}
+
+.mg-faq-q {
+  width: 100%;
+  padding: 14px 16px;
+  background: transparent;
+  border: none;
+  color: #F5DCA8;
+  font-family: var(--mg-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.mg-faq-a {
+  padding: 0 16px 14px;
+  font-size: 12.8px;
+  line-height: 1.62;
+  color: var(--mg-text-muted);
+}
+
+/* Unlocked 6-Chapter Long-Form Dossier Reader */
+.mg-unlocked-dossier {
+  padding: 16px 18px 28px;
+}
+
+.mg-unlocked-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 15px;
+  border-radius: 13px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.38);
+  color: #BBF7D0;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.mg-dossier-chapter {
+  margin-bottom: 16px;
+}
+
+.mg-dossier-sub {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid rgba(201, 169, 97, 0.16);
+}
+
+.mg-dossier-sub h4 {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #E5C158;
+}
+
+.mg-dossier-sub p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--mg-text);
+}
+
+/* Result Bottom Sticky Dock */
+.mg-result-dock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(201, 169, 97, 0.22);
+  background: rgba(5, 4, 3, 0.96);
+}
+
+.mg-dock-meta {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.mg-dock-kicker {
+  font-size: 10.5px;
+  color: var(--mg-text-muted);
+}
+
+.mg-dock-price {
+  font-family: var(--mg-serif);
+  font-size: 17px;
+  font-weight: 900;
+  color: #F5DCA8;
+}
+
+.mg-dock-cta {
+  flex: 1;
+  padding: 14px 16px;
+  font-size: 14px;
+}
+
+/* Fallback Paywall Bottom Sheet */
+.mg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.mg-paywall-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 448px;
+  background: linear-gradient(180deg, #151009 0%, #080604 100%);
+  border-top: 1px solid rgba(229, 193, 88, 0.48);
+  border-radius: 22px 22px 0 0;
+  padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.9);
+}
+
+.mg-sheet-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 169, 97, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  color: #F5DCA8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mg-sheet-title {
+  font-size: 21px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.mg-sheet-desc {
+  margin: 8px 0 18px;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--mg-text-muted);
+}
+
+.mg-tier-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.mg-tier-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(201, 169, 97, 0.28);
+  background: #0D0A06;
+  cursor: pointer;
+}
+
+.mg-tier-option input {
+  display: none;
+}
+
+.mg-tier-option.is-selected {
+  border-color: #E5C158;
+  background: radial-gradient(ellipse at 50% 0%, rgba(229, 193, 88, 0.18), #120E08);
+}
+
+.mg-tier-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #F5DCA8;
+}
+
+.mg-tier-sub {
+  font-size: 11.5px;
+  color: var(--mg-text-muted);
+  margin-top: 3px;
+}
+
+.mg-tier-price {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.mg-tier-price del {
+  display: block;
+  font-size: 11px;
+  color: var(--mg-text-dim);
+}
+
+.mg-tier-price strong {
+  font-size: 16px;
+  font-weight: 900;
+  color: #F5DCA8;
+}
+
+.mg-sheet-footnote {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--mg-text-dim);
+}

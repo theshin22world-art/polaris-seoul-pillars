@@ -12,6 +12,7 @@ import { buildEditionBReport } from './src/edition-b-generator.mjs';
 import { buildSeraNoirReport, answerSeraQuestion } from './src/sera-noir-engine.mjs';
 import { buildMzbReport } from './src/mzb-engine.mjs';
 import { buildReunionReport } from './src/reunion-engine.mjs';
+import { buildMarriageReport } from './src/marriage-engine.mjs';
 import { handleGlobalPlatformApi } from './src/global-platform-api.mjs';
 import { renderShareCardSvg } from './src/share-card-svg.mjs';
 import { verifyStripeWebhook, verifyHmacSignature, parseGumroadPing, buildGumroadCheckoutUrl, recordConfirmedSale } from './src/payment-webhook.mjs';
@@ -463,6 +464,16 @@ export function createAppServer() {
       }
     }
 
+    if (req.method === 'POST' && url.pathname === '/api/marriage/report') {
+      try {
+        const body = await readJsonBody(req);
+        const report = buildMarriageReport(body);
+        return sendJson(res, 200, { ok: true, report });
+      } catch (err) {
+        return sendJson(res, 400, { ok: false, error: err.message });
+      }
+    }
+
     if (isRead) {
       const p = url.pathname.replace(/\/+$/, '') || '/';
       let mappedHtml = null;
@@ -470,13 +481,14 @@ export function createAppServer() {
         mappedHtml = path.join(PUBLIC_DIR, 'yongyong-home.html');
       } else if (p === '/reunion' || p.startsWith('/bot/880063')) {
         mappedHtml = path.join(PUBLIC_DIR, 'reunion.html');
+      } else if (p === '/marriage' || p.startsWith('/bot/880039') || p.startsWith('/bot/880005') || p.startsWith('/bot/880053')) {
+        mappedHtml = path.join(PUBLIC_DIR, 'marriage.html');
       } else if (
         p === '/mzb' ||
         p.startsWith('/bot/880066') ||
         p.startsWith('/bot/880010') ||
         p.startsWith('/bot/880033') ||
-        p.startsWith('/bot/880008') ||
-        p.startsWith('/bot/880005')
+        p.startsWith('/bot/880008')
       ) {
         mappedHtml = path.join(PUBLIC_DIR, 'mzb.html');
       } else if (p === '/sera' || p.startsWith('/bot/880058') || p.startsWith('/bot/880060') || p.startsWith('/bot/880064')) {

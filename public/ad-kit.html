@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>글로벌 K-사주 3대 핵심 콘텐츠 해외 출격 광고·UTM 컨트롤 보드</title>
+  <title>글로벌 K-사주 4대 코어 9:16 광고 스튜디오 · 용용사주 역추적 인텔리전스 보드</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #0d0f16;
+      background: #0b0d14;
       color: #f4f5f8;
       font-family: 'Pretendard', -apple-system, sans-serif;
       font-size: 14px;
       line-height: 1.6;
-      padding: 28px 20px 80px;
+      padding: 28px 20px 88px;
       word-break: keep-all;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; }
+    .wrap { max-width: 1260px; margin: 0 auto; }
     .head {
-      background: #161925;
+      background: #141722;
       border: 1px solid rgba(255,255,255,0.12);
       padding: 24px 26px;
       margin-bottom: 20px;
@@ -30,27 +30,66 @@
     }
     .head h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
     .head p { color: rgba(255,255,255,0.72); font-size: 13.5px; }
-    .mkt-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .sec-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 28px 0 12px;
+      color: #f0c46e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sec-title span { font-size: 12.5px; color: rgba(255,255,255,0.65); font-weight: 600; }
+    .mkt-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .mkt-btn {
       height: 38px;
       padding: 0 18px;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.18);
-      background: #161925;
+      background: #141722;
       color: #e4e6ef;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .mkt-btn.on { background: #f0c46e; border-color: #f0c46e; color: #11131c; }
-    .grid {
+
+    .video-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 16px;
+      margin-bottom: 24px;
     }
-    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+    .vid-card {
+      background: #141722;
+      border: 1px solid rgba(240,196,110,0.25);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vid-card video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #05060a;
+      display: block;
+      object-fit: cover;
+    }
+    .vid-card h3 { font-size: 15px; font-weight: 800; color: #ffffff; }
+    .vid-card p { font-size: 12.5px; color: rgba(255,255,255,0.72); }
+
+    .grid4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 1120px) { .grid4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 720px) { .grid4, .video-grid { grid-template-columns: 1fr; } }
+
     .ad-card {
-      background: #161925;
+      background: #141722;
       border: 1px solid rgba(255,255,255,0.12);
       display: flex;
       flex-direction: column;
@@ -58,7 +97,7 @@
     }
     .ad-visual {
       position: relative;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 9 / 16;
       background: #090b12;
       overflow: hidden;
     }
@@ -68,58 +107,33 @@
       object-fit: cover;
       display: block;
     }
-    .ad-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(8,10,18,0.22) 0%, rgba(8,10,18,0.35) 45%, rgba(8,10,18,0.94) 100%);
-    }
-    .ad-top-tag {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      background: rgba(13, 15, 23, 0.85);
-      border: 1px solid rgba(240, 196, 110, 0.55);
+    .ad-meta { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .ad-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border: 1px solid rgba(240,196,110,0.45);
       color: #f0c46e;
       font-size: 11px;
       font-weight: 800;
-      padding: 4px 10px;
-      letter-spacing: 0.05em;
     }
-    .ad-overlay-copy {
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 18px;
-    }
-    .ad-overlay-copy h2 {
-      font-size: 21px;
-      line-height: 1.28;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-    .ad-overlay-copy p {
-      font-size: 13px;
-      color: rgba(255,255,255,0.84);
-    }
-    .ad-meta { padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
     .copy-block {
-      background: #0f111a;
+      background: #0c0e16;
       border: 1px solid rgba(255,255,255,0.1);
-      padding: 12px;
-      font-size: 12.8px;
+      padding: 11px;
+      font-size: 12.3px;
       color: #dfe2ec;
       white-space: pre-line;
     }
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+    .btn-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: auto; }
     .btn {
-      height: 36px;
-      padding: 0 14px;
+      height: 34px;
+      padding: 0 13px;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.22);
       background: transparent;
       color: #ffffff;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -128,13 +142,34 @@
       justify-content: center;
     }
     .btn.primary { background: #ff4f68; border-color: #ff4f68; color: #ffffff; }
+    .btn.gold { background: #f0c46e; border-color: #f0c46e; color: #11131c; }
+
+    .intel-box {
+      margin-top: 26px;
+      background: #141722;
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 22px 24px;
+    }
+    .intel-box h2 { font-size: 18px; font-weight: 800; color: #f0c46e; margin-bottom: 12px; }
+    .intel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .intel-table th, .intel-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      text-align: left;
+      vertical-align: top;
+    }
+    .intel-table th { color: #f0c46e; font-weight: 800; width: 170px; background: rgba(255,255,255,0.03); }
     .rules-bar {
-      margin-top: 22px;
-      background: #161925;
+      margin-top: 20px;
+      background: #141722;
       border: 1px solid rgba(255,255,255,0.12);
       padding: 18px 22px;
       font-size: 13px;
-      color: rgba(255,255,255,0.8);
+      color: rgba(255,255,255,0.82);
     }
     .rules-bar b { color: #f0c46e; }
   </style>
@@ -143,13 +178,50 @@
   <div class="wrap">
     <div class="head">
       <div>
-        <h1>글로벌 K-사주 3대 핵심 라인업 해외 광고 소재 · UTM 직행 보드</h1>
-        <p>미국(EN · USD 17.90) · 말레이시아(MS · RM 79) · 일본(JA · ¥2,680) 권역별 메타 릴스 / 틱톡 1차 출격 카피와 UTM 추적 랜딩 링크입니다.</p>
+        <h1>글로벌 K-사주 4대 코어 9:16 광고 스튜디오 · 용용사주 역추적 비교 보드</h1>
+        <p>순수 오달 설계 9:16 세로형 자동 렌더링 포스터(1080x1920) · 모션 영상(.webm)과 용용사주 1,500개 메타 광고 역추적 비교 및 4대 코어 UTM 직행 보드입니다.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn" href="/legal?lang=en" target="_blank">PG 심사용 영문 약관·환불 페이지</a>
+        <a class="btn" href="/legal?lang=en" target="_blank">PG 심사용 영문 약관·환불</a>
+        <a class="btn gold" href="/bot/880039/intro?lang=en" target="_blank">신규 4번 운명의 결혼사주(EN)</a>
         <a class="btn primary" href="/?lang=en" target="_blank">글로벌 영문 본진 열기</a>
       </div>
+    </div>
+
+    <div class="sec-title">
+      <div>1. 오달 순수 설계 9:16 세로형 모션 광고 영상 3종 (Reels · TikTok · Shorts 즉시 업로드용)</div>
+      <span>용용사주 참조 전 순수 오달 심리 설계 렌더링 · 540x960 WebM</span>
+    </div>
+    <div class="video-grid">
+      <div class="vid-card">
+        <video src="/ad-creatives/videos/video_01_sera_us_en.webm" poster="/ad-creatives/posters/01_sera_love_us_en.png" controls loop muted playsinline></video>
+        <h3>VIDEO 01 · SERA LOVE VN (US/EN)</h3>
+        <p>성냥불 클로즈업 + 실시간 대사 타이핑 + 배우자궁 연월·이니셜 공개 후 정확한 날짜(Day ??) 블러 잠금</p>
+        <div class="btn-row">
+          <a class="btn gold" href="/ad-creatives/videos/video_01_sera_us_en.webm" download>WebM 영상 다운로드</a>
+        </div>
+      </div>
+      <div class="vid-card">
+        <video src="/ad-creatives/videos/video_02_reunion_us_en.webm" poster="/ad-creatives/posters/02_guardian_reunion_us_en.png" controls loop muted playsinline></video>
+        <h3>VIDEO 02 · GUARDIAN REUNION (US/EN)</h3>
+        <p>새벽 2시 충(Clash) 주간 연락 실수 정지 훅 + 상대 미련 온도계 0%에서 78% 상승 + 골든타임 5일 잠금</p>
+        <div class="btn-row">
+          <a class="btn gold" href="/ad-creatives/videos/video_02_reunion_us_en.webm" download>WebM 영상 다운로드</a>
+        </div>
+      </div>
+      <div class="vid-card">
+        <video src="/ad-creatives/videos/video_03_mzb_us_en.webm" poster="/ad-creatives/posters/03_mz_monk_us_en.png" controls loop muted playsinline></video>
+        <h3>VIDEO 03 · MZ MONK MASTER (US/EN)</h3>
+        <p>ChatGPT 음력·절기 오차 저격(소거법) + 오행 불균형 경고 바 애니메이션 + 2027 재물 급등월 잠금</p>
+        <div class="btn-row">
+          <a class="btn gold" href="/ad-creatives/videos/video_03_mzb_us_en.webm" download>WebM 영상 다운로드</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title">
+      <div>2. 권역별 9:16 포스터 소재(1080x1920 PNG) 및 4대 코어 사주 UTM 직행 링크</div>
+      <span>국가 탭 클릭 시 해당 언어 1080x1920 포스터로 즉시 전환</span>
     </div>
 
     <div class="mkt-tabs">
@@ -158,7 +230,31 @@
       <button type="button" class="mkt-btn" data-m="ja">일본 (JA · ¥2,680 / ¥3,980)</button>
     </div>
 
-    <div class="grid" id="adGrid"></div>
+    <div class="grid4" id="adGrid"></div>
+
+    <div class="intel-box">
+      <h2>3. 용용사주(yongyong.ai · 퍼블릭보이드) 1,500개 메타 광고 전수 추적 vs 오달 순수 설계 대조표</h2>
+      <table class="intel-table">
+        <tbody>
+          <tr>
+            <th>해외 진출 현황 (결정적 빈집 발견)</th>
+            <td>용용사주는 현재 한국(~660개) · 대만/홍콩(~300개 · tw/hk.yongyong.ai) · 일본(~39개 · jp.yongyong.ai, 10월 신규 진입)에만 메타 광고를 돌리고 있으며, <b>미국 · 영미권(EN) 및 말레이시아(MS) 광고는 0건(완전 무주공산 블루오션)</b>입니다. 대표님의 영미권 · 말레이시아 선점 판단이 정확히 적중했습니다.</td>
+          </tr>
+          <tr>
+            <th>용용사주 매출 1위 주력 퍼널</th>
+            <td>1위: <b>결혼사주 / 미래 배우자 얼굴("내 미래 배우자는 어떤 얼굴일까?")</b> (한국·일본·대만 전 권역 최다 집행) · 2위: <b>MZ법사 정통사주</b> · 3위: <b>홍련 직설 연애사주</b> · 4위: 임신사주 / 재회·궁합. 오늘 4번 작업으로 결혼사주(/bot/880039)까지 완성해 용용사주 TOP 1~3 라인업을 모두 확보했습니다.</td>
+          </tr>
+          <tr>
+            <th>오달 순수 설계 vs 용용사주 소재 방식 차이</th>
+            <td><b>오달 순수 설계(위 9:16 팩)</b>: ChatGPT 절기 오차 저격 + 비주얼 노벨 다크 UI 직관 노출 + 연월/이니셜은 무료로 주고 날짜(Day ??)만 블러 처리하는 자이가르닉 호기심 훅.<br><b>용용사주 실전 4대 포맷</b>: ① 10장짜리 초구체적 만남 소설형 카드뉴스("12월 11일 키 크고 말 없는 애가 또 얇게 입었네 하며 말 건다"), ② 블러 처리된 미래 배우자 AI 초상화 + 직업/연봉 스펙표, ③ 제3자 꿀팁 매거진 위장 다크포스트 계정("오늘의꿀팁", "요즘 이거"), ④ 인플루언서·인스타툰 협찬 + 30% 전용 할인코드.</td>
+          </tr>
+          <tr>
+            <th>설치된 광고 픽셀 스택</th>
+            <td>Meta Pixel(주력 95%+) · TikTok Pixel · Google Ads/YouTube Shorts(국내 엄지윤 쇼츠 5개) · Naver WCS · X(Twitter) Pixel. (카카오·당근 픽셀 미사용, UTM 없이 <code>/bot/번호/intro?topic=...</code> 직행 구조 사용)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <div class="rules-bar">
       <b>단두대 광고 집행 수칙 (CPA $5 이하 사수)</b> : 소재당 $7 소진 시 CTR 1.3% 미만 즉시 OFF · 80클릭 도달 시 무료 진단 완료율 40% 미만이면 랜딩 첫 줄 교정 · $18 무결제 즉시 OFF · $25 소진 시 결제 2건 이상(ROAS 160% 이상) 생존 소재만 예산 증액
@@ -170,127 +266,136 @@
       en: [
         {
           pillar: 'CORE 01 · SERA LOVE VN',
-          img: '/assets/sera/hero_match.jpg',
-          hook: 'ChatGPT gets your Korean Saju chart wrong.\nSera pinpoints the exact month, day & first initial of your next love.',
-          sub: 'Free 4-Pillar Astronomical Chart · Full 13-Chapter Reading $17.90 (-$3 Code: WELCOME3)',
-          body: `Primary Ad Copy (Meta / TikTok US):\n"Stop asking generic horoscopes when you'll meet someone real. Enter your birth date (birth time optional) and watch Sera calculate your Korean Four Pillars spouse palace - down to the exact 2027 opening date and your future partner's first initial."\nCTA: Check My Opening Date (Free Preview)`,
-          path: '/sera.html?lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=us_sera_love_vn&utm_content=hook1_exact_date'
+          poster: '/ad-creatives/posters/01_sera_love_us_en.png',
+          body: `Primary Ad Copy (US / Global EN):\n"Stop asking generic horoscopes when you'll meet someone real. Enter your birth date (birth time optional) and watch Sera calculate your Korean Four-Pillars Spouse Palace: down to the exact 2027 opening month, day, and your future partner's first initial."\nPromo Code: WELCOME3 (-$3.00)`,
+          path: '/sera?lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=us_sera_love_vn&utm_content=odari_9x16_v1'
         },
         {
-          pillar: 'CORE 02 · GUARDIAN REUNION SAJU',
-          img: '/assets/yongyong/reunion_hero.png',
-          hook: 'Is that red thread actually broken - or are they still checking your profile at night?',
-          sub: '2-Person Cross-Pillar Matrix · Emotional Thermometer & 5-Day Golden Contact Window',
-          body: `Primary Ad Copy (Meta / TikTok US):\n"Don't text them during a Clash week. Enter both birthdates to decode their hidden emotional temperature, your exact reunion probability %, and the 5-day Golden Window when their guard drops."\nCTA: Run 2-Person Reunion Diagnosis`,
-          path: '/bot/880063/intro?lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=us_reunion_clinic&utm_content=hook1_red_thread'
+          pillar: 'CORE 02 · GUARDIAN REUNION',
+          poster: '/ad-creatives/posters/02_guardian_reunion_us_en.png',
+          body: `Primary Ad Copy (US / Global EN):\n"Before you send that 2 AM text, check if tonight is a Clash week. Enter both birthdates to decode their hidden 5-stage emotional temperature, your exact reunion %, and the 5-day Golden Window when their guard drops."\nPromo Code: WELCOME3 (-$3.00)`,
+          path: '/bot/880063/intro?lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=us_reunion_clinic&utm_content=odari_9x16_v1'
         },
         {
-          pillar: 'CORE 03 · MZ MONK MASTER READING',
-          img: '/assets/yongyong/mzb_hero.png',
-          hook: 'Brutally honest Korean temple Saju: your wealth ceiling, career pivot month & soulmate clue.',
-          sub: '10-Chapter Full Life Blueprint · Instant Unlock + Permanent Vault',
-          body: `Primary Ad Copy (Meta / TikTok US):\n"Why Korea's Gen-Z is obsessed with this blunt Buddhist monk reading: 10 unfiltered chapters covering your innate Five-Element imbalance, 2027 wealth surge month, and the one relationship trap you must avoid."\nCTA: Read My 4-Pillar Verdict`,
-          path: '/bot/880066/intro?lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=us_mzb_master&utm_content=hook1_monk_verdict'
+          pillar: 'CORE 03 · MZ MONK MASTER',
+          poster: '/ad-creatives/posters/03_mz_monk_us_en.png',
+          body: `Primary Ad Copy (US / Global EN):\n"ChatGPT shifts your Korean Saju pillar by an entire day on solar-term boundaries. Run a true KASI astronomical 10-chapter temple audit: Five-Element overload, 2027 wealth surge month, and the relationship trap to avoid."\nPromo Code: WELCOME3 (-$3.00)`,
+          path: '/bot/880066/intro?lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=us_mzb_master&utm_content=odari_9x16_v1'
+        },
+        {
+          pillar: 'CORE 04 · FATED MARRIAGE SAJU',
+          poster: '/assets/yongyong/marriage_hero.png',
+          body: `Primary Ad Copy (Yongyong #1 Winner Angle · EN):\n"What does the person you're meant to marry actually look like? Decode your Day-Branch Spouse Palace: their facial aura, age gap, career & wealth radar, optimal marriage year/month, and the passing lovers you must not settle for."\nPromo Code: WELCOME3 (-$3.00)`,
+          path: '/bot/880039/intro?lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=us_fated_marriage&utm_content=spouse_face_v1'
         }
       ],
       ms: [
         {
           pillar: 'CORE 01 · SERA LOVE VN (MY)',
-          img: '/assets/sera/hero_match.jpg',
-          hook: 'Bukan sekadar pujukan. Sera dedahkan tarikh tepat & huruf awal jodoh anda seterusnya.',
-          sub: 'Carta Saju Korea Percuma · Diskaun RM 10 Kod: WELCOME10 (FPX / GrabPay / PayPal)',
-          body: `Teks Iklan Utama (Meta / TikTok Malaysia):\n"Trend Saju Korea yang tengah viral! Masukkan tarikh lahir anda (tanpa waktu lahir pun boleh) untuk lihat bila pintu jodoh 2027 terbuka, huruf awal nama pasangan, dan lokasi pertemuan pertama."\nCTA: Semak Tarikh Jodoh Saya`,
-          path: '/sera.html?lang=ms&utm_source=meta&utm_medium=paid_social&utm_campaign=my_sera_love_vn&utm_content=hook1_tarikh_jodoh'
+          poster: '/ad-creatives/posters/01_sera_love_my_ms.png',
+          body: `Teks Iklan Utama (Malaysia MS):\n"Bukan ramalan bintang biasa. Masukkan tarikh lahir anda (tanpa waktu lahir pun boleh) untuk lihat bila pintu jodoh 2027 terbuka, huruf awal nama pasangan, dan lokasi pertemuan pertama."\nKod Diskaun: WELCOME10 (-RM 10)`,
+          path: '/sera?lang=ms&utm_source=meta&utm_medium=paid_social&utm_campaign=my_sera_love_vn&utm_content=odari_9x16_v1'
         },
         {
-          pillar: 'CORE 02 · REUNION SAJU CLINIC (MY)',
-          img: '/assets/yongyong/reunion_hero.png',
-          hook: 'Benang merah dah putus, atau si dia masih teringat perbualan terakhir korang?',
-          sub: 'Analisis 2 Tarikh Lahir · Suhu Hati Sebenar & 5 Hari Waktu Keemasan',
-          body: `Teks Iklan Utama (Meta / TikTok Malaysia):\n"Jangan mesej bekas kekasih pada minggu pertembungan! Masukkan kedua-dua tarikh lahir untuk semak peratus peluang kembali bersama, suhu rindu si dia, dan 5 hari paling sesuai untuk mula berhubung."\nCTA: Semak Peluang Kembali`,
-          path: '/bot/880063/intro?lang=ms&utm_source=meta&utm_medium=paid_social&utm_campaign=my_reunion_clinic&utm_content=hook1_suhu_hati'
+          pillar: 'CORE 02 · REUNION CLINIC (MY)',
+          poster: '/ad-creatives/posters/02_guardian_reunion_my_ms.png',
+          body: `Teks Iklan Utama (Malaysia MS):\n"Jangan mesej bekas kekasih pada minggu pertembungan! Masukkan kedua-dua tarikh lahir untuk semak suhu rindu sebenar si dia, peratus kembali bersama, dan 5 hari Waktu Keemasan."\nKod Diskaun: WELCOME10 (-RM 10)`,
+          path: '/bot/880063/intro?lang=ms&utm_source=meta&utm_medium=paid_social&utm_campaign=my_reunion_clinic&utm_content=odari_9x16_v1'
         },
         {
-          pillar: 'CORE 03 · SAMI MZ TAKDIR PENUH (MY)',
-          img: '/assets/yongyong/mzb_hero.png',
-          hook: '10 Bab Saju Korea Tanpa Tapisan: rezeki besar 2027, kerjaya & amaran krisis.',
-          sub: 'Sokongan Penuh FPX Maybank2u · CIMB · GrabPay · PayPal',
-          body: `Teks Iklan Utama (Meta / TikTok Malaysia):\n"Ketahui kekuatan elemen kelahiran anda, bulan kemuncak kewangan 2027-2028, dan siapa yang patut anda jauhi tahun ini melalui bacaan 10 bab penuh."\nCTA: Buka Carta Takdir Saya`,
-          path: '/bot/880066/intro?lang=ms&utm_source=meta&utm_medium=paid_social&utm_campaign=my_mzb_master&utm_content=hook1_rezeki_2027'
+          pillar: 'CORE 03 · SAMI MZ TAKDIR (MY)',
+          poster: '/ad-creatives/posters/03_mz_monk_my_ms.png',
+          body: `Teks Iklan Utama (Malaysia MS):\n"ChatGPT sering tersilap kira sempadan kalendar suria Saju Korea. Semak analisis 10 bab penuh: keseimbangan 5 elemen, bulan lonjakan rezeki 2027, dan amaran hubungan."\nKod Diskaun: WELCOME10 (-RM 10)`,
+          path: '/bot/880066/intro?lang=ms&utm_source=meta&utm_medium=paid_social&utm_campaign=my_mzb_master&utm_content=odari_9x16_v1'
+        },
+        {
+          pillar: 'CORE 04 · SAJU PERKAHWINAN (MY)',
+          poster: '/assets/yongyong/marriage_hero.png',
+          body: `Teks Iklan Utama (Malaysia MS):\n"Siapakah jodoh perkahwinan sebenar anda? Semak Istana Pasangan Empat Tiang anda: aura wajah, beza umur, kerjaya & radar kewangan pasangan, serta tahun dan bulan perkahwinan terbaik."\nKod Diskaun: WELCOME10 (-RM 10)`,
+          path: '/bot/880039/intro?lang=ms&utm_source=meta&utm_medium=paid_social&utm_campaign=my_fated_marriage&utm_content=spouse_face_v1'
         }
       ],
       ja: [
         {
           pillar: 'CORE 01 · セラの直球恋愛四柱 (JP)',
-          img: '/assets/sera/hero_match.jpg',
-          hook: '慰めはいらない。次の恋が始まる「正確な月日」と相手のイニシャルだけ教えるわ。',
-          sub: '韓国で話題沸騰のダーク恋愛四柱ノベル · 初回 ¥400 OFF (WELCOME400)',
-          body: `配信用メイン広告文 (Instagram Reels / TikTok Japan):\n"曖昧な占いに疲れた人へ。韓国天文萬歳暦エンジンであなたの配偶者宮を精密解読。2027年に恋の扉が開く日付、出会う場所、相手のイニシャルまで全13章で断言します。"\nCTA: 無料で運命の日付プレビューを見る`,
-          path: '/sera.html?lang=ja&utm_source=meta&utm_medium=paid_social&utm_campaign=jp_sera_love_vn&utm_content=hook1_exact_date'
+          poster: '/ad-creatives/posters/01_sera_love_jp_ja.png',
+          body: `広告メインテキスト (日本 JA):\n"曖昧な慰めは不要。韓国天文台基準の四柱推命で、次の恋が始まる正確な年月・運命の相手のイニシャル・出会いの場所まで断言します（出生時間不明でも鑑定可）。"\n初回クーポン: WELCOME400 (-¥400)`,
+          path: '/sera?lang=ja&utm_source=meta&utm_medium=paid_social&utm_campaign=jp_sera_love_vn&utm_content=odari_9x16_v1'
         },
         {
-          pillar: 'CORE 02 · 私を守る復縁四柱推命 (JP)',
-          img: '/assets/yongyong/reunion_hero.png',
-          hook: '切れたと思った赤い糸。あの人の心に残る「未練の温度」と連絡すべき黄金の5日間。',
-          sub: '二人の四柱推命クロス合・沖マトリックス診断 · PayPay / PayPal / JCB対応',
-          body: `配信用メイン広告文 (Instagram Reels / TikTok Japan):\n"今すぐ連絡するのは逆効果かもしれません。二人の生年月日から復縁確率(%)、相手の本音温度計、そして連絡が最も届きやすいゴールデンタイム5日間を処方します。"\nCTA: 二人の復縁確率を無料診断する`,
-          path: '/bot/880063/intro?lang=ja&utm_source=meta&utm_medium=paid_social&utm_campaign=jp_reunion_clinic&utm_content=hook1_red_thread'
+          pillar: 'CORE 02 · 私を守る復縁四柱 (JP)',
+          poster: '/ad-creatives/posters/02_guardian_reunion_jp_ja.png',
+          body: `広告メインテキスト (日本 JA):\n"衝（衝突）の週に連絡するのは逆効果。二人の生年月日からあの人に残る未練温度・復縁確率%・警戒心が解ける5日間のゴールデンタイムを精密処方。"\n初回クーポン: WELCOME400 (-¥400)`,
+          path: '/bot/880063/intro?lang=ja&utm_source=meta&utm_medium=paid_social&utm_campaign=jp_reunion_clinic&utm_content=odari_9x16_v1'
         },
         {
-          pillar: 'CORE 03 · MZ法師の正統四柱推命 (JP)',
-          img: '/assets/yongyong/mzb_hero.png',
-          hook: '韓国Z世代が熱狂する辛口法師の全10章総合鑑定：財運の器・転職期・運命の伴侶。',
-          sub: '四柱推命＋五行バランス精密チャート無料公開中',
-          body: `配信用メイン広告文 (Instagram Reels / TikTok Japan):\n"良いことばかり言う占いはもう終わり。あなたの命式に隠された最大の武器、2027年の金運ピーク月、絶対に避けるべき人間関係の罠まで全10章で徹底解剖。"\nCTA: 自分の命式を今すぐ見る`,
-          path: '/bot/880066/intro?lang=ja&utm_source=meta&utm_medium=paid_social&utm_campaign=jp_mzb_master&utm_content=hook1_monk_10ch'
+          pillar: 'CORE 03 · MZ法師 正統四柱 (JP)',
+          poster: '/ad-creatives/posters/03_mz_monk_jp_ja.png',
+          body: `広告メインテキスト (日本 JA):\n"ChatGPTの四柱推命は節入り境界がズレます。韓国Z世代で話題の毒舌MZ法師が、五行バランス・2027年金運急上昇月・避けるべき人間関係まで全10章で直球鑑定。"\n初回クーポン: WELCOME400 (-¥400)`,
+          path: '/bot/880066/intro?lang=ja&utm_source=meta&utm_medium=paid_social&utm_campaign=jp_mzb_master&utm_content=odari_9x16_v1'
+        },
+        {
+          pillar: 'CORE 04 · 運命の結婚四柱推命 (JP)',
+          poster: '/assets/yongyong/marriage_hero.png',
+          body: `広告メインテキスト (日本 JA):\n"私が結婚する相手はどんな顔・どんな職業？日支（配偶者宮）に刻まれた結婚相手の顔立ち印象・年齢差・年収資産レーダー・婚期ピーク年月まで全6章で精密解読。"\n初回クーポン: WELCOME400 (-¥400)`,
+          path: '/bot/880039/intro?lang=ja&utm_source=meta&utm_medium=paid_social&utm_campaign=jp_fated_marriage&utm_content=spouse_face_v1'
         }
       ]
     };
 
-    let curMkt = 'en';
-    function renderAds() {
-      document.querySelectorAll('.mkt-btn').forEach((b) => b.classList.toggle('on', b.dataset.m === curMkt));
-      const list = ADS[curMkt];
-      document.getElementById('adGrid').innerHTML = list.map((a, idx) => {
-        const fullUrl = location.origin + a.path;
+    let cur = 'en';
+    function render() {
+      const origin = window.location.origin;
+      const grid = document.getElementById('adGrid');
+      grid.innerHTML = ADS[cur].map((item, idx) => {
+        const fullUrl = origin + item.path;
         return `
           <article class="ad-card">
             <div class="ad-visual">
-              <img src="${a.img}" alt="${a.pillar}" />
-              <div class="ad-scrim"></div>
-              <span class="ad-top-tag">${a.pillar}</span>
-              <div class="ad-overlay-copy">
-                <h2>${a.hook.replace(/\n/g, '<br/>')}</h2>
-                <p>${a.sub}</p>
-              </div>
+              <img src="${item.poster}" alt="${item.pillar}" />
             </div>
             <div class="ad-meta">
-              <div class="copy-block" id="adCopy_${idx}">${a.body}\n\nLanding URL:\n${fullUrl}</div>
+              <span class="ad-tag">${item.pillar}</span>
+              <div class="copy-block">${item.body}\n\nLanding URL:\n${fullUrl}</div>
               <div class="btn-row">
-                <button type="button" class="btn" data-copy="adCopy_${idx}">카피 + UTM 링크 복사</button>
-                <a class="btn primary" href="${a.path}" target="_blank">실제 광고 랜딩 체험</a>
+                <a class="btn gold" href="${item.poster}" download>9:16 PNG 저장</a>
+                <button type="button" class="btn" data-copy-copy="${idx}">카피 복사</button>
+                <button type="button" class="btn primary" data-copy-url="${fullUrl}">UTM 링크 복사</button>
+                <a class="btn" href="${item.path}" target="_blank">랜딩 열기</a>
               </div>
             </div>
           </article>
         `;
       }).join('');
 
-      document.querySelectorAll('[data-copy]').forEach((btn) => {
+      grid.querySelectorAll('[data-copy-url]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const txt = document.getElementById(btn.dataset.copy).innerText;
-          navigator.clipboard.writeText(txt).then(() => {
-            const prev = btn.textContent;
-            btn.textContent = '복사 완료';
-            setTimeout(() => { btn.textContent = prev; }, 1600);
-          });
+          navigator.clipboard.writeText(btn.dataset.copyUrl);
+          const prev = btn.textContent;
+          btn.textContent = 'UTM 복사됨';
+          setTimeout(() => (btn.textContent = prev), 1400);
+        });
+      });
+      grid.querySelectorAll('[data-copy-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = ADS[cur][Number(btn.dataset.copyCopy)];
+          navigator.clipboard.writeText(item.body);
+          const prev = btn.textContent;
+          btn.textContent = '카피 복사됨';
+          setTimeout(() => (btn.textContent = prev), 1400);
         });
       });
     }
 
     document.querySelectorAll('.mkt-btn').forEach((b) => {
-      b.addEventListener('click', () => { curMkt = b.dataset.m; renderAds(); });
+      b.addEventListener('click', () => {
+        cur = b.dataset.m;
+        document.querySelectorAll('.mkt-btn').forEach((x) => x.classList.toggle('on', x === b));
+        render();
+      });
     });
-    renderAds();
+
+    render();
   </script>
 </body>
 </html>

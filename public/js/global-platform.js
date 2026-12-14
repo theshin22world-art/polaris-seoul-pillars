@@ -100,7 +100,7 @@
       claimBtn: 'Claim',
       savedPayTitle: 'Saved Payment Methods',
       noOrders: 'No captured payments yet. Unlock any reading to view official receipts.',
-      openReadingBtn: 'Open Unlocked Reading ->',
+      openReadingBtn: 'Open Unlocked Reading',
       chkEyebrow: 'INSTANT AUTO-UNLOCK CHECKOUT',
       chkTitle: 'Select Your Reading Package',
       couponAppliedMsg: 'Coupon Auto-Applied',
@@ -401,16 +401,58 @@
       ja: '初回登録 ¥400 OFF クーポンを受け取る (WELCOME400)',
     },
     {
+      sel: 'a[data-product-link="marriage-destiny"] .yy-hero-pill',
+      en: 'SPOUSE PALACE · 6-CH VN',
+      ms: 'ISTANA JODOH · 6 BAB VN',
+      ja: '配偶者宮 · 全6章ノベル',
+    },
+    {
       sel: 'a[data-product-link="marriage-destiny"] .yy-hero-title',
-      en: 'Red-Thread Soulmate Saju',
-      ms: 'Takdir Perkahwinan & Jodoh',
+      en: 'Fated Marriage & Spouse Saju',
+      ms: 'Saju Perkahwinan & Jodoh',
       ja: '運命の結婚・配偶者鑑定',
     },
     {
       sel: 'a[data-product-link="marriage-destiny"] .yy-hero-subtitle',
-      en: 'Who you will marry, their first initial, vibe, and peak commitment window',
-      ms: 'Siapa jodoh sebenar anda, huruf awal nama & waktu perkahwinan terbaik',
-      ja: 'どんな相手といつ結ばれるか、運命の伴侶の特徴と婚期を精密解読',
+      en: 'Your future spouse portrait vibe, career, wealth radar, and exact marriage year & month',
+      ms: 'Wajah bayangan jodoh, kerjaya, radar kewangan & tahun/bulan perkahwinan terbaik anda',
+      ja: '運命の結婚相手の顔立ち印象・職業・年収ポートフォリオ・婚期ピーク年月を6章で精密解読',
+    },
+    {
+      sel: 'a.yy-rail-card[data-product-link="marriage-destiny"] .yy-mini-pill',
+      en: 'CORE 4 · SPOUSE',
+      ms: 'TERAS 4 · JODOH',
+      ja: '人気4 · 結婚相手',
+    },
+    {
+      sel: 'a.yy-rail-card[data-product-link="marriage-destiny"] .yy-rail-title',
+      en: 'Fated Marriage Saju',
+      ms: 'Saju Perkahwinan Takdir',
+      ja: '運命の結婚四柱推命',
+    },
+    {
+      sel: 'a.yy-rail-card[data-product-link="marriage-destiny"] .yy-rail-sub',
+      en: 'Spouse face vibe · job · marriage date',
+      ms: 'Wajah · kerjaya · tarikh kahwin',
+      ja: '配偶者の顔立ち・職業・婚期',
+    },
+    {
+      sel: 'a.yy-editorial-card[data-product-link="marriage-destiny"] .yy-editorial-eyebrow',
+      en: 'Engraved in Your Day-Branch Spouse Palace',
+      ms: 'Terukir Dalam Istana Pasangan Empat Tiang Anda',
+      ja: '日支・配偶者宮に刻まれた伴侶の姿',
+    },
+    {
+      sel: 'a.yy-editorial-card[data-product-link="marriage-destiny"] .yy-editorial-title',
+      en: 'Fated Marriage & Spouse Saju',
+      ms: 'Saju Perkahwinan & Jodoh Takdir',
+      ja: '運命の結婚・配偶者四柱推命',
+    },
+    {
+      sel: 'a.yy-editorial-card[data-product-link="marriage-destiny"] .yy-editorial-desc',
+      en: 'Who you will marry and when: 6-chapter breakdown of spouse aura, career, wealth radar & passing lovers',
+      ms: 'Siapa & bila anda berkahwin: analisis 6 bab aura pasangan, kerjaya, radar harta & cinta persinggahan',
+      ja: '誰といつ結婚するのか：配偶者の印象・職業・資産レーダー・すれ違う縁まで全6章で徹底解剖',
     },
     {
       sel: 'a[data-product-link="yeonhwa-couple"] .yy-hero-title',
@@ -488,9 +530,9 @@
     },
     {
       sel: '#btnStartWizard',
-      en: 'Reveal When My Next Romance Starts ->',
-      ms: 'Semak Tarikh Cinta Saya Bermula ->',
-      ja: 'いつ恋が始まるか今すぐ鑑定する ->',
+      en: 'Reveal When My Next Romance Starts',
+      ms: 'Semak Tarikh Cinta Saya Bermula',
+      ja: 'いつ恋が始まるか今すぐ鑑定する',
     },
     {
       sel: '.sr-review-title',
@@ -500,9 +542,9 @@
     },
     {
       sel: '#btnOpenCheckout',
-      en: 'Unlock Full 13-Chapter Reading ($17.90) ->',
-      ms: 'Buka Kunci 13 Bab Penuh (RM 79.00) ->',
-      ja: '全13章フル鑑定書を今すぐ解放 (¥2,680) ->',
+      en: 'Unlock Full 13-Chapter Reading ($17.90)',
+      ms: 'Buka Kunci 13 Bab Penuh (RM 79.00)',
+      ja: '全13章フル鑑定書を今すぐ解放 (¥2,680)',
     },
     // MZ Monk Visual Novel (mzb.html)
     {
@@ -605,7 +647,16 @@
     if (p.includes('reunion') || q.includes('topic=reunion') || document.getElementById('reunionShell')) {
       return 'reunion-main';
     }
-    if (q.includes('topic=marriage')) return 'marriage-destiny';
+    if (
+      p.includes('marriage') ||
+      p.includes('/bot/880039') ||
+      p.includes('/bot/880005') ||
+      p.includes('/bot/880053') ||
+      q.includes('topic=marriage') ||
+      document.getElementById('marriageShell')
+    ) {
+      return 'marriage-destiny';
+    }
     if (p.includes('/bot/880066') || p.includes('mzb') || document.getElementById('mzbShell')) {
       return 'mzb-main';
     }
@@ -991,6 +1042,146 @@
       const myOheng = document.getElementById('yyMyOhengLine');
       if (myOheng && m.chart) {
         myOheng.textContent = loc === 'ko' ? m.chart.ohengTextKo : m.chart.ohengTextGlobal;
+      }
+    }
+
+    // Country-Native Promo & Birth-Chart Vault Sync Replacement (eliminates Korean-only Kakao / 2,000 KRW in EN · MS · JA)
+    const saveSec = document.getElementById('yyKakaoSaveSection');
+    if (saveSec) {
+      const titleEl = saveSec.querySelector('.yy-kakao-save-title');
+      const descEl = saveSec.querySelector('.yy-kakao-save-desc');
+      const thumbLabelEl = saveSec.querySelector('.yy-kakao-thumb-label');
+      const chipEl = document.getElementById('yyKakaoBirthChip');
+      const saveBtn = document.getElementById('yyKakaoSaveBtn');
+      const saveBtnLbl = document.getElementById('yyKakaoSaveBtnLabel');
+      const saveSvg = saveBtn?.querySelector('svg');
+      const skipBtn = document.getElementById('yyKakaoSkipBtn');
+      const uName = m?.name || (loc === 'ko' ? '서연' : loc === 'ja' ? '美咲' : loc === 'ms' ? 'Aisyah' : 'Emma');
+      const bDate = (m?.birthDate || '1997-05-15').replace(/-/g, '.');
+
+      if (loc === 'ko') {
+        if (titleEl) titleEl.innerHTML = `<span class="js-user-name">${escapeHtml(uName)}</span>님, 보던 사주 저장해 둘까요?`;
+        if (descEl) descEl.innerHTML = `카카오로 저장해 두면 <strong>다음엔 생일 다시 안 적어도 돼요.</strong> 다른 폰에서도 그대로 볼 수 있고요.`;
+        if (thumbLabelEl) thumbLabelEl.textContent = '생일 입력 완료';
+        if (chipEl) chipEl.textContent = `생년월일 ${bDate}`;
+        if (saveBtn) {
+          saveBtn.style.background = '#FEE500';
+          saveBtn.style.color = '#191919';
+        }
+        if (saveSvg) saveSvg.style.display = '';
+        if (saveBtnLbl) saveBtnLbl.textContent = '카카오로 3초 만에 저장';
+        if (skipBtn) skipBtn.textContent = '다음에 할게요';
+      } else {
+        const copyMap = {
+          en: {
+            t: `${escapeHtml(uName)}, sync your Four-Pillars chart to your Vault?`,
+            d: `Sync with Google or Email in 3 seconds so <strong>you never re-enter your birth date</strong> and unlock across any device.`,
+            tl: 'Birth Chart Ready',
+            ch: `Solar Birth · ${bDate}`,
+            btn: 'Sync Chart & Claim $3.00 Welcome Off',
+            sk: 'Maybe later',
+          },
+          ms: {
+            t: `${escapeHtml(uName)}, simpan carta Empat Tiang anda ke Arkib?`,
+            d: `Simpan dengan Google atau E-mel dalam 3 saat supaya <strong>tarikh lahir kekal tersimpan</strong> di semua peranti anda.`,
+            tl: 'Carta Sedia',
+            ch: `Tarikh Lahir · ${bDate}`,
+            btn: 'Simpan Carta & Tebus Diskaun RM 10',
+            sk: 'Nanti dahulu',
+          },
+          ja: {
+            t: `${escapeHtml(uName)}さん、鑑定中の四柱命式を保管庫に保存しますか？`,
+            d: `Googleまたはメールで3秒連携すると、<strong>次回から生年月日の再入力が不要</strong>になり別端末でも閲覧できます。`,
+            tl: '生年月日入力済',
+            ch: `生年月日 ${bDate}`,
+            btn: '3秒で命式保存 · 初回 ¥400 OFF 受取',
+            sk: 'あとで登録する',
+          },
+        };
+        const c = copyMap[loc] || copyMap.en;
+        if (titleEl) titleEl.innerHTML = c.t;
+        if (descEl) descEl.innerHTML = c.d;
+        if (thumbLabelEl) thumbLabelEl.textContent = c.tl;
+        if (chipEl) chipEl.textContent = c.ch;
+        if (saveBtn) {
+          saveBtn.style.background = 'linear-gradient(180deg, #F5DCA8 0%, #C9A961 100%)';
+          saveBtn.style.color = '#1A1208';
+        }
+        if (saveSvg) saveSvg.style.display = 'none';
+        if (saveBtnLbl) saveBtnLbl.textContent = c.btn;
+        if (skipBtn) skipBtn.textContent = c.sk;
+      }
+    }
+
+    // Localize First-Visit Coupon Bottom Sheet (#yyCouponModal) so zero Korean/Kakao shows in EN · MS · JA
+    const cModal = document.getElementById('yyCouponModal');
+    if (cModal) {
+      const mTitle = document.getElementById('yyCouponModalTitle');
+      const mKicker = cModal.querySelector('.yy-coupon-kicker');
+      const mAmt = cModal.querySelector('.yy-coupon-amount');
+      const mSub = cModal.querySelector('.yy-coupon-sub');
+      const mNote = cModal.querySelector('.yy-coupon-limit-note');
+      const mBtn = document.getElementById('yyClaimCouponBtn');
+      const mBtnTxt = document.getElementById('yyClaimCouponBtnText');
+      const mBtnSvg = mBtn?.querySelector('svg');
+      const mForfeit = document.getElementById('yyForfeitCouponBtn');
+
+      if (loc === 'ko') {
+        if (mTitle) mTitle.textContent = '지금 닫으면 2,000원이 사라져요';
+        if (mKicker) mKicker.textContent = '첫 가입 할인 쿠폰';
+        if (mAmt) mAmt.textContent = '2,000원';
+        if (mSub) mSub.textContent = '카카오로 가입하고 받기';
+        if (mNote) mNote.textContent = '선착순 첫 가입 한정 · 재발급 없음';
+        if (mBtn) {
+          mBtn.style.background = '#FEE500';
+          mBtn.style.color = '#191919';
+        }
+        if (mBtnSvg) mBtnSvg.style.display = '';
+        if (mBtnTxt) mBtnTxt.textContent = '카카오로 2천원 받기';
+        if (mForfeit) mForfeit.textContent = '쿠폰 포기하고 그냥 볼래요';
+      } else {
+        const modalCopy = {
+          en: {
+            h: 'Wait: your $3.00 welcome voucher is still unclaimed',
+            k: 'FIRST-VISIT WELCOME VOUCHER',
+            a: '$3.00 OFF',
+            s: 'Auto-applied via Email / Google Vault (Code: WELCOME3)',
+            n: 'Valid on any Single or Complete Bundle reading',
+            b: 'Claim $3.00 Welcome Off Now',
+            f: 'Continue without discount',
+          },
+          ms: {
+            h: 'Tunggu: baucar alu-aluan RM 10 anda belum ditebus',
+            k: 'BAUCAR ALU-ALUAN PERTAMA',
+            a: 'RM 10 OFF',
+            s: 'Tebus segera dengan Google atau E-mel (Kod: WELCOME10)',
+            n: 'Sah untuk mana-mana laporan penuh atau pakej kombo',
+            b: 'Tuntut Diskaun RM 10 Sekarang',
+            f: 'Teruskan tanpa diskaun',
+          },
+          ja: {
+            h: '今閉じると初回 ¥400 OFF クーポンが未適用のままになります',
+            k: '初回限定ウェルカムクーポン',
+            a: '¥400 OFF',
+            s: 'Google・メール連携ですぐ自動適用 (コード: WELCOME400)',
+            n: '全鑑定レポート・コンプリートパック対象',
+            b: '今すぐ ¥400 OFF クーポンを受け取る',
+            f: 'クーポンを使わずに見る',
+          },
+        };
+        const mc = modalCopy[loc] || modalCopy.en;
+        if (mTitle) mTitle.textContent = mc.h;
+        if (mKicker) mKicker.textContent = mc.k;
+        if (mAmt) mAmt.textContent = mc.a;
+        if (mSub) mSub.textContent = mc.s;
+        if (mNote) mNote.textContent = mc.n;
+        if (mBtn) {
+          mBtn.style.background = 'linear-gradient(180deg, #F5DCA8 0%, #C9A961 100%)';
+          mBtn.style.color = '#1A1208';
+        }
+        if (mBtnSvg) mBtnSvg.style.display = 'none';
+        if (mBtnTxt) mBtnTxt.textContent = mc.b;
+        if (mForfeit) mForfeit.textContent = mc.f;
       }
     }
 
@@ -2234,7 +2425,15 @@
           return;
         }
 
-        // Home floating coupon bar / claim coupon button -> route to GlobalPlatform Coupon Wallet / Auth
+        // Home floating coupon bar / claim coupon button / Kakao save button -> route to GlobalPlatform Auth / Wallet in Global Locales
+        const homeSaveTrigger = target.closest('#yyKakaoSaveBtn');
+        if (homeSaveTrigger && state.locale !== 'ko') {
+          e.preventDefault();
+          e.stopPropagation();
+          openAuthModal();
+          return;
+        }
+
         const homeCouponTrigger = target.closest('#yyFloatingCouponBar, #yyClaimCouponBtn');
         if (homeCouponTrigger && state.locale !== 'ko') {
           e.preventDefault();
@@ -2242,6 +2441,16 @@
           document.getElementById('yyCouponModal')?.classList.remove('is-open');
           openCouponWallet();
           return;
+        }
+
+        // Propagate active ?lang=en|ms|ja when clicking internal funnel links (/bot/*, /sera*, /reunion*, /marriage*, /mzb*)
+        const funnelAnchor = target.closest('a[href]');
+        if (funnelAnchor && state.locale !== 'ko' && !e.metaKey && !e.ctrlKey) {
+          const rawHref = funnelAnchor.getAttribute('href') || '';
+          if (/^\/(bot\/|sera|reunion|marriage|mzb)/.test(rawHref) && !rawHref.includes('lang=')) {
+            const sep = rawHref.includes('?') ? '&' : '?';
+            funnelAnchor.setAttribute('href', `${rawHref}${sep}lang=${encodeURIComponent(state.locale)}`);
+          }
         }
 
         // Sera Global Card button (#btnPayGlobalCard) in any locale -> zero Gumroad!
