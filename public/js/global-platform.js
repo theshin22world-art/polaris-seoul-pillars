@@ -1195,13 +1195,104 @@
         loc === 'ko' ? `${activeCoupons.length}장` : `${activeCoupons.length} Active`;
     }
 
+    const floatingBar = document.getElementById('yyFloatingCouponBar');
     const floatingText = document.getElementById('yyFloatingCouponText');
+    if (floatingBar) {
+      const kakaoBubble = floatingBar.querySelector('svg');
+      if (loc === 'ko') {
+        floatingBar.style.background = '';
+        floatingBar.style.color = '';
+        if (kakaoBubble) kakaoBubble.style.display = '';
+      } else {
+        floatingBar.style.background = 'linear-gradient(90deg, #F5DCA8 0%, #C9A961 100%)';
+        floatingBar.style.color = '#1A1208';
+        if (kakaoBubble) kakaoBubble.style.display = 'none';
+      }
+    }
     if (floatingText && primaryCoupon) {
       floatingText.textContent =
         loc === 'ko'
           ? `${primaryCoupon.title} (${primaryCoupon.code})`
           : `${primaryCoupon.title} · Code: ${primaryCoupon.code}`;
     }
+
+    // Full Dictionary Localization for Home Rails, Headings, Pills & Editorial Cards (with lossless KO restore)
+    const ilganEye = document.getElementById('yyIlganRailEyebrow');
+    const ilganHead = document.getElementById('yyIlganRailHeading');
+    if (ilganEye && ilganHead) {
+      const dm = m?.chart?.dayMasterLabel || (loc === 'ko' ? '丁火 · 정화' : 'Day Master');
+      const uName = m?.name || (loc === 'ko' ? '서연' : loc === 'ja' ? '美咲' : loc === 'ms' ? 'Aisyah' : 'Emma');
+      if (loc === 'ko') {
+        ilganEye.textContent = `丁火 · ${uName}님과 같은 일간`;
+        ilganHead.textContent = `丁火 · 정화 일간들이 꼭 보던 사주`;
+      } else if (loc === 'ja') {
+        ilganEye.textContent = `${dm} · ${uName}さんと同じ日干タイプ`;
+        ilganHead.textContent = `同じ日干の読者が最も読んでいる鑑定`;
+      } else if (loc === 'ms') {
+        ilganEye.textContent = `${dm} · Elemen Hari Lahir Sama Dengan ${uName}`;
+        ilganHead.textContent = `Bacaan Paling Popular Untuk Elemen Anda`;
+      } else {
+        ilganEye.textContent = `${dm} · Readers Sharing ${uName}'s Day Master`;
+        ilganHead.textContent = `Most Unlocked Readings For Your Day Pillar`;
+      }
+    }
+
+    const HOME_PHRASE_MAP = {
+      '가장 먼저 만나보는 핵심 사주 3종': { en: '4 CORE FLAGSHIP VISUAL-NOVEL READINGS', ms: '4 BACAAN UTAMA SAJU KOREA', ja: 'まず体験すべき代表4大プレミアム鑑定' },
+      '핵심 사주 3종 우선 오픈 · 순차 확장 라인업': { en: 'ALL FLAGSHIP & UPCOMING READINGS', ms: 'BARISAN PENUH BACAAN SAJU', ja: '全ラインナップ・順次公開シリーズ' },
+      '2030 실시간 인기': { en: 'TRENDING RIGHT NOW', ms: 'TRENDING SEKARANG', ja: 'リアルタイム人気ランキング' },
+      '지금 가장 많이 열람 중인 연애·재회 사주': { en: 'Most Unlocked Love, Reunion & Marriage Readings', ms: 'Bacaan Cinta, Kembali & Jodoh Paling Popular', ja: '今もっとも読まれている恋愛・復縁・結婚鑑定' },
+      '실제 이용 후기': { en: 'VERIFIED READER REVIEWS', ms: 'ULASAN PEMBACA SEBENAR', ja: '実際の鑑定レビュー' },
+      '먼저 본 사람들의 이야기': { en: 'What Readers Discovered In Their Chart', ms: 'Kisah Mereka Yang Telah Membuka Carta', ja: '一足先に命式を解読した読者の声' },
+      '내 연애는 언제 시작될까?': { en: 'When Does My Next Real Romance Begin?', ms: 'Bilakah Cinta Baru Saya Akan Bermula?', ja: '私の次の恋はいつ始まる？' },
+      '그 사람과 나, 얼마나 잘 맞을까?': { en: 'Marriage Timing & Deep Spouse Chemistry', ms: 'Waktu Perkahwinan & Keserasian Pasangan', ja: '結婚の時期と運命の相手との相性' },
+      '끝난 인연에도 다음이 있을까?': { en: 'Is That Broken Red Thread Truly Over?', ms: 'Masih Adakah Peluang Untuk Cinta Lama?', ja: '途切れたご縁に、もう一度続きはある？' },
+      '돈도 일도, 내 길을 찾고 싶을 때': { en: 'Wealth Ceiling, Career Pivot & Life Direction', ms: 'Kemuncak Rezeki, Kerjaya & Hala Tuju Hidup', ja: '金運・転職・人生の転機を知りたいとき' },
+      'MZ 법사 정통사주': { en: 'MZ Monk Master Four-Pillars', ms: 'Saju Takdir Penuh Sami MZ', ja: 'MZ法師 正統四柱推命' },
+      '홍련의 연애사주': { en: "Sera's Midnight Love Saju", ms: 'Takdir Cinta Sera Midnight', ja: 'セラの直球恋愛四柱推命' },
+      '나를 지키는 재회사주': { en: 'Guardian Reunion Saju', ms: 'Saju Pertemuan Semula', ja: '私を守る復縁四柱推命' },
+      '운명의 결혼사주': { en: 'Fated Marriage & Spouse Saju', ms: 'Saju Perkahwinan Takdir', ja: '運命の結婚四柱推命' },
+      '자미두수 10년 대운': { en: '10-Year Major Luck Cycle', ms: 'Kitaran Tuah 10 Tahun', ja: '紫微斗数 10年大運' },
+      '연화의 궁합연구소': { en: 'Red-Thread Couple Lab', ms: 'Makmal Keserasian Pasangan', ja: '紅縁カップル相性研究所' },
+      '황금열쇠 재물운': { en: 'Golden Key Wealth Vault', ms: 'Kunci Emas Rezeki', ja: '黄金の鍵・財運鑑定' },
+      '삼신할매 임신사주': { en: 'Fertility & Family Blessing', ms: 'Saju Zuriat & Keluarga', ja: '子宝・家族運四柱' },
+      '솔로탈출 연애 사주': { en: 'Solo Escape Romance Timing', ms: 'Saju Cinta Baru', ja: '恋人ができる時期鑑定' },
+      '유혹사주': { en: 'Fatal Attraction Aura', ms: 'Saju Daya Tarikan', ja: '魅惑・モテ期四柱' },
+      '자미두수 궁합': { en: 'Deep Astral Compatibility', ms: 'Keserasian Bintang Timur', ja: '紫微斗数 カップル相性' },
+      '도깨비 재회사주': { en: 'Midnight Ex-Mind Decoder', ms: 'Rahsia Hati Bekas Kekasih', ja: '真夜中の復縁本音鑑定' },
+      '베딕 점성술 재회운': { en: 'Astral Return Window', ms: 'Waktu Kembali Astrologi', ja: '占星術・復縁タイミング' },
+      '천궁 점성술': { en: 'Celestial Career Map', ms: 'Peta Kerjaya Astronomi', ja: '天宮キャリア占星術' },
+      '위로 대신 연애 시작 날짜': { en: 'Exact month, day & partner initial', ms: 'Tarikh tepat & huruf awal pasangan', ja: '慰め抜きの恋愛開始日・イニシャル' },
+      '그 사람의 후회 지수와 재회 타이밍': { en: 'Ex regret % & 5-day Golden Window', ms: 'Suhu rindu & 5 hari Waktu Keemasan', ja: 'あの人の未練温度と復縁ゴールデンタイム' },
+      '배우자의 외모·직업·혼인 적기': { en: 'Spouse aura · career · marriage date', ms: 'Wajah · kerjaya · tarikh kahwin', ja: '結婚相手の顔立ち・職業・婚期' },
+      '미래 배우자의 외모·직업·성격': { en: 'Future spouse face · job · character', ms: 'Wajah · kerjaya · sifat jodoh', ja: '未来の伴侶の印象・職業・性格' },
+      '혼인 적기와 배우자 복 정밀 분석': { en: 'Peak marriage year/month & wealth radar', ms: 'Tahun kahwin & radar rezeki pasangan', ja: '婚期ピーク年月と配偶者資産レーダー' },
+      '오픈 예정': { en: 'COMING SOON', ms: 'AKAN DATANG', ja: '公開予定' },
+      'TOP 1 · 평생총운': { en: 'CORE 1 · LIFE & WEALTH', ms: 'TERAS 1 · TAKDIR', ja: '人気1 · 総合・財運' },
+      'TOP 2 · 연애·인연': { en: 'CORE 2 · LOVE DATE', ms: 'TERAS 2 · CINTA', ja: '人気2 · 恋愛・出会い' },
+      'TOP 3 · 재회·속마음': { en: 'CORE 3 · REUNION RX', ms: 'TERAS 3 · KEMBALI', ja: '人気3 · 復縁・本音' },
+      'TOP 4 · 결혼·배우자': { en: 'CORE 4 · SPOUSE', ms: 'TERAS 4 · JODOH', ja: '人気4 · 結婚・伴侶' },
+      'TOP 4 · 혼인 적기': { en: 'CORE 4 · MARRIAGE DATE', ms: 'TERAS 4 · TARIKH KAHWIN', ja: '人気4 · 婚期ピーク' },
+      'NEW · 배우자 인상': { en: 'NEW · SPOUSE PORTRAIT', ms: 'BARU · WAJAH JODOH', ja: 'NEW · 配偶者の顔立ち' },
+    };
+
+    document
+      .querySelectorAll(
+        '#yyViewHome .yy-eyebrow, #yyViewHome .yy-h2, #yyViewHome .yy-rail-title, #yyViewHome .yy-rail-sub, #yyViewHome .yy-mini-pill, #yyViewHome .yy-soon-ribbon, #yyViewHome .yy-tag-soon'
+      )
+      .forEach((el) => {
+        if (el.id === 'yyIlganRailEyebrow' || el.id === 'yyIlganRailHeading') return;
+        if (el.querySelector('.js-user-name')) return;
+        if (!el.dataset.koOrig) {
+          el.dataset.koOrig = (el.textContent || '').trim();
+        }
+        const orig = el.dataset.koOrig;
+        if (loc === 'ko') {
+          el.textContent = orig;
+        } else if (HOME_PHRASE_MAP[orig] && HOME_PHRASE_MAP[orig][loc]) {
+          el.textContent = HOME_PHRASE_MAP[orig][loc];
+        }
+      });
 
     const myCouponBox = document.getElementById('yyMyCouponBox');
     if (myCouponBox && primaryCoupon) {
