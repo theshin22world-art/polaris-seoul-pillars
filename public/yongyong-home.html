@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>용용사주 — 신점보다 용하다는 AI 정통사주·연애·궁합·재회</title>
+  <meta name="description" content="MZ 법사 정통사주, 홍련의 연애사주, 나를 지키는 재회사주까지. 내 일간과 대운에 맞춘 가장 정밀한 사주 리포트." />
+  <meta name="theme-color" content="#121212" />
+
+  <!-- Korean Typography: Pretendard Variable + Expressive Display & Brush Fonts -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=East+Sea+Dokdo&family=Jua&family=Nanum+Myeongjo:wght@700;800&display=swap"
+  />
+  <link rel="stylesheet" href="/css/yongyong-shell.css" />
+  <link rel="stylesheet" href="/css/global-platform.css" />
+  <style>
+    .yy-soon-ribbon {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(18, 18, 22, 0.82);
+      border: 1px solid rgba(255, 214, 107, 0.38);
+      color: #ffd66b;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .yy-tag-soon {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 214, 107, 0.16);
+      border: 1px solid rgba(255, 214, 107, 0.36);
+      color: #ffd66b;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    [data-coming-soon="true"] .yy-hero-img,
+    [data-coming-soon="true"] .yy-card-media img {
+      filter: saturate(0.82) brightness(0.88);
+    }
+  </style>
+</head>
+<body>
+  <div id="yyAppFrame" data-app-frame="true">
+    <!-- ====================================================================
+         STICKY TOP HEADER (64px) + 8 CATEGORY TABS (42.5px)
+         ==================================================================== -->
+    <div class="yy-sticky-top">
+      <header class="yy-header">
+        <button type="button" class="yy-logo-btn" id="yyLogoHomeBtn" aria-label="용용사주 홈으로 이동">
+          용용사주
+        </button>
+
+        <div class="yy-header-actions">
+          <button
+            type="button"
+            class="yy-daymaster-pill"
+            id="yyDayMasterPill"
+            aria-label="내 일간 및 사주 프로필 설정"
+          >
+            <span id="yyDayMasterText">丁火 서연님 · 정화 일간</span>
+          </button>
+
+          <button
+            type="button"
+            class="yy-search-btn"
+            id="yyOpenSearchBtn"
+            aria-label="사주 상품 검색"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <nav class="yy-cat-nav no-scrollbar" id="yyCategoryNav" aria-label="사주 카테고리">
+        <button type="button" class="yy-cat-tab is-active" data-cat="전체">전체</button>
+        <button type="button" class="yy-cat-tab" data-cat="무료">무료</button>
+        <button type="button" class="yy-cat-tab" data-cat="총운">총운</button>
+        <button type="button" class="yy-cat-tab" data-cat="연애">연애</button>
+        <button type="button" class="yy-cat-tab" data-cat="재회">재회</button>
+        <button type="button" class="yy-cat-tab" data-cat="결혼">결혼</button>
+        <button type="button" class="yy-cat-tab" data-cat="가정">가정</button>
+        <button type="button" class="yy-cat-tab" data-cat="기타">기타</button>
+      </nav>
+    </div>
+
+    <!-- ====================================================================
+         TAB VIEW 1: HOME (홈 전체 피드)
+         ==================================================================== -->
+    <main id="yyViewHome" class="yy-tab-panel is-active">
+      <!-- Active Filter Banner when non-전체 tab clicked -->
+      <div class="yy-filter-banner" id="yyFilterBanner" role="status">
+        <span id="yyFilterBannerText">‘총운’ 카테고리 상품을 모아보고 있어요</span>
+        <button type="button" class="yy-filter-reset" id="yyFilterResetBtn">전체 보기</button>
+      </div>
+
+      <!-- 1. HERO SNAP CAROUSEL (7 Cards, aspect-ratio 7/10, rounded 22px) -->
+      <section class="yy-hero-section" aria-label="인기 사주 추천 캐러셀">
+        <div class="yy-hero-track no-scrollbar" id="yyHeroTrack">
+          <!-- Card 0: MZ 법사 정통사주 (TOP 1) -->
+          <a href="/bot/880066/intro" class="yy-hero-card" data-product-link="mzb-main" data-cat-tags="총운">
+            <div class="yy-hero-bg yy-theme-mzb">
+              <img
+                src="/assets/yongyong/mzb_hero.png"
+                data-fallback-hide="true"
+                alt="MZ 법사 정통사주"
+                class="yy-hero-img"
+              />
+              <div class="yy-fallback-art" aria-hidden="true">
+                <svg width="168" height="168" viewBox="0 0 180 180" fill="none">
+                  <circle cx="90" cy="86" r="64" stroke="rgba(236,78,39,0.45)" stroke-width="1.5" stroke-dasharray="4 4" />
+                  <circle cx="90" cy="86" r="48" fill="rgba(236,78,39,0.12)" stroke="rgba(255,214,107,0.38)" stroke-width="1.2" />
+                  <text x="90" y="96" text-anchor="middle" fill="#f3ead8" font-family="Nanum Myeongjo, serif" font-size="34" font-weight="800">宿命</text>
+                </svg>
+              </div>
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <div class="yy-top-ribbon" aria-label="인기 TOP 1">
+              <span class="yy-top-ribbon-label">TOP</span>
+              <span class="yy-top-ribbon-num">1</span>
+            </div>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">MZ 총운</span>
+              <span class="yy-hero-eyebrow">MZ 법사</span>
+              <h1 class="yy-hero-title is-brush">정통사주</h1>
+              <p class="yy-hero-subtitle">신점보다 용하다는 사주/총운 종결판</p>
+            </div>
+          </a>
+
+          <!-- Card 1: 홍련의 연애사주 (TOP 2) -->
+          <a href="/sera.html" class="yy-hero-card" data-product-link="sera-love" data-cat-tags="연애">
+            <div class="yy-hero-bg yy-theme-love">
+              <img
+                src="/assets/sera/hero_match.jpg"
+                alt="홍련의 연애사주"
+                class="yy-hero-img"
+              />
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <div class="yy-top-ribbon" aria-label="인기 TOP 2">
+              <span class="yy-top-ribbon-label">TOP</span>
+              <span class="yy-top-ribbon-num">2</span>
+            </div>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">연애사주</span>
+              <span class="yy-hero-eyebrow">홍련의 직설 명리</span>
+              <h2 class="yy-hero-title">홍련의 연애사주</h2>
+              <p class="yy-hero-subtitle">위로 대신 네 연애가 시작되는 날짜를 말해줄게</p>
+            </div>
+          </a>
+
+          <!-- Card 2: 나를 지키는 재회사주 (TOP 3 CORE FLAGSHIP) -->
+          <a href="/bot/880063/intro" class="yy-hero-card" data-product-link="reunion-main" data-cat-tags="재회,연애" data-save-history="나를 지키는 재회사주">
+            <div class="yy-hero-bg yy-theme-couple">
+              <img
+                src="/assets/yongyong/reunion_hero.png"
+                data-fallback-src="/assets/sera/cracked_heart.jpg"
+                alt="나를 지키는 재회사주"
+                class="yy-hero-img"
+              />
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <div class="yy-top-ribbon" aria-label="인기 TOP 3">
+              <span class="yy-top-ribbon-label">TOP</span>
+              <span class="yy-top-ribbon-num">3</span>
+            </div>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">재회사주</span>
+              <span class="yy-hero-eyebrow">끊어진 인연의 속마음 · 연락운</span>
+              <h2 class="yy-hero-title is-pink">나를 지키는 재회사주</h2>
+              <p class="yy-hero-subtitle">매달리지 않고 내 자존감을 지키며 다시 흔드는 결정적 타이밍</p>
+            </div>
+          </a>
+
+          <!-- Card 3: 운명의 결혼사주 (오픈 예정) -->
+          <a href="#coming-soon" class="yy-hero-card" data-coming-soon="true" data-soon-title="운명의 결혼사주" data-product-link="marriage-destiny" data-cat-tags="결혼">
+            <div class="yy-hero-bg yy-theme-marriage">
+              <img
+                src="/assets/sera/spouse_female.jpg"
+                alt="운명의 결혼사주"
+                class="yy-hero-img"
+              />
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">결혼사주 · 오픈 예정</span>
+              <h2 class="yy-hero-title is-pink">운명의 결혼사주</h2>
+              <p class="yy-hero-subtitle">어떤 사람과 언제 결혼하게 될지, 운명의 짝을 알려드립니다</p>
+            </div>
+          </a>
+
+          <!-- Card 4: 자미두수 10년 대운 (오픈 예정) -->
+          <a href="#coming-soon" class="yy-hero-card" data-coming-soon="true" data-soon-title="자미두수 10년 대운" data-product-link="jamidusu-10yr" data-cat-tags="총운,기타">
+            <div class="yy-hero-bg yy-theme-jamidusu">
+              <img
+                src="/assets/yongyong/card_jamidusu.png"
+                data-fallback-src="/img/mountain.jpg"
+                alt="자미두수 10년 대운"
+                class="yy-hero-img"
+              />
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">자미두수 · 오픈 예정</span>
+              <span class="yy-hero-eyebrow">12궁 · 14주성 정밀 명반</span>
+              <h2 class="yy-hero-title">자미두수 10년 대운</h2>
+              <p class="yy-hero-subtitle">12궁과 14주성으로 향후 10년의 기운 흐름을 분석합니다</p>
+            </div>
+          </a>
+
+          <!-- Card 5: 명리 평생 총운 (오픈 예정) -->
+          <a href="#coming-soon" class="yy-hero-card" data-coming-soon="true" data-soon-title="명리 평생 총운" data-product-link="orthodox-life" data-cat-tags="총운">
+            <div class="yy-hero-bg yy-theme-orthodox">
+              <img
+                src="/img/eave.webp"
+                alt="명리 평생 총운"
+                class="yy-hero-img"
+              />
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">정통사주 · 오픈 예정</span>
+              <span class="yy-hero-eyebrow">자평명리학 원전 해독</span>
+              <h2 class="yy-hero-title">명리 평생 총운</h2>
+              <p class="yy-hero-subtitle">평생 운명 심층분석: 연애, 결혼, 재물, 직장, 건강 총망라</p>
+            </div>
+          </a>
+
+          <!-- Card 6: 황금열쇠 재물운 (오픈 예정) -->
+          <a href="#coming-soon" class="yy-hero-card" data-coming-soon="true" data-soon-title="황금열쇠 재물운" data-product-link="golden-wealth" data-cat-tags="총운,기타">
+            <div class="yy-hero-bg yy-theme-wealth">
+              <img
+                src="/assets/yongyong/card_wealth.png"
+                data-fallback-src="/img/stairs.jpg"
+                alt="황금열쇠 재물운"
+                class="yy-hero-img"
+              />
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">재물사주 · 오픈 예정</span>
+              <span class="yy-hero-eyebrow">타고난 재복과 대운 타이밍</span>
+              <h2 class="yy-hero-title is-gold">황금열쇠 재물운</h2>
+              <p class="yy-hero-subtitle">내 팔자에 박힌 평생 재물 규모와 목돈이 터지는 시기</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Carousel Indicator Dots -->
+        <div class="yy-hero-dots" id="yyHeroDots" role="tablist" aria-label="캐러셀 슬라이드 선택">
+          <button type="button" class="yy-hero-dot is-active" data-slide="0" aria-label="1번 슬라이드"></button>
+          <button type="button" class="yy-hero-dot" data-slide="1" aria-label="2번 슬라이드"></button>
+          <button type="button" class="yy-hero-dot" data-slide="2" aria-label="3번 슬라이드"></button>
+          <button type="button" class="yy-hero-dot" data-slide="3" aria-label="4번 슬라이드"></button>
+          <button type="button" class="yy-hero-dot" data-slide="4" aria-label="5번 슬라이드"></button>
+          <button type="button" class="yy-hero-dot" data-slide="5" aria-label="6번 슬라이드"></button>
+          <button type="button" class="yy-hero-dot" data-slide="6" aria-label="7번 슬라이드"></button>
+        </div>
+      </section>
+
+      <!-- 2. 무료로 먼저 알아보기 BOX (#191919, rounded 18px) -->
+      <section class="yy-section" id="yySectionFree" data-section-cat="무료">
+        <div class="yy-free-box">
+          <h2 class="yy-free-box-title">무료로 먼저 알아보기</h2>
+
+          <button type="button" class="yy-free-item" data-open-quiz="gwansang">
+            <span class="yy-free-link-title">무료 관상 테스트 <span aria-hidden="true">→</span></span>
+            <p class="yy-free-link-desc">
+              내 얼굴에는 어떤 복이 있을까? 사진 한 장으로 관상과 복 점수를 확인해보세요.
+            </p>
+          </button>
+
+          <button type="button" class="yy-free-item" data-open-quiz="signal">
+            <span class="yy-free-link-title">무료 관계 신호 민감도 검사 <span aria-hidden="true">→</span></span>
+            <p class="yy-free-link-desc">
+              연락 템포와 감정 신호에 내가 얼마나 민감하게 반응하는지 1분 만에 진단해보세요.
+            </p>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. 이어서 보기 PERSONALIZED CARD -->
+      <section class="yy-section" id="yySectionResume">
+        <div class="yy-section-head is-inline">
+          <p class="yy-eyebrow">이어서 보기</p>
+          <h2 class="yy-h2" id="yyResumeHeading">서연님 리포트가 완료됐어요</h2>
+        </div>
+
+        <div class="yy-resume-card">
+          <div class="yy-resume-top">
+            <div class="yy-resume-prod">
+              <div class="yy-resume-avatar">
+                <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/eave.webp" alt="MZ 법사" />
+              </div>
+              <div>
+                <p class="yy-resume-prod-title" id="yyResumeProdTitle">MZ 법사 정통사주</p>
+                <p class="yy-resume-prod-sub" id="yyResumeBirthMeta">양력 1997.05.15 · 정화(丁火) 일간</p>
+              </div>
+            </div>
+            <span class="yy-resume-badge" id="yyResumeBadge">리포트 완료</span>
+          </div>
+
+          <div class="yy-pillars-mini" aria-label="사주 원국 4주 미니 요약">
+            <div>
+              <div class="yy-pillar-col-label">시</div>
+              <div class="yy-pillar-col-val" id="yyPillarHour">丁未</div>
+            </div>
+            <div>
+              <div class="yy-pillar-col-label">일</div>
+              <div class="yy-pillar-col-val" id="yyPillarDay">丁巳</div>
+            </div>
+            <div>
+              <div class="yy-pillar-col-label">월</div>
+              <div class="yy-pillar-col-val" id="yyPillarMonth">乙巳</div>
+            </div>
+            <div>
+              <div class="yy-pillar-col-label">년</div>
+              <div class="yy-pillar-col-val" id="yyPillarYear">丁丑</div>
+            </div>
+          </div>
+
+          <div class="yy-oheng-strip">
+            <span class="yy-oheng-label">오행 분포</span>
+            <span class="yy-oheng-counts" id="yyOhengSummary">목1 · 화5 · 토2 · 금0 · 수0</span>
+          </div>
+
+          <div class="yy-resume-teaser" id="yyResumeTeaser">
+            서연님의 대운과 인연운이 가장 강하게 열리는 달은 <strong>●●월</strong>이에요
+          </div>
+
+          <a href="/bot/880066/intro" class="yy-resume-cta" id="yyResumeCtaLink">
+            <span>내 결과 보기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. RAIL 1: 서연님이 지금 바로 볼 수 있는 핵심 & 정통 라인업 -->
+      <section class="yy-section-rail" data-section-cat="총운">
+        <div class="yy-section-head">
+          <p class="yy-eyebrow">가장 먼저 만나보는 핵심 사주 3종</p>
+          <h2 class="yy-h2"><span class="js-user-name">서연</span>님을 위한 대표 프리미엄 사주</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="/bot/880066/intro" class="yy-rail-card" data-save-history="MZ 법사 정통사주">
+            <div class="yy-card-media yy-theme-mzb">
+              <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/eave.webp" alt="MZ 법사 정통사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 1 · 정통총운</span>
+              <h3 class="yy-rail-title">MZ 법사 정통사주</h3>
+              <p class="yy-rail-sub">신점보다 용하다는 사주/총운 종결판</p>
+            </div>
+          </a>
+
+          <a href="/sera.html" class="yy-rail-card" data-save-history="홍련의 연애사주">
+            <div class="yy-card-media yy-theme-love">
+              <img src="/assets/sera/hero_match.jpg" alt="홍련의 연애사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 2 · 연애사주</span>
+              <h3 class="yy-rail-title">홍련의 연애사주</h3>
+              <p class="yy-rail-sub">위로 대신 연애 시작 날짜와 얼굴 결</p>
+            </div>
+          </a>
+
+          <a href="/bot/880063/intro" class="yy-rail-card" data-save-history="나를 지키는 재회사주">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 3 · 재회사주</span>
+              <h3 class="yy-rail-title">나를 지키는 재회사주</h3>
+              <p class="yy-rail-sub">자존감을 지키며 연락 오는 결정적 시기</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="자미두수 10년 대운">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/assets/yongyong/card_jamidusu.png" data-fallback-src="/img/mountain.jpg" alt="자미두수 10년 대운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">자미두수 10년 대운</h3>
+              <p class="yy-rail-sub">별자리로 보는 나의 인생 흐름</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. RAIL 2: 20대 후반 여성 또래가 많이 본 사주 -->
+      <section class="yy-section-rail" data-section-cat="연애">
+        <div class="yy-section-head">
+          <p class="yy-eyebrow">2030 실시간 인기</p>
+          <h2 class="yy-h2">지금 가장 많이 열람 중인 연애·재회 사주</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="/sera.html" class="yy-rail-card" data-save-history="홍련의 연애사주">
+            <div class="yy-card-media yy-theme-love">
+              <img src="/assets/sera/hero_match.jpg" alt="홍련의 연애사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 2 · 연애·인연</span>
+              <h3 class="yy-rail-title">홍련의 연애사주</h3>
+              <p class="yy-rail-sub">위로 대신 연애 시작 날짜</p>
+            </div>
+          </a>
+
+          <a href="/bot/880063/intro" class="yy-rail-card" data-save-history="나를 지키는 재회사주">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 3 · 재회·속마음</span>
+              <h3 class="yy-rail-title">나를 지키는 재회사주</h3>
+              <p class="yy-rail-sub">그 사람의 후회 지수와 재회 타이밍</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="운명의 결혼사주">
+            <div class="yy-card-media yy-theme-marriage">
+              <img src="/assets/sera/spouse_female.jpg" alt="운명의 결혼사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">운명의 결혼사주</h3>
+              <p class="yy-rail-sub">배우자의 외모·직업·혼인 적기</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="연화의 궁합연구소">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/sera/incense_heart.jpg" alt="연화의 궁합연구소" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">연화의 궁합연구소</h3>
+              <p class="yy-rail-sub">상대 속마음과 홍연 궁합 지수</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 6. INLINE KAKAO SAVE CARD -->
+      <section class="yy-section" id="yyKakaoSaveSection">
+        <div class="yy-kakao-save-card">
+          <h2 class="yy-kakao-save-title"><span class="js-user-name">서연</span>님, 보던 사주 저장해 둘까요?</h2>
+          <p class="yy-kakao-save-desc">
+            카카오로 저장해 두면 <strong>다음엔 생일 다시 안 적어도 돼요.</strong> 다른 폰에서도 그대로 볼 수 있고요.
+          </p>
+
+          <div class="yy-kakao-preview-grid">
+            <div class="yy-kakao-thumb">
+              <img src="/assets/sera/hero_match.jpg" alt="홍련의 연애사주" />
+              <span class="yy-kakao-thumb-label">생일 입력 완료</span>
+            </div>
+            <div class="yy-kakao-thumb">
+              <img src="/img/mountain.jpg" alt="자미두수 총운" />
+            </div>
+          </div>
+
+          <div class="yy-kakao-birth-chip" id="yyKakaoBirthChip">생년월일 1997.05.15</div>
+
+          <button type="button" class="yy-kakao-btn" id="yyKakaoSaveBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3C6.48 3 2 6.52 2 10.86c0 2.79 1.85 5.24 4.65 6.62-.15.55-.96 3.55-1 3.74-.05.23.08.23.18.16.08-.05 3.16-2.14 4.43-3 .56.08 1.14.12 1.74.12 5.52 0 10-3.52 10-7.86S17.52 3 12 3z"></path>
+            </svg>
+            <span id="yyKakaoSaveBtnLabel">카카오로 3초 만에 저장</span>
+          </button>
+
+          <button type="button" class="yy-kakao-skip" id="yyKakaoSkipBtn">다음에 할게요</button>
+        </div>
+      </section>
+
+      <!-- 7. RAIL 3: 丁火 · 정화 일간들이 꼭 보던 사주 -->
+      <section class="yy-section-rail">
+        <div class="yy-section-head">
+          <p class="yy-eyebrow" id="yyIlganRailEyebrow">丁火 · 서연님과 같은 일간</p>
+          <h2 class="yy-h2" id="yyIlganRailHeading">丁火 · 정화 일간들이 꼭 보던 사주</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="/bot/880066/intro" class="yy-rail-card" data-save-history="MZ 법사 정통사주">
+            <div class="yy-card-media yy-theme-mzb">
+              <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/eave.webp" alt="MZ 법사 정통사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill js-ilgan-pick">정화 일간 픽</span>
+              <h3 class="yy-rail-title">MZ 법사 정통사주</h3>
+              <p class="yy-rail-sub">일간별 맞춤 약점과 10챕터 총운</p>
+            </div>
+          </a>
+
+          <a href="/bot/880063/intro" class="yy-rail-card" data-save-history="나를 지키는 재회사주">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill js-ilgan-pick">정화 일간 픽</span>
+              <h3 class="yy-rail-title">나를 지키는 재회사주</h3>
+              <p class="yy-rail-sub">일간 오행으로 보는 재회 골든타임</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="황금열쇠 재물운">
+            <div class="yy-card-media yy-theme-wealth">
+              <img src="/assets/yongyong/card_wealth.png" data-fallback-src="/img/stairs.jpg" alt="황금열쇠 재물운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">황금열쇠 재물운</h3>
+              <p class="yy-rail-sub">사주로 보는 평생 재물운</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="삼신할매 임신사주">
+            <div class="yy-card-media yy-theme-orthodox">
+              <img src="/img/cranes.png" alt="삼신할매 임신사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">삼신할매 임신사주</h3>
+              <p class="yy-rail-sub">소중한 아기 천사와 자녀복 풀이</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 8. 실제 이용 후기 SECTION (★★★★★ 후기 19,512개) -->
+      <section class="yy-section" id="yyReviewsSection">
+        <div class="yy-section-head is-inline">
+          <p class="yy-eyebrow">실제 이용 후기</p>
+          <div class="yy-head-row">
+            <h2 class="yy-h2">먼저 본 사람들의 이야기</h2>
+            <div class="yy-review-summary">
+              <span class="yy-stars" aria-hidden="true">★★★★★</span>
+              <span>후기 19,512개</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="yy-review-list" id="yyReviewList">
+          <!-- Rendered dynamically (3 cards per page, 12 curated reviews total) -->
+        </div>
+
+        <button type="button" class="yy-review-more-btn" id="yyReviewMoreBtn">
+          <span>후기 더보기</span>
+          <span class="yy-review-more-count" id="yyReviewPageLabel">(1/4)</span>
+        </button>
+      </section>
+
+      <!-- 9. TOPIC HORIZONTAL RAILS (4 Rails) -->
+      <!-- Topic Rail A: 내 연애는 언제 시작될까? -->
+      <section class="yy-section-rail" id="yyTopicLove" data-section-cat="연애">
+        <div class="yy-section-head">
+          <h2 class="yy-h2">내 연애는 언제 시작될까?</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="/sera.html" class="yy-rail-card" data-save-history="홍련의 연애사주">
+            <div class="yy-card-media yy-theme-love">
+              <img src="/assets/sera/hero_match.jpg" alt="홍련의 연애사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 2 · 연애사주</span>
+              <h3 class="yy-rail-title">홍련의 연애사주</h3>
+              <p class="yy-rail-sub">홍련의 직설 연애 명리</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="솔로탈출 연애 사주">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/sera/neon_alley.jpg" alt="솔로탈출 연애 사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">솔로탈출 연애 사주</h3>
+              <p class="yy-rail-sub">사주로 보는 다가올 새 인연</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="유혹사주">
+            <div class="yy-card-media yy-theme-love">
+              <img src="/assets/sera/closeup_gaze.jpg" alt="유혹사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">유혹사주</h3>
+              <p class="yy-rail-sub">어떤 상대든 먼저 끌리게 하는 법</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="운명의 결혼사주">
+            <div class="yy-card-media yy-theme-marriage">
+              <img src="/assets/sera/spouse_male.jpg" alt="운명의 결혼사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">운명의 결혼사주</h3>
+              <p class="yy-rail-sub">미래 배우자의 외모·직업·성격</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Topic Rail B: 그 사람과 나, 얼마나 잘 맞을까? -->
+      <section class="yy-section-rail" id="yyTopicCouple" data-section-cat="결혼">
+        <div class="yy-section-head">
+          <h2 class="yy-h2">그 사람과 나, 얼마나 잘 맞을까?</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="운명의 결혼사주">
+            <div class="yy-card-media yy-theme-marriage">
+              <img src="/assets/sera/spouse_female.jpg" alt="운명의 결혼사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">운명의 결혼사주</h3>
+              <p class="yy-rail-sub">혼인 적기와 배우자 복 정밀 분석</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="연화의 궁합연구소">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/sera/incense_heart.jpg" alt="연화의 궁합연구소" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">연화의 궁합연구소</h3>
+              <p class="yy-rail-sub">상대 속마음과 홍연 합충 궁합</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="자미두수 궁합">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/assets/sera/mirror_silhouette.jpg" alt="자미두수 궁합" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">자미두수 궁합</h3>
+              <p class="yy-rail-sub">12궁 부처궁으로 보는 숙명 인연</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Topic Rail C: 끝난 인연에도 다음이 있을까? (Lead: 나를 지키는 재회사주) -->
+      <section class="yy-section-rail" id="yyTopicReunion" data-section-cat="재회">
+        <div class="yy-section-head">
+          <h2 class="yy-h2">끝난 인연에도 다음이 있을까?</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="/bot/880063/intro" class="yy-rail-card" data-save-history="나를 지키는 재회사주">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 3 · 재회사주</span>
+              <h3 class="yy-rail-title">나를 지키는 재회사주</h3>
+              <p class="yy-rail-sub">내 자존감을 지키는 재회 타이밍과 본심</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="도깨비 재회사주">
+            <div class="yy-card-media yy-theme-mzb">
+              <img src="/assets/sera/neon_alley.jpg" alt="도깨비 재회사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">도깨비 재회사주</h3>
+              <p class="yy-rail-sub">밤마다 떠오르는 그 사람의 본심</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="베딕 점성술 재회운">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/img/static.jpg" alt="베딕 점성술 재회운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">베딕 점성술 재회운</h3>
+              <p class="yy-rail-sub">다샤 주기와 7하우스 재회 타이밍</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Topic Rail D: 돈도 일도, 내 길을 찾고 싶을 때 -->
+      <section class="yy-section-rail" id="yyTopicWealth" data-section-cat="기타">
+        <div class="yy-section-head">
+          <h2 class="yy-h2">돈도 일도, 내 길을 찾고 싶을 때</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="/bot/880066/intro" class="yy-rail-card" data-save-history="MZ 법사 정통사주">
+            <div class="yy-card-media yy-theme-mzb">
+              <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/silent.jpg" alt="MZ 법사 정통사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 1 · MZ 총운</span>
+              <h3 class="yy-rail-title">MZ 법사 정통사주</h3>
+              <p class="yy-rail-sub">재물 그릇 규모와 커리어 전환점 완본</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="황금열쇠 재물운">
+            <div class="yy-card-media yy-theme-wealth">
+              <img src="/assets/yongyong/card_wealth.png" data-fallback-src="/img/stairs.jpg" alt="황금열쇠 재물운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">황금열쇠 재물운</h3>
+              <p class="yy-rail-sub">목돈이 터지는 시기와 재산 그릇</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="천궁 점성술">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/img/mountain.jpg" alt="천궁 점성술" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">천궁 점성술</h3>
+              <p class="yy-rail-sub">태양·달·행성 배치 네이탈 차트</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 10. 전체 상품 보기 (3 Core Flagship Live + 7 Secondary Coming Soon) -->
+      <section class="yy-section" id="yyAllProductsSection">
+        <div class="yy-section-head is-inline">
+          <p class="yy-eyebrow">핵심 사주 3종 우선 오픈 · 순차 확장 라인업</p>
+          <h2 class="yy-h2" id="yyAllProductsHeading">전체 상품 보기</h2>
+        </div>
+
+        <div class="yy-editorial-list" id="yyEditorialList">
+          <!-- 1. MZ 법사 정통사주 [TOP 1] -->
+          <a href="/bot/880066/intro" class="yy-editorial-card" data-cats="전체,총운" data-save-history="MZ 법사 정통사주">
+            <div class="yy-card-media yy-theme-mzb">
+              <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/eave.webp" alt="MZ 법사 정통사주" />
+            </div>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">정통사주</span>
+                <span class="yy-tag-accent">TOP 1</span>
+              </div>
+              <p class="yy-editorial-eyebrow">소름 돋는 직설 MZ 점사</p>
+              <h3 class="yy-editorial-title">MZ 법사 정통사주</h3>
+              <p class="yy-editorial-desc">신점보다 용하다는 사주/총운 종결판 · 타고난 기질부터 10년 대운까지</p>
+            </div>
+          </a>
+
+          <!-- 2. 홍련의 연애사주 [TOP 2] -->
+          <a href="/sera.html" class="yy-editorial-card" data-cats="전체,연애" data-save-history="홍련의 연애사주">
+            <div class="yy-card-media yy-theme-love">
+              <img src="/assets/sera/hero_match.jpg" alt="홍련의 연애사주" />
+            </div>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">연애사주</span>
+                <span class="yy-tag-accent">TOP 2</span>
+              </div>
+              <p class="yy-editorial-eyebrow">홍련의 직설 연애 명리</p>
+              <h3 class="yy-editorial-title">홍련의 연애사주</h3>
+              <p class="yy-editorial-desc">위로 대신 네 연애가 시작되는 정확한 날짜와 상대의 특징을 짚어줄게</p>
+            </div>
+          </a>
+
+          <!-- 3. 나를 지키는 재회사주 [TOP 3] -->
+          <a href="/bot/880063/intro" class="yy-editorial-card" data-cats="전체,재회" data-save-history="나를 지키는 재회사주">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+            </div>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">재회사주</span>
+                <span class="yy-tag-accent">TOP 3</span>
+              </div>
+              <p class="yy-editorial-eyebrow">끊어진 줄 알았던 홍연의 기록</p>
+              <h3 class="yy-editorial-title">나를 지키는 재회사주</h3>
+              <p class="yy-editorial-desc">매달리지 않고 나를 지키며 그 사람에게 먼저 연락이 오는 결정적 시기</p>
+            </div>
+          </a>
+
+          <!-- 4. 운명의 결혼사주 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="운명의 결혼사주" data-cats="전체,결혼,가정">
+            <div class="yy-card-media yy-theme-marriage">
+              <img src="/assets/sera/spouse_female.jpg" alt="운명의 결혼사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">결혼·배우자</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">내 일지 배우자궁에 새겨진 얼굴</p>
+              <h3 class="yy-editorial-title">운명의 결혼사주</h3>
+              <p class="yy-editorial-desc">어떤 사람과 언제 결혼하게 될지, 배우자의 성향·직업·혼인 적기 총정리</p>
+            </div>
+          </a>
+
+          <!-- 5. 자미두수 10년 대운 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="자미두수 10년 대운" data-cats="전체,총운,기타">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/assets/yongyong/card_jamidusu.png" data-fallback-src="/img/mountain.jpg" alt="자미두수 10년 대운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">자미두수</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">12궁 · 14주성 정밀 명반</p>
+              <h3 class="yy-editorial-title">자미두수 10년 대운</h3>
+              <p class="yy-editorial-desc">12궁과 14주성으로 향후 10년의 기운 흐름을 정밀 분석합니다</p>
+            </div>
+          </a>
+
+          <!-- 6. 명리 평생 총운 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="명리 평생 총운" data-cats="전체,총운">
+            <div class="yy-card-media yy-theme-orthodox">
+              <img src="/img/eave.webp" alt="명리 평생 총운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">원전명리</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">자평명리학 원전 해독</p>
+              <h3 class="yy-editorial-title">명리 평생 총운</h3>
+              <p class="yy-editorial-desc">평생 운명 심층분석: 연애, 결혼, 재물, 직장, 건강 총망라</p>
+            </div>
+          </a>
+
+          <!-- 7. 황금열쇠 재물운 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="황금열쇠 재물운" data-cats="전체,총운,기타">
+            <div class="yy-card-media yy-theme-wealth">
+              <img src="/assets/yongyong/card_wealth.png" data-fallback-src="/img/stairs.jpg" alt="황금열쇠 재물운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">재물·투자</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">내 팔자에 새겨진 큰돈의 그릇</p>
+              <h3 class="yy-editorial-title">황금열쇠 재물운</h3>
+              <p class="yy-editorial-desc">평생 모을 재물 규모와 목돈이 터지는 대운, 반드시 피해야 할 손재수까지</p>
+            </div>
+          </a>
+
+          <!-- 8. 삼신할매 임신사주 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="삼신할매 임신사주" data-cats="전체,가정">
+            <div class="yy-card-media yy-theme-orthodox">
+              <img src="/img/cranes.png" alt="삼신할매 임신사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">가정·자녀</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">삼신할매가 점지한 소중한 생명운</p>
+              <h3 class="yy-editorial-title">삼신할매 임신사주</h3>
+              <p class="yy-editorial-desc">아기 천사가 찾아오는 황금 시기와 타고난 자녀복·가족 화목 기운 풀이</p>
+            </div>
+          </a>
+
+          <!-- 9. 천궁 점성술 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="천궁 점성술" data-cats="전체,기타">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/img/mountain.jpg" alt="천궁 점성술" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">네이탈 차트</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">별이 말해주는 나의 운명</p>
+              <h3 class="yy-editorial-title">천궁 점성술</h3>
+              <p class="yy-editorial-desc">태양·달·행성 배치로 보는 성격, 연애운, 재물운까지 정밀 분석</p>
+            </div>
+          </a>
+
+          <!-- 10. 베딕 점성술 재회운 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="베딕 점성술 재회운" data-cats="전체,재회,기타">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/img/static.jpg" alt="베딕 점성술 재회운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">베딕점성술</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">인도 베딕 행성이 기억하는 당신의 인연</p>
+              <h3 class="yy-editorial-title">베딕 점성술 재회운</h3>
+              <p class="yy-editorial-desc">다샤 주기와 7하우스 분석으로 재회의 시기와 가능성을 예측합니다</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 11. 핵심 사주 3종 바로보기 QUICK LINKS -->
+      <section class="yy-section">
+        <div class="yy-quicklinks-card">
+          <h2 class="yy-free-box-title">핵심 사주 바로보기</h2>
+          <div class="yy-quicklinks-grid">
+            <a href="/bot/880066/intro" class="yy-quicklink-item" data-save-history="MZ 법사 정통사주">TOP 1 · MZ 법사 정통사주</a>
+            <a href="/sera.html" class="yy-quicklink-item" data-save-history="홍련의 연애사주">TOP 2 · 홍련의 연애사주</a>
+            <a href="/bot/880063/intro" class="yy-quicklink-item" data-save-history="나를 지키는 재회사주">TOP 3 · 나를 지키는 재회사주</a>
+            <a href="#coming-soon" class="yy-quicklink-item" data-coming-soon="true" data-soon-title="자미두수 10년 대운">자미두수 대운 (오픈 예정)</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. AUTHENTIC FOOTER -->
+      <footer class="yy-footer">
+        <button type="button" class="yy-footer-corp-btn" id="yyFooterToggleBtn" aria-expanded="true">
+          <span>퍼블릭보이드 주식회사</span>
+          <svg id="yyFooterChevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+
+        <div class="yy-footer-details" id="yyFooterDetails">
+          <p>사업자 등록번호 : 221-86-01712</p>
+          <p>대표자 : 이정균</p>
+          <p>개인정보책임자 : 김은진</p>
+          <p>이메일 : hello@livehivecorp.com</p>
+          <p>전화 : 070-7694-7070 (고객 상담은 <button type="button" class="yy-footer-link-btn is-bold" data-legal="support" style="text-decoration:underline;">문의하기</button>로 받고 있습니다)</p>
+          <p>통신판매업 신고 번호 : 2026-서울강남-01951</p>
+          <p>주소 : 서울시 강남구 강남대로112길 47, 2층-J852호</p>
+        </div>
+
+        <div class="yy-footer-links">
+          <button type="button" class="yy-footer-link-btn" data-legal="terms">이용약관</button>
+          <span class="yy-footer-divider">|</span>
+          <button type="button" class="yy-footer-link-btn is-bold" data-legal="privacy">개인정보처리방침</button>
+          <span class="yy-footer-divider">|</span>
+          <button type="button" class="yy-footer-link-btn" data-legal="support">문의하기</button>
+        </div>
+
+        <p class="yy-copyright">© 2026 용용사주. All rights reserved.</p>
+      </footer>
+    </main>
+
+    <!-- ====================================================================
+         TAB VIEW 2: 운세 (오늘의 일진 & 나의 맞춤 운세 via calculateSaju)
+         ==================================================================== -->
+    <section id="yyViewFortune" class="yy-tab-panel" aria-label="오늘의 운세">
+      <p class="yy-eyebrow" id="yyTodayDateLabel">오늘의 천문 만세력 일진</p>
+      <h2 class="yy-h2" style="margin-bottom:14px;"><span class="js-user-name">서연</span>님의 오늘 일진 &amp; 맞춤 운세</h2>
+
+      <div class="yy-panel-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="font-size:12px;color:var(--dragon-muted);margin-bottom:3px;">오늘의 일진(日辰)</div>
+            <div style="font-family:var(--font-serif);font-size:22px;font-weight:800;" id="yyTodayIljinTitle">丙午 (병오일)</div>
+          </div>
+          <span class="yy-resume-badge" id="yyTodaySynergyBadge">일간 상생 기운</span>
+        </div>
+
+        <div class="yy-fortune-score-ring">
+          <div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.75);font-weight:600;">오늘의 종합 총운 지수</div>
+            <div style="font-size:13px;color:#ffd8cc;margin-top:4px;" id="yyTodayOneLiner">화(火) 기운이 생기를 얻어 결단과 대화에 힘이 실리는 날</div>
+          </div>
+          <div class="yy-fortune-big-num"><span id="yyTodayScoreNum">88</span><span style="font-size:16px;font-weight:700;">점</span></div>
+        </div>
+
+        <div class="yy-meter-row">
+          <span class="yy-meter-label">연애운</span>
+          <div class="yy-meter-bar"><div class="yy-meter-fill" id="yyMeterLove" style="width:86%"></div></div>
+          <strong id="yyMeterLoveVal" style="font-size:12.5px;width:34px;text-align:right;">86%</strong>
+        </div>
+        <div class="yy-meter-row">
+          <span class="yy-meter-label">재물운</span>
+          <div class="yy-meter-bar"><div class="yy-meter-fill" id="yyMeterWealth" style="width:82%"></div></div>
+          <strong id="yyMeterWealthVal" style="font-size:12.5px;width:34px;text-align:right;">82%</strong>
+        </div>
+        <div class="yy-meter-row">
+          <span class="yy-meter-label">직장·학업</span>
+          <div class="yy-meter-bar"><div class="yy-meter-fill" id="yyMeterWork" style="width:90%"></div></div>
+          <strong id="yyMeterWorkVal" style="font-size:12.5px;width:34px;text-align:right;">90%</strong>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;">
+          <div style="background:rgba(255,255,255,0.04);padding:10px 12px;border-radius:11px;">
+            <div style="font-size:11px;color:var(--dragon-muted);">행운의 시간대</div>
+            <div style="font-size:13.5px;font-weight:700;margin-top:3px;" id="yyLuckyHour">오후 1시 ~ 3시 (미시)</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.04);padding:10px 12px;border-radius:11px;">
+            <div style="font-size:11px;color:var(--dragon-muted);">개운(開運) 컬러</div>
+            <div style="font-size:13.5px;font-weight:700;margin-top:3px;" id="yyLuckyColor">코랄 오렌지 · 골드</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="yy-panel-card">
+        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;">올해 대운 흐름까지 깊게 보고 싶다면</h3>
+        <p style="margin:0 0 14px;font-size:13px;color:var(--dragon-muted);line-height:1.5;">
+          오늘 일진을 넘어 10년 대운과 월별 연애·재물 변곡점을 정밀 리포트로 확인해 보세요.
+        </p>
+        <a href="/bot/880066/intro" class="yy-resume-cta">MZ 법사 정통사주 전체 풀이 보기 →</a>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB VIEW 3: 채팅 (상담사 선택: 천강 MZ법사 / 세라 연애사주)
+         ==================================================================== -->
+    <section id="yyViewChat" class="yy-tab-panel" aria-label="1:1 사주 채팅 상담">
+      <p class="yy-eyebrow">실시간 대화형 사주 점사</p>
+      <h2 class="yy-h2" style="margin-bottom:16px;">누구에게 고민을 털어놓을까요?</h2>
+
+      <a href="/bot/880066/form" class="yy-counselor-card">
+        <div class="yy-counselor-thumb yy-theme-mzb">
+          <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/eave.webp" alt="천강 MZ법사" />
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            <strong style="font-size:16px;font-weight:800;">천강 MZ법사</strong>
+            <span class="yy-online-dot">● 지금 점사 가능</span>
+          </div>
+          <p style="margin:0 0 6px;font-size:13px;color:rgba(255,255,255,0.78);line-height:1.4;">
+            “돌려 말 안 한다. 네 사주 팔자에 찍힌 재물·직장·대운 변곡점 바로 짚어줄게.”
+          </p>
+          <span style="font-size:11.5px;color:#ff8566;font-weight:700;">정통사주 · 평생총운 · 재물운 전문 →</span>
+        </div>
+      </a>
+
+      <a href="/sera.html" class="yy-counselor-card">
+        <div class="yy-counselor-thumb yy-theme-love">
+          <img src="/assets/sera/hero_match.jpg" alt="세라 연애사주" />
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            <strong style="font-size:16px;font-weight:800;">세라 · 홍련 연애사주</strong>
+            <span class="yy-online-dot">● 지금 점사 가능</span>
+          </div>
+          <p style="margin:0 0 6px;font-size:13px;color:rgba(255,255,255,0.78);line-height:1.4;">
+            “위로 대신 네 연애가 시작되는 날짜와 그 사람의 진짜 본심을 보여줄게.”
+          </p>
+          <span style="font-size:11.5px;color:#ff94b8;font-weight:700;">연애사주 · 도화살 · 속마음 전문 →</span>
+        </div>
+      </a>
+
+      <a href="/bot/880063/intro" class="yy-counselor-card" data-save-history="나를 지키는 재회사주">
+        <div class="yy-counselor-thumb yy-theme-couple">
+          <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            <strong style="font-size:16px;font-weight:800;">나를 지키는 재회사주</strong>
+            <span class="yy-online-dot">● 지금 점사 가능</span>
+          </div>
+          <p style="margin:0 0 6px;font-size:13px;color:rgba(255,255,255,0.78);line-height:1.4;">
+            “매달리지 마세요. 두 사람의 사주 합충으로 상대가 먼저 후회하고 연락 오는 달을 짚어드려요.”
+          </p>
+          <span style="font-size:11.5px;color:var(--dragon-gold);font-weight:700;">재회사주 · 상대 속마음 · 연락 타이밍 전문 →</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- ====================================================================
+         TAB VIEW 4: 보관함 (내가 본 사주 리포트 목록 from localStorage)
+         ==================================================================== -->
+    <section id="yyViewVault" class="yy-tab-panel" aria-label="내 사주 보관함">
+      <p class="yy-eyebrow">최근 열람 및 저장된 점사</p>
+      <h2 class="yy-h2" style="margin-bottom:16px;"><span class="js-user-name">서연</span>님의 사주 보관함</h2>
+
+      <div id="yyVaultList">
+        <!-- Populated from localStorage -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB VIEW 5: 내 정보 (내 사주 명식 & 보유 쿠폰 2,000원)
+         ==================================================================== -->
+    <section id="yyViewMy" class="yy-tab-panel" aria-label="내 정보 및 쿠폰함">
+      <p class="yy-eyebrow">사주 원국 명식 &amp; 혜택 관리</p>
+      <div class="yy-head-row" style="margin-bottom:16px;">
+        <h2 class="yy-h2"><span class="js-user-name">서연</span>님의 내 정보</h2>
+        <button type="button" class="yy-filter-reset" id="yyMyEditProfileBtn" style="padding:6px 12px;">생년월일 수정</button>
+      </div>
+
+      <!-- 내 사주 명식 카드 -->
+      <div class="yy-panel-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div>
+            <strong style="font-size:16px;font-weight:800;" id="yyMyNameLine">서연님 (여성)</strong>
+            <div style="font-size:12.5px;color:var(--dragon-muted);margin-top:2px;" id="yyMyBirthLine">양력 1997.05.15 · 14:00 출생</div>
+          </div>
+          <span class="yy-daymaster-pill" id="yyMyIlganBadge" style="pointer-events:none;">丁火 정화 일간</span>
+        </div>
+
+        <div class="yy-pillars-mini">
+          <div>
+            <div class="yy-pillar-col-label">시주</div>
+            <div class="yy-pillar-col-val" id="yyMyHourPillar">丁未</div>
+          </div>
+          <div>
+            <div class="yy-pillar-col-label">일주(나)</div>
+            <div class="yy-pillar-col-val" id="yyMyDayPillar" style="color:#ff8566;">丁巳</div>
+          </div>
+          <div>
+            <div class="yy-pillar-col-label">월주</div>
+            <div class="yy-pillar-col-val" id="yyMyMonthPillar">乙巳</div>
+          </div>
+          <div>
+            <div class="yy-pillar-col-label">년주</div>
+            <div class="yy-pillar-col-val" id="yyMyYearPillar">丁丑</div>
+          </div>
+        </div>
+
+        <div class="yy-oheng-strip">
+          <span class="yy-oheng-label">타고난 오행 에너지</span>
+          <span class="yy-oheng-counts" id="yyMyOhengLine">목1 · 화5 · 토2 · 금0 · 수0</span>
+        </div>
+      </div>
+
+      <!-- 보유 쿠폰함 카드 -->
+      <div class="yy-panel-card">
+        <div class="yy-head-row" style="margin-bottom:12px;">
+          <strong style="font-size:15.5px;font-weight:800;">보유 쿠폰함</strong>
+          <span style="font-size:12.5px;font-weight:700;color:var(--dragon-gold);" id="yyMyCouponCount">1장</span>
+        </div>
+
+        <div id="yyMyCouponBox" style="border-radius:14px;padding:15px;background:rgba(254,229,0,0.1);border:1px solid rgba(254,229,0,0.32);display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="font-size:11.5px;color:var(--dragon-gold);font-weight:700;">첫 가입 특별 혜택</div>
+            <div style="font-size:20px;font-weight:900;color:#ffffff;margin:2px 0;">2,000원 즉시 할인</div>
+            <div style="font-size:12px;color:var(--dragon-muted);" id="yyMyCouponStatusText">MZ법사 · 연애사주 결제 시 자동 적용</div>
+          </div>
+          <button type="button" class="yy-kakao-btn" id="yyMyCouponActionBtn" style="width:auto;height:38px;padding:0 14px;font-size:12.5px;white-space:nowrap;">
+            쿠폰 받기
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       FLOATING FIRST-SIGNUP COUPON BAR (fixed bottom: 76px, #FEE500)
+       ====================================================================== -->
+  <button type="button" class="yy-floating-coupon" id="yyFloatingCouponBar" aria-label="첫 가입 2,000원 할인 쿠폰 받기">
+    <span class="yy-floating-coupon-left">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 3C6.48 3 2 6.52 2 10.86c0 2.79 1.85 5.24 4.65 6.62-.15.55-.96 3.55-1 3.74-.05.23.08.23.18.16.08-.05 3.16-2.14 4.43-3 .56.08 1.14.12 1.74.12 5.52 0 10-3.52 10-7.86S17.52 3 12 3z"></path>
+      </svg>
+      <span id="yyFloatingCouponText">첫 가입 2,000원 할인 받기</span>
+    </span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+
+  <!-- ======================================================================
+       FIXED 5-TAB BOTTOM NAVIGATION (62px, max-width 448px)
+       ====================================================================== -->
+  <nav class="yy-bottom-nav" id="yyBottomNav" aria-label="하단 메인 메뉴">
+    <button type="button" class="yy-nav-btn is-active" data-bottom-tab="home">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20h14V9.5"></path>
+        <path d="M9.5 20v-6h5v6"></path>
+      </svg>
+      <span>홈</span>
+    </button>
+
+    <button type="button" class="yy-nav-btn" data-bottom-tab="fortune">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"></path>
+        <circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"></circle>
+        <circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"></circle>
+      </svg>
+      <span>운세</span>
+    </button>
+
+    <button type="button" class="yy-nav-btn" data-bottom-tab="chat">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      </svg>
+      <span>채팅</span>
+    </button>
+
+    <button type="button" class="yy-nav-btn" data-bottom-tab="vault">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="4" rx="1"></rect>
+        <path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"></path>
+        <line x1="10" y1="12" x2="14" y2="12"></line>
+      </svg>
+      <span>보관함</span>
+    </button>
+
+    <button type="button" class="yy-nav-btn" data-bottom-tab="my">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M5 20a7 7 0 0 1 14 0"></path>
+      </svg>
+      <span>내 정보</span>
+    </button>
+  </nav>
+
+  <!-- ======================================================================
+       MODAL 1: FIRST-SIGNUP 2,000 WON COUPON BOTTOM SHEET (#3b3b3b)
+       ====================================================================== -->
+  <div class="yy-backdrop" id="yyCouponModal" role="dialog" aria-modal="true" aria-labelledby="yyCouponModalTitle">
+    <div class="yy-bottom-sheet">
+      <div class="yy-sheet-handle"></div>
+      <h2 class="yy-coupon-headline" id="yyCouponModalTitle">지금 닫으면 2,000원이 사라져요</h2>
+
+      <div class="yy-coupon-ticket">
+        <div class="yy-coupon-kicker">첫 가입 할인 쿠폰</div>
+        <div class="yy-coupon-amount">2,000원</div>
+        <div class="yy-coupon-sub">카카오로 가입하고 받기</div>
+      </div>
+
+      <p class="yy-coupon-limit-note">선착순 첫 가입 한정 · 재발급 없음</p>
+
+      <button type="button" class="yy-kakao-btn" id="yyClaimCouponBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3C6.48 3 2 6.52 2 10.86c0 2.79 1.85 5.24 4.65 6.62-.15.55-.96 3.55-1 3.74-.05.23.08.23.18.16.08-.05 3.16-2.14 4.43-3 .56.08 1.14.12 1.74.12 5.52 0 10-3.52 10-7.86S17.52 3 12 3z"></path>
+        </svg>
+        <span id="yyClaimCouponBtnText">카카오로 2천원 받기</span>
+      </button>
+
+      <button type="button" class="yy-sheet-forfeit" id="yyForfeitCouponBtn">혜택을 포기할게요</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: IN-FRAME LIVE PRODUCT SEARCH OVERLAY
+       ====================================================================== -->
+  <div class="yy-search-overlay" id="yySearchOverlay" role="dialog" aria-modal="true" aria-label="사주 상품 검색">
+    <div class="yy-search-top">
+      <div class="yy-search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
+        </svg>
+        <input
+          type="search"
+          id="yySearchInput"
+          class="yy-search-input"
+          placeholder="정통사주, 연애, 재회, 자미두수 검색"
+          autocomplete="off"
+        />
+      </div>
+      <button type="button" class="yy-search-close" id="yyCloseSearchBtn">닫기</button>
+    </div>
+
+    <div class="yy-search-body">
+      <p class="yy-eyebrow" style="margin-bottom:10px;">인기 검색 키워드</p>
+      <div class="yy-chip-row" id="yySearchChips">
+        <button type="button" class="yy-kw-chip" data-kw="정통사주">정통사주</button>
+        <button type="button" class="yy-kw-chip" data-kw="연애">연애사주</button>
+        <button type="button" class="yy-kw-chip" data-kw="재회">재회</button>
+        <button type="button" class="yy-kw-chip" data-kw="결혼">결혼사주</button>
+        <button type="button" class="yy-kw-chip" data-kw="자미두수">자미두수</button>
+        <button type="button" class="yy-kw-chip" data-kw="재물">재물운</button>
+        <button type="button" class="yy-kw-chip" data-kw="궁합">궁합</button>
+        <button type="button" class="yy-kw-chip" data-kw="점성술">점성술</button>
+      </div>
+
+      <p class="yy-eyebrow" id="yySearchCountLabel" style="margin-bottom:10px;">추천 사주 전체 (14)</p>
+      <div id="yySearchResults"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: INTERACTIVE 3-QUESTION FREE MINI TEST MODAL
+       ====================================================================== -->
+  <div class="yy-backdrop" id="yyQuizModal" role="dialog" aria-modal="true" aria-labelledby="yyQuizModalTitle">
+    <div class="yy-bottom-sheet" style="background:#222226;">
+      <div class="yy-sheet-handle"></div>
+      <div id="yyQuizContainer">
+        <h2 class="yy-coupon-headline" id="yyQuizModalTitle" style="font-size:19px;text-align:left;">무료 관계 신호 민감도 검사</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 4: QUICK SAJU PROFILE SWITCHER / EDITOR MODAL
+       ====================================================================== -->
+  <div class="yy-backdrop" id="yyProfileModal" role="dialog" aria-modal="true" aria-labelledby="yyProfileModalTitle">
+    <div class="yy-bottom-sheet" style="background:#222226;">
+      <div class="yy-sheet-handle"></div>
+      <h2 class="yy-coupon-headline" id="yyProfileModalTitle" style="font-size:19px;text-align:left;margin-bottom:6px;">내 사주 프로필 · 일간 계산</h2>
+      <p style="margin:0 0 16px;font-size:12.5px;color:var(--dragon-muted);">
+        생년월일시를 저장하면 천문 만세력 엔진으로 정확한 일간(日干)과 사주 원국이 즉시 계산됩니다.
+      </p>
+
+      <form id="yyProfileForm">
+        <div class="yy-form-group">
+          <label class="yy-form-label" for="yyInputName">이름 / 닉네임</label>
+          <input type="text" id="yyInputName" class="yy-input" value="서연" maxlength="12" required />
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:10px;">
+          <div class="yy-form-group">
+            <label class="yy-form-label" for="yyInputBirthDate">양력 생년월일</label>
+            <input type="date" id="yyInputBirthDate" class="yy-input" value="1997-05-15" required />
+          </div>
+
+          <div class="yy-form-group">
+            <label class="yy-form-label" for="yyInputGender">성별</label>
+            <select id="yyInputGender" class="yy-select">
+              <option value="female" selected>여성</option>
+              <option value="male">남성</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="yy-form-group">
+          <label class="yy-form-label" for="yyInputHour">태어난 시간</label>
+          <select id="yyInputHour" class="yy-select">
+            <option value="unknown">모름 (삼주 분석)</option>
+            <option value="0">자시 (23:30 ~ 01:29)</option>
+            <option value="2">축시 (01:30 ~ 03:29)</option>
+            <option value="4">인시 (03:30 ~ 05:29)</option>
+            <option value="6">묘시 (05:30 ~ 07:29)</option>
+            <option value="8">진시 (07:30 ~ 09:29)</option>
+            <option value="10">사시 (09:30 ~ 11:29)</option>
+            <option value="12">오시 (11:30 ~ 13:29)</option>
+            <option value="14" selected>미시 (13:30 ~ 15:29)</option>
+            <option value="16">신시 (15:30 ~ 17:29)</option>
+            <option value="18">유시 (17:30 ~ 19:29)</option>
+            <option value="20">술시 (19:30 ~ 21:29)</option>
+            <option value="22">해시 (21:30 ~ 23:29)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="yy-resume-cta" style="margin-top:6px;">일간 적용 및 프로필 저장하기</button>
+      </form>
+
+      <a href="/bot/880066/form" class="yy-review-more-btn" style="margin-top:10px;">
+        MZ법사 1:1 정통사주 바로 입력하러 가기 →
+      </a>
+      <button type="button" class="yy-sheet-forfeit" id="yyCloseProfileModalBtn">닫기</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 5: LEGAL / CUSTOMER SUPPORT INFO MODAL
+       ====================================================================== -->
+  <div class="yy-backdrop" id="yyLegalModal" role="dialog" aria-modal="true" aria-labelledby="yyLegalTitle">
+    <div class="yy-bottom-sheet" style="background:#222226;">
+      <div class="yy-sheet-handle"></div>
+      <h2 class="yy-coupon-headline" id="yyLegalTitle" style="font-size:18px;text-align:left;">안내</h2>
+      <div id="yyLegalBody" style="font-size:13px;line-height:1.65;color:rgba(255,255,255,0.8);margin-bottom:16px;"></div>
+      <button type="button" class="yy-review-more-btn" id="yyCloseLegalBtn">확인</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 6: SEQUENTIAL LAUNCH (COMING SOON) GUIDE MODAL
+       ====================================================================== -->
+  <div class="yy-backdrop" id="yyComingSoonModal" role="dialog" aria-modal="true" aria-labelledby="yyComingSoonTitle">
+    <div class="yy-bottom-sheet" style="background:#222226;">
+      <div class="yy-sheet-handle"></div>
+      <div style="margin-bottom:8px;">
+        <span class="yy-tag-soon">오픈 예정 안내</span>
+      </div>
+      <h2 class="yy-coupon-headline" id="yyComingSoonTitle" style="font-size:18.5px;text-align:left;margin-bottom:8px;">순차 오픈 예정 콘텐츠입니다</h2>
+      <p id="yyComingSoonDesc" style="margin:0 0 16px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,0.84);">
+        지금 가장 인기 있는 <strong>핵심 사주 3종(MZ법사 · 홍련 연애사주 · 재회사주)</strong>을 먼저 만나보세요!
+      </p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+        <a href="/bot/880066/intro" class="yy-counselor-card" style="margin:0;padding:11px 12px;" data-save-history="MZ 법사 정통사주">
+          <div class="yy-counselor-thumb" style="width:44px;height:44px;">
+            <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/eave.webp" alt="MZ 법사 정통사주" />
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:11px;color:#ff8566;font-weight:800;">인기 TOP 1 · 총운</div>
+            <strong style="font-size:14.5px;color:#fff;">MZ 법사 정통사주 바로가기 →</strong>
+          </div>
+        </a>
+        <a href="/sera.html" class="yy-counselor-card" style="margin:0;padding:11px 12px;" data-save-history="홍련의 연애사주">
+          <div class="yy-counselor-thumb" style="width:44px;height:44px;">
+            <img src="/assets/sera/hero_match.jpg" alt="홍련의 연애사주" />
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:11px;color:#ff94b8;font-weight:800;">인기 TOP 2 · 연애</div>
+            <strong style="font-size:14.5px;color:#fff;">홍련의 연애사주 바로가기 →</strong>
+          </div>
+        </a>
+        <a href="/bot/880063/intro" class="yy-counselor-card" style="margin:0;padding:11px 12px;" data-save-history="나를 지키는 재회사주">
+          <div class="yy-counselor-thumb" style="width:44px;height:44px;">
+            <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:11px;color:#ffd66b;font-weight:800;">인기 TOP 3 · 재회</div>
+            <strong style="font-size:14.5px;color:#fff;">나를 지키는 재회사주 바로가기 →</strong>
+          </div>
+        </a>
+      </div>
+      <button type="button" class="yy-review-more-btn" id="yyCloseComingSoonBtn">닫기</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="yy-toast" id="yyToast" role="status" aria-live="polite"></div>
+
+  <script src="/js/global-platform.js" defer></script>
+  <script type="module" src="/js/yongyong-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-13T04:37:35.602Z",
+  "members": {
+    "mem_preset_en": {
+      "memberId": "mem_preset_en",
+      "isPreset": true,
+      "locale": "en",
+      "name": "Emma Collins",
+      "nameRoman": "",
+      "email": "emma.collins@gmail.com",
+      "phone": "+1 (212) 555-0194",
+      "provider": "paypal_google",
+      "providerBadge": "Google · PayPal Verified",
+      "birthDate": "1997-08-24",
+      "birthHour": "19:30",
+      "calendarType": "solar",
+      "gender": "female",
+      "cityKey": "NEW_YORK",
+      "cityLabel": "New York, USA",
+      "timezone": "America/New_York",
+      "marketingOptIn": true,
+      "savedPaymentMethods": [
+        {
+          "id": "pm_en_pp",
+          "type": "PayPal",
+          "label": "PayPal (emma.collins@gmail.com)",
+          "detail": "Primary · Instant Express Checkout",
+          "isDefault": true
+        },
+        {
+          "id": "pm_en_visa",
+          "type": "Visa",
+          "label": "Visa •••• 4821",
+          "detail": "Expires 09/28 · New York, NY",
+          "isDefault": false
+        }
+      ],
+      "defaultPaymentMethod": "PayPal (emma.collins@gmail.com)",
+      "chart": {
+        "cityKey": "NEW_YORK",
+        "cityLabel": "New York, USA",
+        "timezone": "America/New_York",
+        "stemHanja": "戊",
+        "dayElement": "Earth",
+        "dayPillarHanja": "戊戌",
+        "dayPillarKo": "무술",
+        "dayMasterLabel": "Yang Earth (戊土)",
+        "dayMasterLabels": {
+          "ko": "무토(戊土)",
+          "en": "Yang Earth (戊土)",
+          "ms": "Tanah Yang (戊土)",
+          "ja": "戊土 (つちのえ)"
+        },
+        "pillars": {
+          "year": "丁丑",
+          "month": "戊申",
+          "day": "戊戌",
+          "hour": "辛酉"
+        },
+        "elementCounts": {
+          "Wood": 0,
+          "Fire": 1,
+          "Earth": 4,
+          "Metal": 3,
+          "Water": 0
+        },
+        "ohengTextKo": "목0 · 화1 · 토4 · 금3 · 수0",
+        "ohengTextGlobal": "Wood 0 · Fire 1 · Earth 4 · Metal 3 · Water 0"
+      },
+      "createdAt": "2026-04-01T00:00:00.000Z",
+      "updatedAt": "2026-04-18T00:00:00.000Z"
+    },
+    "mem_preset_ms": {
+      "memberId": "mem_preset_ms",
+      "isPreset": true,
+      "locale": "ms",
+      "name": "Nur Aisyah Lim",
+      "nameRoman": "",
+      "email": "aisyah.lim@gmail.com",
+      "phone": "+60 12-384-9921",
+      "provider": "whatsapp_google",
+      "providerBadge": "Google · WhatsApp Verified",
+      "birthDate": "1999-03-12",
+      "birthHour": "11:15",
+      "calendarType": "solar",
+      "gender": "female",
+      "cityKey": "KUALA_LUMPUR",
+      "cityLabel": "Kuala Lumpur, Malaysia",
+      "timezone": "Asia/Kuala_Lumpur",
+      "marketingOptIn": true,
+      "savedPaymentMethods": [
+        {
+          "id": "pm_ms_grab",
+          "type": "GrabPay",
+          "label": "GrabPay eWallet (+60 12-384-9921)",
+          "detail": "Utama · Pengesahan Segera",
+          "isDefault": true
+        },
+        {
+          "id": "pm_ms_fpx",
+          "type": "FPX",
+          "label": "Maybank2u FPX •••• 6614",
+          "detail": "Kuala Lumpur, MY",
+          "isDefault": false
+        },
+        {
+          "id": "pm_ms_pp",
+          "type": "PayPal",
+          "label": "PayPal (aisyah.lim@gmail.com)",
+          "detail": "ViBiVi Global",
+          "isDefault": false
+        }
+      ],
+      "defaultPaymentMethod": "GrabPay eWallet (+60 12-384-9921)",
+      "chart": {
+        "cityKey": "KUALA_LUMPUR",
+        "cityLabel": "Kuala Lumpur, Malaysia",
+        "timezone": "Asia/Kuala_Lumpur",
+        "stemHanja": "癸",
+        "dayElement": "Water",
+        "dayPillarHanja": "癸亥",
+        "dayPillarKo": "계해",
+        "dayMasterLabel": "Air Yin (癸水)",
+        "dayMasterLabels": {
+          "ko": "계수(癸水)",
+          "en": "Yin Water (癸水)",
+          "ms": "Air Yin (癸水)",
+          "ja": "癸水 (みずのと)"
+        },
+        "pillars": {
+          "year": "己卯",
+          "month": "丁卯",
+          "day": "癸亥",
+          "hour": "丁巳"
+        },
+        "elementCounts": {
+          "Wood": 2,
+          "Fire": 3,
+          "Earth": 1,
+          "Metal": 0,
+          "Water": 2
+        },
+        "ohengTextKo": "목2 · 화3 · 토1 · 금0 · 수2",
+        "ohengTextGlobal": "Wood 2 · Fire 3 · Earth 1 · Metal 0 · Water 2"
+      },
+      "createdAt": "2026-04-01T00:00:00.000Z",
+      "updatedAt": "2026-04-18T00:00:00.000Z"
+    },
+    "mem_preset_ja": {
+      "memberId": "mem_preset_ja",
+      "isPreset": true,
+      "locale": "ja",
+      "name": "佐藤 美咲",
+      "nameRoman": "Misaki Sato",
+      "email": "misaki.sato@line.jp",
+      "phone": "090-4821-7710",
+      "provider": "line",
+      "providerBadge": "LINE公式連携済み",
+      "birthDate": "1996-11-05",
+      "birthHour": "21:00",
+      "calendarType": "solar",
+      "gender": "female",
+      "cityKey": "TOKYO",
+      "cityLabel": "Tokyo, Japan",
+      "timezone": "Asia/Tokyo",
+      "marketingOptIn": true,
+      "savedPaymentMethods": [
+        {
+          "id": "pm_ja_paypay",
+          "type": "PayPay",
+          "label": "PayPay (ペイペイ · misaki.sato)",
+          "detail": "メイン決済 · ワンタップ承認",
+          "isDefault": true
+        },
+        {
+          "id": "pm_ja_jcb",
+          "type": "JCB",
+          "label": "JCB •••• 7710",
+          "detail": "有効期限 11/29 · 東京",
+          "isDefault": false
+        },
+        {
+          "id": "pm_ja_pp",
+          "type": "PayPal",
+          "label": "PayPal (misaki.sato@line.jp)",
+          "detail": "買い手保護対象",
+          "isDefault": false
+        }
+      ],
+      "defaultPaymentMethod": "PayPay (ペイペイ · misaki.sato)",
+      "chart": {
+        "cityKey": "TOKYO",
+        "cityLabel": "Tokyo, Japan",
+        "timezone": "Asia/Tokyo",
+        "stemHanja": "丙",
+        "dayElement": "Fire",
+        "dayPillarHanja": "丙午",
+        "dayPillarKo": "병오",
+        "dayMasterLabel": "丙火 (ひのえ)",
+        "dayMasterLabels": {
+          "ko": "병화(丙火)",
+          "en": "Yang Fire (丙火)",
+          "ms": "Api Yang (丙火)",
+          "ja": "丙火 (ひのえ)"
+        },
+        "pillars": {
+          "year": "丙子",
+          "month": "戊戌",
+          "day": "丙午",
+          "hour": "己亥"
+        },
+        "elementCounts": {
+          "Wood": 0,
+          "Fire": 3,
+          "Earth": 3,
+          "Metal": 0,
+          "Water": 2
+        },
+        "ohengTextKo": "목0 · 화3 · 토3 · 금0 · 수2",
+        "ohengTextGlobal": "Wood 0 · Fire 3 · Earth 3 · Metal 0 · Water 2"
+      },
+      "createdAt": "2026-04-01T00:00:00.000Z",
+      "updatedAt": "2026-04-18T00:00:00.000Z"
+    },
+    "mem_preset_ko": {
+      "memberId": "mem_preset_ko",
+      "isPreset": true,
+      "locale": "ko",
+      "name": "전서연",
+      "nameRoman": "",
+      "email": "seoyeon@kakao.com",
+      "phone": "010-4821-7730",
+      "provider": "kakao",
+      "providerBadge": "카카오 간편로그인 연동",
+      "birthDate": "1997-05-15",
+      "birthHour": "14:00",
+      "calendarType": "solar",
+      "gender": "female",
+      "cityKey": "SEOUL",
+      "cityLabel": "Seoul, South Korea",
+      "timezone": "Asia/Seoul",
+      "marketingOptIn": true,
+      "savedPaymentMethods": [
+        {
+          "id": "pm_ko_kakao",
+          "type": "카카오페이",
+          "label": "카카오페이 (전서연 · 신한 •••• 4821)",
+          "detail": "기본 결제수단 · 0.5초 즉시 열람",
+          "isDefault": true
+        },
+        {
+          "id": "pm_ko_toss",
+          "type": "토스페이",
+          "label": "토스페이 (010-4821-7730)",
+          "detail": "원터치 생체인증",
+          "isDefault": false
+        }
+      ],
+      "defaultPaymentMethod": "카카오페이 (전서연 · 신한 •••• 4821)",
+      "chart": {
+        "cityKey": "SEOUL",
+        "cityLabel": "Seoul, South Korea",
+        "timezone": "Asia/Seoul",
+        "stemHanja": "丁",
+        "dayElement": "Fire",
+        "dayPillarHanja": "丁巳",
+        "dayPillarKo": "정사",
+        "dayMasterLabel": "정화(丁火)",
+        "dayMasterLabels": {
+          "ko": "정화(丁火)",
+          "en": "Yin Fire (丁火)",
+          "ms": "Api Yin (丁火)",
+          "ja": "丁火 (ひのと)"
+        },
+        "pillars": {
+          "year": "丁丑",
+          "month": "乙巳",
+          "day": "丁巳",
+          "hour": "丁未"
+        },
+        "elementCounts": {
+          "Wood": 1,
+          "Fire": 5,
+          "Earth": 2,
+          "Metal": 0,
+          "Water": 0
+        },
+        "ohengTextKo": "목1 · 화5 · 토2 · 금0 · 수0",
+        "ohengTextGlobal": "Wood 1 · Fire 5 · Earth 2 · Metal 0 · Water 0"
+      },
+      "createdAt": "2026-04-01T00:00:00.000Z",
+      "updatedAt": "2026-04-18T00:00:00.000Z"
+    }
+  },
+  "sessions": {
+    "sess_preset_en": {
+      "sessionId": "sess_preset_en",
+      "memberId": "mem_preset_en",
+      "locale": "en",
+      "isPresetSession": true,
+      "createdAt": "2026-04-18T00:00:00.000Z"
+    },
+    "sess_preset_ms": {
+      "sessionId": "sess_preset_ms",
+      "memberId": "mem_preset_ms",
+      "locale": "ms",
+      "isPresetSession": true,
+      "createdAt": "2026-04-18T00:00:00.000Z"
+    },
+    "sess_preset_ja": {
+      "sessionId": "sess_preset_ja",
+      "memberId": "mem_preset_ja",
+      "locale": "ja",
+      "isPresetSession": true,
+      "createdAt": "2026-04-18T00:00:00.000Z"
+    },
+    "sess_preset_ko": {
+      "sessionId": "sess_preset_ko",
+      "memberId": "mem_preset_ko",
+      "locale": "ko",
+      "isPresetSession": true,
+      "createdAt": "2026-04-18T00:00:00.000Z"
+    }
+  },
+  "couponsByMember": {
+    "mem_preset_en": [
+      {
+        "code": "WELCOME3",
+        "title": "$3.00 OFF First Reading",
+        "description": "Auto-applied to Single Reading or Complete Bundle",
+        "discountAmount": 3,
+        "currency": "USD",
+        "displayDiscount": "-$3.00",
+        "minTier": "any",
+        "reusableWelcome": true,
+        "status": "ACTIVE",
+        "claimedAt": "2026-04-18T00:00:00.000Z",
+        "usedCount": 2,
+        "lastUsedAt": "2026-12-13T04:37:35.602Z"
+      },
+      {
+        "code": "BUNDLE5",
+        "title": "$5.00 OFF Complete Bundle",
+        "description": "Exclusive $5.00 savings on Complete Destiny Bundle ($26.90 -> $21.90)",
+        "discountAmount": 5,
+        "currency": "USD",
+        "displayDiscount": "-$5.00",
+        "minTier": "bundle",
+        "reusableWelcome": false,
+        "status": "ACTIVE",
+        "claimedAt": "2026-04-18T00:00:00.000Z",
+        "usedCount": 0
+      }
+    ],
+    "mem_preset_ms": [
+      {
+        "code": "WELCOME10",
+        "title": "RM 10.00 Diskaun Ahli Baru",
+        "description": "Diskaun automatik untuk bacaan pertama anda",
+        "discountAmount": 10,
+        "currency": "MYR",
+        "displayDiscount": "-RM 10.00",
+        "minTier": "any",
+        "reusableWelcome": true,
+        "status": "ACTIVE",
+        "claimedAt": "2026-04-18T00:00:00.000Z",
+        "usedCount": 1
+      },
+      {
+        "code": "BUNDLE18",
+        "title": "RM 18.00 Diskaun Pakej Lengkap",
+        "description": "Jimat RM 18.00 untuk Pakej Takdir Lengkap (RM 119 -> RM 101)",
+        "discountAmount": 18,
+        "currency": "MYR",
+        "displayDiscount": "-RM 18.00",
+        "minTier": "bundle",
+        "reusableWelcome": false,
+        "status": "ACTIVE",
+        "claimedAt": "2026-04-18T00:00:00.000Z",
+        "usedCount": 0
+      }
+    ],
+    "mem_preset_ja": [
+      {
+        "code": "WELCOME400",
+        "title": "初回登録 ¥400 OFF クーポン",
+        "description": "単体鑑定・完全パックどちらにも自動適用",
+        "discountAmount": 400,
+        "currency": "JPY",
+        "displayDiscount": "-¥400",
+        "minTier": "any",
+        "reusableWelcome": true,
+        "status": "ACTIVE",
+        "claimedAt": "2026-04-18T00:00:00.000Z",
+        "usedCount": 1
+      },
+      {
+        "code": "BUNDLE600",
+        "title": "完全パック ¥600 OFF",
+        "description": "完全運命バンドル専用特別割引（¥3,980 -> ¥3,380）",
+        "discountAmount": 600,
+        "currency": "JPY",
+        "displayDiscount": "-¥600",
+        "minTier": "bundle",
+        "reusableWelcome": false,
+        "status": "ACTIVE",
+        "claimedAt": "2026-04-18T00:00:00.000Z",
+        "usedCount": 0
+      }
+    ],
+    "mem_preset_ko": [
+      {
+        "code": "YONG2000",
+        "title": "첫 가입 2,000원 즉시 할인",
+        "description": "MZ 법사 · 세라 연애사주 · 재회사주 결제 시 즉시 차감",
+        "discountAmount": 2000,
+        "currency": "KRW",
+        "displayDiscount": "-2,000원",
+        "minTier": "any",
+        "reusableWelcome": true,
+        "status": "ACTIVE",
+        "claimedAt": "2026-04-18T00:00:00.000Z",
+        "usedCount": 1
+      },
+      {
+        "code": "VIP5000",
+        "title": "재구매·패키지 5,000원 할인",
+        "description": "종합 패키지 선택 시 5,000원 추가 즉시 할인",
+        "discountAmount": 5000,
+        "currency": "KRW",
+        "displayDiscount": "-5,000원",
+        "minTier": "bundle",
+        "reusableWelcome": false,
+        "status": "ACTIVE",
+        "claimedAt": "2026-04-18T00:00:00.000Z",
+        "usedCount": 0
+      }
+    ]
+  },
+  "ordersByMember": {
+    "mem_preset_en": [
+      {
+        "orderId": "GEM-PP-20261213-D533F4",
+        "paypalCaptureId": "PAYPAL-CAP-9D21AD358A",
+        "locale": "en",
+        "botId": "880063",
+        "sku": "reunion_prescription",
+        "tier": "single",
+        "title": "Guardian Reunion Saju Prescription",
+        "paymentMethod": "PayPal Express",
+        "merchant": "ViBiVi Science Lab · PayPal Business",
+        "buyerName": "Emma Collins",
+        "buyerEmail": "emma.collins@gmail.com",
+        "birthSummary": "1997-08-24 19:30 (America/New_York)",
+        "subtotal": 17.9,
+        "discount": 3,
+        "finalAmount": 14.9,
+        "currency": "USD",
+        "displaySubtotal": "$17.90",
+        "displayDiscount": "-$3.00",
+        "displayFinalAmount": "$14.90",
+        "couponCode": "WELCOME3",
+        "status": "CAPTURED",
+        "unlockToken": "GEM-SP_GEM-PP-20261213-D533F4",
+        "reportUrl": "/bot/880063/result?step=full",
+        "createdAt": "2026-12-13T04:37:35.602Z"
+      },
+      {
+        "orderId": "GEM-PP-20260418-EN01",
+        "paypalCaptureId": "PAYPAL-CAP-89X41209US",
+        "locale": "en",
+        "botId": "sera-love",
+        "sku": "GP-EN-SINGLE-1790",
+        "tier": "single",
+        "title": "Sera's Midnight Love & Red-Thread Dossier (13 Chapters)",
+        "paymentMethod": "PayPal Express",
+        "merchant": "ViBiVi Science Lab · PayPal Business",
+        "buyerName": "Emma Collins",
+        "buyerEmail": "emma.collins@gmail.com",
+        "birthSummary": "1997-08-24 19:30 (America/New_York)",
+        "subtotal": 17.9,
+        "discount": 3,
+        "finalAmount": 14.9,
+        "currency": "USD",
+        "displayFinalAmount": "$14.90",
+        "couponCode": "WELCOME3",
+        "status": "CAPTURED",
+        "unlockToken": "GEM-SP_GEM-PP-20260418-EN01",
+        "reportUrl": "/sera.html?unlocked=1",
+        "createdAt": "2026-04-18T02:14:00.000Z"
+      }
+    ],
+    "mem_preset_ms": [
+      {
+        "orderId": "GEM-PP-20260418-MS01",
+        "paypalCaptureId": "PAYPAL-CAP-77M49201MY",
+        "locale": "ms",
+        "botId": "sera-love",
+        "sku": "GP-MS-SINGLE-7900",
+        "tier": "single",
+        "title": "Takdir Cinta & Benang Merah Sera (13 Bab Lengkap)",
+        "paymentMethod": "GrabPay / Maybank2u FPX",
+        "merchant": "ViBiVi Science Lab · PayPal Business",
+        "buyerName": "Nur Aisyah Lim",
+        "buyerEmail": "aisyah.lim@gmail.com",
+        "birthSummary": "1999-03-12 11:15 (Asia/Kuala_Lumpur)",
+        "subtotal": 79,
+        "discount": 10,
+        "finalAmount": 69,
+        "currency": "MYR",
+        "displayFinalAmount": "RM 69.00",
+        "couponCode": "WELCOME10",
+        "status": "CAPTURED",
+        "unlockToken": "GEM-SP_GEM-PP-20260418-MS01",
+        "reportUrl": "/sera.html?unlocked=1",
+        "createdAt": "2026-04-18T03:20:00.000Z"
+      }
+    ],
+    "mem_preset_ja": [
+      {
+        "orderId": "GEM-PP-20260418-JA01",
+        "paypalCaptureId": "PAYPAL-CAP-55J30192JP",
+        "locale": "ja",
+        "botId": "sera-love",
+        "sku": "GP-JA-SINGLE-2680",
+        "tier": "single",
+        "title": "セラの直球恋愛四柱推命・赤い糸完全鑑定書（全13章）",
+        "paymentMethod": "PayPay (ペイペイ)",
+        "merchant": "ViBiVi Science Lab · PayPal Business",
+        "buyerName": "佐藤 美咲",
+        "buyerEmail": "misaki.sato@line.jp",
+        "birthSummary": "1996-11-05 21:00 (Asia/Tokyo)",
+        "subtotal": 2680,
+        "discount": 400,
+        "finalAmount": 2280,
+        "currency": "JPY",
+        "displayFinalAmount": "¥2,280",
+        "couponCode": "WELCOME400",
+        "status": "CAPTURED",
+        "unlockToken": "GEM-SP_GEM-PP-20260418-JA01",
+        "reportUrl": "/sera.html?unlocked=1",
+        "createdAt": "2026-04-18T04:05:00.000Z"
+      }
+    ],
+    "mem_preset_ko": [
+      {
+        "orderId": "GEM-PP-20260418-KO01",
+        "paypalCaptureId": "PAYPAL-CAP-99K28410KR",
+        "locale": "ko",
+        "botId": "mzb-main",
+        "sku": "GP-KO-SINGLE-38900",
+        "tier": "single",
+        "title": "MZ 법사 정통사주 전권 (10챕터 완본)",
+        "paymentMethod": "카카오페이",
+        "merchant": "용용사주 · ViBiVi Science Lab",
+        "buyerName": "전서연",
+        "buyerEmail": "seoyeon@kakao.com",
+        "birthSummary": "1997-05-15 14:00 (Asia/Seoul)",
+        "subtotal": 38900,
+        "discount": 2000,
+        "finalAmount": 36900,
+        "currency": "KRW",
+        "displayFinalAmount": "36,900원",
+        "couponCode": "YONG2000",
+        "status": "CAPTURED",
+        "unlockToken": "GEM-SP_GEM-PP-20260418-KO01",
+        "reportUrl": "/bot/880066/result?unlocked=1",
+        "createdAt": "2026-04-18T01:30:00.000Z"
+      }
+    ]
+  },
+  "vaultByMember": {
+    "mem_preset_en": {
+      "unlockedBots": [
+        "sera-love",
+        "880063"
+      ],
+      "items": [
+        {
+          "botId": "880063",
+          "title": "Guardian Reunion Saju Prescription",
+          "status": "CAPTURED · UNLOCKED",
+          "orderId": "GEM-PP-20261213-D533F4",
+          "paypalCaptureId": "PAYPAL-CAP-9D21AD358A",
+          "displayAmount": "$14.90",
+          "url": "/bot/880063/result?step=full",
+          "thumb": "/assets/sera/hero_match.jpg",
+          "unlockedAt": "2026-12-13T04:37:35.602Z"
+        },
+        {
+          "botId": "sera-love",
+          "title": "Sera's Midnight Love & Red-Thread Dossier",
+          "status": "UNLOCKED · CAPTURED",
+          "orderId": "GEM-PP-20260418-EN01",
+          "url": "/sera.html?unlocked=1",
+          "thumb": "/assets/sera/hero_match.jpg",
+          "unlockedAt": "2026-04-18T02:14:00.000Z"
+        }
+      ]
+    },
+    "mem_preset_ms": {
+      "unlockedBots": [
+        "sera-love"
+      ],
+      "items": [
+        {
+          "botId": "sera-love",
+          "title": "Takdir Cinta & Benang Merah Sera",
+          "status": "DIBUKA PENUH",
+          "orderId": "GEM-PP-20260418-MS01",
+          "url": "/sera.html?unlocked=1",
+          "thumb": "/assets/sera/hero_match.jpg",
+          "unlockedAt": "2026-04-18T03:20:00.000Z"
+        }
+      ]
+    },
+    "mem_preset_ja": {
+      "unlockedBots": [
+        "sera-love"
+      ],
+      "items": [
+        {
+          "botId": "sera-love",
+          "title": "セラの直球恋愛四柱推命（全13章）",
+          "status": "解放済み",
+          "orderId": "GEM-PP-20260418-JA01",
+          "url": "/sera.html?unlocked=1",
+          "thumb": "/assets/sera/hero_match.jpg",
+          "unlockedAt": "2026-04-18T04:05:00.000Z"
+        }
+      ]
+    },
+    "mem_preset_ko": {
+      "unlockedBots": [
+        "mzb-main"
+      ],
+      "items": [
+        {
+          "botId": "mzb-main",
+          "title": "MZ 법사 정통사주 전권 (10챕터)",
+          "status": "리포트 완료",
+          "orderId": "GEM-PP-20260418-KO01",
+          "url": "/bot/880066/result?unlocked=1",
+          "thumb": "/img/eave.webp",
+          "unlockedAt": "2026-04-18T01:30:00.000Z"
+        }
+      ]
+    }
+  }
+}

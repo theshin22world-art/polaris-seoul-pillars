@@ -57,7 +57,7 @@ function withSecurityHeaders(resp) {
   const headers = new Headers(resp.headers);
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.delete('X-Frame-Options');
-  headers.set('Content-Security-Policy', "frame-ancestors 'self' https://gumroad.com https://*.gumroad.com");
+  headers.set('Content-Security-Policy', "frame-ancestors 'self' https://www.paypal.com https://*.paypal.com https://*.eximbay.com https://*.tosspayments.com");
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
 }
@@ -68,6 +68,34 @@ export default {
 
     if (url.pathname.startsWith('/api/') || url.pathname === '/health') {
       return withSecurityHeaders(await onRequest({ request, env, ctx }));
+    }
+
+    const p = url.pathname.replace(/\/+$/, '') || '/';
+    if (env?.ASSETS && (request.method === 'GET' || request.method === 'HEAD')) {
+      let mappedAsset = null;
+      if (p === '/' || p === '/yongyong' || p === '/fortune' || p === '/app-chat' || p === '/box' || p === '/mypage' || p === '/saju') {
+        mappedAsset = '/yongyong-home.html';
+      } else if (p === '/reunion' || p.startsWith('/bot/880063')) {
+        mappedAsset = '/reunion.html';
+      } else if (
+        p === '/mzb' ||
+        p.startsWith('/bot/880066') ||
+        p.startsWith('/bot/880010') ||
+        p.startsWith('/bot/880033') ||
+        p.startsWith('/bot/880008') ||
+        p.startsWith('/bot/880005')
+      ) {
+        mappedAsset = '/mzb.html';
+      } else if (p === '/sera' || p.startsWith('/bot/880058') || p.startsWith('/bot/880060') || p.startsWith('/bot/880064')) {
+        mappedAsset = '/sera.html';
+      } else if (p === '/terms' || p === '/privacy' || p === '/refund' || p === '/legal') {
+        mappedAsset = '/legal.html';
+      } else if (p === '/ad-kit') {
+        mappedAsset = '/ad-kit.html';
+      }
+      if (mappedAsset) {
+        return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL(mappedAsset, request.url), request)));
+      }
     }
 
     if (url.pathname === '/gallery') {

@@ -4,6 +4,10 @@
 import { calculateSaju, calculateCompatibility } from '../../src/saju-engine.mjs';
 import { buildSoloReport, buildCoupleReport } from '../../src/report-generator.mjs';
 import { buildEditionBReport } from '../../src/edition-b-generator.mjs';
+import { buildSeraNoirReport, answerSeraQuestion } from '../../src/sera-noir-engine.mjs';
+import { buildMzbReport } from '../../src/mzb-engine.mjs';
+import { buildReunionReport } from '../../src/reunion-engine.mjs';
+import { handleGlobalPlatformEdge } from '../../src/global-platform-api.mjs';
 import { renderShareCardSvg } from '../../src/share-card-svg.mjs';
 import { buildGumroadCheckoutUrl, parseGumroadPing } from '../../src/gumroad-edge.mjs';
 
@@ -22,7 +26,83 @@ export async function onRequest(context) {
   const url = new URL(request.url);
 
   if ((request.method === 'GET' || request.method === 'HEAD') && (url.pathname === '/api/health' || url.pathname === '/health')) {
-    return json(200, { ok: true, service: 'polaris-seoul-pillars', runtime: 'cloudflare-edge' });
+    return json(200, { ok: true, service: 'polaris-seoul-pillars', runtime: 'cloudflare-edge', flagships: ['mzb-880066', 'sera-880058', 'reunion-880063'] });
+  }
+
+  if (url.pathname.startsWith('/api/platform/')) {
+    const gpResp = await handleGlobalPlatformEdge(request, url);
+    if (gpResp) return gpResp;
+  }
+
+  if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname === '/api/sera/motion-manifest') {
+    const mk = (slot, src, poster, rate = 1.0, tapAt = null, holdOnRepeat = false) => ({
+      slot,
+      mode: 'ambient',
+      src,
+      mime: 'video/webm',
+      poster,
+      rate,
+      tapAt,
+      loop: true,
+      holdOnRepeat,
+    });
+    return json(200, {
+      ok: true,
+      clips: {
+        intro: mk('01_intro', '/assets/sera/hero_match.webm', '/assets/sera/hero_match.jpg'),
+        chess: mk('02_chess', '/assets/sera/chessboard.webm', '/assets/sera/chessboard.jpg', 1.4, 3.62, true),
+        knight: mk('03_knight', '/assets/sera/neon_alley.webm', '/assets/sera/neon_alley.jpg', 1.8, 4.48, false),
+        blackpawn: mk('04_blackpawn', '/assets/sera/mirror_silhouette.webm', '/assets/sera/mirror_silhouette.jpg', 1.6, 4.2, false),
+        armsfold: mk('05_armsfold', '/assets/sera/incense_heart.webm', '/assets/sera/incense_heart.jpg', 1.6, 2.5, true),
+        closeup: mk('06_closeup', '/assets/sera/closeup_gaze.webm', '/assets/sera/closeup_gaze.jpg', 1.6, 4.6, false),
+      },
+      emailStatic: '/assets/sera/hero_match.jpg',
+    });
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/sera/report') {
+    try {
+      const body = await request.json();
+      const report = buildSeraNoirReport(body);
+      return json(200, { ok: true, report });
+    } catch (err) {
+      return json(400, { ok: false, error: err.message });
+    }
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/sera/ask') {
+    try {
+      const body = await request.json();
+      const result = answerSeraQuestion({
+        reportInput: body.reportInput || body,
+        question: body.question || '',
+        chapterNum: Number(body.chapterNum) || 10,
+        quotedSentence: body.quotedSentence || '',
+      });
+      return json(200, result);
+    } catch (err) {
+      return json(400, { ok: false, error: err.message });
+    }
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/mzb/report') {
+    try {
+      const body = await request.json();
+      const report = buildMzbReport(body);
+      return json(200, { ok: true, saju: report.saju, report });
+    } catch (err) {
+      return json(400, { ok: false, error: err.message });
+    }
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/reunion/report') {
+    try {
+      const body = await request.json();
+      const report = buildReunionReport(body);
+      return json(200, { ok: true, report });
+    } catch (err) {
+      return json(400, { ok: false, error: err.message });
+    }
   }
 
   if (request.method === 'POST' && url.pathname === '/api/analyze') {

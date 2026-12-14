@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>MZ 법사 정통사주 | 용용사주</title>
+  <meta name="description" content="자평진전·궁통보감·적천수 고서 기반, 불편한 진실까지 꿰뚫어 보는 MZ 법사 정통사주" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Song+Myung&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/css/mzb.css" />
+  <link rel="stylesheet" href="/css/global-platform.css" />
+</head>
+<body>
+  <!-- Reusable Traditional Korean Dancheong, Peony, Filigree & Sacred SVG Defs -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <!-- Subtle distressed brush ink filter for hero calligraphy -->
+      <filter id="inkDistress" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <linearGradient id="dancheongNavy" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#225380" />
+        <stop offset="50%" stop-color="#1b446c" />
+        <stop offset="100%" stop-color="#143556" />
+      </linearGradient>
+
+      <linearGradient id="goldFiligreeGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#9e7f4c" />
+        <stop offset="50%" stop-color="#f2dcb1" />
+        <stop offset="100%" stop-color="#9e7f4c" />
+      </linearGradient>
+
+      <!-- Stretched Scroll Band Background for .btn-peony -->
+      <symbol id="peonyScrollBg" viewBox="0 0 400 72" preserveAspectRatio="none">
+        <!-- Outer cream-gold frame -->
+        <rect x="1" y="1" width="398" height="70" rx="10" fill="#100406" stroke="#f5e6c8" stroke-width="2.2" />
+        <!-- Top Crimson Cloud-Scroll Band -->
+        <g fill="#d92b2b" stroke="#080203" stroke-width="0.9">
+          <path d="M58,3 C70,1 78,11 90,9 C98,8 104,2 116,3 C128,4 134,11 146,9 C158,7 166,2 178,4 L178,12 L58,12 Z" />
+          <path d="M342,3 C330,1 322,11 310,9 C302,8 296,2 284,3 C272,4 266,11 254,9 C242,7 234,2 222,4 L222,12 L342,12 Z" />
+        </g>
+        <!-- Bottom Crimson Cloud-Scroll Band -->
+        <g fill="#d92b2b" stroke="#080203" stroke-width="0.9">
+          <path d="M58,69 C70,71 78,61 90,63 C98,64 104,70 116,69 C128,68 134,61 146,63 C158,65 166,70 178,68 L178,60 L58,60 Z" />
+          <path d="M342,69 C330,71 322,61 310,63 C302,64 296,70 284,69 C272,68 266,61 254,63 C242,65 234,70 222,68 L222,60 L342,60 Z" />
+        </g>
+        <!-- Cream Ruyi Volutes flanking Top & Bottom Central Sacred Medallions -->
+        <g fill="#f5e6c8" stroke="#090204" stroke-width="1">
+          <path d="M178,8 C182,3 188,3 191,8 C188,12 181,12 178,8 Z" />
+          <path d="M222,8 C218,3 212,3 209,8 C212,12 219,12 222,8 Z" />
+          <circle cx="200" cy="7.5" r="6.2" fill="#f5e6c8" />
+          <circle cx="200" cy="7.5" r="3.4" fill="#d92b2b" />
+          <circle cx="200" cy="7.5" r="1.3" fill="#f5e6c8" />
+
+          <path d="M178,64 C182,69 188,69 191,64 C188,60 181,60 178,64 Z" />
+          <path d="M222,64 C218,69 212,69 209,64 C212,60 219,60 222,64 Z" />
+          <circle cx="200" cy="64.5" r="6.2" fill="#f5e6c8" />
+          <circle cx="200" cy="64.5" r="3.4" fill="#d92b2b" />
+          <circle cx="200" cy="64.5" r="1.3" fill="#f5e6c8" />
+        </g>
+        <!-- Center Dancheong Navy Plaque -->
+        <rect x="14" y="13.5" width="372" height="45" rx="4" fill="url(#dancheongNavy)" stroke="#080203" stroke-width="1.6" />
+        <rect x="16.5" y="16" width="367" height="40" rx="2.5" fill="none" stroke="#dfc496" stroke-width="1.2" opacity="0.88" />
+      </symbol>
+
+      <!-- Unstretched Lush Korean Peony & Teal Leaves Corner Cluster for .btn-peony -->
+      <symbol id="peonyCornerCluster" viewBox="0 0 90 72">
+        <!-- Cream Corner Cloud Curls -->
+        <path d="M3,15 C2,5 8,3 19,3 C15,9 10,13 3,15 Z" fill="#f5e6c8" stroke="#080203" stroke-width="1.1" />
+        <path d="M3,57 C2,67 8,69 19,69 C15,63 10,59 3,57 Z" fill="#f5e6c8" stroke="#080203" stroke-width="1.1" />
+        <!-- Dancheong Teal-Blue Peony Leaves -->
+        <g stroke="#070e17" stroke-width="1.3" stroke-linejoin="round">
+          <path d="M16,20 C16,8 29,4 42,10 C34,17 26,22 16,20 Z" fill="#23608a" />
+          <path d="M36,15 C45,5 58,5 66,11 C56,18 46,20 36,15 Z" fill="#2f74a1" />
+          <path d="M48,32 C61,27 74,31 81,38 C69,43 57,41 48,32 Z" fill="#21587e" />
+          <path d="M44,47 C58,46 70,52 76,61 C62,63 50,57 44,47 Z" fill="#2f74a1" />
+          <path d="M20,54 C24,65 37,69 49,64 C40,56 30,52 20,54 Z" fill="#1e5378" />
+          <path d="M5,34 C4,21 12,13 21,16 C18,26 12,32 5,34 Z" fill="#296993" />
+          <path d="M5,42 C4,54 12,61 22,58 C18,49 12,44 5,42 Z" fill="#235c82" />
+        </g>
+        <!-- Leaf Ink Veins -->
+        <g stroke="#071019" stroke-width="0.9" fill="none" opacity="0.8">
+          <path d="M21,17 Q30,11 38,11" />
+          <path d="M51,34 Q63,34 74,37" />
+          <path d="M48,50 Q59,53 69,58" />
+        </g>
+        <!-- Blooming Multi-Layered Korean Peony (모란) -->
+        <g stroke="#090304" stroke-width="1.35" stroke-linejoin="round">
+          <!-- Outer Cream-Ivory Ruffled Petals -->
+          <path d="M12,39 C7,31 12,21 22,22 C25,15 36,15 41,22 C50,21 56,30 51,38 C56,46 49,55 39,53 C34,60 22,59 19,52 C10,52 7,44 12,39 Z" fill="#f7ead0" />
+          <!-- Mid Warm-Gold Shaded Petals -->
+          <path d="M17,39 C14,33 18,26 25,27 C28,22 36,22 39,27 C46,27 49,34 45,39 C48,45 43,50 36,49 C32,53 24,53 22,48 C15,48 14,43 17,39 Z" fill="#ecd5a8" />
+          <path d="M20,41 C18,35 23,30 31,31 C39,30 44,35 42,41 C40,47 35,50 31,48 C27,50 22,47 20,41 Z" fill="#fbf1dc" />
+          <!-- Inner Crimson Flame Core & Stamens -->
+          <path d="M24,36 C24,27 28,20 31,17 C34,20 38,27 38,36 C36,41 26,41 24,36 Z" fill="#d92626" />
+          <path d="M26,38 C27,32 29,27 31,24 C33,27 35,32 36,38 Z" fill="#ff4f4f" />
+        </g>
+        <!-- Sacred Golden Stamen Dots -->
+        <circle cx="28" cy="36" r="1.4" fill="#fff3cf" />
+        <circle cx="31" cy="34" r="1.5" fill="#fff3cf" />
+        <circle cx="34" cy="36" r="1.4" fill="#fff3cf" />
+        <circle cx="31" cy="38.5" r="1.4" fill="#ffc81e" />
+      </symbol>
+
+      <!-- Ornate Gold Filigree Crest for Timeline & Natal Board -->
+      <symbol id="goldFiligreeCrest" viewBox="0 0 240 48">
+        <g fill="none" stroke="url(#goldFiligreeGrad)" stroke-width="1.6">
+          <path d="M120,4 L128,18 L120,34 L112,18 Z" fill="#180a06" />
+          <path d="M120,12 C106,12 98,26 84,28 C72,30 64,22 54,28 C44,34 34,38 14,38" />
+          <path d="M120,12 C134,12 142,26 156,28 C168,30 176,22 186,28 C196,34 206,38 226,38" />
+          <path d="M106,24 C96,18 86,20 80,30 C92,34 102,32 106,24 Z" fill="rgba(226,197,138,0.18)" />
+          <path d="M134,24 C144,18 154,20 160,30 C148,34 138,32 134,24 Z" fill="rgba(226,197,138,0.18)" />
+          <circle cx="120" cy="20" r="3" fill="#f2dcb1" />
+        </g>
+      </symbol>
+
+      <!-- Mystic Third-Eye Peony Lotus Motif (弱點 & 연애운) -->
+      <symbol id="mysticEyeLotus" viewBox="0 0 280 120">
+        <!-- Flanking Blue Peonies -->
+        <g opacity="0.9">
+          <circle cx="44" cy="72" r="28" fill="#132e4a" stroke="#2c6394" stroke-width="1.4" />
+          <circle cx="44" cy="72" r="17" fill="#1c4770" stroke="#4682b4" stroke-width="1.1" />
+          <circle cx="236" cy="72" r="28" fill="#132e4a" stroke="#2c6394" stroke-width="1.4" />
+          <circle cx="236" cy="72" r="17" fill="#1c4770" stroke="#4682b4" stroke-width="1.1" />
+        </g>
+        <!-- Crimson Cloud Tendrils -->
+        <path d="M72,86 C88,72 98,96 114,84 M208,86 C192,72 182,96 166,84" stroke="#b91d22" stroke-width="4" stroke-linecap="round" fill="none" />
+        <!-- Central Blooming Crimson-Cream Lotus -->
+        <g stroke="#090204" stroke-width="1.5">
+          <path d="M140,12 C154,28 164,48 158,74 L122,74 C116,48 126,28 140,12 Z" fill="#b92226" />
+          <path d="M114,26 C104,46 108,68 126,78 C118,58 118,42 114,26 Z" fill="#e5d3b3" />
+          <path d="M166,26 C176,46 172,68 154,78 C162,58 162,42 166,26 Z" fill="#e5d3b3" />
+          <path d="M96,46 C92,66 104,84 126,86 C112,74 104,60 96,46 Z" fill="#21557c" />
+          <path d="M184,46 C188,66 176,84 154,86 C168,74 176,60 184,46 Z" fill="#21557c" />
+        </g>
+        <!-- All-Seeing Mystic Eye -->
+        <ellipse cx="140" cy="58" rx="25" ry="15" fill="#dfd0b4" stroke="#080204" stroke-width="2" />
+        <circle cx="140" cy="58" r="10.5" fill="#1b090b" />
+        <circle cx="140" cy="58" r="6.5" fill="#c92327" />
+        <circle cx="140" cy="58" r="3" fill="#060102" />
+        <circle cx="142.5" cy="55.5" r="1.4" fill="#fff" />
+      </symbol>
+
+      <!-- Blooming Lotus Bud Emblem (연애운) -->
+      <symbol id="lotusBudEmblem" viewBox="0 0 120 120">
+        <g stroke="#090204" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M60,86 C42,84 24,90 14,104 C28,102 46,98 60,88 Z" fill="#235c86" />
+          <path d="M60,86 C78,84 96,90 106,104 C92,102 74,98 60,88 Z" fill="#235c86" />
+          <path d="M60,16 C74,34 80,56 72,82 L48,82 C40,56 46,34 60,16 Z" fill="#c92929" />
+          <path d="M60,28 C70,44 74,64 66,84 L54,84 C46,64 50,44 60,28 Z" fill="#df3d37" />
+          <path d="M40,36 C30,56 34,76 54,86 C44,70 42,52 40,36 Z" fill="#f3e3c3" />
+          <path d="M80,36 C90,56 86,76 66,86 C76,70 78,52 80,36 Z" fill="#f3e3c3" />
+          <path d="M60,52 C65,64 65,78 60,88 C55,78 55,64 60,52 Z" fill="#f8ecd2" />
+          <polygon points="60,92 64,100 60,108 56,100" fill="#d92b2b" stroke="#f3e3c3" stroke-width="1" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="mzb-shell" id="mzbShell">
+    <!-- ====================================================================
+         STAGE 1: INTRO (/bot/880066/intro)
+         ==================================================================== -->
+    <section class="mzb-stage stage-intro is-active" id="stageIntro" data-stage="intro">
+      <header class="top-ctrl-bar">
+        <a href="/" class="icon-btn" id="btnIntroBack" aria-label="홈으로 돌아가기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </a>
+        <button type="button" class="icon-btn" id="btnAudioToggle" aria-label="사찰 종소리 배경음 켜기/끄기" title="배경음 토글">
+          <svg id="iconAudioMuted" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg id="iconAudioPlaying" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="it-hero">
+        <div class="it-hero-art-fallback"></div>
+        <img
+          src="/assets/yongyong/mzb_hero.png"
+          alt="MZ 법사 정통사주"
+          class="it-hero-img"
+          onerror="this.style.opacity='0.15'"
+        />
+        <div class="it-hero-vignette"></div>
+        <div class="it-title-wrap">
+          <div class="it-sub-calli">MZ 법사</div>
+          <h1 class="it-main-calli">정통사주</h1>
+        </div>
+      </div>
+
+      <div class="ribbons-banner">
+        <img src="/assets/yongyong/mzb_ribbons.png" alt="오방색 신당 천" onerror="this.style.display='none'" />
+      </div>
+
+      <section class="it-reviews" aria-label="실제 유저 후기">
+        <div class="rv-head">
+          <h2>리뷰</h2>
+          <div class="rv-rating-pill">
+            <span class="star">★</span>
+            <span>4.9 (257 개)</span>
+          </div>
+          <p class="rv-desc">
+            용용사주 유저들의 200% 실제 후기입니다.<br />
+            다른 유저들이 인정한 압도적인 정확성을 확인하세요!
+          </p>
+        </div>
+        <div class="rv-list" id="introReviewsList"></div>
+      </section>
+
+      <div class="peony-dock">
+        <button type="button" class="btn-peony" id="btnStartForm">
+          <svg class="peony-svg-bg"><use href="#peonyScrollBg"></use></svg>
+          <svg class="peony-corner left"><use href="#peonyCornerCluster"></use></svg>
+          <svg class="peony-corner right"><use href="#peonyCornerCluster"></use></svg>
+          <span class="peony-label">MZ 법사에게 풀이 받기</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STAGE 2: 8-STEP INTERACTIVE MONK CHAT (/bot/880066/form)
+         ==================================================================== -->
+    <section class="mzb-stage stage-form" id="stageForm" data-stage="form">
+      <div class="chat-bg-wrap">
+        <img
+          src="/assets/yongyong/mzb_chat_bg.png"
+          alt="MZ 법사 대화 배경"
+          class="chat-bg-img"
+          id="chatBgImg"
+          onerror="this.src='/assets/yongyong/mzb_hero.png'"
+        />
+        <div class="shade"></div>
+      </div>
+
+      <header class="top-ctrl-bar">
+        <button type="button" class="icon-btn back-plain" id="btnFormBack" aria-label="이전 단계">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+      </header>
+
+      <div class="chat-spacer"></div>
+      <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+      <div class="ask" id="chatAskDock"></div>
+    </section>
+
+    <!-- ====================================================================
+         STAGE 3: DRAMATIC [ 경 고 ] SCREEN (/bot/880066/loading)
+         ==================================================================== -->
+    <section class="mzb-stage stage-loading" id="stageLoading" data-stage="loading">
+      <div class="warn-backdrop">
+        <img
+          src="/assets/yongyong/mzb_chat_bg.png"
+          alt=""
+          onerror="this.src='/assets/yongyong/mzb_hero.png'"
+        />
+      </div>
+
+      <div class="warn-center">
+        <div class="warn-tag">[ 경 고 ]</div>
+        <h2 class="warn-h1">본 사주풀이 내용은 <span class="red">불편합니다.</span></h2>
+        <p class="warn-p">
+          들키고 싶지 않았던 성격과 <span class="gold">약점</span>,<br />
+          <span class="gold">결혼</span>과 <span class="gold">돈</span>에 관련한 흐름,<br />
+          <span class="gold">대운</span>과 위기의 시기 등
+        </p>
+        <p class="warn-p">
+          보통의 사람은 피하고 싶어하는<br />
+          진실이 담겨 있습니다.
+        </p>
+        <p class="warn-ask">그럼에도 읽으시겠습니까?</p>
+      </div>
+
+      <div class="peony-dock" style="background:transparent">
+        <button type="button" class="btn-peony" id="btnProceedResult">
+          <svg class="peony-svg-bg"><use href="#peonyScrollBg"></use></svg>
+          <svg class="peony-corner left"><use href="#peonyCornerCluster"></use></svg>
+          <svg class="peony-corner right"><use href="#peonyCornerCluster"></use></svg>
+          <span class="peony-label">... 계속 읽기</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STAGE 4: RESULT & FULL 10-CHAPTER REPORT (/bot/880066/result)
+         ==================================================================== -->
+    <section class="mzb-stage stage-result" id="stageResult" data-stage="result">
+      <!-- 1. Sticky Top Discount Countdown Band -->
+      <div class="discount-sticky-bar" id="discountStickyBar">
+        <span id="discountUserLabel">김민지 님만을 위한 선착순 할인</span>
+        <span class="timer-digits" id="countdownTimer">00:17:00</span>
+      </div>
+
+      <!-- 2. Sacred Mandala & Monk Hero -->
+      <div class="rs-hero">
+        <header class="top-ctrl-bar" style="top:42px">
+          <button type="button" class="icon-btn" id="btnResultBack" aria-label="홈으로">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button
+            type="button"
+            id="btnChangeBirthdate"
+            style="pointer-events:auto;height:34px;padding:0 13px;border-radius:999px;border:1px solid rgba(242,220,177,0.34);background:rgba(14,6,8,0.68);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f5e6c8;font-size:12.5px;font-weight:700;letter-spacing:-0.01em;cursor:pointer;display:inline-flex;align-items:center;gap:5px;"
+            aria-label="생년월일 변경하고 다시 풀이 받기"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>생년월일 변경</span>
+          </button>
+        </header>
+
+        <div class="rs-mandala-stage">
+          <!-- Golden Moon & Thousand-Armed Sacred Halo SVG -->
+          <svg class="rs-mandala-svg" viewBox="0 0 420 340">
+            <defs>
+              <radialGradient id="moonGlow" cx="50%" cy="32%" r="42%">
+                <stop offset="0%" stop-color="#fff6d6" />
+                <stop offset="35%" stop-color="#f3a83b" stop-opacity="0.72" />
+                <stop offset="70%" stop-color="#b92226" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#0a0204" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="210" cy="112" r="155" fill="url(#moonGlow)" />
+            <!-- Sacred crimson clouds & bamboo accents -->
+            <path d="M90,62 C112,48 134,64 156,52 M264,52 C286,64 308,48 330,62" stroke="#9e2022" stroke-width="3.2" fill="none" stroke-linecap="round" opacity="0.75" />
+            <!-- Concentric Mandala Rings -->
+            <circle cx="210" cy="138" r="96" fill="none" stroke="#d5b884" stroke-width="1.3" opacity="0.55" />
+            <circle cx="210" cy="138" r="82" fill="none" stroke="#d5b884" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.45" />
+            <!-- Glowing Full Moon -->
+            <circle cx="210" cy="76" r="34" fill="#fff0c4" stroke="#f7c96e" stroke-width="2" />
+            <circle cx="198" cy="70" r="6" fill="#e0be7c" opacity="0.35" />
+            <circle cx="220" cy="84" r="9" fill="#e0be7c" opacity="0.28" />
+            <!-- Radiating Sacred Rays -->
+            <g stroke="#e2c58a" stroke-width="1.5" opacity="0.52">
+              <line x1="210" y1="16" x2="210" y2="34" />
+              <line x1="122" y1="88" x2="92" y2="74" />
+              <line x1="298" y1="88" x2="328" y2="74" />
+              <line x1="112" y1="132" x2="76" y2="128" />
+              <line x1="308" y1="132" x2="344" y2="128" />
+              <line x1="118" y1="176" x2="82" y2="184" />
+              <line x1="302" y1="176" x2="338" y2="184" />
+            </g>
+          </svg>
+          <img
+            src="/assets/yongyong/mzb_chat_bg.png"
+            alt="MZ 법사"
+            class="rs-monk-cutout"
+            onerror="this.src='/assets/yongyong/mzb_hero.png'"
+          />
+        </div>
+
+        <div class="rs-hero-copy">
+          <h2 class="rs-serif-xl" id="resHeroGreeting">용감하네, 김민지</h2>
+          <p class="rs-serif-xl" style="margin-top:16px">
+            네게 다가올<br />
+            <span class="red">운명을 보여주지</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 3. Ornate Timeline Card -->
+      <section class="filigree-section">
+        <svg class="filigree-crest-top"><use href="#goldFiligreeCrest"></use></svg>
+        <div class="filigree-card">
+          <div class="tl-list" id="resTimelineList"></div>
+        </div>
+        <svg class="filigree-crest-bot"><use href="#goldFiligreeCrest"></use></svg>
+      </section>
+
+      <!-- 4. Dramatic Cutscenes -->
+      <section class="cutscene-block">
+        <p class="rs-serif-lg">오호라, 잠시만...</p>
+        <div class="torn-eye-strip">
+          <img
+            src="/assets/yongyong/mzb_hero.png"
+            alt="법사의 시선"
+            class="torn-eye-img"
+          />
+        </div>
+        <p class="rs-serif-lg">
+          예사롭지 않은 일들이<br />
+          연달아 일어나겠어
+        </p>
+
+        <div class="tak-sfx">탁!</div>
+
+        <p class="rs-serif-lg" style="margin-bottom:28px;color:rgba(245,236,230,0.86)">
+          방금 본 건 네 운명의 극히 일부일 뿐
+        </p>
+        <p class="rs-serif-lg">
+          안 좋은 말까지<br />
+          전부 알려줄 텐데,<br />
+          <span class="red">각오하고 들어보겠어?</span>
+        </p>
+      </section>
+
+      <div class="ribbons-banner">
+        <img src="/assets/yongyong/mzb_ribbons.png" alt="" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="chapter-seal-header">
+        <div class="crimson-seal"><div class="crimson-seal-inner">壹</div></div>
+        <div style="font-size:12px;letter-spacing:0.18em;color:var(--mute);margin-bottom:6px">CHAPTER 01</div>
+        <h3 class="rs-serif-xl" id="resBoardIntroTitle">
+          김민지 너,<br />
+          <span class="red">보통 팔자는 아니야</span>
+        </h3>
+      </div>
+
+      <!-- 5. 命式 (4-Pillar Natal Chart .bs-board) -->
+      <section class="filigree-section" style="padding-top:10px">
+        <svg class="filigree-crest-top"><use href="#goldFiligreeCrest"></use></svg>
+        <div class="filigree-card">
+          <div class="bs-header-title">命 式</div>
+          <div class="bs-board" id="resNatalBoard"></div>
+          <div class="el-bar-wrap" id="resElementWrap"></div>
+        </div>
+        <svg class="filigree-crest-bot"><use href="#goldFiligreeCrest"></use></svg>
+      </section>
+
+      <!-- 6. 弱點 (Day Master Secret Card) -->
+      <section class="talisman-section">
+        <svg viewBox="0 0 280 120" style="width:100%;max-width:290px;display:block;margin:0 auto -12px;position:relative;z-index:2">
+          <use href="#mysticEyeLotus"></use>
+        </svg>
+        <div class="talisman-card" id="resWeaknessCard"></div>
+      </section>
+
+      <!-- 7. 연애운 & Blurred Destiny Partner Card -->
+      <section class="cutscene-block" style="padding-bottom:24px">
+        <p class="rs-serif-lg" style="margin-bottom:36px">
+          그런데 네 사주,<br />
+          <span class="red">연애운이 유난히 돋보이는걸?</span>
+        </p>
+        <svg width="96" height="96" viewBox="0 0 120 120" style="display:block;margin:0 auto 8px">
+          <use href="#lotusBudEmblem"></use>
+        </svg>
+        <h3 class="rs-serif-xl" style="margin-bottom:36px">연애운</h3>
+
+        <p class="rs-serif-lg">
+          정확히 알려주지<br />
+          네 다음 연애 상대는<br />
+          <span class="red">이 사람이야</span>
+        </p>
+      </section>
+
+      <section class="partner-scroll-wrap">
+        <!-- Two hands holding top of destiny scroll -->
+        <div class="partner-hands-header" aria-hidden="true">
+          <svg width="84" height="44" viewBox="0 0 84 44">
+            <g fill="#dfb89c" stroke="#0b0405" stroke-width="1.6">
+              <rect x="8" y="8" width="15" height="30" rx="7" />
+              <rect x="23" y="10" width="15" height="31" rx="7" />
+              <rect x="38" y="11" width="15" height="30" rx="7" />
+              <rect x="53" y="13" width="14" height="26" rx="6.5" />
+            </g>
+          </svg>
+          <svg width="84" height="44" viewBox="0 0 84 44" style="transform:scaleX(-1)">
+            <g fill="#dfb89c" stroke="#0b0405" stroke-width="1.6">
+              <rect x="8" y="8" width="15" height="30" rx="7" />
+              <rect x="23" y="10" width="15" height="31" rx="7" />
+              <rect x="38" y="11" width="15" height="30" rx="7" />
+              <rect x="53" y="13" width="14" height="26" rx="6.5" />
+            </g>
+          </svg>
+        </div>
+        <div class="partner-card" id="resPartnerCard"></div>
+      </section>
+
+      <!-- 8. 재물운 Scale Card -->
+      <section class="dark-feature-card" id="resWealthCard"></section>
+
+      <!-- 9. 危機 (Crisis & Risk SVG Line Chart 2026~2029) -->
+      <section class="dark-feature-card" id="resCrisisCard"></section>
+
+      <!-- 10. 고민 맞춤 답변 프리뷰 카드 -->
+      <section class="dark-feature-card" id="resConcernCard"></section>
+
+      <!-- 11. 사주 종결판 Credibility Block -->
+      <div style="text-align:center;padding:10px 20px 18px">
+        <div style="font-size:12.5px;color:var(--gold);letter-spacing:0.15em;margin-bottom:6px">정통 명리학의 정수</div>
+        <h3 class="rs-serif-lg">단 한 번으로 끝내는 사주 종결판</h3>
+      </div>
+      <section class="cred-grid">
+        <div class="cred-tile">
+          <div class="cred-num">50만 명+</div>
+          <div class="cred-txt">누적 사주 고민<br />정밀 데이터 분석</div>
+        </div>
+        <div class="cred-tile">
+          <div class="cred-num">특허 3건</div>
+          <div class="cred-txt">독자 사주 명식<br />알고리즘 분석 기술</div>
+        </div>
+        <div class="cred-tile">
+          <div class="cred-num">3대 고서</div>
+          <div class="cred-txt">자평진전·궁통보감<br />적천수 정통 기반</div>
+        </div>
+        <div class="cred-tile">
+          <div class="cred-num">최대 8만자</div>
+          <div class="cred-txt">빈틈없는 10챕터<br />초심층 사주 풀이</div>
+        </div>
+      </section>
+
+      <!-- 12. Full 10-Chapter Table of Contents (.toc-cards) -->
+      <section class="toc-section">
+        <div style="text-align:center;margin-bottom:22px">
+          <div style="font-size:12.5px;color:var(--red);font-weight:700;letter-spacing:0.15em;margin-bottom:6px">TABLE OF CONTENTS</div>
+          <h3 class="rs-serif-lg">전체 사주 풀이 목차 (총 10장)</h3>
+        </div>
+        <div class="toc-cards" id="resTocCards"></div>
+      </section>
+
+      <!-- Unlocked Full 10-Chapter Deep Report Reader (Revealed after payment simulator unlock or ?step=full) -->
+      <section class="unlocked-reader-section" id="unlockedReaderSection">
+        <div style="text-align:center;margin-bottom:18px">
+          <div class="crimson-seal"><div class="crimson-seal-inner">秘</div></div>
+          <div style="font-size:12.5px;color:var(--gold);font-weight:800;letter-spacing:0.16em;margin-bottom:6px">FULL UNLOCKED REPORT</div>
+          <h3 class="rs-serif-xl" id="unlockedHeaderTitle">MZ 법사 정통사주 전권 열람</h3>
+        </div>
+        <nav class="chapter-jump-nav" id="chapterJumpNav" aria-label="챕터 바로가기"></nav>
+        <div id="unlockedChaptersBody"></div>
+      </section>
+
+      <!-- 13. Bottom Ribbon Reviews Carousel (1 / 61) -->
+      <div class="ribbons-banner">
+        <img src="/assets/yongyong/mzb_ribbons.png" alt="" onerror="this.style.display='none'" />
+      </div>
+
+      <section class="it-reviews" style="padding-bottom:36px">
+        <div class="rv-head" style="margin-bottom:16px">
+          <h2>리뷰</h2>
+          <p class="rv-desc">먼저 들은 사람들은<br />이렇게 말했어</p>
+          <div class="carousel-pager">
+            <button type="button" class="pager-circle-btn" id="btnRevPrev" aria-label="이전 리뷰 페이지">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <span class="pager-count" id="revPageIndicator">1 / 61</span>
+            <button type="button" class="pager-circle-btn" id="btnRevNext" aria-label="다음 리뷰 페이지">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="rv-list" id="resultReviewsCarousel"></div>
+      </section>
+
+      <!-- Sticky Bottom .paybar -->
+      <div class="paybar" id="resultPaybar">
+        <button type="button" class="btn-peony" id="btnOpenPaywall">
+          <svg class="peony-svg-bg"><use href="#peonyScrollBg"></use></svg>
+          <svg class="peony-corner left"><use href="#peonyCornerCluster"></use></svg>
+          <svg class="peony-corner right"><use href="#peonyCornerCluster"></use></svg>
+          <span class="peony-label" id="btnOpenPaywallLabel">정통사주 풀이 받기</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STAGE 5: PAYWALL BOTTOM SHEET & SANDBOX SIMULATOR
+         ==================================================================== -->
+    <div class="paywall-backdrop" id="paywallBackdrop" role="dialog" aria-modal="true" aria-label="정통사주 풀이 패키지 선택">
+      <div class="paywall-sheet" id="paywallSheet">
+        <div class="pw-grabber"></div>
+
+        <div class="pw-pkg-list" id="pwPkgList">
+          <!-- Package 1: MZ 총운 -->
+          <button type="button" class="pw-pkg is-selected" data-pkg="mz_basic" data-orig="63000" data-price="38900" data-disc="-38%">
+            <div>
+              <div class="pw-pkg-title-row">
+                <span class="pw-pkg-name">MZ 총운</span>
+              </div>
+            </div>
+            <div class="pw-price-col">
+              <div class="pw-orig">63,000원</div>
+              <div class="pw-now-row">
+                <span class="pw-disc">-38%</span>
+                <span class="pw-now" data-price-slot="mz_basic">38,900원</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Package 2: MZ 총운 X 자미두수 총운 (인기) -->
+          <button type="button" class="pw-pkg" data-pkg="mz_jami" data-orig="126000" data-price="60900" data-disc="-52%">
+            <div>
+              <div class="pw-pkg-title-row">
+                <span class="pw-pkg-name">MZ 총운 X 자미두수 총운</span>
+                <span class="pw-badge-mint">인기</span>
+              </div>
+              <div class="pw-pkg-sub">[7일 한정] 내 평생 운명의 큰 그림을 한 번에!</div>
+              <div class="pw-chips">
+                <span class="pw-chip">MZ 총운</span>
+                <span class="pw-chip">자미두수</span>
+              </div>
+            </div>
+            <div class="pw-price-col">
+              <div class="pw-orig">126,000원</div>
+              <div class="pw-now-row">
+                <span class="pw-disc">-52%</span>
+                <span class="pw-now" data-price-slot="mz_jami">60,900원</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Package 3: 인생 책임 패키지 -->
+          <button type="button" class="pw-pkg" data-pkg="mz_life" data-orig="175900" data-price="73900" data-disc="-58%">
+            <div>
+              <div class="pw-pkg-title-row">
+                <span class="pw-pkg-name">인생 책임 패키지</span>
+              </div>
+              <div class="pw-pkg-sub">자신 있습니다, 인생을 책임지는 프리미엄 운세 패키지</div>
+              <div class="pw-chips">
+                <span class="pw-chip">MZ 총운</span>
+                <span class="pw-chip">자미두수</span>
+                <span class="pw-chip">재물운</span>
+              </div>
+            </div>
+            <div class="pw-price-col">
+              <div class="pw-orig">175,900원</div>
+              <div class="pw-now-row">
+                <span class="pw-disc">-58%</span>
+                <span class="pw-now" data-price-slot="mz_life">73,900원</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="pw-meta-row">
+          <button type="button" class="pw-link-btn" id="btnToggleCoupon">쿠폰 · 추천 코드</button>
+          <div style="display:flex;align-items:center;gap:6px">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span id="pwPhoneDisplay">010-0000-0000</span>
+            <button type="button" class="pw-link-btn" id="btnEditPhone">수정</button>
+          </div>
+        </div>
+
+        <!-- Inline Coupon Drawer -->
+        <div class="pw-coupon-drawer" id="pwCouponDrawer">
+          <input type="text" class="pw-inline-input" id="pwCouponInput" placeholder="쿠폰 코드 입력 (예: YONG2000)" />
+          <button type="button" class="pw-inline-apply" id="btnApplyCoupon">적용</button>
+        </div>
+
+        <!-- Inline Phone Edit Drawer -->
+        <div class="pw-coupon-drawer" id="pwPhoneDrawer">
+          <input type="tel" class="pw-inline-input" id="pwPhoneEditInput" placeholder="010-0000-0000" maxlength="13" />
+          <button type="button" class="pw-inline-apply" id="btnSavePhone">저장</button>
+        </div>
+
+        <!-- 3 Exact Payment Buttons -->
+        <button type="button" class="btn-kakaopay" data-pay-method="카카오페이">
+          <span style="display:inline-flex;align-items:center;gap:3px;font-weight:900;font-size:14px">
+            <svg width="16" height="15" viewBox="0 0 24 24" fill="#191600"><path d="M12 3C6.48 3 2 6.52 2 10.86c0 2.8 1.87 5.26 4.68 6.64-.15.56-.97 3.6-.99 3.82 0 0-.02.17.09.24.11.06.24.01.24.01.32-.04 3.71-2.44 4.3-2.85.55.08 1.11.12 1.68.12 5.52 0 10-3.52 10-7.98S17.52 3 12 3z"/></svg>
+            pay
+          </span>
+          <span>카카오페이로 결제</span>
+        </button>
+
+        <div class="pw-pay-grid2">
+          <button type="button" class="btn-tosspay" data-pay-method="토스페이">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#1B64DA"><circle cx="12" cy="12" r="9"/></svg>
+            <span>토스페이</span>
+          </button>
+          <button type="button" class="btn-cardpay" data-pay-method="카드·기타">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>카드·기타</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="btnMzbGlobalPay"
+          style="width:100%;height:46px;margin-top:8px;border-radius:12px;border:1px solid rgba(242,220,177,0.32);background:rgba(34,83,128,0.28);color:#f5e6c8;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>PayPal · 해외카드 결제 (Global Checkout)</span>
+        </button>
+
+        <p class="pw-legal">
+          결제 정보를 확인했고 <span>개인정보 처리방침</span>과 <span>서비스 이용약관</span>에 동의합니다
+        </p>
+      </div>
+    </div>
+
+    <!-- Pre-review Payment Simulator Confirmation Modal -->
+    <div class="sim-modal-backdrop" id="simModalBackdrop" role="dialog" aria-modal="true">
+      <div class="sim-modal">
+        <div class="sim-badge">사전 검수용 결제 시뮬레이터</div>
+        <h4 id="simModalTitle">카카오페이 · 38,900원</h4>
+        <p id="simModalDesc">
+          실제 과금 없이 즉시 블러(잠금)를 모두 해제하고, 맞춤 계산된 <strong>전체 10챕터 정통사주 리포트</strong> 본문을 열람합니다.
+        </p>
+        <button type="button" class="sim-unlock-btn" id="btnConfirmSimUnlock">
+          즉시 전체 10챕터 리포트 열람하기
+        </button>
+        <button type="button" class="sim-cancel-btn" id="btnCancelSimModal">돌아가기</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/global-platform.js" defer></script>
+  <script type="module" src="/js/mzb-app.js"></script>
+</body>
+</html>

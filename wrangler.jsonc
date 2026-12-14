@@ -7,8 +7,8 @@
     "binding": "ASSETS"
   },
   "vars": {
-    "LIVE_CHECKOUT_URL": "https://shiniverse85.gumroad.com/l/gem-seoul-pillars",
-    "GUMROAD_SELLER_ID": "rnq1COpj71_KtxY7fXb0pQ==",
-    "DEFAULT_PRICING_LADDER": "B"
+    "MERCHANT_NAME": "ViBiVi Science Lab",
+    "MERCHANT_EMAIL": "wichonl@vibivi.co.kr",
+    "DEFAULT_PRICING_LADDER": "GLOBAL_2TIER_1790_2690"
   }
 }

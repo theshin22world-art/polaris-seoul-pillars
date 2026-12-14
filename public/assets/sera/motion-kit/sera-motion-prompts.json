@@ -1,0 +1,144 @@
+{
+  "project": "Sera Noir Motion Keyframe and I2V Production Kit",
+  "resolution": "750x1334 (9:16 vertical)",
+  "fps": 24,
+  "dropInOutputFolder": "C:/Users/user/Desktop/undercover-teams/gemini/work/app/public/assets/sera/acting/",
+  "characterMasterReference": "C:/Users/user/Desktop/undercover-teams/gemini/work/app/public/assets/sera/motion-kit/sera_character_lock/hero_match.jpg",
+  "characterIdentityLock": "Korean woman in her mid-20s, refined sharp Korean facial features, porcelain skin, cool piercing slate-grey eyes with sharp cat-eye liner, natural warm rose lips, glossy jet-black center-parted hair with loose face-framing tendrils gathered into a low knotted bun at the nape, pierced diagonally on her left ear side by one sleek silver Korean binyeo hairpin crowned with a deep crimson ruby-jade finial, double silver ear cuffs on her left ear, minimalist thin silver rings on index and middle fingers, sleeveless matte-black high-neck mock-turtleneck dress. High-detail dark-romance Korean webtoon semi-realistic painting style. Zero bob haircut, zero school uniform, zero necktie, zero cheek tattoo, zero eyepatch, zero text or watermark.",
+  "keyframes": [
+    {
+      "id": "K0_A",
+      "filename": "K0_A_sera_intro_0s.jpg",
+      "poseRef": "original_pose_refs/K0_A_intro_0.00s.png",
+      "usedIn": ["01_intro start (0.00s)"],
+      "imagePrompt": "Vertical 9:16 dark-romance Korean webtoon medium close-up bust portrait of Sera (exact character from hero_match.jpg: glossy jet-black low bun pierced by one silver Korean binyeo hairpin with crimson ruby-jade finial, double silver ear cuffs, cool slate-grey eyes, sleeveless black mock-turtleneck dress) centered against a pure pitch-black #050203 void with a soft deep-crimson halo backlight (#6e0915) behind her head and shoulders. Her right hand wearing thin silver rings holds a carved ivory chess Queen piece directly in front of her right eye like a mysterious dark-romance veil while her uncovered left cool slate-grey eye gazes calmly straight into the camera. Clean dark #050203 outer margins, no text, no painted border."
+    },
+    {
+      "id": "K0_B",
+      "filename": "K0_B_sera_intro_4s.jpg",
+      "poseRef": "original_pose_refs/K0_B_intro_4.00s.png",
+      "usedIn": ["01_intro midpoint (4.00s)"],
+      "editFrom": "K0_A",
+      "imagePrompt": "Edit K0_A keeping camera framing, head scale, hair tendrils, silver-crimson binyeo, black mock-turtleneck dress, and crimson halo backlight 100 percent locked: lower her right hand and the ivory chess Queen completely out of frame below her chest so both cool slate-grey eyes are fully uncovered, open, and locked directly onto the viewer with calm magnetic intensity."
+    },
+    {
+      "id": "K0_C",
+      "filename": "K0_C_sera_intro_8s.jpg",
+      "poseRef": "original_pose_refs/K0_C_intro_8.00s.png",
+      "usedIn": ["01_intro end (8.00s)"],
+      "editFrom": "K0_B",
+      "imagePrompt": "Edit K0_B keeping camera framing, head position, hair tendrils, silver-crimson binyeo, and crimson halo backlight 100 percent locked: raise her slender right hand with thin silver rings delicately below her chin holding a freshly lit wooden matchstick just beneath her lower lip; the small golden-crimson flame casts soft warm light onto her lips and jawline as the corner of her mouth curves into a faint knowing half-smile."
+    },
+    {
+      "id": "K1",
+      "filename": "K1_sera_chess_start.jpg",
+      "poseRef": "original_pose_refs/K1_clip02_start_0.00s.png",
+      "usedIn": ["02_chess start (0.00s)"],
+      "imagePrompt": "Vertical 9:16 45-degree upward low-angle POV looking up from beneath an invisible transparent glass chessboard plane (no grid lines, pieces resting on clear dark glass) at Sera (exact character from hero_match.jpg: jet-black low bun with single silver-crimson binyeo hairpin, double silver ear cuffs, cool slate-grey eyes, sleeveless black high-neck mock-turtleneck dress) against a moody deep-crimson noir studio glow (#32050a fading to #080304 along the bottom 22 percent). Peripheral obsidian-black and carved ivory chess pieces rest along the bottom foreground rim and upper corners of the invisible glass plane, including a carved Ivory Knight waiting near the upper-right corner and a Black Pawn near the lower-left edge; center glass area is open. Sera looks calmly down through the glass at the viewer, right hand poised near her waist holding an obsidian Black Bishop ready to place it."
+    },
+    {
+      "id": "K2",
+      "filename": "K2_sera_chess_tap_knight_start.jpg",
+      "poseRef": "original_pose_refs/K2_clip02_tap3.62s_clip03_start.png",
+      "usedIn": ["02_chess stop (3.62s)", "03_knight start (0.00s)"],
+      "editFrom": "K1",
+      "imagePrompt": "Edit K1 keeping the upward camera angle, dark-crimson studio background, Sera's torso, hair, silver-crimson binyeo, and all peripheral chess pieces 100 percent locked: Sera extends her right arm forward toward the camera and places the obsidian Black Bishop firmly onto the center of the invisible glass plane, her silver-ringed right fingers still resting on the top finial of the Black Bishop while locking eyes downward with the viewer."
+    },
+    {
+      "id": "K3",
+      "filename": "K3_sera_knight_tap_pawn_start.jpg",
+      "poseRef": "original_pose_refs/K3_clip03_tap4.48s_clip04_start.png",
+      "usedIn": ["03_knight stop (4.48s)", "04_blackpawn start (0.00s)"],
+      "editFrom": "K2",
+      "imagePrompt": "Edit K2 keeping camera angle, crimson background, and the newly placed center Black Bishop untouched in its exact center spot (her right arm now relaxed at her side): Sera's left hand has picked up the carved Ivory Knight from the upper-right corner and just placed that Ivory Knight onto the middle-right of the invisible glass plane, her left fingertips resting lightly on the Knight's head while she tilts her head slightly with a cool perceptive half-lidded gaze."
+    },
+    {
+      "id": "K4",
+      "filename": "K4_sera_pawn_tap_armsfold_start.jpg",
+      "poseRef": "original_pose_refs/K4_clip04_tap4.20s_clip05_start.png",
+      "usedIn": ["04_blackpawn stop (4.20s)", "05_armsfold start (0.00s)"],
+      "editFrom": "K3",
+      "imagePrompt": "Edit K3 keeping camera angle, crimson background, center Black Bishop, and middle-right Ivory Knight 100 percent stationary on the glass plane (her left arm lowered): Sera's right hand has lifted the Black Pawn from the lower-left and just placed it onto the upper-left of the invisible glass plane forming a triangle with the Black Bishop and Ivory Knight, her right fingertips holding the top of the Black Pawn while looking down intently."
+    },
+    {
+      "id": "K5",
+      "filename": "K5_sera_armsfold_tap_closeup_start.jpg",
+      "poseRef": "original_pose_refs/K5_clip05_tap2.50s_clip06_start.png",
+      "usedIn": ["05_armsfold stop (2.50s)", "06_closeup start (0.00s)"],
+      "editFrom": "K4",
+      "imagePrompt": "Edit K4 keeping camera angle, crimson background, and all three placed chess pieces (upper-left Black Pawn, center Black Bishop, middle-right Ivory Knight) 100 percent stationary on the invisible glass plane: Sera has withdrawn her right hand and folded both arms confidently across her chest behind the three chess pieces, gazing straight down through the glass board at the viewer with composed authority."
+    },
+    {
+      "id": "K6",
+      "filename": "K6_sera_closeup_tap.jpg",
+      "poseRef": "original_pose_refs/K6_clip06_tap4.60s_closeup.png",
+      "usedIn": ["06_closeup stop (4.60s)"],
+      "editFrom": "K5",
+      "imagePrompt": "Edit K5 into a tight macro dolly-in face close-up through the glass board: Sera leans her face and upper body closely forward toward the lens until her face fills the frame right behind the softly blurred tops of the Black Bishop and Ivory Knight along the lower edge; her cool slate-grey eyes stare unblinkingly straight into the viewer's eyes while her lips curve into a subtle magnetic knowing smirk, crimson rim light catching her cheekbones and jet-black hair tendrils."
+    },
+    {
+      "id": "K7",
+      "filename": "07_email_macro.jpg",
+      "poseRef": "original_pose_refs/K7_step9_email_static.png",
+      "usedIn": ["Step 9 Email Lead Static Hero"],
+      "imagePrompt": "Vertical 9:16 tight intimate face macro portrait of Sera (exact character from hero_match.jpg: glossy jet-black low bun with single silver-crimson binyeo hairpin, double silver ear cuffs, cool slate-grey eyes, sleeveless black mock-turtleneck dress) staring directly into the lens at close range, holding a lit wooden matchstick with a warm golden-crimson flame and two tiny glowing embers delicately right below her lower lip, dramatic crimson rim light outlining her hair and cheekbones, smooth #080304 dark gradient fade across the bottom 24 percent."
+    }
+  ],
+  "videos": [
+    {
+      "outputFile": "01_intro.mp4",
+      "durationSec": 8.0,
+      "playbackRate": 1.0,
+      "tapAtSec": null,
+      "startKeyframe": "K0_A",
+      "midKeyframe": "K0_B",
+      "endKeyframe": "K0_C",
+      "motionPrompt": "Locked-off 9:16 dark-romance 2D anime portrait camera, zero camera shake. 0.0s to 3.0s: Sera slowly lowers her right hand holding the ivory chess Queen down and out of frame, unveiling her face. 3.2s to 3.7s: She performs one slow deliberate natural eye blink, opening both cool slate-grey eyes directly onto the viewer. 4.0s to 5.0s: Stillness with subtle breathing and soft hair micro-sway under crimson backlight. 5.2s to 7.2s: Her right hand rises gracefully below her chin holding a freshly lit matchstick with a flickering warm amber flame, illuminating her lips as she forms a subtle knowing half-smile from 7.2s to 8.0s."
+    },
+    {
+      "outputFile": "02_chess.mp4",
+      "durationSec": 5.0,
+      "playbackRate": 1.4,
+      "tapAtSec": 3.62,
+      "startKeyframe": "K1",
+      "endKeyframe": "K2",
+      "motionPrompt": "Locked-off 45-degree upward POV camera beneath an invisible transparent glass chessboard, zero camera movement. 0.0s to 1.0s: Sera gazes down through the glass and blinks once calmly. 1.0s to 3.4s: Her right arm extends smoothly forward toward the center of the invisible glass plane and sets the obsidian Black Bishop down firmly onto the center spot at 3.5s. 3.5s to 5.0s: Her fingers rest steadily on top of the Black Bishop as her cool slate eyes lock downward onto the viewer."
+    },
+    {
+      "outputFile": "03_knight.mp4",
+      "durationSec": 5.0,
+      "playbackRate": 1.8,
+      "tapAtSec": 4.48,
+      "startKeyframe": "K2",
+      "endKeyframe": "K3",
+      "motionPrompt": "Locked-off 45-degree upward POV camera beneath an invisible glass chessboard; the center Black Bishop remains completely stationary. 0.0s to 1.4s: Sera releases her right hand from the center Black Bishop and lowers her right arm. 1.5s to 2.8s: Her left hand reaches smoothly up to the upper-right corner and picks up the carved Ivory Knight. 2.8s to 4.4s: She brings the Ivory Knight down and places it cleanly onto the middle-right of the glass plane while tilting her head slightly with a knowing half-lidded gaze, holding steady from 4.4s to 5.0s."
+    },
+    {
+      "outputFile": "04_blackpawn.mp4",
+      "durationSec": 5.0,
+      "playbackRate": 1.6,
+      "tapAtSec": 4.2,
+      "startKeyframe": "K3",
+      "endKeyframe": "K4",
+      "motionPrompt": "Locked-off 45-degree upward POV camera beneath an invisible glass chessboard; both the center Black Bishop and middle-right Ivory Knight remain completely stationary. 0.0s to 1.2s: Sera releases her left hand from the Ivory Knight and lowers her left arm while blinking once. 1.4s to 2.6s: Her right hand reaches down to the lower-left edge and picks up the Black Pawn. 2.6s to 4.1s: She lifts the Black Pawn and sets it firmly onto the upper-left of the glass plane, holding her fingertips steady on the Pawn from 4.1s to 5.0s with an intense downward gaze."
+    },
+    {
+      "outputFile": "05_armsfold.mp4",
+      "durationSec": 5.0,
+      "playbackRate": 1.6,
+      "tapAtSec": 2.5,
+      "startKeyframe": "K4",
+      "endKeyframe": "K5",
+      "motionPrompt": "Locked-off 45-degree upward POV camera beneath an invisible glass chessboard; all three placed pieces (upper-left Black Pawn, center Black Bishop, middle-right Ivory Knight) remain completely stationary on the glass. 0.0s to 1.1s: Sera releases her right hand from the upper-left Black Pawn. 1.1s to 2.4s: She draws both arms inward and folds her arms smoothly across her chest behind the three chess pieces, blinking once and holding a calm, authoritative downward gaze from 2.4s to 5.0s."
+    },
+    {
+      "outputFile": "06_closeup.mp4",
+      "durationSec": 5.0,
+      "playbackRate": 1.6,
+      "tapAtSec": 4.6,
+      "startKeyframe": "K5",
+      "endKeyframe": "K6",
+      "motionPrompt": "Smooth continuous slow dolly-in upward POV through the glass chessboard from medium shot to tight macro face close-up. 0.0s to 4.5s: With arms folded behind the stationary chess pieces, Sera leans her upper body and face steadily closer toward the glass plane until her face fills the frame inches behind the blurred Black Bishop silhouette; she holds unblinking piercing eye contact with the viewer and forms a subtle magnetic knowing smirk at 4.2s, holding still through 5.0s."
+    }
+  ]
+}

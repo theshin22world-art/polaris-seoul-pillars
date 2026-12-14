@@ -1,0 +1,994 @@
+/* ==========================================================================
+   GLOBAL PLATFORM SDK STYLESHEET (global-platform.css)
+   Unified Market Bar, Localized Auth, Member Profile, Coupon Wallet,
+   2-Tier High-Margin PayPal Express Checkout & 5-Point Global Surgery Rules
+   ========================================================================== */
+
+:root {
+  --gp-bg: #121014;
+  --gp-surface: #1b181f;
+  --gp-surface-2: #25212b;
+  --gp-border: rgba(255, 255, 255, 0.1);
+  --gp-border-gold: rgba(242, 204, 122, 0.42);
+  --gp-text: #f7f4f0;
+  --gp-muted: #a69fa8;
+  --gp-gold: #f2cc7a;
+  --gp-accent: #ec4e27;
+  --gp-crimson: #e0202d;
+  --gp-emerald: #22c55e;
+  --gp-paypal-navy: #003087;
+  --gp-paypal-blue: #0070ba;
+  --gp-paypal-gold: #ffc439;
+  --gp-font: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+}
+
+/* ==========================================================================
+   1. Sleek Top Market & Member Control Bar (Zero Header Overlap)
+   ========================================================================== */
+.gp-control-bar {
+  position: sticky;
+  top: 0;
+  z-index: 88;
+  width: 100%;
+  min-height: 38px;
+  padding: 5px 10px;
+  background: linear-gradient(90deg, #0d0b0f 0%, #171219 55%, #0d0b0f 100%);
+  border-bottom: 1px solid rgba(242, 204, 122, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--gp-font);
+  color: var(--gp-text);
+  box-sizing: border-box;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.gp-control-bar * {
+  box-sizing: border-box;
+}
+
+/* Inside Home sticky wrapper, keep flow seamless */
+.yy-sticky-top > .gp-control-bar {
+  position: relative;
+  top: auto;
+  z-index: 2;
+}
+
+/* Prevent Sera fixed paid chapter header from colliding with sticky control bar */
+#srShell:has(> .gp-control-bar) #srHeader:not([hidden]),
+.sr-app:has(> .gp-control-bar) #srHeader:not([hidden]) {
+  top: 38px !important;
+}
+
+/* Desktop wide pages (e.g. edition-b.html / index.html without 448px shell) */
+.gp-control-bar.is-wide-dock {
+  position: fixed;
+  top: auto;
+  bottom: 16px;
+  right: 16px;
+  left: auto;
+  width: auto;
+  max-width: calc(100vw - 24px);
+  border-radius: 999px;
+  padding: 6px 10px;
+  border: 1px solid rgba(242, 204, 122, 0.36);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  z-index: 9500;
+}
+
+.gp-lang-group {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.gp-lang-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: var(--gp-font);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 3px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.gp-lang-btn:hover {
+  color: #ffffff;
+}
+
+.gp-lang-btn.is-active {
+  background: linear-gradient(135deg, #f2cc7a 0%, #d8a248 100%);
+  color: #150e04;
+  box-shadow: 0 1px 6px rgba(242, 204, 122, 0.35);
+}
+
+.gp-right-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.gp-pill-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f7f4f0;
+  font-family: var(--gp-font);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  max-width: 145px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.gp-pill-btn:hover {
+  border-color: rgba(242, 204, 122, 0.55);
+  background: rgba(242, 204, 122, 0.12);
+}
+
+.gp-pill-btn.is-coupon {
+  border-color: rgba(242, 204, 122, 0.42);
+  background: rgba(242, 204, 122, 0.11);
+  color: var(--gp-gold);
+}
+
+.gp-pill-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   2. Modal & Bottom-Sheet Overlay System
+   ========================================================================== */
+.gp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  background: rgba(5, 4, 8, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  font-family: var(--gp-font);
+  color: var(--gp-text);
+}
+
+.gp-backdrop.is-open {
+  display: flex;
+  animation: gpFadeIn 0.2s ease-out;
+}
+
+@media (min-width: 520px) {
+  .gp-backdrop {
+    align-items: center;
+    padding: 18px;
+  }
+}
+
+@keyframes gpFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gpSlideUp {
+  from { transform: translateY(18px); opacity: 0.92; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.gp-sheet {
+  width: 100%;
+  max-width: 448px;
+  max-height: 91dvh;
+  background: var(--gp-bg);
+  border-top: 1px solid rgba(242, 204, 122, 0.28);
+  border-radius: 22px 22px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.82);
+  animation: gpSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 520px) {
+  .gp-sheet {
+    border: 1px solid rgba(242, 204, 122, 0.28);
+    border-radius: 20px;
+  }
+}
+
+.gp-sheet * {
+  box-sizing: border-box;
+}
+
+.gp-sheet-head {
+  padding: 15px 18px 12px;
+  border-bottom: 1px solid var(--gp-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.gp-sheet-title-wrap {
+  min-width: 0;
+}
+
+.gp-sheet-eyebrow {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gp-gold);
+  margin-bottom: 2px;
+}
+
+.gp-sheet-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.28;
+}
+
+.gp-close-btn {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gp-close-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.gp-sheet-body {
+  padding: 16px 18px 22px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ==========================================================================
+   3. Auth / Sign-In Modal Components
+   ========================================================================== */
+.gp-demo-preset-btn {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(242, 204, 122, 0.65);
+  background: linear-gradient(135deg, rgba(242, 204, 122, 0.18) 0%, rgba(236, 78, 39, 0.14) 100%);
+  color: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  transition: transform 0.14s ease, border-color 0.16s ease;
+}
+
+.gp-demo-preset-btn:hover {
+  border-color: #f2cc7a;
+  transform: translateY(-1px);
+}
+
+.gp-demo-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--gp-gold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gp-demo-main {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.gp-demo-sub {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 2px;
+}
+
+.gp-social-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.gp-social-btn {
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--gp-font);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: filter 0.16s ease, transform 0.12s ease;
+}
+
+.gp-social-btn:active {
+  transform: scale(0.985);
+}
+
+.gp-social-btn.is-kakao {
+  background: #fee500;
+  color: #191600;
+  border-color: #fee500;
+}
+
+.gp-social-btn.is-line {
+  background: #06c755;
+  color: #ffffff;
+  border-color: #06c755;
+}
+
+.gp-social-btn.is-whatsapp {
+  background: #1fa855;
+  color: #ffffff;
+  border-color: #1fa855;
+}
+
+.gp-social-btn.is-google {
+  background: #ffffff;
+  color: #18181b;
+  border-color: #ffffff;
+}
+
+.gp-social-btn.is-apple {
+  background: #201e24;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.gp-social-btn.is-email {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.gp-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  font-size: 11px;
+  color: var(--gp-muted);
+}
+
+.gp-divider::before,
+.gp-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gp-border);
+}
+
+.gp-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.gp-form-row2 {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8px;
+}
+
+.gp-field label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gp-muted);
+  margin-bottom: 4px;
+}
+
+.gp-input,
+.gp-select {
+  width: 100%;
+  height: 40px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--gp-surface);
+  color: #ffffff;
+  font-family: var(--gp-font);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.gp-input:focus,
+.gp-select:focus {
+  border-color: var(--gp-gold);
+}
+
+.gp-primary-btn {
+  appearance: none;
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #ec4e27 0%, #d42b38 100%);
+  color: #ffffff;
+  font-family: var(--gp-font);
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 6px;
+  box-shadow: 0 8px 20px rgba(224, 32, 45, 0.3);
+}
+
+.gp-primary-btn:hover {
+  filter: brightness(1.06);
+}
+
+/* ==========================================================================
+   4. Member Account Drawer Tabs (Profile / Coupons / Receipts / Vault)
+   ========================================================================== */
+.gp-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px 14px;
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid var(--gp-border);
+}
+
+.gp-tab-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gp-muted);
+  font-family: var(--gp-font);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 7px 4px;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.gp-tab-btn.is-active {
+  background: var(--gp-surface-2);
+  color: var(--gp-gold);
+  border-color: rgba(242, 204, 122, 0.3);
+}
+
+.gp-card {
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.gp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  background: rgba(242, 204, 122, 0.16);
+  color: var(--gp-gold);
+  border: 1px solid rgba(242, 204, 122, 0.32);
+}
+
+.gp-badge.is-green {
+  background: rgba(34, 197, 94, 0.16);
+  color: #4ade80;
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.gp-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.gp-pillar-cell {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.gp-pillar-lbl {
+  font-size: 10px;
+  color: var(--gp-muted);
+}
+
+.gp-pillar-val {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.gp-coupon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(242, 204, 122, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px dashed rgba(242, 204, 122, 0.45);
+  margin-bottom: 9px;
+}
+
+.gp-promo-bar {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.gp-promo-apply-btn {
+  appearance: none;
+  padding: 0 15px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--gp-border-gold);
+  background: rgba(242, 204, 122, 0.16);
+  color: var(--gp-gold);
+  font-weight: 800;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gp-order-card {
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  border-radius: 13px;
+  padding: 13px;
+  margin-bottom: 10px;
+}
+
+.gp-order-meta {
+  font-size: 11px;
+  color: var(--gp-muted);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.gp-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: rgba(236, 78, 39, 0.16);
+  border: 1px solid rgba(236, 78, 39, 0.45);
+  color: #ff8a70;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   5. 2-Tier High-Margin Global Checkout & PayPal Express Approval Sheet
+   ========================================================================== */
+.gp-tier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.gp-tier-card {
+  position: relative;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: var(--gp-surface);
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.gp-tier-card.is-selected {
+  border-color: var(--gp-gold);
+  background: linear-gradient(135deg, rgba(242, 204, 122, 0.13) 0%, rgba(27, 24, 31, 0.98) 100%);
+  box-shadow: 0 0 0 1px rgba(242, 204, 122, 0.28);
+}
+
+.gp-tier-float-badge {
+  position: absolute;
+  top: -9px;
+  left: 12px;
+  background: linear-gradient(90deg, #f2cc7a 0%, #e49f3e 100%);
+  color: #1a1102;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.gp-tier-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.gp-tier-sub {
+  font-size: 11.5px;
+  color: var(--gp-muted);
+  margin-top: 3px;
+  line-height: 1.38;
+}
+
+.gp-tier-price-col {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.gp-price-strike {
+  font-size: 11.5px;
+  color: var(--gp-muted);
+  text-decoration: line-through;
+}
+
+.gp-price-final {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--gp-gold);
+  margin-top: 1px;
+}
+
+.gp-coupon-applied-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: rgba(34, 197, 94, 0.11);
+  border: 1px solid rgba(34, 197, 94, 0.34);
+  color: #86efac;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.gp-gw-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.gp-gw-item {
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--gp-surface);
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gp-gw-item.is-selected {
+  border-color: #60a5fa;
+  background: rgba(0, 112, 186, 0.16);
+}
+
+.gp-paypal-cta {
+  appearance: none;
+  width: 100%;
+  height: 48px;
+  border-radius: 999px;
+  border: none;
+  background: var(--gp-paypal-gold);
+  color: #003087;
+  font-family: var(--gp-font);
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: 0 6px 20px rgba(255, 196, 57, 0.28);
+}
+
+.gp-paypal-cta:hover {
+  filter: brightness(1.04);
+}
+
+.gp-localpg-cta {
+  appearance: none;
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #ec4e27 0%, #d42b38 100%);
+  color: #ffffff;
+  font-family: var(--gp-font);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+/* PayPal Express Approval Sheet */
+.gp-pp-sheet {
+  background: #ffffff;
+  color: #111827;
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+}
+
+.gp-pp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 14px;
+}
+
+.gp-pp-logo {
+  font-size: 20px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  color: #003087;
+}
+
+.gp-pp-logo span {
+  color: #0070ba;
+}
+
+.gp-pp-merchant {
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.gp-pp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 13px;
+  color: #374151;
+  border-bottom: 1px dashed #e5e7eb;
+}
+
+.gp-pp-approve-btn {
+  appearance: none;
+  width: 100%;
+  height: 46px;
+  border-radius: 999px;
+  border: none;
+  background: #0070ba;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 14px;
+}
+
+.gp-pp-approve-btn:hover {
+  background: #005ea6;
+}
+
+.gp-capture-success {
+  text-align: center;
+  padding: 26px 14px;
+}
+
+.gp-check-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.18);
+  border: 2px solid #22c55e;
+  color: #22c55e;
+  font-size: 30px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+/* Toast */
+.gp-toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10090;
+  background: rgba(18, 16, 20, 0.96);
+  border: 1px solid rgba(242, 204, 122, 0.45);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-family: var(--gp-font);
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gp-toast.is-visible {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   6. POINT ⑤ AD-ACCOUNT BAN LANDMINE REMOVAL IN GLOBAL MODE (EN · MS · JA)
+   - Hide inflated fake review counts
+   - Hide fake resetting urgency countdown timers
+   - Hide free-pass cheat buttons unless ?qa_admin=1
+   - Style PG-compliant ViBiVi Science Lab footer
+   ========================================================================== */
+html[data-gp-locale="en"] #introReviewCount,
+html[data-gp-locale="ms"] #introReviewCount,
+html[data-gp-locale="ja"] #introReviewCount,
+html[data-gp-locale="en"] .sr-rating-count,
+html[data-gp-locale="ms"] .sr-rating-count,
+html[data-gp-locale="ja"] .sr-rating-count,
+html[data-gp-locale="en"] .rv-rating-pill,
+html[data-gp-locale="ms"] .rv-rating-pill,
+html[data-gp-locale="ja"] .rv-rating-pill,
+html[data-gp-locale="en"] #srFloatingToast,
+html[data-gp-locale="ms"] #srFloatingToast,
+html[data-gp-locale="ja"] #srFloatingToast,
+html[data-gp-locale="en"] .cred-grid,
+html[data-gp-locale="ms"] .cred-grid,
+html[data-gp-locale="ja"] .cred-grid,
+html[data-gp-locale="en"] [data-fake-counter],
+html[data-gp-locale="ms"] [data-fake-counter],
+html[data-gp-locale="ja"] [data-fake-counter] {
+  display: none !important;
+}
+
+/* Hide fake resetting 00:17:00 / 00:19:59 countdown timers in Global Mode */
+html[data-gp-locale="en"] #countdownTimer,
+html[data-gp-locale="ms"] #countdownTimer,
+html[data-gp-locale="ja"] #countdownTimer,
+html[data-gp-locale="en"] .countdown-box,
+html[data-gp-locale="ms"] .countdown-box,
+html[data-gp-locale="ja"] .countdown-box,
+html[data-gp-locale="en"] #srCountdown,
+html[data-gp-locale="ms"] #srCountdown,
+html[data-gp-locale="ja"] #srCountdown,
+html[data-gp-locale="en"] #teaserCountdown,
+html[data-gp-locale="ms"] #teaserCountdown,
+html[data-gp-locale="ja"] #teaserCountdown,
+html[data-gp-locale="en"] #discountStickyBar:not(.is-unlocked-banner),
+html[data-gp-locale="ms"] #discountStickyBar:not(.is-unlocked-banner),
+html[data-gp-locale="ja"] #discountStickyBar:not(.is-unlocked-banner),
+html[data-gp-locale="en"] #exitTimerSub,
+html[data-gp-locale="ms"] #exitTimerSub,
+html[data-gp-locale="ja"] #exitTimerSub,
+html[data-gp-locale="en"] .sr-exit-timer,
+html[data-gp-locale="ms"] .sr-exit-timer,
+html[data-gp-locale="ja"] .sr-exit-timer,
+html[data-gp-locale="en"] .ru-timer-box,
+html[data-gp-locale="ms"] .ru-timer-box,
+html[data-gp-locale="ja"] .ru-timer-box,
+html[data-gp-locale="en"] #reunionTimerVal,
+html[data-gp-locale="ms"] #reunionTimerVal,
+html[data-gp-locale="ja"] #reunionTimerVal,
+html[data-gp-locale="en"] [data-countdown],
+html[data-gp-locale="ms"] [data-countdown],
+html[data-gp-locale="ja"] [data-countdown] {
+  display: none !important;
+}
+
+/* Hide Free-Pass cheat buttons in Global Mode unless ?qa_admin=1 */
+html[data-gp-locale="en"]:not([data-gp-qa-admin="1"]) #btnPayInstant,
+html[data-gp-locale="ms"]:not([data-gp-qa-admin="1"]) #btnPayInstant,
+html[data-gp-locale="ja"]:not([data-gp-qa-admin="1"]) #btnPayInstant,
+html[data-gp-locale="en"]:not([data-gp-qa-admin="1"]) #simModalBackdrop,
+html[data-gp-locale="ms"]:not([data-gp-qa-admin="1"]) #simModalBackdrop,
+html[data-gp-locale="ja"]:not([data-gp-qa-admin="1"]) #simModalBackdrop,
+html[data-gp-locale="en"]:not([data-gp-qa-admin="1"]) .sim-unlock-btn,
+html[data-gp-locale="ms"]:not([data-gp-qa-admin="1"]) .sim-unlock-btn,
+html[data-gp-locale="ja"]:not([data-gp-qa-admin="1"]) .sim-unlock-btn,
+html[data-gp-locale="en"]:not([data-gp-qa-admin="1"]) [data-free-pass],
+html[data-gp-locale="ms"]:not([data-gp-qa-admin="1"]) [data-free-pass],
+html[data-gp-locale="ja"]:not([data-gp-qa-admin="1"]) [data-free-pass],
+html[data-gp-locale="en"]:not([data-gp-qa-admin="1"]) #btnFreePass,
+html[data-gp-locale="ms"]:not([data-gp-qa-admin="1"]) #btnFreePass,
+html[data-gp-locale="ja"]:not([data-gp-qa-admin="1"]) #btnFreePass {
+  display: none !important;
+}
+
+/* Replace KR-only domestic corporate registration block in Global Mode */
+html[data-gp-locale="en"] #yyFooterToggleBtn,
+html[data-gp-locale="ms"] #yyFooterToggleBtn,
+html[data-gp-locale="ja"] #yyFooterToggleBtn,
+html[data-gp-locale="en"] #yyFooterDetails,
+html[data-gp-locale="ms"] #yyFooterDetails,
+html[data-gp-locale="ja"] #yyFooterDetails {
+  display: none !important;
+}
+
+.gp-compliance-footer {
+  display: none;
+  padding: 16px 16px 22px;
+  text-align: center;
+  font-family: var(--gp-font);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.54);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(10, 8, 12, 0.92);
+}
+
+html[data-gp-locale="en"] .gp-compliance-footer,
+html[data-gp-locale="ms"] .gp-compliance-footer,
+html[data-gp-locale="ja"] .gp-compliance-footer {
+  display: block;
+}

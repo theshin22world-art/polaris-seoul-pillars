@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms, Refund Policy & Privacy | SEOUL PILLARS · ViBiVi Science Lab</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d0f17;
+      color: #f2f3f7;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14.5px;
+      line-height: 1.7;
+      padding: 0 0 72px;
+      word-break: keep-all;
+    }
+    a { color: #f0c46e; text-decoration: none; }
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(13, 15, 23, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .top-in {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-size: 16px; font-weight: 800; letter-spacing: 0.04em; color: #ffffff; }
+    .lang-bar { display: flex; gap: 6px; }
+    .lang-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.on { background: #f0c46e; border-color: #f0c46e; color: #11131c; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 20px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .tab {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #171a26;
+      color: #d4d7e3;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.on { background: #ffffff; color: #0d0f17; border-color: #ffffff; }
+    .card {
+      background: #151824;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 26px;
+      margin-bottom: 18px;
+    }
+    .card h1 { font-size: 22px; font-weight: 800; margin-bottom: 8px; color: #ffffff; }
+    .card h2 { font-size: 16.5px; font-weight: 800; margin: 20px 0 8px; color: #f0c46e; }
+    .card p, .card li { color: rgba(242, 243, 247, 0.84); margin-bottom: 8px; }
+    .card ul { padding-left: 18px; }
+    .merchant-grid {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 8px 16px;
+      font-size: 13.5px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .merchant-grid dt { color: rgba(255,255,255,0.56); font-weight: 600; }
+    .merchant-grid dd { color: #ffffff; font-weight: 600; }
+    @media (max-width: 600px) {
+      .merchant-grid { grid-template-columns: 1fr; gap: 2px; }
+      .merchant-grid dd { margin-bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="/">SEOUL PILLARS · GLOBAL LEGAL CENTER</a>
+      <div class="lang-bar">
+        <button type="button" class="lang-btn on" data-l="en">EN</button>
+        <button type="button" class="lang-btn" data-l="ms">MS</button>
+        <button type="button" class="lang-btn" data-l="ja">JA</button>
+        <button type="button" class="lang-btn" data-l="ko">KO</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs">
+      <button type="button" class="tab on" data-sec="all">All Policies</button>
+      <button type="button" class="tab" data-sec="terms">Terms of Service</button>
+      <button type="button" class="tab" data-sec="refund">Refund & Delivery Policy</button>
+      <button type="button" class="tab" data-sec="privacy">Privacy Policy</button>
+      <button type="button" class="tab" data-sec="merchant">Merchant Disclosure</button>
+    </nav>
+
+    <div id="policyRoot"></div>
+  </main>
+
+  <script>
+    const DOCS = {
+      en: {
+        termsTitle: '1. Terms of Service & Entertainment Disclaimer',
+        termsBody: [
+          'SEOUL PILLARS (operated by ViBiVi Science Lab) provides personalized East Asian Four Pillars (Saju / BaZi) cultural personality, relationship timing, and self-reflection digital reports.',
+          'Entertainment & Mindfulness Disclaimer: All readings, compatibility scores, timing calendars, and narrative guidance are provided strictly for cultural education, entertainment, and personal self-reflection. They do not constitute medical, psychological, legal, financial, or investment advice.',
+          'Digital Fulfillment: Purchased digital readings unlock immediately on screen (within 0.5 seconds of payment capture) and are archived permanently in the user\'s My Vault account.'
+        ],
+        refundTitle: '2. Refund, Cancellation & Instant Digital Delivery Policy',
+        refundBody: [
+          'Transparent Pricing: Single Full Reading is USD $17.90 (MYR 79.00 / JPY 2,680) and Complete Destiny Bundle is USD $26.90 (MYR 119.00 / JPY 3,980). One-time purchase only; zero recurring subscriptions or hidden auto-rebills.',
+          '7-Day Unread Refund Guarantee: Any order whose unlocked full chapters have not yet been opened is eligible for a 100% full refund within 7 days of purchase.',
+          'Technical Issue Guarantee: If a duplicate charge occurs or a report fails to render properly, contact wichonl@vibivi.co.kr with your Order ID or buyer email for a full refund or instant re-issuance within 24 business hours.'
+        ],
+        privacyTitle: '3. Privacy & Data Protection Policy',
+        privacyBody: [
+          'Information Collected: Name/nickname, birth date, optional birth hour, gender, birth timezone city (solely to compute astronomical Four Pillars coordinates), and email address for receipt and vault recovery.',
+          'Payment Security: Payment credentials (PayPal, Visa, Mastercard, FPX, GrabPay, PayPay) are processed directly by PCI-DSS Level 1 certified payment gateways. ViBiVi Science Lab never stores raw card numbers.',
+          'Data Deletion: Users may request complete deletion of their profile and reading history at any time via wichonl@vibivi.co.kr.'
+        ]
+      },
+      ms: {
+        termsTitle: '1. Terma Perkhidmatan & Penafian Hiburan',
+        termsBody: [
+          'SEOUL PILLARS (dikendalikan oleh ViBiVi Science Lab) menyediakan laporan digital personaliti Empat Tiang (Saju) secara segera.',
+          'Penafian: Semua laporan keserasian dan kalendar masa disediakan khusus untuk hiburan, budaya, dan refleksi diri sahaja, bukan nasihat perubatan, undang-undang, atau kewangan.',
+          'Penghantaran Digital: Laporan penuh dibuka serta-merta di skrin selepas pengesahan pembayaran dan disimpan di dalam Arkib (My Vault).'
+        ],
+        refundTitle: '2. Polisi Bayaran Balik & Pembatalan (7 Hari)',
+        refundBody: [
+          'Harga Telus (Sekali Bayar Sahaja): Bacaan Tunggal RM 79.00 / Pakej Lengkap RM 119.00. Tiada caj langganan bulanan tersembunyi.',
+          'Jaminan Bayaran Balik 7 Hari: Pesanan yang belum dibuka kandungan penuhnya layak mendapat bayaran balik 100% dalam tempoh 7 hari.',
+          'Sokongan Pelanggan: Hubungi wichonl@vibivi.co.kr bagi sebarang isu teknikal atau caj berganda (diproses dalam 24 jam bekerja).'
+        ],
+        privacyTitle: '3. Polisi Privasi Data Peribadi',
+        privacyBody: [
+          'Data Dikumpul: Nama panggilan, tarikh & waktu lahir, jantina, zon masa, serta e-mel untuk penghantaran resit dan pemulihan laporan.',
+          'Keselamatan Pembayaran: Semua transaksi PayPal, FPX, GrabPay dan kad diproses melalui gerbang pembayaran bertauliah PCI-DSS.'
+        ]
+      },
+      ja: {
+        termsTitle: '1. 利用規約および免責事項（特定商取引法に基づく表記）',
+        termsBody: [
+          'SEOUL PILLARS（運営：ViBiVi Science Lab）は、韓国正統四柱推命（萬歳暦）に基づく性格・恋愛傾向・自己省察用のデジタル鑑定レポートを提供します。',
+          '免責事項：本サービスの鑑定内容はエンターテインメントおよび自己理解・文化的教養を目的としており、医療・法律・投資・金融上の助言ではありません。',
+          '提供時期：決済完了後、即座（0.5秒以内）に画面上でフル鑑定書が解放され、マイ保管庫に保存されます。'
+        ],
+        refundTitle: '2. 返品・返金・キャンセルポリシー',
+        refundBody: [
+          '明朗会計（買い切り型）：単体フル鑑定 ¥2,680 ／ 完全運命バンドル ¥3,980。定期購読（サブスクリプション）や自動課金は一切ありません。',
+          '7日間未閲覧全額返金保証：購入後7日以内でフル鑑定本文が未閲覧の場合、100%全額返金いたします。重複決済や表示不具合の際も wichonl@vibivi.co.kr までご連絡いただければ24時間以内に対応いたします。'
+        ],
+        privacyTitle: '3. プライバシーポリシー（個人情報保護方針）',
+        privacyBody: [
+          '取得項目：ニックネーム、生年月日、出生時刻（任意）、性別、出生地タイムゾーン、領収書・保管庫復元用メールアドレス。',
+          '決済セキュリティ：PayPal・PayPay・クレジットカード情報はPCI-DSS準拠の決済代行会社で直接処理され、当社サーバーにはカード番号を一切保存しません。'
+        ]
+      },
+      ko: {
+        termsTitle: '1. 서비스 이용약관 및 자기성찰·엔터테인먼트 고지',
+        termsBody: [
+          '본 서비스(운영사: 바이비바이 사이언스랩)는 천문 절기 만세력 알고리즘을 기반으로 개인화된 성향·관계·시기 디지털 리포트를 제공합니다.',
+          '면책 고지: 제공되는 모든 명리·궁합·재회 해석은 문화적 엔터테인먼트 및 개인의 자기성찰 참고용 콘텐츠이며 의학적·법률적·재무적 자문을 대신하지 않습니다.',
+          '디지털 콘텐츠 즉시 제공: 결제 승인 즉시(0.5초 이내) 화면 블러가 해제되며 구매자 보관함에 영구 귀속됩니다.'
+        ],
+        refundTitle: '2. 청약철회 및 환불 정책 (단건 결제 · 정기과금 없음)',
+        refundBody: [
+          '모든 리포트는 1회성 단건 결제 상품이며 자동 정기결제(구독)가 절대 발생하지 않습니다.',
+          '미열람 7일 100% 환불: 전자상거래법에 따라 결제 후 7일 이내 본문 미열람 건은 100% 전액 환불이 가능하며, 중복 결제 또는 시스템 오류 발생 시 wichonl@vibivi.co.kr 로 문의해 주시면 영업일 24시간 내 즉시 환불 또는 재발급 처리해 드립니다.'
+        ],
+        privacyTitle: '3. 개인정보처리방침 요약',
+        privacyBody: [
+          '수집 항목: 사주 명식 산출용 이름(닉네임), 생년월일, 출생시각(선택), 성별 및 영수증·보관함 복구용 이메일/연락처.',
+          '보관 및 파기: 이용자의 삭제 요청 시(wichonl@vibivi.co.kr) 지체 없이 영구 파기하며, 카드번호 등 민감 결제정보는 PG사에서만 암호화 처리되고 당사 서버에 저장되지 않습니다.'
+        ]
+      }
+    };
+
+    let curLang = new URLSearchParams(location.search).get('lang') || 'en';
+    if (!DOCS[curLang]) curLang = 'en';
+    let curSec = location.pathname.includes('refund') ? 'refund' : location.pathname.includes('privacy') ? 'privacy' : 'all';
+
+    function render() {
+      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('on', b.dataset.l === curLang));
+      document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.sec === curSec));
+      const d = DOCS[curLang];
+      const blocks = [];
+
+      if (curSec === 'all' || curSec === 'terms') {
+        blocks.push(`<section class="card"><h1>${d.termsTitle}</h1><ul>${d.termsBody.map((x) => `<li>${x}</li>`).join('')}</ul></section>`);
+      }
+      if (curSec === 'all' || curSec === 'refund') {
+        blocks.push(`<section class="card"><h1>${d.refundTitle}</h1><ul>${d.refundBody.map((x) => `<li>${x}</li>`).join('')}</ul></section>`);
+      }
+      if (curSec === 'all' || curSec === 'privacy') {
+        blocks.push(`<section class="card"><h1>${d.privacyTitle}</h1><ul>${d.privacyBody.map((x) => `<li>${x}</li>`).join('')}</ul></section>`);
+      }
+      if (curSec === 'all' || curSec === 'merchant') {
+        blocks.push(`
+          <section class="card">
+            <h1>4. Official Merchant & Customer Support Disclosure</h1>
+            <dl class="merchant-grid">
+              <dt>Legal Business Name</dt><dd>ViBiVi Science Lab (바이비바이 사이언스랩)</dd>
+              <dt>Representative (CEO)</dt><dd>Yujin Jeon (전유진)</dd>
+              <dt>Business Registration No.</dt><dd>321-47-00921 (Republic of Korea)</dd>
+              <dt>Registered Office</dt><dd>5F 501, 15 Nonhyeon-ro 75-gil, Gangnam-gu, Seoul, Republic of Korea</dd>
+              <dt>Customer Support Email</dt><dd><a href="mailto:wichonl@vibivi.co.kr">wichonl@vibivi.co.kr</a> (Response within 24 business hours)</dd>
+              <dt>Product Category</dt><dd>Instant Digital Personality & Cultural Saju Reports (Non-subscription one-time unlock)</dd>
+            </dl>
+          </section>
+        `);
+      }
+      document.getElementById('policyRoot').innerHTML = blocks.join('');
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((b) => {
+      b.addEventListener('click', () => { curLang = b.dataset.l; render(); });
+    });
+    document.querySelectorAll('.tab').forEach((t) => {
+      t.addEventListener('click', () => { curSec = t.dataset.sec; render(); });
+    });
+    render();
+  </script>
+</body>
+</html>

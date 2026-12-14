@@ -9,6 +9,10 @@ import { fileURLToPath } from 'node:url';
 import { calculateSaju, calculateCompatibility } from './src/saju-engine.mjs';
 import { buildSoloReport, buildCoupleReport } from './src/report-generator.mjs';
 import { buildEditionBReport } from './src/edition-b-generator.mjs';
+import { buildSeraNoirReport, answerSeraQuestion } from './src/sera-noir-engine.mjs';
+import { buildMzbReport } from './src/mzb-engine.mjs';
+import { buildReunionReport } from './src/reunion-engine.mjs';
+import { handleGlobalPlatformApi } from './src/global-platform-api.mjs';
 import { renderShareCardSvg } from './src/share-card-svg.mjs';
 import { verifyStripeWebhook, verifyHmacSignature, parseGumroadPing, buildGumroadCheckoutUrl, recordConfirmedSale } from './src/payment-webhook.mjs';
 
@@ -28,6 +32,11 @@ const MIME = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.webm': 'video/webm',
+  '.mp4': 'video/mp4',
 };
 
 function readJsonBody(req) {
@@ -60,6 +69,94 @@ export function createAppServer() {
 
     if (isRead && url.pathname === '/health') {
       return sendJson(res, 200, { ok: true, service: 'seoul-pillars', productTag: '[GEMINI-북극성]' });
+    }
+
+    if (isRead && url.pathname === '/api/sera/motion-manifest') {
+      const actingDir = path.join(PUBLIC_DIR, 'assets', 'sera', 'acting');
+      const resolveClip = (baseName, fallbackWebm, poster, rate, tapAt, holdOnRepeat = false) => {
+        for (const ext of ['.webm', '.mp4']) {
+          const candidate = path.join(actingDir, `${baseName}${ext}`);
+          if (fs.existsSync(candidate) && fs.statSync(candidate).size > 1024) {
+            return {
+              slot: baseName,
+              mode: 'acting',
+              src: `/assets/sera/acting/${baseName}${ext}`,
+              mime: MIME[ext],
+              poster,
+              rate,
+              tapAt,
+              loop: false,
+              holdOnRepeat,
+            };
+          }
+        }
+        return {
+          slot: baseName,
+          mode: 'ambient',
+          src: fallbackWebm,
+          mime: 'video/webm',
+          poster,
+          rate: 1.0,
+          tapAt: null,
+          loop: true,
+          holdOnRepeat: false,
+        };
+      };
+      let emailStatic = '/assets/sera/hero_match.jpg';
+      for (const ext of ['.jpg', '.jpeg', '.png', '.webp']) {
+        const candidate = path.join(actingDir, `07_email_macro${ext}`);
+        if (fs.existsSync(candidate) && fs.statSync(candidate).size > 1024) {
+          emailStatic = `/assets/sera/acting/07_email_macro${ext}`;
+          break;
+        }
+      }
+      return sendJson(res, 200, {
+        ok: true,
+        clips: {
+          intro: resolveClip('01_intro', '/assets/sera/hero_match.webm', '/assets/sera/hero_match.jpg', 1.0, null, false),
+          chess: resolveClip('02_chess', '/assets/sera/chessboard.webm', '/assets/sera/chessboard.jpg', 1.4, 3.62, true),
+          knight: resolveClip('03_knight', '/assets/sera/neon_alley.webm', '/assets/sera/neon_alley.jpg', 1.8, 4.48, false),
+          blackpawn: resolveClip('04_blackpawn', '/assets/sera/mirror_silhouette.webm', '/assets/sera/mirror_silhouette.jpg', 1.6, 4.2, false),
+          armsfold: resolveClip('05_armsfold', '/assets/sera/incense_heart.webm', '/assets/sera/incense_heart.jpg', 1.6, 2.5, true),
+          closeup: resolveClip('06_closeup', '/assets/sera/closeup_gaze.webm', '/assets/sera/closeup_gaze.jpg', 1.6, 4.6, false),
+        },
+        emailStatic,
+      });
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/sera/report') {
+      try {
+        const body = await readJsonBody(req);
+        if (body.contact && String(body.contact).trim().length >= 4) {
+          const leadRow = JSON.stringify({
+            ts: new Date().toISOString(),
+            name: body.name || '',
+            contact: String(body.contact).trim().slice(0, 80),
+            status: body.status || '',
+            primaryTopic: body.primaryTopic || '',
+          }) + '\n';
+          fs.appendFileSync(path.join(DATA_DIR, 'sera-leads.jsonl'), leadRow, 'utf8');
+        }
+        const report = buildSeraNoirReport(body);
+        return sendJson(res, 200, { ok: true, report });
+      } catch (err) {
+        return sendJson(res, 400, { ok: false, error: err.message });
+      }
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/sera/ask') {
+      try {
+        const body = await readJsonBody(req);
+        const result = answerSeraQuestion({
+          reportInput: body.reportInput || body,
+          question: body.question || '',
+          chapterNum: Number(body.chapterNum) || 10,
+          quotedSentence: body.quotedSentence || '',
+        });
+        return sendJson(res, 200, result);
+      } catch (err) {
+        return sendJson(res, 400, { ok: false, error: err.message });
+      }
     }
 
     if (req.method === 'POST' && url.pathname === '/api/analyze') {
@@ -340,14 +437,91 @@ export function createAppServer() {
       }
     }
 
-    // Serve public static files
-    if (req.method === 'GET') {
+    // Global Localized Auth, Member Profile, Coupon Wallet, PayPal/PG Checkout & Vault API
+    if (await handleGlobalPlatformApi(req, res, url, DATA_DIR)) {
+      return;
+    }
+
+    // Yongyong Platform Shell & Bot Funnel Route Mapping (1:1 original URL structure)
+    if (req.method === 'POST' && url.pathname === '/api/mzb/report') {
+      try {
+        const body = await readJsonBody(req);
+        const report = buildMzbReport(body);
+        return sendJson(res, 200, { ok: true, saju: report.saju, report });
+      } catch (err) {
+        return sendJson(res, 400, { ok: false, error: err.message });
+      }
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/reunion/report') {
+      try {
+        const body = await readJsonBody(req);
+        const report = buildReunionReport(body);
+        return sendJson(res, 200, { ok: true, report });
+      } catch (err) {
+        return sendJson(res, 400, { ok: false, error: err.message });
+      }
+    }
+
+    if (isRead) {
+      const p = url.pathname.replace(/\/+$/, '') || '/';
+      let mappedHtml = null;
+      if (p === '/' || p === '/yongyong' || p === '/fortune' || p === '/app-chat' || p === '/box' || p === '/mypage' || p === '/saju') {
+        mappedHtml = path.join(PUBLIC_DIR, 'yongyong-home.html');
+      } else if (p === '/reunion' || p.startsWith('/bot/880063')) {
+        mappedHtml = path.join(PUBLIC_DIR, 'reunion.html');
+      } else if (
+        p === '/mzb' ||
+        p.startsWith('/bot/880066') ||
+        p.startsWith('/bot/880010') ||
+        p.startsWith('/bot/880033') ||
+        p.startsWith('/bot/880008') ||
+        p.startsWith('/bot/880005')
+      ) {
+        mappedHtml = path.join(PUBLIC_DIR, 'mzb.html');
+      } else if (p === '/sera' || p.startsWith('/bot/880058') || p.startsWith('/bot/880060') || p.startsWith('/bot/880064')) {
+        mappedHtml = path.join(PUBLIC_DIR, 'sera.html');
+      } else if (p === '/terms' || p === '/privacy' || p === '/refund' || p === '/legal') {
+        mappedHtml = path.join(PUBLIC_DIR, 'legal.html');
+      } else if (p === '/ad-kit') {
+        mappedHtml = path.join(PUBLIC_DIR, 'ad-kit.html');
+      }
+      if (mappedHtml && fs.existsSync(mappedHtml)) {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        return req.method === 'HEAD' ? res.end() : fs.createReadStream(mappedHtml).pipe(res);
+      }
+    }
+
+    // Serve public static files (with HTTP 206 Range streaming for .webm/.mp4 motion videos)
+    if (isRead) {
       const cleanPath = url.pathname === '/' ? 'index.html' : url.pathname.replace(/^\/+|\/+$/g, '');
       const candidates = [path.resolve(PUBLIC_DIR, cleanPath), path.resolve(PUBLIC_DIR, `${cleanPath}.html`), path.resolve(PUBLIC_DIR, cleanPath, 'index.html')];
       for (const target of candidates) {
         if (target.startsWith(PUBLIC_DIR) && fs.existsSync(target) && fs.statSync(target).isFile()) {
-          res.writeHead(200, { 'Content-Type': MIME[path.extname(target)] || 'application/octet-stream' });
-          return fs.createReadStream(target).pipe(res);
+          const stat = fs.statSync(target);
+          const mime = MIME[path.extname(target)] || 'application/octet-stream';
+          const range = req.headers.range;
+          if (range && range.startsWith('bytes=')) {
+            const [sStr, eStr] = range.replace('bytes=', '').split('-');
+            const start = Number.parseInt(sStr, 10) || 0;
+            const end = eStr ? Math.min(stat.size - 1, Number.parseInt(eStr, 10)) : stat.size - 1;
+            if (start >= 0 && start <= end && end < stat.size) {
+              res.writeHead(206, {
+                'Content-Type': mime,
+                'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+                'Accept-Ranges': 'bytes',
+                'Content-Length': end - start + 1,
+                'Cache-Control': 'public, max-age=300',
+              });
+              return req.method === 'HEAD' ? res.end() : fs.createReadStream(target, { start, end }).pipe(res);
+            }
+          }
+          res.writeHead(200, {
+            'Content-Type': mime,
+            'Content-Length': stat.size,
+            'Accept-Ranges': 'bytes',
+          });
+          return req.method === 'HEAD' ? res.end() : fs.createReadStream(target).pipe(res);
         }
       }
     }

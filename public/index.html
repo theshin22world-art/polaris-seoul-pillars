@@ -1,1936 +1,1483 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SEOUL PILLARS | Your Korean Love Chart, Peach-Blossom Pull &amp; Red-Thread Match</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#0b0b0a;
-  --paper:#ffffff;
-  --muted:#6f6f6d;
-  --faint:#9a9a97;
-  --seal:#b91c1c;
-  --serif:'Playfair Display','Noto Serif KR',Georgia,serif;
-  --sans:'Satoshi','Pretendard',-apple-system,BlinkMacSystemFont,'Inter',system-ui,sans-serif;
-  --pad:clamp(24px,2.4vw,46px);
-  --sec:clamp(108px,7.2vw,142px);
-  --line:1px dashed rgba(11,11,10,.13);
-  --line-dark:1px dashed rgba(255,255,255,.18);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px;overflow-x:clip}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-img{display:block;width:100%;height:100%;object-fit:cover}
-h1,h2,h3{font-family:var(--serif);font-weight:400}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>용용사주 — 신점보다 용하다는 AI 정통사주·연애·궁합·재회</title>
+  <meta name="description" content="MZ 법사 정통사주, 홍련의 연애사주, 나를 지키는 재회사주까지. 내 일간과 대운에 맞춘 가장 정밀한 사주 리포트." />
+  <meta name="theme-color" content="#121212" />
 
-/* Fixed difference-blended Kai-Nomura header with top-right Language selector */
-header{
-  position:fixed;
-  inset:0 0 auto 0;
-  height:80px;
-  padding:0 var(--pad);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  color:#fff;
-  mix-blend-mode:difference;
-  z-index:30;
-}
-.h-left{font-size:13px;line-height:1.5}
-.h-left small{display:block;font-size:11px;letter-spacing:.16em;opacity:.68}
-.h-right{display:flex;align-items:center;gap:20px}
-.logo{
-  display:inline-flex;
-  align-items:center;
-  gap:11px;
-  font-family:var(--serif);
-  font-style:italic;
-  font-weight:500;
-  font-size:19px;
-  letter-spacing:.02em;
-  white-space:nowrap;
-}
-.logo::before{
-  content:"";
-  width:10px;
-  height:10px;
-  border:1.2px solid currentColor;
-  transform:rotate(45deg);
-}
-.lang-switcher{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  border:1px solid rgba(255,255,255,.45);
-  height:32px;
-  padding:0 10px;
-}
-.lang-select{
-  appearance:none;
-  border:0;
-  background:transparent;
-  color:inherit;
-  font-family:var(--sans);
-  font-size:11px;
-  font-weight:500;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  cursor:pointer;
-  outline:none;
-}
-.lang-select option{background:#0b0b0a;color:#ffffff}
-
-/* Invite Banner */
-.invite-banner{
-  display:none;
-  margin-top:80px;
-  padding:14px var(--pad);
-  border-bottom:var(--line);
-  background:#fafaf9;
-  font-size:13px;
-  line-height:1.6;
-}
-.invite-banner.active{display:block}
-
-/* Shared Editorial Primitives */
-.eyebrow{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  font-size:11px;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  color:var(--faint);
-}
-.eyebrow::before{content:"";width:32px;height:1px;background:currentColor}
-h2{font-size:clamp(36px,3.1vw,58px);line-height:1.12;letter-spacing:-.005em;margin-top:34px}
-section{padding:var(--sec) var(--pad);position:relative}
-.ruled{border-top:var(--line)}
-.dark{background:var(--ink);color:#fff}
-.dark .eyebrow{color:#8b8b88}
-.body{font-size:clamp(15px,.88vw,16px);line-height:1.75;color:var(--muted)}
-
-.btn{
-  appearance:none;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:20px;
-  height:54px;
-  padding:0 32px;
-  font-family:var(--sans);
-  font-size:12.5px;
-  font-weight:500;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  white-space:nowrap;
-  border:1px solid transparent;
-  cursor:pointer;
-  transition:background .3s,color .3s,border-color .3s;
-}
-.btn svg{flex-shrink:0;transition:transform .3s}
-.btn:hover svg{transform:translateX(3px)}
-.btn.solid{background:var(--ink);color:#fff}
-.btn.solid:hover{background:#292927}
-.btn.ghost{background:transparent;color:var(--ink);border:1px dashed rgba(11,11,10,.22)}
-.btn.ghost:hover{border-color:var(--ink)}
-.btn.light{background:#fff;color:var(--ink)}
-.btn.light:hover{background:#dfdfd9}
-
-/* Hero Section (Kai-Nomura architectural eave + floating cranes + serif rise) */
-.hero{
-  background:#fff;
-  padding:max(220px,54vw) var(--pad) 92px;
-  isolation:isolate;
-  overflow:hidden;
-  min-height:94vh;
-}
-.eave{
-  position:absolute;
-  top:68px;
-  left:0;
-  width:min(58vw,420px);
-  height:auto;
-  mix-blend-mode:multiply;
-  z-index:-1;
-  pointer-events:none;
-}
-.hero h1{
-  position:relative;
-  font-size:clamp(44px,11.8vw,72px);
-  line-height:1.09;
-  letter-spacing:-.012em;
-  margin-top:34px;
-  max-width:940px;
-}
-.hero h1 em{font-weight:400;font-style:italic}
-.cranes{
-  position:absolute;
-  width:76px;
-  height:auto;
-  right:0;
-  top:-46px;
-  mix-blend-mode:multiply;
-  pointer-events:none;
-  animation:drift 9s ease-in-out infinite alternate;
-}
-@keyframes drift{to{transform:translate(14px,-9px)}}
-.hero p{
-  margin-top:34px;
-  max-width:700px;
-  font-size:clamp(16px,1.35vw,20px);
-  line-height:1.74;
-  color:var(--muted);
-}
-.actions{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:46px}
-.hero .btn{height:60px;padding:0 36px;font-size:13px}
-.facts{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:26px 20px;
-  margin-top:62px;
-  padding-top:38px;
-  border-top:1px solid rgba(11,11,10,.16);
-}
-.facts dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
-.facts dd{font-size:15px;color:var(--ink)}
-
-/* Scroll-Lit Observatory Manifesto */
-.practice .inner{max-width:1280px;margin:0 auto}
-.practice blockquote{
-  margin-top:44px;
-  font-family:var(--serif);
-  font-size:clamp(25px,2.15vw,40px);
-  line-height:1.48;
-}
-.practice .w{opacity:.1;transition:opacity .45s}
-.practice .w.on{opacity:1}
-.sign{
-  margin-top:34px;
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  font-family:var(--serif);
-  font-style:italic;
-  font-size:18px;
-  color:var(--faint);
-}
-.seal-stamp{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:20px;
-  height:20px;
-  border:1.2px solid var(--seal);
-  color:var(--seal);
-  font-family:var(--serif);
-  font-style:normal;
-  font-size:10px;
-  font-weight:600;
-}
-
-/* 60-Second Observatory Diagnostic Studio */
-.diag-head{max-width:680px;margin-bottom:52px}
-.mode-tabs{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  border-top:1px solid var(--ink);
-  border-bottom:1px solid var(--ink);
-  margin-bottom:44px;
-}
-.mode-tab{
-  appearance:none;
-  background:transparent;
-  color:var(--muted);
-  border:0;
-  padding:20px 22px;
-  font-family:var(--sans);
-  font-size:12px;
-  font-weight:500;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  min-width:0;
-  text-align:left;
-  transition:background .25s,color .25s;
-}
-.mode-tab + .mode-tab{border-left:var(--line)}
-.mode-tab.active{background:var(--ink);color:#fff}
-.mode-price{font-family:var(--serif);font-size:15px;letter-spacing:.02em}
-
-.form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:42px;width:100%;max-width:100%}
-.person-block{
-  padding-top:28px;
-  border-top:var(--line);
-  min-width:0;
-  max-width:100%;
-}
-.person-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-bottom:26px;
-}
-.person-title{
-  font-family:var(--serif);
-  font-size:22px;
-  color:var(--ink);
-}
-.person-note{
-  font-size:11px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--faint);
-}
-.fields-row{
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  gap:24px;
-  margin-bottom:22px;
-  min-width:0;
-  max-width:100%;
-}
-.field{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%}
-.field label{
-  font-size:11px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--faint);
-}
-.field input[type="text"],
-.field input[type="email"],
-.field input[type="date"],
-.field input[type="time"],
-.field select{
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  text-overflow:ellipsis;
-  height:48px;
-  border:0;
-  border-bottom:1px solid rgba(11,11,10,.24);
-  background:transparent;
-  color:var(--ink);
-  padding:0 4px;
-  font-size:16px;
-  font-family:var(--sans);
-  border-radius:0;
-  outline:none;
-  transition:border-color .25s;
-}
-.field input:focus,.field select:focus{border-bottom-color:var(--ink)}
-.field input:disabled{color:var(--faint);border-bottom-style:dashed}
-
-.checkbox-line{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  font-size:13.5px;
-  color:var(--muted);
-  cursor:pointer;
-  user-select:none;
-  margin-top:6px;
-}
-.checkbox-line input{width:15px;height:15px;accent-color:var(--ink)}
-
-.submit-bar{
-  padding-top:28px;
-  border-top:var(--line);
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:16px;
-}
-.submit-bar .btn{width:100%;max-width:420px;height:60px}
-.micro-guarantee{font-size:13px;color:var(--muted);line-height:1.6}
-
-/* Calculated Dossier Results */
-.results-wrap{
-  display:none;
-  margin-top:76px;
-  padding-top:56px;
-  border-top:1px solid var(--ink);
-}
-.results-wrap.visible{display:block}
-
-.telemetry-bar{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px 28px;
-  padding-bottom:24px;
-  border-bottom:var(--line);
-  font-size:11.5px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:var(--faint);
-}
-.telemetry-strong{color:var(--ink);font-weight:500}
-
-.archetype-card{padding:44px 0 36px}
-.archetype-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:32px;
-  flex-wrap:wrap;
-}
-.archetype-kicker{
-  font-size:11px;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  color:var(--seal);
-  margin-bottom:14px;
-}
-.archetype-headline{
-  font-family:var(--serif);
-  font-size:clamp(30px,2.7vw,48px);
-  line-height:1.18;
-  max-width:680px;
-}
-.archetype-sub{
-  margin-top:14px;
-  font-size:15px;
-  color:var(--muted);
-  max-width:640px;
-}
-.score-badge{text-align:right}
-.score-num{
-  font-family:var(--serif);
-  font-size:clamp(56px,4.5vw,76px);
-  line-height:1;
-  color:var(--ink);
-}
-.score-unit{
-  margin-top:8px;
-  font-size:10.5px;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  color:var(--faint);
-}
-
-.pillars-label{
-  margin-top:44px;
-  margin-bottom:16px;
-  font-size:11px;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--faint);
-}
-.pillars-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  border-top:1px solid var(--ink);
-  border-bottom:1px solid var(--ink);
-}
-.pillar-cell{
-  padding:26px 18px;
-  border-left:var(--line);
-  min-width:0;
-}
-.pillar-cell:nth-child(odd){border-left:0}
-.pillar-cell:nth-child(n+3){border-top:var(--line)}
-.pillar-col-name{
-  font-size:10.5px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--faint);
-  margin-bottom:14px;
-}
-.pillar-hanja{
-  font-family:var(--serif);
-  font-size:clamp(34px,2.6vw,44px);
-  line-height:1.1;
-  margin-bottom:10px;
-}
-.pillar-en{font-size:14px;font-weight:500;color:var(--ink)}
-.pillar-meta{margin-top:4px;font-size:12.5px;color:var(--muted)}
-
-.free-list{margin-top:40px;border-top:1px solid var(--ink)}
-.free-card{padding:34px 0;border-bottom:var(--line)}
-.free-card:last-child{border-bottom:0}
-.insight-open{
-  margin-top:28px;
-  padding:28px 0 12px;
-  border-top:var(--line);
-}
-.email-keep-box{display:grid;gap:12px}
-.email-keep-desc{font-size:14px;line-height:1.65;color:var(--muted);max-width:680px}
-.email-keep-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.email-keep-row input{
-  flex:1 1 200px;
-  min-width:0;
-  max-width:420px;
-  height:48px;
-  border:0;
-  border-bottom:1px solid var(--ink);
-  background:transparent;
-  color:var(--ink);
-  font-size:14.5px;
-  font-family:var(--sans);
-  padding:0 4px;
-  outline:none;
-}
-.locked-teaser{
-  font-size:16px;
-  line-height:1.72;
-  color:var(--ink);
-  max-width:760px;
-  margin-bottom:12px;
-  font-weight:500;
-}
-.locked-cta-hint{
-  margin-top:12px;
-  font-size:12.5px;
-  line-height:1.55;
-  color:var(--seal);
-  max-width:720px;
-}
-.locked-card.unlocked .locked-cta-hint{display:none}
-.insight-label{
-  font-size:11px;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--ink);
-  margin-bottom:16px;
-}
-.insight-body{
-  font-family:var(--serif);
-  font-size:clamp(19px,1.28vw,23px);
-  line-height:1.68;
-  color:var(--ink);
-  max-width:820px;
-}
-
-/* Clinical Chapters 02..05 */
-.locked-list{
-  margin-top:36px;
-  border-top:var(--line);
-}
-.locked-card{
-  padding:38px 0;
-  border-bottom:var(--line);
-}
-.locked-meta{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:16px;
-  margin-bottom:16px;
-}
-.locked-kicker{
-  font-size:11px;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--faint);
-}
-.lock-status{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font-size:10.5px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--muted);
-}
-.locked-title{
-  font-family:var(--serif);
-  font-size:clamp(21px,1.45vw,26px);
-  line-height:1.35;
-  margin-bottom:14px;
-}
-.locked-copy{
-  font-size:15.5px;
-  line-height:1.76;
-  color:var(--muted);
-  max-width:760px;
-  filter:blur(5.5px);
-  user-select:none;
-  opacity:.55;
-  transition:filter .45s ease,opacity .45s ease;
-}
-.locked-card.unlocked .locked-copy{
-  filter:none;
-  user-select:auto;
-  opacity:1;
-  color:var(--ink);
-}
-.locked-card.unlocked .lock-status{color:var(--seal)}
-
-/* Dark Edition Paywall Vault */
-.paywall-box{
-  margin-top:48px;
-  background:var(--ink);
-  color:#fff;
-  padding:clamp(36px,4vw,56px);
-}
-.paywall-box.hidden{display:none}
-.paywall-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  flex-wrap:wrap;
-  gap:20px;
-  padding-bottom:30px;
-  border-bottom:var(--line-dark);
-}
-.paywall-title{
-  font-family:var(--serif);
-  font-size:clamp(26px,2.1vw,36px);
-  line-height:1.2;
-  margin-top:12px;
-  max-width:540px;
-}
-.paywall-price-now{
-  font-family:var(--serif);
-  font-size:clamp(36px,2.8vw,48px);
-  line-height:1;
-}
-.bump-list{display:grid;gap:20px;margin:30px 0 36px}
-.bump-row{
-  display:flex;
-  align-items:flex-start;
-  gap:14px;
-  padding-bottom:20px;
-  border-bottom:var(--line-dark);
-  cursor:pointer;
-}
-.bump-row:last-child{border-bottom:0;padding-bottom:0}
-.bump-row input{margin-top:4px;width:16px;height:16px;accent-color:#fff}
-.bump-title{font-size:15px;font-weight:500;color:#fff;margin-bottom:6px}
-.bump-desc{font-size:13.5px;line-height:1.6;color:#a4a4a1}
-.paywall-box .btn{width:100%;max-width:420px;height:58px}
-.paywall-note{margin-top:16px;font-size:12.5px;color:#8b8b88;line-height:1.6}
-.restore-bar{margin-top:26px;padding-top:22px;border-top:var(--line-dark);display:grid;gap:12px}
-.restore-label{font-size:11.5px;letter-spacing:.08em;color:#a4a4a1}
-.restore-row{display:flex;flex-wrap:wrap;gap:10px}
-.restore-row input{
-  flex:1 1 160px;
-  min-width:0;
-  max-width:100%;
-  height:44px;
-  border:0;
-  border-bottom:1px solid rgba(255,255,255,.32);
-  background:transparent;
-  color:#fff;
-  font-size:13.5px;
-  font-family:var(--sans);
-  outline:none;
-}
-.restore-row .btn{width:auto;max-width:none;height:44px;padding:0 22px;font-size:11px}
-.opener-studio{margin-top:34px;padding:28px 0 8px;border-top:var(--line);display:grid;gap:14px}
-.opener-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.opener-controls select{
-  width:100%;
-  max-width:340px;
-  min-width:0;
-  text-overflow:ellipsis;
-  height:40px;
-  border:0;
-  border-bottom:1px solid var(--ink);
-  background:transparent;
-  color:var(--ink);
-  font-family:var(--sans);
-  font-size:14px;
-  outline:none;
-}
-.opener-textarea{
-  width:100%;
-  min-height:84px;
-  border:var(--line);
-  padding:14px 16px;
-  background:#fafaf9;
-  color:var(--ink);
-  font-family:var(--serif);
-  font-size:17px;
-  line-height:1.6;
-  resize:vertical;
-  outline:none;
-}
-.diag-head-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
-
-/* Unlocked Add-Ons & Viral Share Loop */
-.unlocked-extras{display:none;margin-top:48px;padding-top:40px;border-top:1px solid var(--ink)}
-.unlocked-extras.visible{display:block}
-.calendar-grid{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:24px;
-  margin:28px 0 44px;
-}
-.cal-cell{padding-top:20px;border-top:var(--line)}
-.cal-month{font-family:var(--serif);font-size:19px;margin-bottom:8px;color:var(--ink)}
-.cal-copy{font-size:14.5px;line-height:1.7;color:var(--muted)}
-
-.share-bar{padding-top:34px;border-top:var(--line);display:grid;gap:16px}
-.share-input-group{display:flex;flex-wrap:wrap;gap:12px}
-.share-input-group input{
-  flex:1 1 180px;
-  min-width:0;
-  max-width:100%;
-  height:50px;
-  border:0;
-  border-bottom:1px solid var(--ink);
-  background:transparent;
-  font-size:13.5px;
-  color:var(--ink);
-  outline:none;
-}
-
-/* Selected Diagnostic Lenses (Kai-Nomura staggered 2-column gallery) */
-.works-grid,.stack{display:grid;gap:84px;align-content:start}
-.works-grid{margin-top:84px}
-.work .pic{aspect-ratio:3/2;overflow:hidden;background:#f4f4f2}
-.work.tall .pic{aspect-ratio:3/4}
-.work img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.work:hover img{transform:scale(1.025)}
-.cap{
-  margin-top:clamp(32px,2.2vw,44px);
-  border-top:var(--line);
-  padding-top:22px;
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:8px 20px;
-  align-items:baseline;
-}
-.cap h3{font-weight:500;font-size:clamp(19px,1.1vw,22px)}
-.cap span{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--faint)}
-.cap p{grid-column:1;font-size:14px;color:var(--muted);line-height:1.6}
-
-/* Dark Collectors Banner (Kai-Nomura .dark.once) */
-.once{display:grid;gap:56px;align-items:center}
-.once p{margin-top:32px;max-width:560px}
-.once .body{color:#a4a4a1}
-.once .btn{margin-top:46px}
-.once .pic{aspect-ratio:3/4;overflow:hidden}
-
-/* Three Atelier Principles */
-.rules{margin-top:72px;display:grid;border-top:var(--line)}
-.rule{padding:34px 0 42px;border-bottom:var(--line)}
-.rule:last-child{border-bottom:0}
-.rule b{font-family:var(--serif);font-weight:400;font-size:21px;display:block;color:var(--faint)}
-.rule h3{font-weight:500;font-size:clamp(19px,1.1vw,22px);margin:24px 0 14px}
-
-/* Four-Step Observatory Process */
-.steps{margin-top:68px;border-top:var(--line)}
-.step{padding:52px 0;border-bottom:var(--line)}
-.step:last-child{border-bottom:0;padding-bottom:0}
-.step b{
-  display:block;
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:clamp(54px,3.5vw,66px);
-  line-height:1;
-  color:#8a8a87;
-}
-.step h3{font-size:clamp(21px,1.25vw,24px);margin:20px 0 14px}
-.step p{font-size:15.5px;line-height:1.74;color:var(--muted);max-width:620px}
-
-/* Accordion FAQ */
-.faq-list{margin-top:52px;border-top:var(--line)}
-details{border-bottom:var(--line)}
-details:last-child{border-bottom:0}
-summary{
-  font-weight:400;
-  list-style:none;
-  cursor:pointer;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:24px;
-  padding:clamp(28px,1.8vw,34px) 0;
-  font-family:var(--serif);
-  font-size:clamp(19px,1.25vw,24px);
-  line-height:1.4;
-}
-summary::-webkit-details-marker{display:none}
-summary::after{
-  content:"+";
-  font-family:var(--sans);
-  font-weight:300;
-  font-size:22px;
-  color:var(--muted);
-  transition:transform .3s;
-}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 0 32px;max-width:700px}
-
-/* Monumental Dark Footer */
-footer{
-  background:var(--ink);
-  color:#fff;
-  padding:clamp(92px,5.6vw,108px) var(--pad) 40px;
-  overflow:hidden;
-}
-.f-grid{display:grid;gap:56px}
-.f-brand p{
-  font-family:var(--serif);
-  font-style:italic;
-  font-size:clamp(21px,1.35vw,26px);
-  color:#a9a9a6;
-  margin:28px 0;
-}
-.f-col h4{font-size:11px;font-weight:400;letter-spacing:.18em;color:#8b8b88;margin-bottom:24px}
-.f-col a{display:block;font-size:15px;color:#c4c4c1;line-height:36px}
-.f-col a:hover{color:#fff}
-.giant{
-  font-weight:700;
-  font-size:17.5vw;
-  line-height:1;
-  letter-spacing:-.025em;
-  color:#1d1d1c;
-  text-align:center;
-  margin:96px 0 46px;
-  white-space:nowrap;
-  user-select:none;
-}
-.legal{
-  border-top:var(--line-dark);
-  padding-top:32px;
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-  font-size:12.5px;
-  color:#a4a4a1;
-}
-.legal div{display:flex;gap:26px}
-
-/* Scroll Reveal Motion */
-.js .fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.js .fade.in{opacity:1;transform:none}
-.js h2 .rise,.js h1 .rise{
-  display:block;
-  clip-path:inset(0 -10% 100% -10%);
-  transform:translateY(32px);
-  transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1);
-}
-.js .in .rise,.js .rise.in{clip-path:inset(-10% -10% -20% -10%);transform:none}
-@media (prefers-reduced-motion:reduce){
-  .js .fade,.js h2 .rise,.js h1 .rise{opacity:1;transform:none;clip-path:none;transition:none}
-  .practice .w{opacity:1}
-}
-
-@media (max-width:640px){
-  .h-left small{display:none}
-  .h-right{gap:10px}
-  .logo{font-size:16px}
-  .mode-tab{flex-direction:column;align-items:flex-start;padding:16px 14px}
-  .btn{max-width:100%;white-space:normal;text-align:center;line-height:1.35;height:auto;min-height:52px;padding:12px 22px}
-  .hero .btn{height:auto;min-height:56px;padding:14px 26px}
-}
-html[lang="ko"] h1,html[lang="ko"] h2,html[lang="ko"] h3,html[lang="ko"] p,html[lang="ko"] summary,html[lang="ko"] blockquote{word-break:keep-all;overflow-wrap:break-word}
-html[lang="ko"] .hero h1{font-size:clamp(34px,8.8vw,58px);line-height:1.18}
-
-/* Desktop 70% Editorial Column (Kai-Nomura --pad:15%) */
-@media (min-width:900px){
-  :root{--pad:15%}
-  .h-left{font-size:14px}
-  .h-left small{font-size:11px}
-  header .logo{font-size:23px}
-  .hero{padding-top:clamp(260px,min(22vw,31vh),360px)}
-  .eave{top:74px;width:min(34vw,48vh,620px)}
-  .hero h1{font-size:clamp(46px,4.5vw,82px);line-height:1.13}
-  html[lang="ko"] .hero h1{font-size:clamp(42px,4.1vw,72px);line-height:1.18}
-  html[lang="ko"] h2{font-size:clamp(32px,2.6vw,48px);line-height:1.22}
-  .cranes{width:102px;right:auto;left:5.8em;top:-.38em}
-  .facts{grid-template-columns:repeat(3,1fr);margin-top:68px}
-  .fields-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-  .pillars-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .pillar-cell{border-left:var(--line);border-top:0 !important}
-  .pillar-cell:first-child{border-left:0}
-  .calendar-grid{grid-template-columns:repeat(2,1fr);gap:32px}
-  .works-grid{grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}
-  .stack{padding-top:116px}
-  .once{grid-template-columns:7fr 5fr;column-gap:36px;min-height:88vh}
-  .rules{grid-template-columns:repeat(3,1fr);column-gap:32px}
-  .rule{border-bottom:0}
-  .process{display:grid;grid-template-columns:5fr 7fr;column-gap:36px;align-items:start}
-  .process-head{position:sticky;top:128px}
-  .steps{margin:0;border-top:0}
-  .step{display:grid;grid-template-columns:96px 1fr;column-gap:28px;padding:38px 0}
-  .step:first-child{padding-top:0}
-  .step b{grid-row:span 2}
-  .step h3{margin:6px 0 14px}
-  .faq{display:grid;grid-template-columns:1fr 2fr;column-gap:36px;align-items:start}
-  .faq h2{max-width:420px;font-size:clamp(44px,3.4vw,64px)}
-  .faq-list{margin:0}
-  .f-grid{grid-template-columns:2.2fr repeat(3,1fr);gap:28px}
-  .giant{font-size:15.2vw}
-  .legal{flex-direction:row;justify-content:space-between}
-}
-</style>
+  <!-- Korean Typography: Pretendard Variable + Expressive Display & Brush Fonts -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=East+Sea+Dokdo&family=Jua&family=Nanum+Myeongjo:wght@700;800&display=swap"
+  />
+  <link rel="stylesheet" href="/css/yongyong-shell.css" />
+  <link rel="stylesheet" href="/css/global-platform.css" />
+  <style>
+    .yy-soon-ribbon {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(18, 18, 22, 0.82);
+      border: 1px solid rgba(255, 214, 107, 0.38);
+      color: #ffd66b;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .yy-tag-soon {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 214, 107, 0.16);
+      border: 1px solid rgba(255, 214, 107, 0.36);
+      color: #ffd66b;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    [data-coming-soon="true"] .yy-hero-img,
+    [data-coming-soon="true"] .yy-card-media img {
+      filter: saturate(0.82) brightness(0.88);
+    }
+  </style>
 </head>
 <body>
+  <div id="yyAppFrame" data-app-frame="true">
+    <!-- ====================================================================
+         STICKY TOP HEADER (64px) + 8 CATEGORY TABS (42.5px)
+         ==================================================================== -->
+    <div class="yy-sticky-top">
+      <header class="yy-header">
+        <button type="button" class="yy-logo-btn" id="yyLogoHomeBtn" aria-label="용용사주 홈으로 이동">
+          용용사주
+        </button>
 
-<header>
-  <div class="h-left">
-    <span id="headerRole">Korean Birth Chart Love Reading</span>
-    <small id="headerSub">DOHWASAL CHARM · CRUSHES · RED THREAD</small>
+        <div class="yy-header-actions">
+          <button
+            type="button"
+            class="yy-daymaster-pill"
+            id="yyDayMasterPill"
+            aria-label="내 일간 및 사주 프로필 설정"
+          >
+            <span id="yyDayMasterText">丁火 서연님 · 정화 일간</span>
+          </button>
+
+          <button
+            type="button"
+            class="yy-search-btn"
+            id="yyOpenSearchBtn"
+            aria-label="사주 상품 검색"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <nav class="yy-cat-nav no-scrollbar" id="yyCategoryNav" aria-label="사주 카테고리">
+        <button type="button" class="yy-cat-tab is-active" data-cat="전체">전체</button>
+        <button type="button" class="yy-cat-tab" data-cat="무료">무료</button>
+        <button type="button" class="yy-cat-tab" data-cat="총운">총운</button>
+        <button type="button" class="yy-cat-tab" data-cat="연애">연애</button>
+        <button type="button" class="yy-cat-tab" data-cat="재회">재회</button>
+        <button type="button" class="yy-cat-tab" data-cat="결혼">결혼</button>
+        <button type="button" class="yy-cat-tab" data-cat="가정">가정</button>
+        <button type="button" class="yy-cat-tab" data-cat="기타">기타</button>
+      </nav>
+    </div>
+
+    <!-- ====================================================================
+         TAB VIEW 1: HOME (홈 전체 피드)
+         ==================================================================== -->
+    <main id="yyViewHome" class="yy-tab-panel is-active">
+      <!-- Active Filter Banner when non-전체 tab clicked -->
+      <div class="yy-filter-banner" id="yyFilterBanner" role="status">
+        <span id="yyFilterBannerText">‘총운’ 카테고리 상품을 모아보고 있어요</span>
+        <button type="button" class="yy-filter-reset" id="yyFilterResetBtn">전체 보기</button>
+      </div>
+
+      <!-- 1. HERO SNAP CAROUSEL (7 Cards, aspect-ratio 7/10, rounded 22px) -->
+      <section class="yy-hero-section" aria-label="인기 사주 추천 캐러셀">
+        <div class="yy-hero-track no-scrollbar" id="yyHeroTrack">
+          <!-- Card 0: MZ 법사 정통사주 (TOP 1) -->
+          <a href="/bot/880066/intro" class="yy-hero-card" data-product-link="mzb-main" data-cat-tags="총운">
+            <div class="yy-hero-bg yy-theme-mzb">
+              <img
+                src="/assets/yongyong/mzb_hero.png"
+                data-fallback-hide="true"
+                alt="MZ 법사 정통사주"
+                class="yy-hero-img"
+              />
+              <div class="yy-fallback-art" aria-hidden="true">
+                <svg width="168" height="168" viewBox="0 0 180 180" fill="none">
+                  <circle cx="90" cy="86" r="64" stroke="rgba(236,78,39,0.45)" stroke-width="1.5" stroke-dasharray="4 4" />
+                  <circle cx="90" cy="86" r="48" fill="rgba(236,78,39,0.12)" stroke="rgba(255,214,107,0.38)" stroke-width="1.2" />
+                  <text x="90" y="96" text-anchor="middle" fill="#f3ead8" font-family="Nanum Myeongjo, serif" font-size="34" font-weight="800">宿命</text>
+                </svg>
+              </div>
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <div class="yy-top-ribbon" aria-label="인기 TOP 1">
+              <span class="yy-top-ribbon-label">TOP</span>
+              <span class="yy-top-ribbon-num">1</span>
+            </div>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">MZ 총운</span>
+              <span class="yy-hero-eyebrow">MZ 법사</span>
+              <h1 class="yy-hero-title is-brush">정통사주</h1>
+              <p class="yy-hero-subtitle">신점보다 용하다는 사주/총운 종결판</p>
+            </div>
+          </a>
+
+          <!-- Card 1: 홍련의 연애사주 (TOP 2) -->
+          <a href="/sera.html" class="yy-hero-card" data-product-link="sera-love" data-cat-tags="연애">
+            <div class="yy-hero-bg yy-theme-love">
+              <img
+                src="/assets/sera/hero_match.jpg"
+                alt="홍련의 연애사주"
+                class="yy-hero-img"
+              />
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <div class="yy-top-ribbon" aria-label="인기 TOP 2">
+              <span class="yy-top-ribbon-label">TOP</span>
+              <span class="yy-top-ribbon-num">2</span>
+            </div>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">연애사주</span>
+              <span class="yy-hero-eyebrow">홍련의 직설 명리</span>
+              <h2 class="yy-hero-title">홍련의 연애사주</h2>
+              <p class="yy-hero-subtitle">위로 대신 네 연애가 시작되는 날짜를 말해줄게</p>
+            </div>
+          </a>
+
+          <!-- Card 2: 나를 지키는 재회사주 (TOP 3 CORE FLAGSHIP) -->
+          <a href="/bot/880063/intro" class="yy-hero-card" data-product-link="reunion-main" data-cat-tags="재회,연애" data-save-history="나를 지키는 재회사주">
+            <div class="yy-hero-bg yy-theme-couple">
+              <img
+                src="/assets/yongyong/reunion_hero.png"
+                data-fallback-src="/assets/sera/cracked_heart.jpg"
+                alt="나를 지키는 재회사주"
+                class="yy-hero-img"
+              />
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <div class="yy-top-ribbon" aria-label="인기 TOP 3">
+              <span class="yy-top-ribbon-label">TOP</span>
+              <span class="yy-top-ribbon-num">3</span>
+            </div>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">재회사주</span>
+              <span class="yy-hero-eyebrow">끊어진 인연의 속마음 · 연락운</span>
+              <h2 class="yy-hero-title is-pink">나를 지키는 재회사주</h2>
+              <p class="yy-hero-subtitle">매달리지 않고 내 자존감을 지키며 다시 흔드는 결정적 타이밍</p>
+            </div>
+          </a>
+
+          <!-- Card 3: 운명의 결혼사주 (오픈 예정) -->
+          <a href="#coming-soon" class="yy-hero-card" data-coming-soon="true" data-soon-title="운명의 결혼사주" data-product-link="marriage-destiny" data-cat-tags="결혼">
+            <div class="yy-hero-bg yy-theme-marriage">
+              <img
+                src="/assets/sera/spouse_female.jpg"
+                alt="운명의 결혼사주"
+                class="yy-hero-img"
+              />
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">결혼사주 · 오픈 예정</span>
+              <h2 class="yy-hero-title is-pink">운명의 결혼사주</h2>
+              <p class="yy-hero-subtitle">어떤 사람과 언제 결혼하게 될지, 운명의 짝을 알려드립니다</p>
+            </div>
+          </a>
+
+          <!-- Card 4: 자미두수 10년 대운 (오픈 예정) -->
+          <a href="#coming-soon" class="yy-hero-card" data-coming-soon="true" data-soon-title="자미두수 10년 대운" data-product-link="jamidusu-10yr" data-cat-tags="총운,기타">
+            <div class="yy-hero-bg yy-theme-jamidusu">
+              <img
+                src="/assets/yongyong/card_jamidusu.png"
+                data-fallback-src="/img/mountain.jpg"
+                alt="자미두수 10년 대운"
+                class="yy-hero-img"
+              />
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">자미두수 · 오픈 예정</span>
+              <span class="yy-hero-eyebrow">12궁 · 14주성 정밀 명반</span>
+              <h2 class="yy-hero-title">자미두수 10년 대운</h2>
+              <p class="yy-hero-subtitle">12궁과 14주성으로 향후 10년의 기운 흐름을 분석합니다</p>
+            </div>
+          </a>
+
+          <!-- Card 5: 명리 평생 총운 (오픈 예정) -->
+          <a href="#coming-soon" class="yy-hero-card" data-coming-soon="true" data-soon-title="명리 평생 총운" data-product-link="orthodox-life" data-cat-tags="총운">
+            <div class="yy-hero-bg yy-theme-orthodox">
+              <img
+                src="/img/eave.webp"
+                alt="명리 평생 총운"
+                class="yy-hero-img"
+              />
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">정통사주 · 오픈 예정</span>
+              <span class="yy-hero-eyebrow">자평명리학 원전 해독</span>
+              <h2 class="yy-hero-title">명리 평생 총운</h2>
+              <p class="yy-hero-subtitle">평생 운명 심층분석: 연애, 결혼, 재물, 직장, 건강 총망라</p>
+            </div>
+          </a>
+
+          <!-- Card 6: 황금열쇠 재물운 (오픈 예정) -->
+          <a href="#coming-soon" class="yy-hero-card" data-coming-soon="true" data-soon-title="황금열쇠 재물운" data-product-link="golden-wealth" data-cat-tags="총운,기타">
+            <div class="yy-hero-bg yy-theme-wealth">
+              <img
+                src="/assets/yongyong/card_wealth.png"
+                data-fallback-src="/img/stairs.jpg"
+                alt="황금열쇠 재물운"
+                class="yy-hero-img"
+              />
+            </div>
+            <div class="yy-hero-scrim"></div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-hero-content">
+              <span class="yy-hero-pill">재물사주 · 오픈 예정</span>
+              <span class="yy-hero-eyebrow">타고난 재복과 대운 타이밍</span>
+              <h2 class="yy-hero-title is-gold">황금열쇠 재물운</h2>
+              <p class="yy-hero-subtitle">내 팔자에 박힌 평생 재물 규모와 목돈이 터지는 시기</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Carousel Indicator Dots -->
+        <div class="yy-hero-dots" id="yyHeroDots" role="tablist" aria-label="캐러셀 슬라이드 선택">
+          <button type="button" class="yy-hero-dot is-active" data-slide="0" aria-label="1번 슬라이드"></button>
+          <button type="button" class="yy-hero-dot" data-slide="1" aria-label="2번 슬라이드"></button>
+          <button type="button" class="yy-hero-dot" data-slide="2" aria-label="3번 슬라이드"></button>
+          <button type="button" class="yy-hero-dot" data-slide="3" aria-label="4번 슬라이드"></button>
+          <button type="button" class="yy-hero-dot" data-slide="4" aria-label="5번 슬라이드"></button>
+          <button type="button" class="yy-hero-dot" data-slide="5" aria-label="6번 슬라이드"></button>
+          <button type="button" class="yy-hero-dot" data-slide="6" aria-label="7번 슬라이드"></button>
+        </div>
+      </section>
+
+      <!-- 2. 무료로 먼저 알아보기 BOX (#191919, rounded 18px) -->
+      <section class="yy-section" id="yySectionFree" data-section-cat="무료">
+        <div class="yy-free-box">
+          <h2 class="yy-free-box-title">무료로 먼저 알아보기</h2>
+
+          <button type="button" class="yy-free-item" data-open-quiz="gwansang">
+            <span class="yy-free-link-title">무료 관상 테스트 <span aria-hidden="true">→</span></span>
+            <p class="yy-free-link-desc">
+              내 얼굴에는 어떤 복이 있을까? 사진 한 장으로 관상과 복 점수를 확인해보세요.
+            </p>
+          </button>
+
+          <button type="button" class="yy-free-item" data-open-quiz="signal">
+            <span class="yy-free-link-title">무료 관계 신호 민감도 검사 <span aria-hidden="true">→</span></span>
+            <p class="yy-free-link-desc">
+              연락 템포와 감정 신호에 내가 얼마나 민감하게 반응하는지 1분 만에 진단해보세요.
+            </p>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. 이어서 보기 PERSONALIZED CARD -->
+      <section class="yy-section" id="yySectionResume">
+        <div class="yy-section-head is-inline">
+          <p class="yy-eyebrow">이어서 보기</p>
+          <h2 class="yy-h2" id="yyResumeHeading">서연님 리포트가 완료됐어요</h2>
+        </div>
+
+        <div class="yy-resume-card">
+          <div class="yy-resume-top">
+            <div class="yy-resume-prod">
+              <div class="yy-resume-avatar">
+                <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/eave.webp" alt="MZ 법사" />
+              </div>
+              <div>
+                <p class="yy-resume-prod-title" id="yyResumeProdTitle">MZ 법사 정통사주</p>
+                <p class="yy-resume-prod-sub" id="yyResumeBirthMeta">양력 1997.05.15 · 정화(丁火) 일간</p>
+              </div>
+            </div>
+            <span class="yy-resume-badge" id="yyResumeBadge">리포트 완료</span>
+          </div>
+
+          <div class="yy-pillars-mini" aria-label="사주 원국 4주 미니 요약">
+            <div>
+              <div class="yy-pillar-col-label">시</div>
+              <div class="yy-pillar-col-val" id="yyPillarHour">丁未</div>
+            </div>
+            <div>
+              <div class="yy-pillar-col-label">일</div>
+              <div class="yy-pillar-col-val" id="yyPillarDay">丁巳</div>
+            </div>
+            <div>
+              <div class="yy-pillar-col-label">월</div>
+              <div class="yy-pillar-col-val" id="yyPillarMonth">乙巳</div>
+            </div>
+            <div>
+              <div class="yy-pillar-col-label">년</div>
+              <div class="yy-pillar-col-val" id="yyPillarYear">丁丑</div>
+            </div>
+          </div>
+
+          <div class="yy-oheng-strip">
+            <span class="yy-oheng-label">오행 분포</span>
+            <span class="yy-oheng-counts" id="yyOhengSummary">목1 · 화5 · 토2 · 금0 · 수0</span>
+          </div>
+
+          <div class="yy-resume-teaser" id="yyResumeTeaser">
+            서연님의 대운과 인연운이 가장 강하게 열리는 달은 <strong>●●월</strong>이에요
+          </div>
+
+          <a href="/bot/880066/intro" class="yy-resume-cta" id="yyResumeCtaLink">
+            <span>내 결과 보기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. RAIL 1: 서연님이 지금 바로 볼 수 있는 핵심 & 정통 라인업 -->
+      <section class="yy-section-rail" data-section-cat="총운">
+        <div class="yy-section-head">
+          <p class="yy-eyebrow">가장 먼저 만나보는 핵심 사주 3종</p>
+          <h2 class="yy-h2"><span class="js-user-name">서연</span>님을 위한 대표 프리미엄 사주</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="/bot/880066/intro" class="yy-rail-card" data-save-history="MZ 법사 정통사주">
+            <div class="yy-card-media yy-theme-mzb">
+              <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/eave.webp" alt="MZ 법사 정통사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 1 · 정통총운</span>
+              <h3 class="yy-rail-title">MZ 법사 정통사주</h3>
+              <p class="yy-rail-sub">신점보다 용하다는 사주/총운 종결판</p>
+            </div>
+          </a>
+
+          <a href="/sera.html" class="yy-rail-card" data-save-history="홍련의 연애사주">
+            <div class="yy-card-media yy-theme-love">
+              <img src="/assets/sera/hero_match.jpg" alt="홍련의 연애사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 2 · 연애사주</span>
+              <h3 class="yy-rail-title">홍련의 연애사주</h3>
+              <p class="yy-rail-sub">위로 대신 연애 시작 날짜와 얼굴 결</p>
+            </div>
+          </a>
+
+          <a href="/bot/880063/intro" class="yy-rail-card" data-save-history="나를 지키는 재회사주">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 3 · 재회사주</span>
+              <h3 class="yy-rail-title">나를 지키는 재회사주</h3>
+              <p class="yy-rail-sub">자존감을 지키며 연락 오는 결정적 시기</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="자미두수 10년 대운">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/assets/yongyong/card_jamidusu.png" data-fallback-src="/img/mountain.jpg" alt="자미두수 10년 대운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">자미두수 10년 대운</h3>
+              <p class="yy-rail-sub">별자리로 보는 나의 인생 흐름</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. RAIL 2: 20대 후반 여성 또래가 많이 본 사주 -->
+      <section class="yy-section-rail" data-section-cat="연애">
+        <div class="yy-section-head">
+          <p class="yy-eyebrow">2030 실시간 인기</p>
+          <h2 class="yy-h2">지금 가장 많이 열람 중인 연애·재회 사주</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="/sera.html" class="yy-rail-card" data-save-history="홍련의 연애사주">
+            <div class="yy-card-media yy-theme-love">
+              <img src="/assets/sera/hero_match.jpg" alt="홍련의 연애사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 2 · 연애·인연</span>
+              <h3 class="yy-rail-title">홍련의 연애사주</h3>
+              <p class="yy-rail-sub">위로 대신 연애 시작 날짜</p>
+            </div>
+          </a>
+
+          <a href="/bot/880063/intro" class="yy-rail-card" data-save-history="나를 지키는 재회사주">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 3 · 재회·속마음</span>
+              <h3 class="yy-rail-title">나를 지키는 재회사주</h3>
+              <p class="yy-rail-sub">그 사람의 후회 지수와 재회 타이밍</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="운명의 결혼사주">
+            <div class="yy-card-media yy-theme-marriage">
+              <img src="/assets/sera/spouse_female.jpg" alt="운명의 결혼사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">운명의 결혼사주</h3>
+              <p class="yy-rail-sub">배우자의 외모·직업·혼인 적기</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="연화의 궁합연구소">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/sera/incense_heart.jpg" alt="연화의 궁합연구소" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">연화의 궁합연구소</h3>
+              <p class="yy-rail-sub">상대 속마음과 홍연 궁합 지수</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 6. INLINE KAKAO SAVE CARD -->
+      <section class="yy-section" id="yyKakaoSaveSection">
+        <div class="yy-kakao-save-card">
+          <h2 class="yy-kakao-save-title"><span class="js-user-name">서연</span>님, 보던 사주 저장해 둘까요?</h2>
+          <p class="yy-kakao-save-desc">
+            카카오로 저장해 두면 <strong>다음엔 생일 다시 안 적어도 돼요.</strong> 다른 폰에서도 그대로 볼 수 있고요.
+          </p>
+
+          <div class="yy-kakao-preview-grid">
+            <div class="yy-kakao-thumb">
+              <img src="/assets/sera/hero_match.jpg" alt="홍련의 연애사주" />
+              <span class="yy-kakao-thumb-label">생일 입력 완료</span>
+            </div>
+            <div class="yy-kakao-thumb">
+              <img src="/img/mountain.jpg" alt="자미두수 총운" />
+            </div>
+          </div>
+
+          <div class="yy-kakao-birth-chip" id="yyKakaoBirthChip">생년월일 1997.05.15</div>
+
+          <button type="button" class="yy-kakao-btn" id="yyKakaoSaveBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3C6.48 3 2 6.52 2 10.86c0 2.79 1.85 5.24 4.65 6.62-.15.55-.96 3.55-1 3.74-.05.23.08.23.18.16.08-.05 3.16-2.14 4.43-3 .56.08 1.14.12 1.74.12 5.52 0 10-3.52 10-7.86S17.52 3 12 3z"></path>
+            </svg>
+            <span id="yyKakaoSaveBtnLabel">카카오로 3초 만에 저장</span>
+          </button>
+
+          <button type="button" class="yy-kakao-skip" id="yyKakaoSkipBtn">다음에 할게요</button>
+        </div>
+      </section>
+
+      <!-- 7. RAIL 3: 丁火 · 정화 일간들이 꼭 보던 사주 -->
+      <section class="yy-section-rail">
+        <div class="yy-section-head">
+          <p class="yy-eyebrow" id="yyIlganRailEyebrow">丁火 · 서연님과 같은 일간</p>
+          <h2 class="yy-h2" id="yyIlganRailHeading">丁火 · 정화 일간들이 꼭 보던 사주</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="/bot/880066/intro" class="yy-rail-card" data-save-history="MZ 법사 정통사주">
+            <div class="yy-card-media yy-theme-mzb">
+              <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/eave.webp" alt="MZ 법사 정통사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill js-ilgan-pick">정화 일간 픽</span>
+              <h3 class="yy-rail-title">MZ 법사 정통사주</h3>
+              <p class="yy-rail-sub">일간별 맞춤 약점과 10챕터 총운</p>
+            </div>
+          </a>
+
+          <a href="/bot/880063/intro" class="yy-rail-card" data-save-history="나를 지키는 재회사주">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill js-ilgan-pick">정화 일간 픽</span>
+              <h3 class="yy-rail-title">나를 지키는 재회사주</h3>
+              <p class="yy-rail-sub">일간 오행으로 보는 재회 골든타임</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="황금열쇠 재물운">
+            <div class="yy-card-media yy-theme-wealth">
+              <img src="/assets/yongyong/card_wealth.png" data-fallback-src="/img/stairs.jpg" alt="황금열쇠 재물운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">황금열쇠 재물운</h3>
+              <p class="yy-rail-sub">사주로 보는 평생 재물운</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="삼신할매 임신사주">
+            <div class="yy-card-media yy-theme-orthodox">
+              <img src="/img/cranes.png" alt="삼신할매 임신사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">삼신할매 임신사주</h3>
+              <p class="yy-rail-sub">소중한 아기 천사와 자녀복 풀이</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 8. 실제 이용 후기 SECTION (★★★★★ 후기 19,512개) -->
+      <section class="yy-section" id="yyReviewsSection">
+        <div class="yy-section-head is-inline">
+          <p class="yy-eyebrow">실제 이용 후기</p>
+          <div class="yy-head-row">
+            <h2 class="yy-h2">먼저 본 사람들의 이야기</h2>
+            <div class="yy-review-summary">
+              <span class="yy-stars" aria-hidden="true">★★★★★</span>
+              <span>후기 19,512개</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="yy-review-list" id="yyReviewList">
+          <!-- Rendered dynamically (3 cards per page, 12 curated reviews total) -->
+        </div>
+
+        <button type="button" class="yy-review-more-btn" id="yyReviewMoreBtn">
+          <span>후기 더보기</span>
+          <span class="yy-review-more-count" id="yyReviewPageLabel">(1/4)</span>
+        </button>
+      </section>
+
+      <!-- 9. TOPIC HORIZONTAL RAILS (4 Rails) -->
+      <!-- Topic Rail A: 내 연애는 언제 시작될까? -->
+      <section class="yy-section-rail" id="yyTopicLove" data-section-cat="연애">
+        <div class="yy-section-head">
+          <h2 class="yy-h2">내 연애는 언제 시작될까?</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="/sera.html" class="yy-rail-card" data-save-history="홍련의 연애사주">
+            <div class="yy-card-media yy-theme-love">
+              <img src="/assets/sera/hero_match.jpg" alt="홍련의 연애사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 2 · 연애사주</span>
+              <h3 class="yy-rail-title">홍련의 연애사주</h3>
+              <p class="yy-rail-sub">홍련의 직설 연애 명리</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="솔로탈출 연애 사주">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/sera/neon_alley.jpg" alt="솔로탈출 연애 사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">솔로탈출 연애 사주</h3>
+              <p class="yy-rail-sub">사주로 보는 다가올 새 인연</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="유혹사주">
+            <div class="yy-card-media yy-theme-love">
+              <img src="/assets/sera/closeup_gaze.jpg" alt="유혹사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">유혹사주</h3>
+              <p class="yy-rail-sub">어떤 상대든 먼저 끌리게 하는 법</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="운명의 결혼사주">
+            <div class="yy-card-media yy-theme-marriage">
+              <img src="/assets/sera/spouse_male.jpg" alt="운명의 결혼사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">운명의 결혼사주</h3>
+              <p class="yy-rail-sub">미래 배우자의 외모·직업·성격</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Topic Rail B: 그 사람과 나, 얼마나 잘 맞을까? -->
+      <section class="yy-section-rail" id="yyTopicCouple" data-section-cat="결혼">
+        <div class="yy-section-head">
+          <h2 class="yy-h2">그 사람과 나, 얼마나 잘 맞을까?</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="운명의 결혼사주">
+            <div class="yy-card-media yy-theme-marriage">
+              <img src="/assets/sera/spouse_female.jpg" alt="운명의 결혼사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">운명의 결혼사주</h3>
+              <p class="yy-rail-sub">혼인 적기와 배우자 복 정밀 분석</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="연화의 궁합연구소">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/sera/incense_heart.jpg" alt="연화의 궁합연구소" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">연화의 궁합연구소</h3>
+              <p class="yy-rail-sub">상대 속마음과 홍연 합충 궁합</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="자미두수 궁합">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/assets/sera/mirror_silhouette.jpg" alt="자미두수 궁합" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">자미두수 궁합</h3>
+              <p class="yy-rail-sub">12궁 부처궁으로 보는 숙명 인연</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Topic Rail C: 끝난 인연에도 다음이 있을까? (Lead: 나를 지키는 재회사주) -->
+      <section class="yy-section-rail" id="yyTopicReunion" data-section-cat="재회">
+        <div class="yy-section-head">
+          <h2 class="yy-h2">끝난 인연에도 다음이 있을까?</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="/bot/880063/intro" class="yy-rail-card" data-save-history="나를 지키는 재회사주">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 3 · 재회사주</span>
+              <h3 class="yy-rail-title">나를 지키는 재회사주</h3>
+              <p class="yy-rail-sub">내 자존감을 지키는 재회 타이밍과 본심</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="도깨비 재회사주">
+            <div class="yy-card-media yy-theme-mzb">
+              <img src="/assets/sera/neon_alley.jpg" alt="도깨비 재회사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">도깨비 재회사주</h3>
+              <p class="yy-rail-sub">밤마다 떠오르는 그 사람의 본심</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="베딕 점성술 재회운">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/img/static.jpg" alt="베딕 점성술 재회운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">베딕 점성술 재회운</h3>
+              <p class="yy-rail-sub">다샤 주기와 7하우스 재회 타이밍</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Topic Rail D: 돈도 일도, 내 길을 찾고 싶을 때 -->
+      <section class="yy-section-rail" id="yyTopicWealth" data-section-cat="기타">
+        <div class="yy-section-head">
+          <h2 class="yy-h2">돈도 일도, 내 길을 찾고 싶을 때</h2>
+        </div>
+        <div class="yy-rail-track no-scrollbar">
+          <a href="/bot/880066/intro" class="yy-rail-card" data-save-history="MZ 법사 정통사주">
+            <div class="yy-card-media yy-theme-mzb">
+              <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/silent.jpg" alt="MZ 법사 정통사주" />
+            </div>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">TOP 1 · MZ 총운</span>
+              <h3 class="yy-rail-title">MZ 법사 정통사주</h3>
+              <p class="yy-rail-sub">재물 그릇 규모와 커리어 전환점 완본</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="황금열쇠 재물운">
+            <div class="yy-card-media yy-theme-wealth">
+              <img src="/assets/yongyong/card_wealth.png" data-fallback-src="/img/stairs.jpg" alt="황금열쇠 재물운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">황금열쇠 재물운</h3>
+              <p class="yy-rail-sub">목돈이 터지는 시기와 재산 그릇</p>
+            </div>
+          </a>
+
+          <a href="#coming-soon" class="yy-rail-card" data-coming-soon="true" data-soon-title="천궁 점성술">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/img/mountain.jpg" alt="천궁 점성술" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-rail-scrim"></div>
+            <div class="yy-rail-body">
+              <span class="yy-mini-pill">오픈 예정</span>
+              <h3 class="yy-rail-title">천궁 점성술</h3>
+              <p class="yy-rail-sub">태양·달·행성 배치 네이탈 차트</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 10. 전체 상품 보기 (3 Core Flagship Live + 7 Secondary Coming Soon) -->
+      <section class="yy-section" id="yyAllProductsSection">
+        <div class="yy-section-head is-inline">
+          <p class="yy-eyebrow">핵심 사주 3종 우선 오픈 · 순차 확장 라인업</p>
+          <h2 class="yy-h2" id="yyAllProductsHeading">전체 상품 보기</h2>
+        </div>
+
+        <div class="yy-editorial-list" id="yyEditorialList">
+          <!-- 1. MZ 법사 정통사주 [TOP 1] -->
+          <a href="/bot/880066/intro" class="yy-editorial-card" data-cats="전체,총운" data-save-history="MZ 법사 정통사주">
+            <div class="yy-card-media yy-theme-mzb">
+              <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/eave.webp" alt="MZ 법사 정통사주" />
+            </div>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">정통사주</span>
+                <span class="yy-tag-accent">TOP 1</span>
+              </div>
+              <p class="yy-editorial-eyebrow">소름 돋는 직설 MZ 점사</p>
+              <h3 class="yy-editorial-title">MZ 법사 정통사주</h3>
+              <p class="yy-editorial-desc">신점보다 용하다는 사주/총운 종결판 · 타고난 기질부터 10년 대운까지</p>
+            </div>
+          </a>
+
+          <!-- 2. 홍련의 연애사주 [TOP 2] -->
+          <a href="/sera.html" class="yy-editorial-card" data-cats="전체,연애" data-save-history="홍련의 연애사주">
+            <div class="yy-card-media yy-theme-love">
+              <img src="/assets/sera/hero_match.jpg" alt="홍련의 연애사주" />
+            </div>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">연애사주</span>
+                <span class="yy-tag-accent">TOP 2</span>
+              </div>
+              <p class="yy-editorial-eyebrow">홍련의 직설 연애 명리</p>
+              <h3 class="yy-editorial-title">홍련의 연애사주</h3>
+              <p class="yy-editorial-desc">위로 대신 네 연애가 시작되는 정확한 날짜와 상대의 특징을 짚어줄게</p>
+            </div>
+          </a>
+
+          <!-- 3. 나를 지키는 재회사주 [TOP 3] -->
+          <a href="/bot/880063/intro" class="yy-editorial-card" data-cats="전체,재회" data-save-history="나를 지키는 재회사주">
+            <div class="yy-card-media yy-theme-couple">
+              <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+            </div>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">재회사주</span>
+                <span class="yy-tag-accent">TOP 3</span>
+              </div>
+              <p class="yy-editorial-eyebrow">끊어진 줄 알았던 홍연의 기록</p>
+              <h3 class="yy-editorial-title">나를 지키는 재회사주</h3>
+              <p class="yy-editorial-desc">매달리지 않고 나를 지키며 그 사람에게 먼저 연락이 오는 결정적 시기</p>
+            </div>
+          </a>
+
+          <!-- 4. 운명의 결혼사주 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="운명의 결혼사주" data-cats="전체,결혼,가정">
+            <div class="yy-card-media yy-theme-marriage">
+              <img src="/assets/sera/spouse_female.jpg" alt="운명의 결혼사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">결혼·배우자</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">내 일지 배우자궁에 새겨진 얼굴</p>
+              <h3 class="yy-editorial-title">운명의 결혼사주</h3>
+              <p class="yy-editorial-desc">어떤 사람과 언제 결혼하게 될지, 배우자의 성향·직업·혼인 적기 총정리</p>
+            </div>
+          </a>
+
+          <!-- 5. 자미두수 10년 대운 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="자미두수 10년 대운" data-cats="전체,총운,기타">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/assets/yongyong/card_jamidusu.png" data-fallback-src="/img/mountain.jpg" alt="자미두수 10년 대운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">자미두수</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">12궁 · 14주성 정밀 명반</p>
+              <h3 class="yy-editorial-title">자미두수 10년 대운</h3>
+              <p class="yy-editorial-desc">12궁과 14주성으로 향후 10년의 기운 흐름을 정밀 분석합니다</p>
+            </div>
+          </a>
+
+          <!-- 6. 명리 평생 총운 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="명리 평생 총운" data-cats="전체,총운">
+            <div class="yy-card-media yy-theme-orthodox">
+              <img src="/img/eave.webp" alt="명리 평생 총운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">원전명리</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">자평명리학 원전 해독</p>
+              <h3 class="yy-editorial-title">명리 평생 총운</h3>
+              <p class="yy-editorial-desc">평생 운명 심층분석: 연애, 결혼, 재물, 직장, 건강 총망라</p>
+            </div>
+          </a>
+
+          <!-- 7. 황금열쇠 재물운 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="황금열쇠 재물운" data-cats="전체,총운,기타">
+            <div class="yy-card-media yy-theme-wealth">
+              <img src="/assets/yongyong/card_wealth.png" data-fallback-src="/img/stairs.jpg" alt="황금열쇠 재물운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">재물·투자</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">내 팔자에 새겨진 큰돈의 그릇</p>
+              <h3 class="yy-editorial-title">황금열쇠 재물운</h3>
+              <p class="yy-editorial-desc">평생 모을 재물 규모와 목돈이 터지는 대운, 반드시 피해야 할 손재수까지</p>
+            </div>
+          </a>
+
+          <!-- 8. 삼신할매 임신사주 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="삼신할매 임신사주" data-cats="전체,가정">
+            <div class="yy-card-media yy-theme-orthodox">
+              <img src="/img/cranes.png" alt="삼신할매 임신사주" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">가정·자녀</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">삼신할매가 점지한 소중한 생명운</p>
+              <h3 class="yy-editorial-title">삼신할매 임신사주</h3>
+              <p class="yy-editorial-desc">아기 천사가 찾아오는 황금 시기와 타고난 자녀복·가족 화목 기운 풀이</p>
+            </div>
+          </a>
+
+          <!-- 9. 천궁 점성술 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="천궁 점성술" data-cats="전체,기타">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/img/mountain.jpg" alt="천궁 점성술" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">네이탈 차트</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">별이 말해주는 나의 운명</p>
+              <h3 class="yy-editorial-title">천궁 점성술</h3>
+              <p class="yy-editorial-desc">태양·달·행성 배치로 보는 성격, 연애운, 재물운까지 정밀 분석</p>
+            </div>
+          </a>
+
+          <!-- 10. 베딕 점성술 재회운 [오픈 예정] -->
+          <a href="#coming-soon" class="yy-editorial-card" data-coming-soon="true" data-soon-title="베딕 점성술 재회운" data-cats="전체,재회,기타">
+            <div class="yy-card-media yy-theme-jamidusu">
+              <img src="/img/static.jpg" alt="베딕 점성술 재회운" />
+            </div>
+            <span class="yy-soon-ribbon">오픈 예정</span>
+            <div class="yy-editorial-scrim"></div>
+            <div class="yy-editorial-body">
+              <div class="yy-editorial-tags">
+                <span class="yy-tag-dark">베딕점성술</span>
+                <span class="yy-tag-soon">오픈 예정</span>
+              </div>
+              <p class="yy-editorial-eyebrow">인도 베딕 행성이 기억하는 당신의 인연</p>
+              <h3 class="yy-editorial-title">베딕 점성술 재회운</h3>
+              <p class="yy-editorial-desc">다샤 주기와 7하우스 분석으로 재회의 시기와 가능성을 예측합니다</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 11. 핵심 사주 3종 바로보기 QUICK LINKS -->
+      <section class="yy-section">
+        <div class="yy-quicklinks-card">
+          <h2 class="yy-free-box-title">핵심 사주 바로보기</h2>
+          <div class="yy-quicklinks-grid">
+            <a href="/bot/880066/intro" class="yy-quicklink-item" data-save-history="MZ 법사 정통사주">TOP 1 · MZ 법사 정통사주</a>
+            <a href="/sera.html" class="yy-quicklink-item" data-save-history="홍련의 연애사주">TOP 2 · 홍련의 연애사주</a>
+            <a href="/bot/880063/intro" class="yy-quicklink-item" data-save-history="나를 지키는 재회사주">TOP 3 · 나를 지키는 재회사주</a>
+            <a href="#coming-soon" class="yy-quicklink-item" data-coming-soon="true" data-soon-title="자미두수 10년 대운">자미두수 대운 (오픈 예정)</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. AUTHENTIC FOOTER -->
+      <footer class="yy-footer">
+        <button type="button" class="yy-footer-corp-btn" id="yyFooterToggleBtn" aria-expanded="true">
+          <span>퍼블릭보이드 주식회사</span>
+          <svg id="yyFooterChevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+
+        <div class="yy-footer-details" id="yyFooterDetails">
+          <p>사업자 등록번호 : 221-86-01712</p>
+          <p>대표자 : 이정균</p>
+          <p>개인정보책임자 : 김은진</p>
+          <p>이메일 : hello@livehivecorp.com</p>
+          <p>전화 : 070-7694-7070 (고객 상담은 <button type="button" class="yy-footer-link-btn is-bold" data-legal="support" style="text-decoration:underline;">문의하기</button>로 받고 있습니다)</p>
+          <p>통신판매업 신고 번호 : 2026-서울강남-01951</p>
+          <p>주소 : 서울시 강남구 강남대로112길 47, 2층-J852호</p>
+        </div>
+
+        <div class="yy-footer-links">
+          <button type="button" class="yy-footer-link-btn" data-legal="terms">이용약관</button>
+          <span class="yy-footer-divider">|</span>
+          <button type="button" class="yy-footer-link-btn is-bold" data-legal="privacy">개인정보처리방침</button>
+          <span class="yy-footer-divider">|</span>
+          <button type="button" class="yy-footer-link-btn" data-legal="support">문의하기</button>
+        </div>
+
+        <p class="yy-copyright">© 2026 용용사주. All rights reserved.</p>
+      </footer>
+    </main>
+
+    <!-- ====================================================================
+         TAB VIEW 2: 운세 (오늘의 일진 & 나의 맞춤 운세 via calculateSaju)
+         ==================================================================== -->
+    <section id="yyViewFortune" class="yy-tab-panel" aria-label="오늘의 운세">
+      <p class="yy-eyebrow" id="yyTodayDateLabel">오늘의 천문 만세력 일진</p>
+      <h2 class="yy-h2" style="margin-bottom:14px;"><span class="js-user-name">서연</span>님의 오늘 일진 &amp; 맞춤 운세</h2>
+
+      <div class="yy-panel-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="font-size:12px;color:var(--dragon-muted);margin-bottom:3px;">오늘의 일진(日辰)</div>
+            <div style="font-family:var(--font-serif);font-size:22px;font-weight:800;" id="yyTodayIljinTitle">丙午 (병오일)</div>
+          </div>
+          <span class="yy-resume-badge" id="yyTodaySynergyBadge">일간 상생 기운</span>
+        </div>
+
+        <div class="yy-fortune-score-ring">
+          <div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.75);font-weight:600;">오늘의 종합 총운 지수</div>
+            <div style="font-size:13px;color:#ffd8cc;margin-top:4px;" id="yyTodayOneLiner">화(火) 기운이 생기를 얻어 결단과 대화에 힘이 실리는 날</div>
+          </div>
+          <div class="yy-fortune-big-num"><span id="yyTodayScoreNum">88</span><span style="font-size:16px;font-weight:700;">점</span></div>
+        </div>
+
+        <div class="yy-meter-row">
+          <span class="yy-meter-label">연애운</span>
+          <div class="yy-meter-bar"><div class="yy-meter-fill" id="yyMeterLove" style="width:86%"></div></div>
+          <strong id="yyMeterLoveVal" style="font-size:12.5px;width:34px;text-align:right;">86%</strong>
+        </div>
+        <div class="yy-meter-row">
+          <span class="yy-meter-label">재물운</span>
+          <div class="yy-meter-bar"><div class="yy-meter-fill" id="yyMeterWealth" style="width:82%"></div></div>
+          <strong id="yyMeterWealthVal" style="font-size:12.5px;width:34px;text-align:right;">82%</strong>
+        </div>
+        <div class="yy-meter-row">
+          <span class="yy-meter-label">직장·학업</span>
+          <div class="yy-meter-bar"><div class="yy-meter-fill" id="yyMeterWork" style="width:90%"></div></div>
+          <strong id="yyMeterWorkVal" style="font-size:12.5px;width:34px;text-align:right;">90%</strong>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;">
+          <div style="background:rgba(255,255,255,0.04);padding:10px 12px;border-radius:11px;">
+            <div style="font-size:11px;color:var(--dragon-muted);">행운의 시간대</div>
+            <div style="font-size:13.5px;font-weight:700;margin-top:3px;" id="yyLuckyHour">오후 1시 ~ 3시 (미시)</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.04);padding:10px 12px;border-radius:11px;">
+            <div style="font-size:11px;color:var(--dragon-muted);">개운(開運) 컬러</div>
+            <div style="font-size:13.5px;font-weight:700;margin-top:3px;" id="yyLuckyColor">코랄 오렌지 · 골드</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="yy-panel-card">
+        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;">올해 대운 흐름까지 깊게 보고 싶다면</h3>
+        <p style="margin:0 0 14px;font-size:13px;color:var(--dragon-muted);line-height:1.5;">
+          오늘 일진을 넘어 10년 대운과 월별 연애·재물 변곡점을 정밀 리포트로 확인해 보세요.
+        </p>
+        <a href="/bot/880066/intro" class="yy-resume-cta">MZ 법사 정통사주 전체 풀이 보기 →</a>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB VIEW 3: 채팅 (상담사 선택: 천강 MZ법사 / 세라 연애사주)
+         ==================================================================== -->
+    <section id="yyViewChat" class="yy-tab-panel" aria-label="1:1 사주 채팅 상담">
+      <p class="yy-eyebrow">실시간 대화형 사주 점사</p>
+      <h2 class="yy-h2" style="margin-bottom:16px;">누구에게 고민을 털어놓을까요?</h2>
+
+      <a href="/bot/880066/form" class="yy-counselor-card">
+        <div class="yy-counselor-thumb yy-theme-mzb">
+          <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/eave.webp" alt="천강 MZ법사" />
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            <strong style="font-size:16px;font-weight:800;">천강 MZ법사</strong>
+            <span class="yy-online-dot">● 지금 점사 가능</span>
+          </div>
+          <p style="margin:0 0 6px;font-size:13px;color:rgba(255,255,255,0.78);line-height:1.4;">
+            “돌려 말 안 한다. 네 사주 팔자에 찍힌 재물·직장·대운 변곡점 바로 짚어줄게.”
+          </p>
+          <span style="font-size:11.5px;color:#ff8566;font-weight:700;">정통사주 · 평생총운 · 재물운 전문 →</span>
+        </div>
+      </a>
+
+      <a href="/sera.html" class="yy-counselor-card">
+        <div class="yy-counselor-thumb yy-theme-love">
+          <img src="/assets/sera/hero_match.jpg" alt="세라 연애사주" />
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            <strong style="font-size:16px;font-weight:800;">세라 · 홍련 연애사주</strong>
+            <span class="yy-online-dot">● 지금 점사 가능</span>
+          </div>
+          <p style="margin:0 0 6px;font-size:13px;color:rgba(255,255,255,0.78);line-height:1.4;">
+            “위로 대신 네 연애가 시작되는 날짜와 그 사람의 진짜 본심을 보여줄게.”
+          </p>
+          <span style="font-size:11.5px;color:#ff94b8;font-weight:700;">연애사주 · 도화살 · 속마음 전문 →</span>
+        </div>
+      </a>
+
+      <a href="/bot/880063/intro" class="yy-counselor-card" data-save-history="나를 지키는 재회사주">
+        <div class="yy-counselor-thumb yy-theme-couple">
+          <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            <strong style="font-size:16px;font-weight:800;">나를 지키는 재회사주</strong>
+            <span class="yy-online-dot">● 지금 점사 가능</span>
+          </div>
+          <p style="margin:0 0 6px;font-size:13px;color:rgba(255,255,255,0.78);line-height:1.4;">
+            “매달리지 마세요. 두 사람의 사주 합충으로 상대가 먼저 후회하고 연락 오는 달을 짚어드려요.”
+          </p>
+          <span style="font-size:11.5px;color:var(--dragon-gold);font-weight:700;">재회사주 · 상대 속마음 · 연락 타이밍 전문 →</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- ====================================================================
+         TAB VIEW 4: 보관함 (내가 본 사주 리포트 목록 from localStorage)
+         ==================================================================== -->
+    <section id="yyViewVault" class="yy-tab-panel" aria-label="내 사주 보관함">
+      <p class="yy-eyebrow">최근 열람 및 저장된 점사</p>
+      <h2 class="yy-h2" style="margin-bottom:16px;"><span class="js-user-name">서연</span>님의 사주 보관함</h2>
+
+      <div id="yyVaultList">
+        <!-- Populated from localStorage -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB VIEW 5: 내 정보 (내 사주 명식 & 보유 쿠폰 2,000원)
+         ==================================================================== -->
+    <section id="yyViewMy" class="yy-tab-panel" aria-label="내 정보 및 쿠폰함">
+      <p class="yy-eyebrow">사주 원국 명식 &amp; 혜택 관리</p>
+      <div class="yy-head-row" style="margin-bottom:16px;">
+        <h2 class="yy-h2"><span class="js-user-name">서연</span>님의 내 정보</h2>
+        <button type="button" class="yy-filter-reset" id="yyMyEditProfileBtn" style="padding:6px 12px;">생년월일 수정</button>
+      </div>
+
+      <!-- 내 사주 명식 카드 -->
+      <div class="yy-panel-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div>
+            <strong style="font-size:16px;font-weight:800;" id="yyMyNameLine">서연님 (여성)</strong>
+            <div style="font-size:12.5px;color:var(--dragon-muted);margin-top:2px;" id="yyMyBirthLine">양력 1997.05.15 · 14:00 출생</div>
+          </div>
+          <span class="yy-daymaster-pill" id="yyMyIlganBadge" style="pointer-events:none;">丁火 정화 일간</span>
+        </div>
+
+        <div class="yy-pillars-mini">
+          <div>
+            <div class="yy-pillar-col-label">시주</div>
+            <div class="yy-pillar-col-val" id="yyMyHourPillar">丁未</div>
+          </div>
+          <div>
+            <div class="yy-pillar-col-label">일주(나)</div>
+            <div class="yy-pillar-col-val" id="yyMyDayPillar" style="color:#ff8566;">丁巳</div>
+          </div>
+          <div>
+            <div class="yy-pillar-col-label">월주</div>
+            <div class="yy-pillar-col-val" id="yyMyMonthPillar">乙巳</div>
+          </div>
+          <div>
+            <div class="yy-pillar-col-label">년주</div>
+            <div class="yy-pillar-col-val" id="yyMyYearPillar">丁丑</div>
+          </div>
+        </div>
+
+        <div class="yy-oheng-strip">
+          <span class="yy-oheng-label">타고난 오행 에너지</span>
+          <span class="yy-oheng-counts" id="yyMyOhengLine">목1 · 화5 · 토2 · 금0 · 수0</span>
+        </div>
+      </div>
+
+      <!-- 보유 쿠폰함 카드 -->
+      <div class="yy-panel-card">
+        <div class="yy-head-row" style="margin-bottom:12px;">
+          <strong style="font-size:15.5px;font-weight:800;">보유 쿠폰함</strong>
+          <span style="font-size:12.5px;font-weight:700;color:var(--dragon-gold);" id="yyMyCouponCount">1장</span>
+        </div>
+
+        <div id="yyMyCouponBox" style="border-radius:14px;padding:15px;background:rgba(254,229,0,0.1);border:1px solid rgba(254,229,0,0.32);display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="font-size:11.5px;color:var(--dragon-gold);font-weight:700;">첫 가입 특별 혜택</div>
+            <div style="font-size:20px;font-weight:900;color:#ffffff;margin:2px 0;">2,000원 즉시 할인</div>
+            <div style="font-size:12px;color:var(--dragon-muted);" id="yyMyCouponStatusText">MZ법사 · 연애사주 결제 시 자동 적용</div>
+          </div>
+          <button type="button" class="yy-kakao-btn" id="yyMyCouponActionBtn" style="width:auto;height:38px;padding:0 14px;font-size:12.5px;white-space:nowrap;">
+            쿠폰 받기
+          </button>
+        </div>
+      </div>
+    </section>
   </div>
-  <div class="h-right">
-    <a class="logo" href="#top">seoul pillars</a>
-    <label class="lang-switcher" for="langSelect">
-      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.2"/>
-        <ellipse cx="8" cy="8" rx="3" ry="6.2" stroke="currentColor" stroke-width="1.1"/>
-        <path d="M2 8H14" stroke="currentColor" stroke-width="1.1"/>
+
+  <!-- ======================================================================
+       FLOATING FIRST-SIGNUP COUPON BAR (fixed bottom: 76px, #FEE500)
+       ====================================================================== -->
+  <button type="button" class="yy-floating-coupon" id="yyFloatingCouponBar" aria-label="첫 가입 2,000원 할인 쿠폰 받기">
+    <span class="yy-floating-coupon-left">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 3C6.48 3 2 6.52 2 10.86c0 2.79 1.85 5.24 4.65 6.62-.15.55-.96 3.55-1 3.74-.05.23.08.23.18.16.08-.05 3.16-2.14 4.43-3 .56.08 1.14.12 1.74.12 5.52 0 10-3.52 10-7.86S17.52 3 12 3z"></path>
       </svg>
-      <select id="langSelect" class="lang-select" aria-label="Language">
-        <option value="en">EN</option>
-        <option value="ko">한국어</option>
-      </select>
-    </label>
-  </div>
-</header>
-
-<div id="inviteBanner" class="invite-banner">
-  <strong id="inviteStrong">Partner Compatibility Invite Detected:</strong>
-  <span id="inviteBody">Their birthday is already loaded below. Enter yours to unlock your full mutual Red-Thread compatibility reading at 50% off ($6.45).</span>
-</div>
-
-<main id="top">
-
-<section class="hero">
-  <img class="eave fade" src="/img/eave.webp" alt="">
-  <div class="eyebrow fade" id="heroEyebrow">What Your Exact Birthday Reveals About How You Love</div>
-  <h1 class="fade">
-    <img class="cranes" src="/img/cranes.png" alt="">
-    <span class="rise" id="heroTitle">Why do people you barely want chase you,<br>while the one you want <em>pulls away?</em></span>
-  </h1>
-  <p class="fade" id="heroSub">Your Korean Four Pillars birth chart holds the exact pattern you keep repeating in love, the hidden Peach-Blossom magnetism people feel around you first, and whether the person on your mind right now is built to stay. Check your free 3-part reading in 60 seconds.</p>
-  <div class="actions fade">
-    <a class="btn solid" href="#diagnostic">
-      <span id="ctaPrimary">Read My Free Love Chart</span>
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8H13.5M13.5 8L9.5 4M13.5 8L9.5 12" stroke="currentColor" stroke-width="1.3"/></svg>
-    </a>
-    <a class="btn ghost" id="ctaSecondaryLink" href="#diagnostic">
-      <span id="ctaSecondary">Check Two-Person Compatibility</span>
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8H13.5M13.5 8L9.5 4M13.5 8L9.5 12" stroke="currentColor" stroke-width="1.3"/></svg>
-    </a>
-  </div>
-  <dl class="facts fade">
-    <div><dt id="fact1Dt">Free Instant Reveal</dt><dd id="fact1Dd">3 Full Readings: Outer vs. Inner Self, Charm &amp; Love Blind Spot</dd></div>
-    <div><dt id="fact2Dt">No Birth Time Needed</dt><dd id="fact2Dd">Works cleanly even if you only know the birthday</dd></div>
-    <div><dt id="fact3Dt">True Korean Calendar</dt><dd id="fact3Dd">Fixes the date-boundary errors generic AI chatbots miss</dd></div>
-  </dl>
-</section>
-
-<section class="practice ruled">
-  <div class="inner">
-    <div class="eyebrow fade" id="practiceEyebrow">If the same question keeps replaying at midnight</div>
-    <blockquote id="words">You look completely fine on the outside, yet the same pattern keeps showing up whenever you actually care about someone. Before you waste another month guessing what their silence means, read what your Korean Four Pillars already say about who drains you, what makes people fall for you, and when your real match enters.</blockquote>
-    <div class="sign fade"><span class="seal-stamp">印</span> <span id="practiceSign">Seoul Pillars</span></div>
-  </div>
-</section>
-
-<section class="ruled" id="diagnostic">
-  <div class="diag-head diag-head-top" style="max-width:none">
-    <div>
-      <div class="eyebrow fade" id="diagEyebrow">Free 60-Second Reading · No Sign-Up Required</div>
-      <h2 class="fade"><span class="rise" id="diagHeading">Enter your birthday below.</span></h2>
-    </div>
-    <button type="button" id="btnSampleDemo" class="btn ghost fade" style="height:44px;padding:0 22px;font-size:11px">See Instant Sample Reading (3s)</button>
-  </div>
-
-  <div class="mode-tabs fade" role="tablist">
-    <button type="button" id="tabSolo" class="mode-tab active" data-mode="solo">
-      <span id="tabSoloTitle">Solo: Dohwasal Attraction</span>
-      <span class="mode-price">$9.90</span>
-    </button>
-    <button type="button" id="tabCouple" class="mode-tab" data-mode="couple">
-      <span id="tabCoupleTitle">Couple: Hongyeon Red Thread</span>
-      <span class="mode-price" id="coupleTabPrice">$9.90</span>
-    </button>
-  </div>
-
-  <form id="sajuForm" class="form-grid fade">
-    <div class="person-block">
-      <div class="person-header">
-        <span class="person-title" id="person1Title">01. Your Birth Coordinates</span>
-        <span class="person-note" id="person1Note">Solar (Gregorian) calendar</span>
-      </div>
-      <div class="fields-row">
-        <div class="field">
-          <label for="nameA" id="labelNameA">First Name or Alias</label>
-          <input type="text" id="nameA" value="Alex" required maxlength="32">
-        </div>
-        <div class="field">
-          <label for="cityA" id="labelCityA">Birth City / Meridian</label>
-          <select id="cityA"></select>
-        </div>
-      </div>
-      <div class="fields-row">
-        <div class="field">
-          <label for="dateA" id="labelDateA">Date of Birth</label>
-          <input type="date" id="dateA" value="1997-02-04" required>
-        </div>
-        <div class="field">
-          <label for="timeA" id="labelTimeA">Time of Birth</label>
-          <input type="time" id="timeA" value="14:30">
-        </div>
-      </div>
-      <label class="checkbox-line">
-        <input type="checkbox" id="unknownA">
-        <span id="unknownTimeA">Exact birth time unknown (activate 3-Pillar solar-day calibration)</span>
-      </label>
-    </div>
-
-    <div id="partnerBlock" class="person-block" style="display:none">
-      <div class="person-header">
-        <span class="person-title" id="person2Title">02. Partner or Crush Coordinates</span>
-        <span class="person-note" id="person2Note">For Hongyeon Red-Thread synastry</span>
-      </div>
-      <div class="fields-row">
-        <div class="field">
-          <label for="nameB" id="labelNameB">Partner Name or Initials</label>
-          <input type="text" id="nameB" value="Jordan" maxlength="32">
-        </div>
-        <div class="field">
-          <label for="cityB" id="labelCityB">Partner Birth City / Meridian</label>
-          <select id="cityB"></select>
-        </div>
-      </div>
-      <div class="fields-row">
-        <div class="field">
-          <label for="dateB" id="labelDateB">Partner Date of Birth</label>
-          <input type="date" id="dateB" value="1996-08-19">
-        </div>
-        <div class="field">
-          <label for="timeB" id="labelTimeB">Partner Time of Birth</label>
-          <input type="time" id="timeB" value="20:15">
-        </div>
-      </div>
-      <label class="checkbox-line">
-        <input type="checkbox" id="unknownB">
-        <span id="unknownTimeB">Partner exact birth time unknown</span>
-      </label>
-    </div>
-
-    <div class="person-block">
-      <div class="field">
-        <label for="userEmail" id="labelEmail">Archive Delivery Email (Optional for Free Diagnostic)</label>
-        <input type="email" id="userEmail" placeholder="you@example.com (receives permanent dossier link &amp; 2027 transit note)">
-      </div>
-    </div>
-
-    <div class="submit-bar">
-      <button type="submit" id="btnSubmitForm" class="btn solid">
-        <span id="btnCalculateText">Calculate Astronomical Four Pillars</span>
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8H13.5M13.5 8L9.5 4M13.5 8L9.5 12" stroke="currentColor" stroke-width="1.3"/></svg>
-      </button>
-      <div class="micro-guarantee" id="calcGuarantee">Free diagnostic reveals your Four Pillars matrix, 60-Gapja Day Master archetype, and First-Impression Paradox immediately.</div>
-    </div>
-  </form>
-
-  <div id="resultsWrap" class="results-wrap">
-    <div id="telemetryBar" class="telemetry-bar"></div>
-
-    <div class="archetype-card">
-      <div class="archetype-top">
-        <div>
-          <div class="archetype-kicker" id="resKicker">60-GAPJA ARCHETYPE</div>
-          <h3 class="archetype-headline" id="resHeadline"></h3>
-          <p class="archetype-sub" id="resSub"></p>
-        </div>
-        <div class="score-badge">
-          <div class="score-num" id="resScore"></div>
-          <div class="score-unit" id="resScoreLabel">DOHWASAL INDEX</div>
-        </div>
-      </div>
-
-      <div class="pillars-label" id="pillarsOwnerLabel">FOUR PILLARS MATRIX</div>
-      <div class="pillars-grid" id="pillarsGridA"></div>
-
-      <div id="partnerPillarsWrap" style="display:none">
-        <div class="pillars-label" id="pillarsPartnerLabel">PARTNER FOUR PILLARS MATRIX</div>
-        <div class="pillars-grid" id="pillarsGridB"></div>
-      </div>
-
-      <div id="freeSectionsList" class="free-list"></div>
-
-      <div class="insight-open">
-        <div class="email-keep-box">
-          <span class="insight-label" id="emailKeepEyebrow" style="margin:0">SEND MY FREE 3-PART SUMMARY &amp; 2027 PEAK-MONTH REMINDER (FREE)</span>
-          <p class="email-keep-desc" id="emailKeepDesc">Not ready to unlock the full reading yet? Save your free 3-part chart summary and your 2027 romantic peak-month alert to your inbox first.</p>
-          <div class="email-keep-row">
-            <input type="email" id="emailKeepInput" placeholder="Enter your email (e.g. you@example.com)">
-            <button type="button" id="btnEmailKeep" class="btn ghost" style="height:46px;padding:0 24px;font-size:11.5px">Email My Free Summary</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="lockedList" class="locked-list"></div>
-
-    <div id="paywallBox" class="paywall-box">
-      <div class="paywall-header">
-        <div>
-          <div class="eyebrow" id="paywallEyebrow">Private Dossier Acquisition</div>
-          <div class="paywall-title" id="paywallTitle">Unlock all four clinical chapters immediately.</div>
-        </div>
-        <div class="paywall-price-now" id="totalPriceDisplay">$9.90</div>
-      </div>
-
-      <div class="bump-list">
-        <label class="bump-row">
-          <input type="checkbox" id="bumpCalendar" checked disabled>
-          <div>
-            <div class="bump-title" id="bumpCalendarTitle">Included: 2027 Month-by-Month Peach Blossom &amp; Caution Calendar (Complimentary)</div>
-            <div class="bump-desc" id="bumpCalendarDesc">Pinpoints exact 2027 Lunar New Year, Valentine, and Ipchu turning windows so you move on high-leverage weeks.</div>
-          </div>
-        </label>
-        <label class="bump-row">
-          <input type="checkbox" id="bumpVault" checked disabled>
-          <div>
-            <div class="bump-title" id="bumpVaultTitle">Included: Red-Thread Partner Synastry Invite Pass (Complimentary)</div>
-            <div class="bump-desc" id="bumpVaultDesc">Share your private coordinates link with a partner or crush to cross-compare both Four Pillars charts.</div>
-          </div>
-        </label>
-      </div>
-
-      <button type="button" id="btnUnlockNow" class="btn light">
-        <span id="btnUnlockText">Unlock Full Dossier ($9.90)</span>
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8H13.5M13.5 8L9.5 4M13.5 8L9.5 12" stroke="currentColor" stroke-width="1.3"/></svg>
-      </button>
-      <div class="paywall-note" id="paywallGuarantee">Unblurs on this screen within 0.5 seconds of checkout confirmation with permanent archive access.</div>
-      <div class="restore-bar">
-        <div class="restore-label" id="restoreLabel">Purchased on another device? Enter Gumroad Order or Sale ID:</div>
-        <div class="restore-row">
-          <input type="text" id="restoreInput" placeholder="GEM-SP_... or Gumroad Sale ID">
-          <button type="button" id="btnRestorePurchase" class="btn light">Restore Dossier</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="unlockedExtras" class="unlocked-extras">
-      <div id="calendarSection" style="display:none">
-        <div class="eyebrow" id="calEyebrow">2027 Jeong-Mi Year Transit Add-On</div>
-        <h3 id="calHeading" style="font-size:26px;margin-top:16px">Month-by-Month Romantic Timing Windows</h3>
-        <div id="calendarGrid" class="calendar-grid"></div>
-      </div>
-
-      <div class="share-bar">
-        <div class="eyebrow" id="shareEyebrow">Viral Red-Thread Partner Loop</div>
-        <p class="body" id="shareDesc">Send this private coordinates link to your partner or crush. When they enter their birth date, they unlock your mutual Hongyeon Red-Thread dossier at 50% off ($6.45).</p>
-        <div class="share-input-group">
-          <input type="text" id="shareUrlInput" readonly>
-          <button type="button" id="btnCopyShare" class="btn solid">Copy Invite Link</button>
-          <button type="button" id="btnOpenCardSvg" class="btn ghost">Open 60-Gapja Monograph Card</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="ruled" id="archetypes">
-  <div class="eyebrow fade" id="worksEyebrow">Three diagnostic lenses</div>
-  <h2 class="fade" style="max-width:720px"><span class="rise" id="worksHeading">A field of attraction, never generic.</span></h2>
-  <div class="works-grid">
-    <article class="work tall fade">
-      <div class="pic"><img src="/img/stairs.jpg" alt="Il-ju Dohwa Magnetism"></div>
-      <div class="cap">
-        <h3 id="work1Title">Il-ju Dohwa: Velvet Magnetism</h3>
-        <span id="work1Year">Lens 01</span>
-        <p id="work1Desc">Decodes the unconscious gravity you project before speaking a single word.</p>
-      </div>
-    </article>
-    <div class="stack">
-      <article class="work fade">
-        <div class="pic"><img src="/img/silent.jpg" alt="Cheongan-Hap Synastry"></div>
-        <div class="cap">
-          <h3 id="work2Title">Cheongan-Hap: Mind-to-Mind Lock</h3>
-          <span id="work2Year">Lens 02</span>
-          <p id="work2Desc">Measures Heavenly Stem union and Spouse Palace friction between two birth charts.</p>
-        </div>
-      </article>
-      <article class="work fade">
-        <div class="pic"><img src="/img/static.jpg" alt="2027 Jeong-Mi Solar Windows"></div>
-        <div class="cap">
-          <h3 id="work3Title">Jeong-Mi 2027: Solar Turning Windows</h3>
-          <span id="work3Year">Lens 03</span>
-          <p id="work3Desc">Maps the exact solar-term months when stagnant bonds clear and new encounters peak.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="dark once">
-  <div>
-    <div class="eyebrow fade" id="onceEyebrow">Precision over guesswork</div>
-    <h2 class="fade" style="max-width:540px"><span class="rise" id="onceHeading">Your birth minute never repeats.</span></h2>
-    <p class="body fade" id="onceBody">Two people born on February 4 hours apart can belong to completely different Year and Month Pillars. Every Seoul Pillars dossier is computed from astronomical ephemeris, never recycled horoscope templates.</p>
-    <a class="btn light fade" href="#diagnostic">
-      <span id="onceBtn">Run Free Coordinates Check</span>
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8H13.5M13.5 8L9.5 4M13.5 8L9.5 12" stroke="currentColor" stroke-width="1.3"/></svg>
-    </a>
-  </div>
-  <div class="pic fade"><img src="/img/mountain.jpg" alt="Astronomical Granite Peak & Water Reflection"></div>
-</section>
-
-<section>
-  <div class="eyebrow fade" id="rulesEyebrow">Atelier principles</div>
-  <h2 class="fade" style="max-width:640px"><span class="rise" id="rulesHeading">Three rules our engine runs on.</span></h2>
-  <div class="rules">
-    <div class="rule fade">
-      <b>01</b>
-      <h3 id="rule1Title">Astronomy is the brush.</h3>
-      <p class="body" id="rule1Body">All 24 solar terms are solved via Jean Meeus apparent geocentric solar longitude to exact arc-minute crossings.</p>
-    </div>
-    <div class="rule fade">
-      <b>02</b>
-      <h3 id="rule2Title">Historical time is corrected.</h3>
-      <p class="body" id="rule2Body">Every Korean Daylight Saving shift (1948 to 1988) and city meridian longitude offset is calibrated automatically.</p>
-    </div>
-    <div class="rule fade">
-      <b>03</b>
-      <h3 id="rule3Title">Psychology completes the chart.</h3>
-      <p class="body" id="rule3Body">No fatalistic fortune-telling promises: classical Ten-God dynamics translated into actionable attachment clarity.</p>
-    </div>
-  </div>
-</section>
-
-<section class="ruled process" id="process">
-  <div class="process-head">
-    <div class="eyebrow fade" id="procEyebrow">The observatory process</div>
-    <h2 class="fade" style="max-width:580px"><span class="rise" id="procHeading">From solar coordinate to dossier.</span></h2>
-  </div>
-  <div class="steps">
-    <div class="step fade">
-      <b>01</b>
-      <h3 id="step1Title">Calibrate</h3>
-      <p id="step1Body">Convert civil wall-clock birth time into true local solar time across twelve global meridians.</p>
-    </div>
-    <div class="step fade">
-      <b>02</b>
-      <h3 id="step2Title">Construct</h3>
-      <p id="step2Body">Lock Year, Month, Day Master, and Hour Pillars (or 3-Pillar solar-day structure when birth hour is unknown).</p>
-    </div>
-    <div class="step fade">
-      <b>03</b>
-      <h3 id="step3Title">Decode</h3>
-      <p id="step3Body">Evaluate 60-Gapja internal palace tension, personal Peach Blossom vectors, and mutual Red-Thread combinations.</p>
-    </div>
-    <div class="step fade">
-      <b>04</b>
-      <h3 id="step4Title">Unveil</h3>
-      <p id="step4Body">Reveal Diagnostic 01 free immediately, and unblur all four deep clinical chapters upon checkout.</p>
-    </div>
-  </div>
-</section>
-
-<section class="ruled faq" id="faq">
-  <div>
-    <div class="eyebrow fade" id="faqEyebrow">Questions</div>
-    <h2 class="fade"><span class="rise" id="faqHeading">Before you read.</span></h2>
-  </div>
-  <div class="faq-list">
-    <details class="fade"><summary id="faq1Q">What if I do not know my exact birth time?</summary><p class="body" id="faq1A">Check the birth-time-unknown box. Roughly seventy-five percent of romantic personality and Spouse Palace dynamics reside in your Day Master, Month Branch, and Year Pillar, which our 3-Pillar mode calibrates cleanly.</p></details>
-    <details class="fade"><summary id="faq2Q">Why did free AI give me a different Saju chart?</summary><p class="body" id="faq2A">General language models often switch pillars on January 1 or Lunar New Year instead of the exact astronomical Ipchun (315.0 deg solar longitude) minute, and ignore historical Korean DST (-60 minutes).</p></details>
-    <details class="fade"><summary id="faq3Q">How fast do I receive the full unlocked report?</summary><p class="body" id="faq3A">Immediately upon checkout return, your locked clinical chapters and 2027 monthly timing windows unblur directly on your screen with zero waiting.</p></details>
-    <details class="fade"><summary id="faq4Q">Is this deterministic fortune-telling?</summary><p class="body" id="faq4A">No. Seoul Pillars is an astronomical K-Saju behavioral and cultural reflection dossier designed for personal insight, self-awareness, and relationship communication clarity.</p></details>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="f-grid">
-    <div class="f-brand">
-      <a class="logo" href="#top">seoul pillars</a>
-      <p id="footTagline">Fate, calibrated in solar degrees.</p>
-    </div>
-    <div class="f-col">
-      <h4 id="footCol1">OBSERVATORY</h4>
-      <a href="#diagnostic" id="footLinkDiag">60-Second Reading</a>
-      <a href="#archetypes" id="footLinkLenses">Diagnostic Lenses</a>
-      <a href="#process" id="footLinkProcess">Process</a>
-      <a href="#faq" id="footLinkFaq">Questions</a>
-    </div>
-    <div class="f-col">
-      <h4 id="footCol2">ARCHIVES</h4>
-      <a href="/guides/" id="footLinkGuides">12 K-Saju Guides</a>
-      <a href="/partners" id="footLinkPartners">30% Creator Partners</a>
-      <a href="/?hook=h4#diagnostic" id="footLinkCouple">Couple Synastry Mode</a>
-    </div>
-    <div class="f-col">
-      <h4 id="footCol3">EDITIONS</h4>
-      <a href="/?lang=en" id="footLinkEn">English Edition</a>
-      <a href="/?lang=ko" id="footLinkKo">Korean Edition</a>
-      <a href="/edition-b">Edition B (16-Chapter US Funnel)</a>
-    </div>
-  </div>
-  <div class="giant" aria-hidden="true">PILLARS</div>
-  <div class="legal">
-    <span id="footCopy">2026 Seoul Pillars Atelier. Astronomical KASI Ephemeris Engine. For personal reflection &amp; cultural insight.</span>
-    <div><a href="/guides/">Guides</a><a href="/partners">Partners</a></div>
-  </div>
-</footer>
-
-<script type="module">
-import { openSeoulPillarsCheckout, broadcastIframeUnlockIfEmbedded } from '/js/sp-checkout-drawer.js';
-document.documentElement.classList.add('js');
-
-const io = new IntersectionObserver((es) => es.forEach((e) => {
-  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-}), { rootMargin: '0px 0px -6% 0px' });
-document.querySelectorAll('.fade').forEach((el) => io.observe(el));
-
-const qEl = document.getElementById('words');
-let wordSpans = [];
-function rebuildManifestoWords(rawText) {
-  qEl.innerHTML = String(rawText || '').trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
-  wordSpans = qEl.querySelectorAll('.w');
-  paintWords();
-}
-function paintWords() {
-  if (!wordSpans.length) return;
-  const r = qEl.getBoundingClientRect();
-  const vh = window.innerHeight;
-  const p = Math.min(1, Math.max(0, (vh * 0.95 - r.top) / (vh * 0.45 + r.height * 0.4)));
-  wordSpans.forEach((w, i) => w.classList.toggle('on', i < p * wordSpans.length));
-}
-rebuildManifestoWords(qEl.textContent);
-window.addEventListener('scroll', paintWords, { passive: true });
-window.addEventListener('resize', paintWords);
-
-const CITY_KEYS = [
-  'SEOUL', 'NEW_YORK', 'LOS_ANGELES', 'CHICAGO', 'TORONTO', 'VANCOUVER',
-  'LONDON', 'PARIS', 'BERLIN', 'SYDNEY', 'MELBOURNE', 'SINGAPORE',
-  'TOKYO', 'MANILA', 'KUALA_LUMPUR', 'HONOLULU'
-];
-const DEFAULT_CITIES_EN = {
-  SEOUL: 'Seoul, South Korea',
-  NEW_YORK: 'New York, USA',
-  LOS_ANGELES: 'Los Angeles, USA',
-  CHICAGO: 'Chicago, USA',
-  TORONTO: 'Toronto, Canada',
-  VANCOUVER: 'Vancouver, Canada',
-  LONDON: 'London, UK',
-  PARIS: 'Paris, France (CET)',
-  BERLIN: 'Berlin, Germany (CET)',
-  SYDNEY: 'Sydney, Australia',
-  MELBOURNE: 'Melbourne, Australia',
-  SINGAPORE: 'Singapore',
-  TOKYO: 'Tokyo, Japan (JST)',
-  MANILA: 'Manila, Philippines',
-  KUALA_LUMPUR: 'Kuala Lumpur, Malaysia',
-  HONOLULU: 'Honolulu, Hawaii (HST)',
-};
-
-const citySelectA = document.getElementById('cityA');
-const citySelectB = document.getElementById('cityB');
-const langSelect = document.getElementById('langSelect');
-
-function populateCityOptions(cityDict = DEFAULT_CITIES_EN, defaultKey = 'NEW_YORK') {
-  const prevA = citySelectA.value || defaultKey;
-  const prevB = citySelectB.value || defaultKey;
-  citySelectA.innerHTML = '';
-  citySelectB.innerHTML = '';
-  for (const key of CITY_KEYS) {
-    const label = cityDict[key] || DEFAULT_CITIES_EN[key];
-    citySelectA.add(new Option(label, key, key === prevA, key === prevA));
-    citySelectB.add(new Option(label, key, key === prevB, key === prevB));
-  }
-}
-populateCityOptions(DEFAULT_CITIES_EN, 'NEW_YORK');
-
-let currentMode = 'solo';
-let currentLang = 'en';
-let i18n = null;
-const langCache = {};
-let halfPriceInvite = false;
-let isReportUnlocked = false;
-let activeUnlockToken = '';
-let latestReport = null;
-let latestChartA = null;
-
-const params = new URLSearchParams(window.location.search);
-const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
-const utmPayload = {};
-for (const k of UTM_KEYS) {
-  const fromUrl = params.get(k);
-  if (fromUrl) {
-    try { sessionStorage.setItem('sp_' + k, fromUrl); } catch {}
-    utmPayload[k] = fromUrl;
-  } else {
-    try {
-      const saved = sessionStorage.getItem('sp_' + k);
-      if (saved) utmPayload[k] = saved;
-    } catch {}
-  }
-}
-const hookKey = params.get('hook');
-
-const TEXT_IDS = [
-  'headerRole', 'headerSub', 'inviteStrong', 'inviteBody', 'heroSub',
-  'ctaPrimary', 'ctaSecondary', 'fact1Dt', 'fact1Dd', 'fact2Dt', 'fact2Dd', 'fact3Dt', 'fact3Dd',
-  'practiceEyebrow', 'practiceSign', 'diagEyebrow', 'diagHeading', 'btnSampleDemo',
-  'emailKeepEyebrow', 'emailKeepDesc', 'emailKeepBtn', 'restoreLabel', 'restoreBtn',
-  'tabSoloTitle', 'tabCoupleTitle', 'person1Title', 'person1Note',
-  'labelNameA', 'labelCityA', 'labelDateA', 'labelTimeA', 'unknownTimeA',
-  'person2Title', 'person2Note', 'labelNameB', 'labelCityB', 'labelDateB', 'labelTimeB', 'unknownTimeB',
-  'labelEmail', 'calcGuarantee', 'paywallEyebrow', 'paywallTitle',
-  'bumpCalendarTitle', 'bumpCalendarDesc', 'bumpVaultTitle', 'bumpVaultDesc', 'paywallGuarantee',
-  'calEyebrow', 'calHeading', 'shareEyebrow', 'shareDesc',
-  'worksEyebrow', 'worksHeading', 'work1Title', 'work1Year', 'work1Desc',
-  'work2Title', 'work2Year', 'work2Desc', 'work3Title', 'work3Year', 'work3Desc',
-  'onceEyebrow', 'onceHeading', 'onceBody', 'onceBtn',
-  'rulesEyebrow', 'rulesHeading', 'rule1Title', 'rule1Body', 'rule2Title', 'rule2Body', 'rule3Title', 'rule3Body',
-  'procEyebrow', 'procHeading', 'step1Title', 'step1Body', 'step2Title', 'step2Body', 'step3Title', 'step3Body', 'step4Title', 'step4Body',
-  'faqEyebrow', 'faqHeading', 'faq1Q', 'faq1A', 'faq2Q', 'faq2A', 'faq3Q', 'faq3A', 'faq4Q', 'faq4A',
-  'footTagline', 'footCol1', 'footLinkDiag', 'footLinkLenses', 'footLinkProcess', 'footLinkFaq',
-  'footCol2', 'footLinkGuides', 'footLinkPartners', 'footLinkCouple', 'footCol3', 'footLinkEn', 'footLinkKo', 'footCopy'
-];
-
-function setText(id, val) {
-  const el = document.getElementById(id);
-  if (el && val !== undefined) el.textContent = val;
-}
-
-async function loadLanguage(lang, rerenderResults = true) {
-  const normalized = lang === 'ko' ? 'ko' : 'en';
-  if (!langCache[normalized]) {
-    const res = await fetch(`/lang/${normalized}.json`);
-    langCache[normalized] = await res.json();
-  }
-  currentLang = normalized;
-  i18n = langCache[normalized];
-  langSelect.value = normalized;
-  document.documentElement.lang = normalized;
-  try { localStorage.setItem('sp_lang', normalized); } catch {}
-
-  document.title = i18n.pageTitle;
-  for (const id of TEXT_IDS) {
-    if (i18n[id] !== undefined) setText(id, i18n[id]);
-  }
-
-  const titleEl = document.getElementById('heroTitle');
-  if (hookKey && i18n.hooks && i18n.hooks[hookKey]) {
-    setText('heroEyebrow', i18n.hooks[hookKey].eyebrow);
-    if (titleEl) titleEl.innerHTML = i18n.hooks[hookKey].title;
-  } else {
-    setText('heroEyebrow', i18n.heroEyebrow);
-    if (titleEl && i18n.heroTitleHtml) titleEl.innerHTML = i18n.heroTitleHtml;
-  }
-
-  if (i18n.practiceWords) rebuildManifestoWords(i18n.practiceWords);
-  if (halfPriceInvite) setText('coupleTabPrice', i18n.halfPriceSuffix);
-
-  const emailEl = document.getElementById('userEmail');
-  if (emailEl && i18n.placeholderEmail) emailEl.placeholder = i18n.placeholderEmail;
-
-  setText('btnCalculateText', i18n.btnCalculate);
-  setText('btnCopyShare', i18n.btnCopy);
-  setText('btnOpenCardSvg', i18n.btnCardSvg);
-
-  populateCityOptions(i18n.cities, normalized === 'ko' && !latestChartA ? 'SEOUL' : (citySelectA.value || 'NEW_YORK'));
-  if (normalized === 'ko' && document.getElementById('nameA').value === 'Alex') {
-    document.getElementById('nameA').value = '유진';
-    citySelectA.value = 'SEOUL';
-  } else if (normalized === 'en' && document.getElementById('nameA').value === '유진') {
-    document.getElementById('nameA').value = 'Alex';
-    citySelectA.value = 'NEW_YORK';
-  }
-
-  updateTotalPrice();
-  if (rerenderResults && latestChartA) {
-    await runAnalysis(false);
-  }
-}
-
-langSelect.addEventListener('change', (e) => loadLanguage(e.target.value, true));
-
-function setMode(mode) {
-  currentMode = mode;
-  document.getElementById('tabSolo').classList.toggle('active', mode === 'solo');
-  document.getElementById('tabCouple').classList.toggle('active', mode === 'couple');
-  document.getElementById('partnerBlock').style.display = mode === 'couple' ? 'block' : 'none';
-  updateTotalPrice();
-}
-
-document.getElementById('tabSolo').addEventListener('click', () => setMode('solo'));
-document.getElementById('tabCouple').addEventListener('click', () => setMode('couple'));
-
-document.getElementById('unknownA').addEventListener('change', (e) => {
-  document.getElementById('timeA').disabled = e.target.checked;
-});
-document.getElementById('unknownB').addEventListener('change', (e) => {
-  document.getElementById('timeB').disabled = e.target.checked;
-});
-
-function getBasePrice() {
-  return 9.90;
-}
-
-function updateTotalPrice() {
-  const total = getBasePrice();
-  const formatted = `$${total.toFixed(2)}`;
-  document.getElementById('totalPriceDisplay').textContent = formatted;
-  const prefix = (i18n && i18n.btnUnlockPrefix) ? i18n.btnUnlockPrefix : 'Unlock Full Dossier';
-  document.getElementById('btnUnlockText').textContent = `${prefix} (${formatted})`;
-}
-
-document.getElementById('bumpCalendar').addEventListener('change', updateTotalPrice);
-document.getElementById('bumpVault').addEventListener('change', updateTotalPrice);
-
-function parseInput(suffix) {
-  const dateStr = document.getElementById(`date${suffix}`).value || '1997-02-04';
-  const [year, month, day] = dateStr.split('-').map(Number);
-  const timeStr = document.getElementById(`time${suffix}`).value || '12:00';
-  const [hour, minute] = timeStr.split(':').map(Number);
-  const birthTimeKnown = !document.getElementById(`unknown${suffix}`).checked;
-  const cityKey = document.getElementById(`city${suffix}`).value;
-  const fallbackName = currentLang === 'ko' ? (suffix === 'A' ? '본인' : '상대방') : (suffix === 'A' ? 'You' : 'Partner');
-  const name = document.getElementById(`name${suffix}`).value.trim() || fallbackName;
-  return { name, year, month, day, hour, minute, birthTimeKnown, cityKey };
-}
-
-function renderPillarsGrid(container, pillars) {
-  const t = i18n || {};
-  const cols = [
-    { label: t.colHour || 'Hour Pillar', p: pillars.hour },
-    { label: t.colDay || 'Day Master', p: pillars.day },
-    { label: t.colMonth || 'Month Pillar', p: pillars.month },
-    { label: t.colYear || 'Year Pillar', p: pillars.year },
-  ];
-  container.innerHTML = cols.map(({ label, p }) => {
-    if (!p) {
-      return `
-        <div class="pillar-cell">
-          <div class="pillar-col-name">${label}</div>
-          <div class="pillar-hanja" style="color:var(--faint)">未詳</div>
-          <div class="pillar-en" style="color:var(--muted)">${t.unknownPillarSub || 'Solar 3-Pillar'}</div>
-          <div class="pillar-meta">${t.unknownPillarMeta || 'Time Omitted'}</div>
-        </div>
-      `;
-    }
-    const polLabel = t.polarity?.[p.stem.polarity] || p.stem.polarity;
-    const elLabel = t.elements?.[p.stem.element] || p.stem.element;
-    const aniLabel = t.animals?.[p.branch.animal] || p.branch.animal;
-    const subText = currentLang === 'ko' && p.ko ? `${p.ko} (${p.en})` : p.en;
-    return `
-      <div class="pillar-cell">
-        <div class="pillar-col-name">${label}</div>
-        <div class="pillar-hanja">${p.hanja}</div>
-        <div class="pillar-en">${subText}</div>
-        <div class="pillar-meta">${polLabel} ${elLabel} · ${aniLabel}</div>
-      </div>
-    `;
-  }).join('');
-}
-
-function renderFreeSections(freeList) {
-  document.getElementById('freeSectionsList').innerHTML = (freeList || []).map((sec) => `
-    <article class="free-card" data-sec="${sec.id || ''}">
-      <div class="insight-label">${sec.label}</div>
-      <p class="insight-body">${sec.body}</p>
-    </article>
-  `).join('');
-}
-
-function renderLockedSections(sections, unlocked = false) {
-  const t = i18n || {};
-  const word = unlocked ? (t.unlockWord || 'UNLOCKED') : (t.lockWord || 'LOCKED ANSWER');
-  const ctaHint = t.lockedCtaHint || 'The full answer continuing directly from this opening line unblurs on this screen within 0.5 seconds of unlocking below.';
-  const lockSvg = `
-    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-      <rect x="2.5" y="5.2" width="7" height="5" stroke="currentColor" stroke-width="1.2"/>
-      <path d="M4 5.2V3.8C4 2.7 4.9 1.8 6 1.8C7.1 1.8 8 2.7 8 3.8V5.2" stroke="currentColor" stroke-width="1.2"/>
+      <span id="yyFloatingCouponText">첫 가입 2,000원 할인 받기</span>
+    </span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="9 18 15 12 9 6"></polyline>
     </svg>
-  `;
-  document.getElementById('lockedList').innerHTML = sections.map((sec) => `
-    <article class="locked-card${unlocked ? ' unlocked' : ''}" data-sec="${sec.id}">
-      <div class="locked-meta">
-        <span class="locked-kicker">${sec.label}</span>
-        <span class="lock-status">${lockSvg} <span class="lock-word">${word}</span></span>
+  </button>
+
+  <!-- ======================================================================
+       FIXED 5-TAB BOTTOM NAVIGATION (62px, max-width 448px)
+       ====================================================================== -->
+  <nav class="yy-bottom-nav" id="yyBottomNav" aria-label="하단 메인 메뉴">
+    <button type="button" class="yy-nav-btn is-active" data-bottom-tab="home">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20h14V9.5"></path>
+        <path d="M9.5 20v-6h5v6"></path>
+      </svg>
+      <span>홈</span>
+    </button>
+
+    <button type="button" class="yy-nav-btn" data-bottom-tab="fortune">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"></path>
+        <circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"></circle>
+        <circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"></circle>
+      </svg>
+      <span>운세</span>
+    </button>
+
+    <button type="button" class="yy-nav-btn" data-bottom-tab="chat">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      </svg>
+      <span>채팅</span>
+    </button>
+
+    <button type="button" class="yy-nav-btn" data-bottom-tab="vault">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="4" rx="1"></rect>
+        <path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"></path>
+        <line x1="10" y1="12" x2="14" y2="12"></line>
+      </svg>
+      <span>보관함</span>
+    </button>
+
+    <button type="button" class="yy-nav-btn" data-bottom-tab="my">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M5 20a7 7 0 0 1 14 0"></path>
+      </svg>
+      <span>내 정보</span>
+    </button>
+  </nav>
+
+  <!-- ======================================================================
+       MODAL 1: FIRST-SIGNUP 2,000 WON COUPON BOTTOM SHEET (#3b3b3b)
+       ====================================================================== -->
+  <div class="yy-backdrop" id="yyCouponModal" role="dialog" aria-modal="true" aria-labelledby="yyCouponModalTitle">
+    <div class="yy-bottom-sheet">
+      <div class="yy-sheet-handle"></div>
+      <h2 class="yy-coupon-headline" id="yyCouponModalTitle">지금 닫으면 2,000원이 사라져요</h2>
+
+      <div class="yy-coupon-ticket">
+        <div class="yy-coupon-kicker">첫 가입 할인 쿠폰</div>
+        <div class="yy-coupon-amount">2,000원</div>
+        <div class="yy-coupon-sub">카카오로 가입하고 받기</div>
       </div>
-      <h3 class="locked-title">${sec.title}</h3>
-      ${sec.teaser ? `<p class="locked-teaser">${sec.teaser}</p>` : ''}
-      <p class="locked-copy">${sec.body}</p>
-      <p class="locked-cta-hint">${ctaHint}</p>
-    </article>
-  `).join('');
-}
 
-async function runAnalysis(scrollToResult = true) {
-  const t = i18n || {};
-  const inA = parseInput('A');
-  const inB = currentMode === 'couple' ? parseInput('B') : null;
-  const btnText = document.getElementById('btnCalculateText');
-  if (btnText) btnText.textContent = t.btnCalculating || 'Computing Solar Longitude...';
+      <p class="yy-coupon-limit-note">선착순 첫 가입 한정 · 재발급 없음</p>
 
-  const payload = { mode: currentMode, lang: currentLang, personA: inA };
-  if (inB) payload.personB = inB;
-  if (isReportUnlocked && activeUnlockToken) payload.unlockToken = activeUnlockToken;
+      <button type="button" class="yy-kakao-btn" id="yyClaimCouponBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3C6.48 3 2 6.52 2 10.86c0 2.79 1.85 5.24 4.65 6.62-.15.55-.96 3.55-1 3.74-.05.23.08.23.18.16.08-.05 3.16-2.14 4.43-3 .56.08 1.14.12 1.74.12 5.52 0 10-3.52 10-7.86S17.52 3 12 3z"></path>
+        </svg>
+        <span id="yyClaimCouponBtnText">카카오로 2천원 받기</span>
+      </button>
 
-  const data = await fetch('/api/analyze', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  }).then((r) => r.json());
+      <button type="button" class="yy-sheet-forfeit" id="yyForfeitCouponBtn">혜택을 포기할게요</button>
+    </div>
+  </div>
 
-  if (btnText) btnText.textContent = t.btnCalculate || 'Calculate Astronomical Four Pillars';
-  if (!data.ok) return;
+  <!-- ======================================================================
+       MODAL 2: IN-FRAME LIVE PRODUCT SEARCH OVERLAY
+       ====================================================================== -->
+  <div class="yy-search-overlay" id="yySearchOverlay" role="dialog" aria-modal="true" aria-label="사주 상품 검색">
+    <div class="yy-search-top">
+      <div class="yy-search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
+        </svg>
+        <input
+          type="search"
+          id="yySearchInput"
+          class="yy-search-input"
+          placeholder="정통사주, 연애, 재회, 자미두수 검색"
+          autocomplete="off"
+        />
+      </div>
+      <button type="button" class="yy-search-close" id="yyCloseSearchBtn">닫기</button>
+    </div>
 
-  const chartA = data.chartA;
-  latestChartA = { inA, chartA };
-  latestReport = data.report;
+    <div class="yy-search-body">
+      <p class="yy-eyebrow" style="margin-bottom:10px;">인기 검색 키워드</p>
+      <div class="yy-chip-row" id="yySearchChips">
+        <button type="button" class="yy-kw-chip" data-kw="정통사주">정통사주</button>
+        <button type="button" class="yy-kw-chip" data-kw="연애">연애사주</button>
+        <button type="button" class="yy-kw-chip" data-kw="재회">재회</button>
+        <button type="button" class="yy-kw-chip" data-kw="결혼">결혼사주</button>
+        <button type="button" class="yy-kw-chip" data-kw="자미두수">자미두수</button>
+        <button type="button" class="yy-kw-chip" data-kw="재물">재물운</button>
+        <button type="button" class="yy-kw-chip" data-kw="궁합">궁합</button>
+        <button type="button" class="yy-kw-chip" data-kw="점성술">점성술</button>
+      </div>
 
-  const dstNote = chartA.meta.dstApplied
-    ? (t.telemetryDstOn || 'Historical DST Subtracted (-60m)')
-    : (t.telemetryDstOff || 'Standard Meridian Verified');
-  const degUnit = currentLang === 'ko' ? '도' : ' deg';
-  const minUnit = t.telemetryMin || 'min';
-  document.getElementById('telemetryBar').innerHTML = `
-    <span>${t.telemetrySolar || 'Solar Longitude'}: <span class="telemetry-strong">${chartA.meta.solarLongitude}${degUnit}</span></span>
-    <span>${dstNote}</span>
-    <span>${t.telemetryOffset || 'True Solar Offset'}: <span class="telemetry-strong">${chartA.meta.lonCorrectionMin} ${minUnit}</span></span>
-  `;
+      <p class="yy-eyebrow" id="yySearchCountLabel" style="margin-bottom:10px;">추천 사주 전체 (14)</p>
+      <div id="yySearchResults"></div>
+    </div>
+  </div>
 
-  const matrixSuffix = t.matrixSuffix || 'FOUR PILLARS MATRIX';
-  renderPillarsGrid(document.getElementById('pillarsGridA'), chartA.pillars);
-  document.getElementById('pillarsOwnerLabel').textContent = `${inA.name.toUpperCase()} : ${matrixSuffix}`;
+  <!-- ======================================================================
+       MODAL 3: INTERACTIVE 3-QUESTION FREE MINI TEST MODAL
+       ====================================================================== -->
+  <div class="yy-backdrop" id="yyQuizModal" role="dialog" aria-modal="true" aria-labelledby="yyQuizModalTitle">
+    <div class="yy-bottom-sheet" style="background:#222226;">
+      <div class="yy-sheet-handle"></div>
+      <div id="yyQuizContainer">
+        <h2 class="yy-coupon-headline" id="yyQuizModalTitle" style="font-size:19px;text-align:left;">무료 관계 신호 민감도 검사</h2>
+      </div>
+    </div>
+  </div>
 
-  if (currentMode === 'solo') {
-    document.getElementById('partnerPillarsWrap').style.display = 'none';
-    document.getElementById('resKicker').textContent = `${t.kickerSoloPrefix || '60-GAPJA ARCHETYPE'} : ${chartA.archetype.code.toUpperCase()}`;
-    document.getElementById('resScore').textContent = chartA.dohwasal.score;
-    document.getElementById('resScoreLabel').textContent = t.scoreUnitSolo || 'DOHWASAL INDEX';
-  } else if (data.chartB && data.compatibility) {
-    document.getElementById('partnerPillarsWrap').style.display = 'block';
-    document.getElementById('pillarsPartnerLabel').textContent = `${inB.name.toUpperCase()} : ${matrixSuffix}`;
-    renderPillarsGrid(document.getElementById('pillarsGridB'), data.chartB.pillars);
-    document.getElementById('resKicker').textContent = t.kickerCouple || 'HONGYEON RED-THREAD SYNASTRY';
-    document.getElementById('resScore').textContent = data.compatibility.score;
-    document.getElementById('resScoreLabel').textContent = t.scoreUnitCouple || 'RED-THREAD SCORE';
-  }
+  <!-- ======================================================================
+       MODAL 4: QUICK SAJU PROFILE SWITCHER / EDITOR MODAL
+       ====================================================================== -->
+  <div class="yy-backdrop" id="yyProfileModal" role="dialog" aria-modal="true" aria-labelledby="yyProfileModalTitle">
+    <div class="yy-bottom-sheet" style="background:#222226;">
+      <div class="yy-sheet-handle"></div>
+      <h2 class="yy-coupon-headline" id="yyProfileModalTitle" style="font-size:19px;text-align:left;margin-bottom:6px;">내 사주 프로필 · 일간 계산</h2>
+      <p style="margin:0 0 16px;font-size:12.5px;color:var(--dragon-muted);">
+        생년월일시를 저장하면 천문 만세력 엔진으로 정확한 일간(日干)과 사주 원국이 즉시 계산됩니다.
+      </p>
 
-  document.getElementById('resHeadline').textContent = latestReport.headline;
-  document.getElementById('resSub').textContent = latestReport.subheadline;
-  renderFreeSections(latestReport.freeSections || (latestReport.freeInsight ? [latestReport.freeInsight] : []));
-
-  renderLockedSections(latestReport.lockedSections, isReportUnlocked);
-  if (isReportUnlocked) {
-    document.getElementById('paywallBox').classList.add('hidden');
-    document.getElementById('unlockedExtras').classList.add('visible');
-    if (document.getElementById('bumpCalendar').checked) {
-      document.getElementById('calendarSection').style.display = 'block';
-      document.getElementById('calendarGrid').innerHTML = latestReport.calendarAddon.map((w) => `
-        <div class="cal-cell">
-          <div class="cal-month">${w.month}</div>
-          <div class="cal-copy">${w.focus}</div>
+      <form id="yyProfileForm">
+        <div class="yy-form-group">
+          <label class="yy-form-label" for="yyInputName">이름 / 닉네임</label>
+          <input type="text" id="yyInputName" class="yy-input" value="서연" maxlength="12" required />
         </div>
-      `).join('');
-    }
-  } else {
-    document.getElementById('paywallBox').classList.remove('hidden');
-    document.getElementById('unlockedExtras').classList.remove('visible');
-  }
-  updateTotalPrice();
 
-  const resultsEl = document.getElementById('resultsWrap');
-  resultsEl.classList.add('visible');
-  if (scrollToResult && !params.has('autorun')) {
-    resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
+        <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:10px;">
+          <div class="yy-form-group">
+            <label class="yy-form-label" for="yyInputBirthDate">양력 생년월일</label>
+            <input type="date" id="yyInputBirthDate" class="yy-input" value="1997-05-15" required />
+          </div>
 
-document.getElementById('sajuForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  isReportUnlocked = false;
-  await runAnalysis(true);
+          <div class="yy-form-group">
+            <label class="yy-form-label" for="yyInputGender">성별</label>
+            <select id="yyInputGender" class="yy-select">
+              <option value="female" selected>여성</option>
+              <option value="male">남성</option>
+            </select>
+          </div>
+        </div>
 
-  const email = document.getElementById('userEmail').value.trim();
-  if (latestChartA) {
-    fetch('/api/preview-lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mode: currentMode, email, archetype: latestChartA.chartA.archetype.code, utm: utmPayload }),
-    }).catch(() => {});
-  }
-});
+        <div class="yy-form-group">
+          <label class="yy-form-label" for="yyInputHour">태어난 시간</label>
+          <select id="yyInputHour" class="yy-select">
+            <option value="unknown">모름 (삼주 분석)</option>
+            <option value="0">자시 (23:30 ~ 01:29)</option>
+            <option value="2">축시 (01:30 ~ 03:29)</option>
+            <option value="4">인시 (03:30 ~ 05:29)</option>
+            <option value="6">묘시 (05:30 ~ 07:29)</option>
+            <option value="8">진시 (07:30 ~ 09:29)</option>
+            <option value="10">사시 (09:30 ~ 11:29)</option>
+            <option value="12">오시 (11:30 ~ 13:29)</option>
+            <option value="14" selected>미시 (13:30 ~ 15:29)</option>
+            <option value="16">신시 (15:30 ~ 17:29)</option>
+            <option value="18">유시 (17:30 ~ 19:29)</option>
+            <option value="20">술시 (19:30 ~ 21:29)</option>
+            <option value="22">해시 (21:30 ~ 23:29)</option>
+          </select>
+        </div>
 
-document.getElementById('btnUnlockNow').addEventListener('click', async () => {
-  if (!latestReport || !latestChartA) return;
-  const includeCalendar = document.getElementById('bumpCalendar').checked;
-  const includeVault = document.getElementById('bumpVault').checked;
-  const email = document.getElementById('userEmail').value.trim();
+        <button type="submit" class="yy-resume-cta" style="margin-top:6px;">일간 적용 및 프로필 저장하기</button>
+      </form>
 
-  const trackedUtm = {
-    ...utmPayload,
-    utm_content: utmPayload.utm_content && utmPayload.utm_content !== 'direct' ? `edA-${utmPayload.utm_content}` : 'edition-a',
-  };
-  const res = await fetch('/api/checkout-intent', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      mode: currentMode,
-      halfPriceInvite,
-      includeCalendar,
-      includeVault,
-      email,
-      utm: trackedUtm,
-    }),
-  }).then((r) => r.json()).catch(() => ({ ok: true, checkoutMode: 'instant_sandbox' }));
+      <a href="/bot/880066/form" class="yy-review-more-btn" style="margin-top:10px;">
+        MZ법사 1:1 정통사주 바로 입력하러 가기 →
+      </a>
+      <button type="button" class="yy-sheet-forfeit" id="yyCloseProfileModalBtn">닫기</button>
+    </div>
+  </div>
 
-  try {
-    localStorage.setItem('sp_pending_chart', JSON.stringify({
-      mode: currentMode,
-      lang: currentLang,
-      inA: parseInput('A'),
-      inB: currentMode === 'couple' ? parseInput('B') : null,
-      includeCalendar,
-      includeVault,
-      orderId: res.orderId || null,
-    }));
-  } catch {}
+  <!-- ======================================================================
+       MODAL 5: LEGAL / CUSTOMER SUPPORT INFO MODAL
+       ====================================================================== -->
+  <div class="yy-backdrop" id="yyLegalModal" role="dialog" aria-modal="true" aria-labelledby="yyLegalTitle">
+    <div class="yy-bottom-sheet" style="background:#222226;">
+      <div class="yy-sheet-handle"></div>
+      <h2 class="yy-coupon-headline" id="yyLegalTitle" style="font-size:18px;text-align:left;">안내</h2>
+      <div id="yyLegalBody" style="font-size:13px;line-height:1.65;color:rgba(255,255,255,0.8);margin-bottom:16px;"></div>
+      <button type="button" class="yy-review-more-btn" id="yyCloseLegalBtn">확인</button>
+    </div>
+  </div>
 
-  if (res.checkoutUrl) {
-    openSeoulPillarsCheckout({
-      lang: currentLang,
-      dossierTitle: latestReport?.headline || '',
-      priceDisplay: document.getElementById('totalPriceDisplay')?.textContent || '$9.90',
-      orderId: res.orderId || '',
-      checkoutUrl: res.checkoutUrl,
-      onUnlocked: async (verifiedToken) => {
-        activeUnlockToken = verifiedToken;
-        isReportUnlocked = true;
-        await runAnalysis(false);
-        const { inA } = latestChartA;
-        const token = btoa([
-          encodeURIComponent(inA.name),
-          `${inA.year}-${String(inA.month).padStart(2, '0')}-${String(inA.day).padStart(2, '0')}`,
-          `${String(inA.hour).padStart(2, '0')}:${String(inA.minute).padStart(2, '0')}`,
-          inA.cityKey,
-          inA.birthTimeKnown ? '1' : '0',
-        ].join('|'));
-        document.getElementById('shareUrlInput').value = `${window.location.origin}/?lang=${currentLang}&partner=${encodeURIComponent(token)}#diagnostic`;
-      },
-    });
-    return;
-  }
-
-  isReportUnlocked = true;
-  renderLockedSections(latestReport.lockedSections, true);
-  document.getElementById('paywallBox').classList.add('hidden');
-
-  const calSec = document.getElementById('calendarSection');
-  if (includeCalendar) {
-    calSec.style.display = 'block';
-    document.getElementById('calendarGrid').innerHTML = latestReport.calendarAddon.map((w) => `
-      <div class="cal-cell">
-        <div class="cal-month">${w.month}</div>
-        <div class="cal-copy">${w.focus}</div>
+  <!-- ======================================================================
+       MODAL 6: SEQUENTIAL LAUNCH (COMING SOON) GUIDE MODAL
+       ====================================================================== -->
+  <div class="yy-backdrop" id="yyComingSoonModal" role="dialog" aria-modal="true" aria-labelledby="yyComingSoonTitle">
+    <div class="yy-bottom-sheet" style="background:#222226;">
+      <div class="yy-sheet-handle"></div>
+      <div style="margin-bottom:8px;">
+        <span class="yy-tag-soon">오픈 예정 안내</span>
       </div>
-    `).join('');
-  } else {
-    calSec.style.display = 'none';
-  }
+      <h2 class="yy-coupon-headline" id="yyComingSoonTitle" style="font-size:18.5px;text-align:left;margin-bottom:8px;">순차 오픈 예정 콘텐츠입니다</h2>
+      <p id="yyComingSoonDesc" style="margin:0 0 16px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,0.84);">
+        지금 가장 인기 있는 <strong>핵심 사주 3종(MZ법사 · 홍련 연애사주 · 재회사주)</strong>을 먼저 만나보세요!
+      </p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+        <a href="/bot/880066/intro" class="yy-counselor-card" style="margin:0;padding:11px 12px;" data-save-history="MZ 법사 정통사주">
+          <div class="yy-counselor-thumb" style="width:44px;height:44px;">
+            <img src="/assets/yongyong/mzb_hero.png" data-fallback-src="/img/eave.webp" alt="MZ 법사 정통사주" />
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:11px;color:#ff8566;font-weight:800;">인기 TOP 1 · 총운</div>
+            <strong style="font-size:14.5px;color:#fff;">MZ 법사 정통사주 바로가기 →</strong>
+          </div>
+        </a>
+        <a href="/sera.html" class="yy-counselor-card" style="margin:0;padding:11px 12px;" data-save-history="홍련의 연애사주">
+          <div class="yy-counselor-thumb" style="width:44px;height:44px;">
+            <img src="/assets/sera/hero_match.jpg" alt="홍련의 연애사주" />
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:11px;color:#ff94b8;font-weight:800;">인기 TOP 2 · 연애</div>
+            <strong style="font-size:14.5px;color:#fff;">홍련의 연애사주 바로가기 →</strong>
+          </div>
+        </a>
+        <a href="/bot/880063/intro" class="yy-counselor-card" style="margin:0;padding:11px 12px;" data-save-history="나를 지키는 재회사주">
+          <div class="yy-counselor-thumb" style="width:44px;height:44px;">
+            <img src="/assets/yongyong/reunion_hero.png" data-fallback-src="/assets/sera/cracked_heart.jpg" alt="나를 지키는 재회사주" />
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:11px;color:#ffd66b;font-weight:800;">인기 TOP 3 · 재회</div>
+            <strong style="font-size:14.5px;color:#fff;">나를 지키는 재회사주 바로가기 →</strong>
+          </div>
+        </a>
+      </div>
+      <button type="button" class="yy-review-more-btn" id="yyCloseComingSoonBtn">닫기</button>
+    </div>
+  </div>
 
-  const { inA } = latestChartA;
-  const rawPartner = [
-    encodeURIComponent(inA.name),
-    `${inA.year}-${String(inA.month).padStart(2, '0')}-${String(inA.day).padStart(2, '0')}`,
-    `${String(inA.hour).padStart(2, '0')}:${String(inA.minute).padStart(2, '0')}`,
-    inA.cityKey,
-    inA.birthTimeKnown ? '1' : '0',
-  ].join('|');
-  const token = btoa(rawPartner);
-  document.getElementById('shareUrlInput').value = `${window.location.origin}/?lang=${currentLang}&partner=${encodeURIComponent(token)}#diagnostic`;
-  document.getElementById('unlockedExtras').classList.add('visible');
-});
+  <!-- Toast Notification -->
+  <div class="yy-toast" id="yyToast" role="status" aria-live="polite"></div>
 
-document.getElementById('btnCopyShare').addEventListener('click', async () => {
-  const inp = document.getElementById('shareUrlInput');
-  inp.select();
-  try {
-    await navigator.clipboard.writeText(inp.value);
-    document.getElementById('btnCopyShare').textContent = (i18n && i18n.btnCopied) || 'Copied';
-    setTimeout(() => { document.getElementById('btnCopyShare').textContent = (i18n && i18n.btnCopy) || 'Copy Invite Link'; }, 1800);
-  } catch {}
-});
-
-document.getElementById('btnOpenCardSvg').addEventListener('click', () => {
-  if (!latestChartA) return;
-  const { inA } = latestChartA;
-  const q = new URLSearchParams({
-    year: String(inA.year),
-    month: String(inA.month),
-    day: String(inA.day),
-    hour: String(inA.hour),
-    minute: String(inA.minute),
-    known: inA.birthTimeKnown ? '1' : '0',
-    city: inA.cityKey,
-    name: inA.name,
-  });
-  window.open(`/api/share-card.svg?${q.toString()}`, '_blank', 'noopener');
-});
-
-let initialLang = params.get('lang');
-if (!initialLang) {
-  try { initialLang = localStorage.getItem('sp_lang'); } catch {}
-}
-await loadLanguage(initialLang === 'ko' ? 'ko' : 'en', false);
-
-if (hookKey && i18n?.hooks?.[hookKey]) {
-  setMode(i18n.hooks[hookKey].mode);
-}
-
-if (params.has('partner')) {
-  try {
-    const raw = atob(params.get('partner'));
-    const [pNameEnc, pDate, pTime, pCity, pKnown] = raw.split('|');
-    const pName = decodeURIComponent(pNameEnc || '');
-    if (pDate) {
-      halfPriceInvite = true;
-      document.getElementById('inviteBanner').classList.add('active');
-      document.getElementById('coupleTabPrice').textContent = (i18n && i18n.halfPriceSuffix) || '$6.45 (50% Off)';
-      document.getElementById('nameB').value = pName || 'Partner';
-      document.getElementById('dateB').value = pDate;
-      if (pTime) document.getElementById('timeB').value = pTime;
-      if (pCity && CITY_KEYS.includes(pCity)) citySelectB.value = pCity;
-      document.getElementById('unknownB').checked = pKnown === '0';
-      document.getElementById('timeB').disabled = pKnown === '0';
-      setMode('couple');
-    }
-  } catch {}
-}
-
-if (params.has('unlocked')) {
-  let verifiedToken = params.get('sale_id') || params.get('order_id') || '';
-  try {
-    const savedRaw = localStorage.getItem('sp_pending_chart');
-    if (savedRaw) {
-      const saved = JSON.parse(savedRaw);
-      if (!verifiedToken && saved.orderId && String(saved.orderId).startsWith('GEM-SP_')) {
-        verifiedToken = saved.orderId;
-      }
-      if (saved.lang && saved.lang !== currentLang) await loadLanguage(saved.lang, false);
-      if (saved.mode) setMode(saved.mode);
-      if (saved.inA) {
-        document.getElementById('nameA').value = saved.inA.name || '';
-        document.getElementById('dateA').value = `${saved.inA.year}-${String(saved.inA.month).padStart(2, '0')}-${String(saved.inA.day).padStart(2, '0')}`;
-        document.getElementById('timeA').value = `${String(saved.inA.hour ?? 12).padStart(2, '0')}:${String(saved.inA.minute ?? 0).padStart(2, '0')}`;
-        if (saved.inA.cityKey) citySelectA.value = saved.inA.cityKey;
-        document.getElementById('unknownA').checked = !saved.inA.birthTimeKnown;
-        document.getElementById('timeA').disabled = !saved.inA.birthTimeKnown;
-      }
-      if (saved.inB) {
-        document.getElementById('nameB').value = saved.inB.name || '';
-        document.getElementById('dateB').value = `${saved.inB.year}-${String(saved.inB.month).padStart(2, '0')}-${String(saved.inB.day).padStart(2, '0')}`;
-        document.getElementById('timeB').value = `${String(saved.inB.hour ?? 12).padStart(2, '0')}:${String(saved.inB.minute ?? 0).padStart(2, '0')}`;
-        if (saved.inB.cityKey) citySelectB.value = saved.inB.cityKey;
-        document.getElementById('unknownB').checked = !saved.inB.birthTimeKnown;
-        document.getElementById('timeB').disabled = !saved.inB.birthTimeKnown;
-      }
-    }
-  } catch {}
-  if (verifiedToken) {
-    activeUnlockToken = verifiedToken;
-    isReportUnlocked = true;
-    broadcastIframeUnlockIfEmbedded(verifiedToken);
-  } else {
-    isReportUnlocked = false;
-  }
-  await runAnalysis(true);
-  if (isReportUnlocked && latestChartA) {
-    const { inA } = latestChartA;
-    const token = btoa([
-      encodeURIComponent(inA.name),
-      `${inA.year}-${String(inA.month).padStart(2, '0')}-${String(inA.day).padStart(2, '0')}`,
-      `${String(inA.hour).padStart(2, '0')}:${String(inA.minute).padStart(2, '0')}`,
-      inA.cityKey,
-      inA.birthTimeKnown ? '1' : '0',
-    ].join('|'));
-    document.getElementById('shareUrlInput').value = `${window.location.origin}/?lang=${currentLang}&partner=${encodeURIComponent(token)}#diagnostic`;
-  }
-} else if (params.has('autorun') || params.has('demo')) {
-  setTimeout(() => document.getElementById('sajuForm').requestSubmit(), 60);
-}
-
-function syncAuxiliaryCopy() {
-  if (!i18n) return;
-  const restoreInp = document.getElementById('restoreInput');
-  if (restoreInp && i18n.restorePlaceholder) restoreInp.placeholder = i18n.restorePlaceholder;
-  const restoreBtn = document.getElementById('btnRestorePurchase');
-  if (restoreBtn && i18n.restoreBtn) restoreBtn.textContent = i18n.restoreBtn;
-  const keepInp = document.getElementById('emailKeepInput');
-  if (keepInp && i18n.emailKeepPlaceholder) keepInp.placeholder = i18n.emailKeepPlaceholder;
-  const keepBtn = document.getElementById('btnEmailKeep');
-  if (keepBtn && i18n.emailKeepBtn) keepBtn.textContent = i18n.emailKeepBtn;
-}
-
-syncAuxiliaryCopy();
-
-const secondaryCta = document.getElementById('ctaSecondaryLink');
-if (secondaryCta) {
-  secondaryCta.addEventListener('click', () => setMode('couple'));
-}
-const footCouple = document.getElementById('footLinkCouple');
-if (footCouple) {
-  footCouple.addEventListener('click', () => setMode('couple'));
-}
-
-document.getElementById('btnEmailKeep').addEventListener('click', async () => {
-  const keepInp = document.getElementById('emailKeepInput');
-  const email = keepInp.value.trim();
-  if (!email || !email.includes('@')) {
-    keepInp.focus();
-    return;
-  }
-  const mainEmail = document.getElementById('userEmail');
-  if (mainEmail && !mainEmail.value) mainEmail.value = email;
-  await fetch('/api/preview-lead', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      mode: currentMode,
-      email,
-      archetype: latestChartA?.chartA?.archetype?.code || 'unknown',
-      utm: utmPayload,
-    }),
-  }).catch(() => {});
-  document.getElementById('btnEmailKeep').textContent = (i18n && i18n.emailKeepDone) || 'Saved!';
-});
-
-document.getElementById('btnSampleDemo').addEventListener('click', async () => {
-  document.getElementById('nameA').value = currentLang === 'ko' ? '서연' : 'Claire';
-  document.getElementById('dateA').value = '1995-07-14';
-  document.getElementById('timeA').value = '21:10';
-  document.getElementById('unknownA').checked = false;
-  document.getElementById('timeA').disabled = false;
-  citySelectA.value = currentLang === 'ko' ? 'SEOUL' : 'NEW_YORK';
-  isReportUnlocked = false;
-  await runAnalysis(true);
-  syncAuxiliaryCopy();
-});
-
-document.getElementById('btnRestorePurchase').addEventListener('click', async () => {
-  const val = document.getElementById('restoreInput').value.trim();
-  if (!val || val.length < 8) {
-    document.getElementById('restoreInput').focus();
-    return;
-  }
-  activeUnlockToken = val;
-  isReportUnlocked = true;
-  await runAnalysis(false);
-});
-
-langSelect.addEventListener('change', () => setTimeout(syncAuxiliaryCopy, 50));
-document.getElementById('sajuForm').addEventListener('submit', () => setTimeout(syncAuxiliaryCopy, 180));
-</script>
+  <script src="/js/global-platform.js" defer></script>
+  <script type="module" src="/js/yongyong-shell.js"></script>
 </body>
 </html>
