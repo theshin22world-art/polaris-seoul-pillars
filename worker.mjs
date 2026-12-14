@@ -93,6 +93,8 @@ export default {
         mappedAsset = '/legal';
       } else if (p === '/ad-kit') {
         mappedAsset = '/ad-kit';
+      } else if (p === '/spiderweb') {
+        mappedAsset = '/spiderweb';
       }
       if (mappedAsset) {
         const assetUrl = new URL(mappedAsset, url.origin);

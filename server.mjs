@@ -246,6 +246,44 @@ export function createAppServer() {
       }
     }
 
+    if (req.method === 'POST' && url.pathname === '/api/events') {
+      try {
+        const body = await readJsonBody(req);
+        const eventRow = {
+          ts: new Date().toISOString(),
+          event: String(body.event || 'funnel_view').slice(0, 64),
+          funnel: String(body.funnel || 'unknown').slice(0, 32),
+          locale: String(body.locale || 'ko').slice(0, 12),
+          path: String(body.path || '').slice(0, 180),
+          extra: body.extra && typeof body.extra === 'object' ? body.extra : {},
+          spiderAttribution: body.spiderAttribution || body.attribution || null,
+        };
+        fs.appendFileSync(path.join(DATA_DIR, 'spiderweb-events.jsonl'), JSON.stringify(eventRow) + '\n', 'utf8');
+        return sendJson(res, 200, { ok: true });
+      } catch {
+        return sendJson(res, 200, { ok: false });
+      }
+    }
+
+    if (isRead && url.pathname === '/api/events') {
+      const evFile = path.join(DATA_DIR, 'spiderweb-events.jsonl');
+      let rows = [];
+      if (fs.existsSync(evFile)) {
+        const lines = fs.readFileSync(evFile, 'utf8').trim().split('\n').filter(Boolean);
+        rows = lines.slice(-50).map((l) => {
+          try { return JSON.parse(l); } catch { return null; }
+        }).filter(Boolean);
+      }
+      return sendJson(res, 200, { ok: true, count: rows.length, recent: rows });
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/checkout') {
+      const aliasUrl = new URL('/api/platform/checkout', url.origin);
+      if (await handleGlobalPlatformApi(req, res, aliasUrl, DATA_DIR)) {
+        return;
+      }
+    }
+
     if (req.method === 'POST' && url.pathname === '/api/preview-lead') {
       try {
         const body = await readJsonBody(req);
@@ -343,6 +381,7 @@ export function createAppServer() {
           includeVault: Boolean(body.includeVault),
           includeOneClickBundle: Boolean(body.includeOneClickBundle),
           metadata,
+          spiderAttribution: body.spiderAttribution || null,
           checkoutMode: process.env.LIVE_CHECKOUT_URL ? 'live_redirect' : 'instant_preview_sandbox',
           checkoutUrl: buildGumroadCheckoutUrl(process.env.LIVE_CHECKOUT_URL, { orderId, email: body.email, metadata }),
         };
@@ -497,6 +536,8 @@ export function createAppServer() {
         mappedHtml = path.join(PUBLIC_DIR, 'legal.html');
       } else if (p === '/ad-kit') {
         mappedHtml = path.join(PUBLIC_DIR, 'ad-kit.html');
+      } else if (p === '/spiderweb') {
+        mappedHtml = path.join(PUBLIC_DIR, 'spiderweb.html');
       }
       if (mappedHtml && fs.existsSync(mappedHtml)) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });

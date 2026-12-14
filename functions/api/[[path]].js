@@ -30,9 +30,18 @@ export async function onRequest(context) {
     return json(200, { ok: true, service: 'polaris-seoul-pillars', runtime: 'cloudflare-edge', flagships: ['mzb-880066', 'sera-880058', 'reunion-880063', 'marriage-880039'] });
   }
 
-  if (url.pathname.startsWith('/api/platform/')) {
-    const gpResp = await handleGlobalPlatformEdge(request, url);
+  if (url.pathname.startsWith('/api/platform/') || (request.method === 'POST' && url.pathname === '/api/checkout')) {
+    const targetUrl = url.pathname === '/api/checkout' ? new URL('/api/platform/checkout', url.origin) : url;
+    const gpResp = await handleGlobalPlatformEdge(request, targetUrl);
     if (gpResp) return gpResp;
+  }
+
+  if (url.pathname === '/api/events') {
+    if (request.method === 'POST') {
+      const body = await request.json().catch(() => ({}));
+      return json(200, { ok: true, event: body.event || 'tracked', runtime: 'cloudflare-edge' });
+    }
+    return json(200, { ok: true, count: 0, recent: [], runtime: 'cloudflare-edge' });
   }
 
   if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname === '/api/sera/motion-manifest') {
@@ -248,6 +257,7 @@ export async function onRequest(context) {
       pricingLadder: activeLadder,
       totalUsd,
       metadata,
+      spiderAttribution: body.spiderAttribution || null,
       checkoutMode: env?.LIVE_CHECKOUT_URL ? 'live_redirect' : 'instant_preview_sandbox',
       checkoutUrl: buildGumroadCheckoutUrl(env?.LIVE_CHECKOUT_URL, { orderId, email: body.email, metadata }),
     });

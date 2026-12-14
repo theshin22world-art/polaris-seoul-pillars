@@ -2901,6 +2901,10 @@
       state.isPaid = true;
       state.currentChapter = chParam >= 1 && chParam <= 14 ? chParam : 1;
       startCalculationRitual();
+    } else if (stepMode === 'result' || stepMode === 'teaser') {
+      if (!state.form.name) state.form.name = '김서윤';
+      if (!state.form.contact) state.form.contact = 'guest@lunapillars.com';
+      startCalculationRitual();
     } else if (demoMode === 'paid' || chParam >= 1) {
       launchFictionalPreview(true, chParam >= 1 && chParam <= 14 ? chParam : 1);
     } else if (demoMode === '1' || demoMode === 'teaser') {

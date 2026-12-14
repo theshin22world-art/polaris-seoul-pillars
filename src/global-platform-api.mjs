@@ -1568,6 +1568,8 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
         status: 'CAPTURED',
         unlockToken,
         reportUrl,
+        spiderAttribution: body.spiderAttribution || null,
+        utm: body.utm || null,
         createdAt: now.toISOString(),
       };
 
@@ -1660,6 +1662,8 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
               finalAmount,
               grossUsd: usdEquiv,
               email: buyerEmail,
+              spiderAttribution: body.spiderAttribution || null,
+              utm: body.utm || null,
             }) + '\n',
             'utf8'
           );
