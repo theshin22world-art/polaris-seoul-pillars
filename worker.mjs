@@ -74,9 +74,9 @@ export default {
     if (env?.ASSETS && (request.method === 'GET' || request.method === 'HEAD')) {
       let mappedAsset = null;
       if (p === '/' || p === '/yongyong' || p === '/fortune' || p === '/app-chat' || p === '/box' || p === '/mypage' || p === '/saju') {
-        mappedAsset = '/yongyong-home.html';
+        mappedAsset = '/yongyong-home';
       } else if (p === '/reunion' || p.startsWith('/bot/880063')) {
-        mappedAsset = '/reunion.html';
+        mappedAsset = '/reunion';
       } else if (
         p === '/mzb' ||
         p.startsWith('/bot/880066') ||
@@ -85,16 +85,22 @@ export default {
         p.startsWith('/bot/880008') ||
         p.startsWith('/bot/880005')
       ) {
-        mappedAsset = '/mzb.html';
+        mappedAsset = '/mzb';
       } else if (p === '/sera' || p.startsWith('/bot/880058') || p.startsWith('/bot/880060') || p.startsWith('/bot/880064')) {
-        mappedAsset = '/sera.html';
+        mappedAsset = '/sera';
       } else if (p === '/terms' || p === '/privacy' || p === '/refund' || p === '/legal') {
-        mappedAsset = '/legal.html';
+        mappedAsset = '/legal';
       } else if (p === '/ad-kit') {
-        mappedAsset = '/ad-kit.html';
+        mappedAsset = '/ad-kit';
       }
       if (mappedAsset) {
-        return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL(mappedAsset, request.url), request)));
+        const assetUrl = new URL(mappedAsset, url.origin);
+        let assetResp = await env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+        if (assetResp.status >= 300 && assetResp.status < 400 && assetResp.headers.get('location')) {
+          const followUrl = new URL(assetResp.headers.get('location'), url.origin);
+          assetResp = await env.ASSETS.fetch(new Request(followUrl.toString(), request));
+        }
+        return withSecurityHeaders(assetResp);
       }
     }
 
