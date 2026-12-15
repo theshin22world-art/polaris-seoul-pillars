@@ -454,6 +454,115 @@ export function formatCurrencyAmount(amount, currency = 'USD', locale = 'en') {
   return `$${num.toFixed(2)}`;
 }
 
+export function resolvePayPalEnvConfig(env = {}) {
+  const safeEnv = env && typeof env === 'object' ? env : {};
+  const clientId = String(safeEnv.PAYPAL_CLIENT_ID || '').trim();
+  const clientSecret = String(safeEnv.PAYPAL_CLIENT_SECRET || '').trim();
+  const mode = String(safeEnv.PAYPAL_MODE || 'live').trim().toLowerCase() === 'sandbox' ? 'sandbox' : 'live';
+  const webhookId = String(safeEnv.PAYPAL_WEBHOOK_ID || '').trim();
+  const merchantEmail = String(safeEnv.PAYPAL_MERCHANT_EMAIL || 'theshin22world@gmail.com').trim();
+  const baseUrl = mode === 'sandbox' ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com';
+  const liveEnabled = Boolean(clientId && clientSecret);
+  return {
+    clientId,
+    clientSecret,
+    mode,
+    webhookId,
+    merchantEmail,
+    baseUrl,
+    liveEnabled,
+  };
+}
+
+export function buildPublicPayPalBootstrap(env = {}) {
+  const cfg = resolvePayPalEnvConfig(env);
+  return {
+    liveEnabled: cfg.liveEnabled,
+    clientId: cfg.clientId || null,
+    mode: cfg.mode,
+    merchantEmail: cfg.merchantEmail,
+  };
+}
+
+export function computePayPalSettlement(finalAmount, marketCurrency = 'USD') {
+  const cur = String(marketCurrency || 'USD').trim().toUpperCase();
+  const rawNum = Math.max(0, Number(finalAmount) || 0);
+
+  if (cur === 'JPY') {
+    const jpyInt = Math.max(100, Math.round(rawNum));
+    return {
+      currency: 'JPY',
+      valueStr: String(jpyInt),
+      numeric: jpyInt,
+      converted: false,
+    };
+  }
+
+  if (cur === 'IDR') {
+    const usd = Math.max(1.0, Number((rawNum / 15800).toFixed(2)));
+    return {
+      currency: 'USD',
+      valueStr: usd.toFixed(2),
+      numeric: usd,
+      converted: true,
+      fxRate: 15800,
+      sourceCurrency: 'IDR',
+      sourceAmount: Math.round(rawNum),
+      fxNote: `PayPal Global settles IDR in USD ($${usd.toFixed(2)} USD)`,
+    };
+  }
+
+  if (cur === 'KRW') {
+    const usd = Math.max(1.0, Number((rawNum / 1380).toFixed(2)));
+    return {
+      currency: 'USD',
+      valueStr: usd.toFixed(2),
+      numeric: usd,
+      converted: true,
+      fxRate: 1380,
+      sourceCurrency: 'KRW',
+      sourceAmount: Math.round(rawNum),
+      fxNote: `PayPal Global settles KRW in USD ($${usd.toFixed(2)} USD)`,
+    };
+  }
+
+  const usdExact = Number(rawNum.toFixed(2));
+  return {
+    currency: 'USD',
+    valueStr: rawNum.toFixed(2),
+    numeric: usdExact,
+    converted: false,
+  };
+}
+
+function encodePayPalBasicAuth(clientId, clientSecret) {
+  const credentials = `${clientId}:${clientSecret}`;
+  if (typeof globalThis.btoa === 'function') {
+    return globalThis.btoa(credentials);
+  }
+  if (typeof Buffer !== 'undefined') {
+    return Buffer.from(credentials, 'utf8').toString('base64');
+  }
+  throw new Error('Base64 encoder unavailable in current runtime');
+}
+
+export async function getPayPalAccessToken(baseUrl, clientId, clientSecret) {
+  const resp = await fetch(`${baseUrl}/v1/oauth2/token`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Basic ${encodePayPalBasicAuth(clientId, clientSecret)}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+      Accept: 'application/json',
+    },
+    body: 'grant_type=client_credentials',
+  });
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok || !data.access_token) {
+    throw new Error(data.error_description || data.error || `PayPal OAuth token request failed (HTTP ${resp.status})`);
+  }
+  return data.access_token;
+}
+
 function parseBirthParts(birthDateStr = '1997-05-15', birthHourStr = '14:00') {
   const m = String(birthDateStr || '1997-05-15').match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
   const year = m ? Number(m[1]) : 1997;
@@ -1030,15 +1139,17 @@ function resolveSessionContext(db, locale, requestedSessionId) {
   };
 }
 
-function buildMemberStatePayload(db, locale, sessionId, member) {
+function buildMemberStatePayload(db, locale, sessionId, member, env = {}) {
   const marketConfig = MARKET_CONFIGS[locale] || MARKET_CONFIGS.ko;
   const presetMember = db.members[`mem_preset_${locale}`] || null;
+  const paypal = buildPublicPayPalBootstrap(env);
 
   if (!member) {
     return {
       ok: true,
       locale,
       sessionId: 'logged_out',
+      paypal,
       marketConfig: {
         ...marketConfig,
         presetPreview: presetMember
@@ -1074,6 +1185,7 @@ function buildMemberStatePayload(db, locale, sessionId, member) {
     ok: true,
     locale,
     sessionId,
+    paypal,
     marketConfig: {
       ...marketConfig,
       presetPreview: presetMember
@@ -1168,8 +1280,255 @@ function buildDefaultSavedPaymentMethods(provider, email, phone, locale) {
   ];
 }
 
-export async function handleGlobalPlatformApi(req, res, url, dataDir) {
-  if (!url || !url.pathname || !url.pathname.startsWith('/api/platform/')) {
+const processedPayPalWebhookIds = new Set();
+
+function readHeaderCaseInsensitive(headers, targetName) {
+  if (!headers) return '';
+  const low = String(targetName || '').toLowerCase();
+  if (typeof headers.get === 'function') {
+    return String(headers.get(targetName) || headers.get(low) || '').trim();
+  }
+  for (const [k, v] of Object.entries(headers)) {
+    if (String(k).toLowerCase() === low) {
+      return Array.isArray(v) ? String(v[0] || '').trim() : String(v || '').trim();
+    }
+  }
+  return '';
+}
+
+function computeOrderPricingContext(db, member, locale, body = {}) {
+  const market = MARKET_CONFIGS[locale];
+  const tier = body.tier === 'bundle' ? 'bundle' : 'single';
+  const tierConfig = market.pricing[tier];
+  const botId = String(body.botId || 'sera-love').trim();
+  const sku = String(body.sku || tierConfig.sku).trim();
+
+  let subtotal = Number(tierConfig.price);
+  if (locale === 'ko' && Number(body.customSubtotal) >= 9900) {
+    subtotal = Math.round(Number(body.customSubtotal));
+  }
+
+  const requestedCouponCode = String(body.couponCode || '').trim().toUpperCase();
+  const wallet = db.couponsByMember[member.memberId] || [];
+  let appliedCoupon = null;
+
+  if (requestedCouponCode && requestedCouponCode !== 'NONE') {
+    appliedCoupon =
+      wallet.find(
+        (c) =>
+          c.code === requestedCouponCode &&
+          c.status === 'ACTIVE' &&
+          c.currency === market.currency &&
+          (c.minTier === 'any' || c.minTier === tier)
+      ) || null;
+
+    if (!appliedCoupon) {
+      const catalogMatch = findPromoDefinition(requestedCouponCode, locale);
+      if (
+        catalogMatch &&
+        catalogMatch.currency === market.currency &&
+        (catalogMatch.minTier === 'any' || catalogMatch.minTier === tier)
+      ) {
+        appliedCoupon = catalogMatch;
+      }
+    }
+  }
+
+  const discount = appliedCoupon ? Math.min(subtotal, Number(appliedCoupon.discountAmount) || 0) : 0;
+  const rawFinal = Math.max(0, subtotal - discount);
+  const finalAmount = market.decimals === 0 ? Math.round(rawFinal) : Number(rawFinal.toFixed(2));
+  const settlement = computePayPalSettlement(finalAmount, market.currency);
+  const title = String(body.title || tierConfig.name).trim();
+
+  return {
+    market,
+    tier,
+    tierConfig,
+    botId,
+    sku,
+    subtotal,
+    wallet,
+    appliedCoupon,
+    discount,
+    finalAmount,
+    settlement,
+    title,
+  };
+}
+
+function resolveDefaultReportUrl(botId, explicitUrl = '') {
+  const cleaned = String(explicitUrl || '').trim();
+  if (cleaned) return cleaned;
+  if (botId.includes('mzb')) return '/bot/880066/result?unlocked=1';
+  if (botId.includes('reunion')) return '/bot/880063/result?unlocked=1';
+  if (botId.includes('marriage')) return '/bot/880039/result?unlocked=1';
+  return '/sera.html?unlocked=1';
+}
+
+function fulfillOrderAndUnlockVault({
+  db,
+  dataDir,
+  member,
+  locale,
+  pricing,
+  body,
+  orderId,
+  paypalCaptureId,
+  paypalOrderId = null,
+  paymentMethod,
+  buyerEmail,
+  buyerName,
+  liveCaptured = false,
+  capturedSettlement = null,
+}) {
+  const { market, tier, botId, sku, subtotal, wallet, appliedCoupon, discount, finalAmount, settlement, title } = pricing;
+  const now = new Date();
+  const unlockToken = `GEM-SP_${orderId}`;
+  const reportUrl = resolveDefaultReportUrl(botId, body.reportUrl);
+  const activeSettlement = capturedSettlement || settlement;
+
+  const order = {
+    orderId,
+    paypalOrderId: paypalOrderId || null,
+    paypalCaptureId,
+    liveCaptured: Boolean(liveCaptured),
+    locale,
+    botId,
+    sku,
+    tier,
+    title,
+    paymentMethod,
+    merchant: market.merchantName,
+    buyerName,
+    buyerEmail,
+    birthSummary:
+      String(body.birthSummary || '').trim() ||
+      `${member.birthDate} ${member.birthHour} (${member.timezone})`,
+    subtotal,
+    discount,
+    finalAmount,
+    currency: market.currency,
+    settlementCurrency: activeSettlement.currency,
+    settlementValue: activeSettlement.valueStr,
+    settlementConverted: Boolean(activeSettlement.converted),
+    displaySubtotal: formatCurrencyAmount(subtotal, market.currency, locale),
+    displayDiscount: discount > 0 ? `-${formatCurrencyAmount(discount, market.currency, locale)}` : null,
+    displayFinalAmount: formatCurrencyAmount(finalAmount, market.currency, locale),
+    couponCode: appliedCoupon ? appliedCoupon.code : null,
+    status: 'CAPTURED',
+    unlockToken,
+    reportUrl,
+    spiderAttribution: body.spiderAttribution || null,
+    utm: body.utm || null,
+    createdAt: now.toISOString(),
+  };
+
+  const memberOrders = db.ordersByMember[member.memberId] || [];
+  memberOrders.unshift(order);
+  db.ordersByMember[member.memberId] = memberOrders;
+
+  if (appliedCoupon) {
+    const walletCoupon = wallet.find((c) => c.code === appliedCoupon.code);
+    if (walletCoupon) {
+      walletCoupon.usedCount = (walletCoupon.usedCount || 0) + 1;
+      walletCoupon.lastUsedAt = now.toISOString();
+      if (!walletCoupon.reusableWelcome) {
+        walletCoupon.status = 'USED';
+      }
+    }
+  }
+
+  const vault = db.vaultByMember[member.memberId] || { unlockedBots: [], items: [] };
+  const botsToUnlock =
+    tier === 'bundle'
+      ? Array.from(new Set([botId, 'sera-love', 'mzb-main', 'reunion-main', 'marriage-destiny']))
+      : [botId];
+
+  for (const bId of botsToUnlock) {
+    if (!vault.unlockedBots.includes(bId)) {
+      vault.unlockedBots.push(bId);
+    }
+  }
+
+  const thumb = botId.includes('mzb')
+    ? '/assets/yongyong/mzb_hero.png'
+    : botId.includes('reunion')
+    ? '/assets/yongyong/reunion_hero.png'
+    : botId.includes('marriage')
+    ? '/assets/yongyong/marriage_hero.png'
+    : '/assets/sera/hero_match.jpg';
+
+  vault.items = [
+    {
+      botId,
+      title,
+      status:
+        locale === 'ko'
+          ? '결제 완료 · 즉시 열람'
+          : locale === 'ja'
+          ? '決済完了 · 解放済み'
+          : locale === 'id'
+          ? 'LUNAS · TERBUKA PENUH'
+          : 'CAPTURED · UNLOCKED',
+      orderId,
+      paypalCaptureId,
+      displayAmount: order.displayFinalAmount,
+      url: reportUrl,
+      thumb,
+      unlockedAt: now.toISOString(),
+    },
+    ...(vault.items || []).filter((it) => it.orderId !== orderId),
+  ].slice(0, 25);
+
+  db.vaultByMember[member.memberId] = vault;
+  savePlatformDb(dataDir, db);
+
+  try {
+    const usdEquiv =
+      activeSettlement.currency === 'USD'
+        ? Number(activeSettlement.valueStr)
+        : market.currency === 'JPY'
+        ? Number((finalAmount / 150).toFixed(2))
+        : Number((finalAmount / 1380).toFixed(2));
+    if (nodeFs && nodePath && dataDir) {
+      nodeFs.appendFileSync(
+        nodePath.join(dataDir, 'confirmed-sales.jsonl'),
+        JSON.stringify({
+          ts: now.toISOString(),
+          provider: paymentMethod,
+          liveCaptured: Boolean(liveCaptured),
+          orderId,
+          paypalOrderId: paypalOrderId || null,
+          paypalCaptureId,
+          providerOrderId: paypalCaptureId,
+          locale,
+          sku,
+          skuTag: `[GEMINI] ${sku}`,
+          botId,
+          tier,
+          currency: market.currency,
+          finalAmount,
+          settlementCurrency: activeSettlement.currency,
+          settlementValue: activeSettlement.valueStr,
+          grossUsd: usdEquiv,
+          email: buyerEmail,
+          spiderAttribution: body.spiderAttribution || null,
+          utm: body.utm || null,
+        }) + '\n',
+        'utf8'
+      );
+    }
+  } catch {
+    // Non-blocking ledger append
+  }
+
+  return { order, unlockToken, vault, coupons: wallet };
+}
+
+export async function handleGlobalPlatformApi(req, res, url, dataDir, env = {}) {
+  const isPlatformPath = Boolean(url && url.pathname && url.pathname.startsWith('/api/platform/'));
+  const isPayPalWebhookPath = Boolean(url && url.pathname === '/api/webhooks/paypal');
+  if (!isPlatformPath && !isPayPalWebhookPath) {
     return false;
   }
 
@@ -1185,13 +1544,14 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
 
   const db = loadPlatformDb(dataDir);
   const pathname = url.pathname;
+  const ppCfg = resolvePayPalEnvConfig(env);
 
   // 1. GET /api/platform/bootstrap?locale=en|id|ja|ko&sessionId=...
   if ((req.method === 'GET' || req.method === 'HEAD') && pathname === '/api/platform/bootstrap') {
     const locale = normalizeLocale(url.searchParams.get('locale'));
     const requestedSessionId = url.searchParams.get('sessionId') || '';
     const { sessionId, member } = resolveSessionContext(db, locale, requestedSessionId);
-    sendJson(res, 200, buildMemberStatePayload(db, locale, sessionId, member));
+    sendJson(res, 200, buildMemberStatePayload(db, locale, sessionId, member, env));
     return true;
   }
 
@@ -1229,7 +1589,7 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
           }
         }
         savePlatformDb(dataDir, db);
-        sendJson(res, 200, buildMemberStatePayload(db, locale, presetSessionId, presetMember));
+        sendJson(res, 200, buildMemberStatePayload(db, locale, presetSessionId, presetMember, env));
         return true;
       }
 
@@ -1328,7 +1688,7 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
       };
 
       savePlatformDb(dataDir, db);
-      sendJson(res, 200, buildMemberStatePayload(db, locale, sessionId, member));
+      sendJson(res, 200, buildMemberStatePayload(db, locale, sessionId, member, env));
       return true;
     } catch (err) {
       sendJson(res, 400, { ok: false, error: err.message || 'Login failed' });
@@ -1347,7 +1707,7 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
         savePlatformDb(dataDir, db);
       }
       sendJson(res, 200, {
-        ...buildMemberStatePayload(db, locale, 'logged_out', null),
+        ...buildMemberStatePayload(db, locale, 'logged_out', null, env),
         signedOut: true,
       });
       return true;
@@ -1406,7 +1766,7 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
       member.updatedAt = new Date().toISOString();
 
       savePlatformDb(dataDir, db);
-      sendJson(res, 200, buildMemberStatePayload(db, locale, sessionId, member));
+      sendJson(res, 200, buildMemberStatePayload(db, locale, sessionId, member, env));
       return true;
     } catch (err) {
       sendJson(res, 400, { ok: false, error: err.message || 'Profile update failed' });
@@ -1475,7 +1835,7 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
     }
   }
 
-  // 6. POST /api/platform/checkout
+  // 6. POST /api/platform/checkout (Instant Preview / Local PG Checkout)
   if (req.method === 'POST' && pathname === '/api/platform/checkout') {
     try {
       const body = await readJsonBody(req);
@@ -1488,47 +1848,7 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
         member = db.members[`mem_preset_${locale}`];
       }
 
-      const tier = body.tier === 'bundle' ? 'bundle' : 'single';
-      const tierConfig = market.pricing[tier];
-      const botId = String(body.botId || 'sera-love').trim();
-      const sku = String(body.sku || tierConfig.sku).trim();
-
-      let subtotal = Number(tierConfig.price);
-      if (locale === 'ko' && Number(body.customSubtotal) >= 9900) {
-        subtotal = Math.round(Number(body.customSubtotal));
-      }
-
-      // Apply coupon from member wallet or promo catalog
-      const requestedCouponCode = String(body.couponCode || '').trim().toUpperCase();
-      const wallet = db.couponsByMember[member.memberId] || [];
-      let appliedCoupon = null;
-
-      if (requestedCouponCode && requestedCouponCode !== 'NONE') {
-        appliedCoupon =
-          wallet.find(
-            (c) =>
-              c.code === requestedCouponCode &&
-              c.status === 'ACTIVE' &&
-              c.currency === market.currency &&
-              (c.minTier === 'any' || c.minTier === tier)
-          ) || null;
-
-        if (!appliedCoupon) {
-          const catalogMatch = findPromoDefinition(requestedCouponCode, locale);
-          if (
-            catalogMatch &&
-            catalogMatch.currency === market.currency &&
-            (catalogMatch.minTier === 'any' || catalogMatch.minTier === tier)
-          ) {
-            appliedCoupon = catalogMatch;
-          }
-        }
-      }
-
-      const discount = appliedCoupon ? Math.min(subtotal, Number(appliedCoupon.discountAmount) || 0) : 0;
-      const rawFinal = Math.max(0, subtotal - discount);
-      const finalAmount = market.decimals === 0 ? Math.round(rawFinal) : Number(rawFinal.toFixed(2));
-
+      const pricing = computeOrderPricingContext(db, member, locale, body);
       const now = new Date();
       const ymd = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}${String(
         now.getUTCDate()
@@ -1538,159 +1858,29 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
 
       const orderId = `GEM-PP-${ymd}-${randOrder}`;
       const paypalCaptureId = `PAYPAL-CAP-${randCap}`;
-      const unlockToken = `GEM-SP_${orderId}`;
-
       const buyerEmail = String(body.buyerEmail || member.email || '').trim();
       const buyerName = String(body.buyerName || member.name || '').trim();
       const paymentMethod = String(body.paymentMethod || market.gateways[0].name).trim();
-      const title = String(body.title || tierConfig.name).trim();
-      const reportUrl =
-        String(body.reportUrl || '').trim() ||
-        (botId.includes('mzb')
-          ? '/bot/880066/result?unlocked=1'
-          : botId.includes('reunion')
-          ? '/bot/880063/result?unlocked=1'
-          : botId.includes('marriage')
-          ? '/bot/880039/result?unlocked=1'
-          : '/sera.html?unlocked=1');
 
-      const order = {
+      const fulfilled = fulfillOrderAndUnlockVault({
+        db,
+        dataDir,
+        member,
+        locale,
+        pricing,
+        body,
         orderId,
         paypalCaptureId,
-        locale,
-        botId,
-        sku,
-        tier,
-        title,
         paymentMethod,
-        merchant: market.merchantName,
-        buyerName,
         buyerEmail,
-        birthSummary:
-          String(body.birthSummary || '').trim() ||
-          `${member.birthDate} ${member.birthHour} (${member.timezone})`,
-        subtotal,
-        discount,
-        finalAmount,
-        currency: market.currency,
-        displaySubtotal: formatCurrencyAmount(subtotal, market.currency, locale),
-        displayDiscount: discount > 0 ? `-${formatCurrencyAmount(discount, market.currency, locale)}` : null,
-        displayFinalAmount: formatCurrencyAmount(finalAmount, market.currency, locale),
-        couponCode: appliedCoupon ? appliedCoupon.code : null,
-        status: 'CAPTURED',
-        unlockToken,
-        reportUrl,
-        spiderAttribution: body.spiderAttribution || null,
-        utm: body.utm || null,
-        createdAt: now.toISOString(),
-      };
-
-      // Persist order into member ledger
-      const memberOrders = db.ordersByMember[member.memberId] || [];
-      memberOrders.unshift(order);
-      db.ordersByMember[member.memberId] = memberOrders;
-
-      // Mark coupon used (keep reusable welcome active while incrementing usedCount)
-      if (appliedCoupon) {
-        const walletCoupon = wallet.find((c) => c.code === appliedCoupon.code);
-        if (walletCoupon) {
-          walletCoupon.usedCount = (walletCoupon.usedCount || 0) + 1;
-          walletCoupon.lastUsedAt = now.toISOString();
-          if (!walletCoupon.reusableWelcome) {
-            walletCoupon.status = 'USED';
-          }
-        }
-      }
-
-      // Unlock bot(s) in member vault
-      const vault = db.vaultByMember[member.memberId] || { unlockedBots: [], items: [] };
-      const botsToUnlock =
-        tier === 'bundle'
-          ? Array.from(new Set([botId, 'sera-love', 'mzb-main', 'reunion-main', 'marriage-destiny']))
-          : [botId];
-
-      for (const bId of botsToUnlock) {
-        if (!vault.unlockedBots.includes(bId)) {
-          vault.unlockedBots.push(bId);
-        }
-      }
-
-      const thumb = botId.includes('mzb')
-        ? '/assets/yongyong/mzb_hero.png'
-        : botId.includes('reunion')
-        ? '/assets/yongyong/reunion_hero.png'
-        : botId.includes('marriage')
-        ? '/assets/yongyong/marriage_hero.png'
-        : '/assets/sera/hero_match.jpg';
-
-      vault.items = [
-        {
-          botId,
-          title,
-          status:
-            locale === 'ko'
-              ? '결제 완료 · 즉시 열람'
-              : locale === 'ja'
-              ? '決済完了 · 解放済み'
-              : locale === 'id'
-              ? 'LUNAS · TERBUKA PENUH'
-              : 'CAPTURED · UNLOCKED',
-          orderId,
-          paypalCaptureId,
-          displayAmount: order.displayFinalAmount,
-          url: reportUrl,
-          thumb,
-          unlockedAt: now.toISOString(),
-        },
-        ...(vault.items || []).filter((it) => it.orderId !== orderId),
-      ].slice(0, 25);
-
-      db.vaultByMember[member.memberId] = vault;
-      savePlatformDb(dataDir, db);
-
-      // Also append to confirmed-sales.jsonl for unified analytics ledger
-      try {
-        const usdEquiv =
-          market.currency === 'USD'
-            ? finalAmount
-            : market.currency === 'IDR'
-            ? Number((finalAmount / 15880).toFixed(2))
-            : market.currency === 'JPY'
-            ? Number((finalAmount / 150).toFixed(2))
-            : Number((finalAmount / 1380).toFixed(2));
-        if (nodeFs && nodePath && dataDir) {
-          nodeFs.appendFileSync(
-            nodePath.join(dataDir, 'confirmed-sales.jsonl'),
-            JSON.stringify({
-              ts: now.toISOString(),
-              provider: paymentMethod,
-              orderId,
-              paypalCaptureId,
-              locale,
-              sku,
-              botId,
-              tier,
-              currency: market.currency,
-              finalAmount,
-              grossUsd: usdEquiv,
-              email: buyerEmail,
-              spiderAttribution: body.spiderAttribution || null,
-              utm: body.utm || null,
-            }) + '\n',
-            'utf8'
-          );
-        }
-      } catch {
-        // Non-blocking ledger append
-      }
+        buyerName,
+        liveCaptured: false,
+      });
 
       sendJson(res, 200, {
         ok: true,
         sessionId,
-        order,
-        unlockToken,
-        vault,
-        coupons: wallet,
+        ...fulfilled,
       });
       return true;
     } catch (err) {
@@ -1699,12 +1889,382 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
     }
   }
 
+  // 7. POST /api/platform/paypal/create-order (Real Live PayPal REST Orders v2)
+  if (req.method === 'POST' && pathname === '/api/platform/paypal/create-order') {
+    try {
+      if (!ppCfg.liveEnabled) {
+        sendJson(res, 503, {
+          ok: false,
+          liveEnabled: false,
+          error: 'PayPal live credentials (PAYPAL_CLIENT_ID / PAYPAL_CLIENT_SECRET) are not configured.',
+        });
+        return true;
+      }
+
+      const body = await readJsonBody(req);
+      const locale = normalizeLocale(body.locale);
+      let { member } = resolveSessionContext(db, locale, body.sessionId);
+      if (!member) {
+        member = db.members[`mem_preset_${locale}`];
+      }
+
+      const pricing = computeOrderPricingContext(db, member, locale, body);
+      const { market, tier, botId, appliedCoupon, subtotal, discount, finalAmount, settlement, title } = pricing;
+
+      const now = new Date();
+      const ymd = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}${String(
+        now.getUTCDate()
+      ).padStart(2, '0')}`;
+      const internalRef = `GEM-PP-${ymd}-${randomHex(3).toUpperCase()}`;
+
+      const accessToken = await getPayPalAccessToken(ppCfg.baseUrl, ppCfg.clientId, ppCfg.clientSecret);
+      const ppOrderPayload = {
+        intent: 'CAPTURE',
+        purchase_units: [
+          {
+            reference_id: internalRef,
+            custom_id: JSON.stringify({
+              locale,
+              botId,
+              tier,
+              couponCode: appliedCoupon ? appliedCoupon.code : '',
+            }).slice(0, 127),
+            description: title.slice(0, 120),
+            amount: {
+              currency_code: settlement.currency,
+              value: settlement.valueStr,
+            },
+          },
+        ],
+        application_context: {
+          brand_name: 'ViBiVi Science Lab',
+          shipping_preference: 'NO_SHIPPING',
+          user_action: 'PAY_NOW',
+        },
+      };
+
+      const ppResp = await fetch(`${ppCfg.baseUrl}/v2/checkout/orders`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(ppOrderPayload),
+      });
+
+      const ppData = await ppResp.json().catch(() => ({}));
+      if (!ppResp.ok || !ppData.id) {
+        const detailMsg =
+          ppData?.details?.[0]?.description ||
+          ppData?.details?.[0]?.issue ||
+          ppData?.message ||
+          `PayPal create-order failed (HTTP ${ppResp.status})`;
+        sendJson(res, 400, { ok: false, error: detailMsg });
+        return true;
+      }
+
+      sendJson(res, 200, {
+        ok: true,
+        paypalOrderId: ppData.id,
+        internalRef,
+        subtotal,
+        discount,
+        finalAmount,
+        couponCode: appliedCoupon ? appliedCoupon.code : null,
+        settlement,
+        displayLocalAmount: formatCurrencyAmount(finalAmount, market.currency, locale),
+      });
+      return true;
+    } catch (err) {
+      sendJson(res, 400, { ok: false, error: err.message || 'PayPal create-order error' });
+      return true;
+    }
+  }
+
+  // 8. POST /api/platform/paypal/capture-order (Real Live PayPal REST Orders v2 Capture + Instant Vault Unlock)
+  if (req.method === 'POST' && pathname === '/api/platform/paypal/capture-order') {
+    try {
+      if (!ppCfg.liveEnabled) {
+        sendJson(res, 503, {
+          ok: false,
+          liveEnabled: false,
+          error: 'PayPal live credentials (PAYPAL_CLIENT_ID / PAYPAL_CLIENT_SECRET) are not configured.',
+        });
+        return true;
+      }
+
+      const body = await readJsonBody(req);
+      const paypalOrderId = String(body.paypalOrderId || '').trim();
+      if (!paypalOrderId) {
+        sendJson(res, 400, { ok: false, error: 'Missing paypalOrderId for capture.' });
+        return true;
+      }
+
+      const locale = normalizeLocale(body.locale);
+      let { sessionId, member } = resolveSessionContext(db, locale, body.sessionId);
+      if (!member) {
+        sessionId = `sess_preset_${locale}`;
+        member = db.members[`mem_preset_${locale}`];
+      }
+
+      // Idempotency guard: if this paypalOrderId was already captured in session ledger, return it cleanly
+      const existingMemberOrders = db.ordersByMember[member.memberId] || [];
+      const alreadyCaptured = existingMemberOrders.find((o) => o.paypalOrderId === paypalOrderId);
+      if (alreadyCaptured) {
+        sendJson(res, 200, {
+          ok: true,
+          liveCaptured: true,
+          duplicate: true,
+          sessionId,
+          order: alreadyCaptured,
+          unlockToken: alreadyCaptured.unlockToken,
+          vault: db.vaultByMember[member.memberId] || { unlockedBots: [], items: [] },
+          coupons: db.couponsByMember[member.memberId] || [],
+        });
+        return true;
+      }
+
+      const accessToken = await getPayPalAccessToken(ppCfg.baseUrl, ppCfg.clientId, ppCfg.clientSecret);
+      const capResp = await fetch(
+        `${ppCfg.baseUrl}/v2/checkout/orders/${encodeURIComponent(paypalOrderId)}/capture`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+        }
+      );
+
+      const ppCapture = await capResp.json().catch(() => ({}));
+      const unit = ppCapture?.purchase_units?.[0] || {};
+      const captureObj = unit?.payments?.captures?.[0] || null;
+      const isCompleted =
+        ppCapture?.status === 'COMPLETED' || captureObj?.status === 'COMPLETED';
+
+      if (!capResp.ok || !isCompleted) {
+        const detailMsg =
+          ppCapture?.details?.[0]?.description ||
+          ppCapture?.details?.[0]?.issue ||
+          ppCapture?.message ||
+          `PayPal capture was not completed (HTTP ${capResp.status})`;
+        sendJson(res, 400, { ok: false, error: detailMsg });
+        return true;
+      }
+
+      const pricing = computeOrderPricingContext(db, member, locale, body);
+      const now = new Date();
+      const ymd = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}${String(
+        now.getUTCDate()
+      ).padStart(2, '0')}`;
+
+      const refId = String(unit?.reference_id || '').trim();
+      const orderId = refId.startsWith('GEM-PP-')
+        ? refId
+        : `GEM-PP-${ymd}-${randomHex(3).toUpperCase()}`;
+      const realCaptureId = String(captureObj?.id || ppCapture.id || `PAYPAL-LIVE-${randomHex(4).toUpperCase()}`);
+      const payerEmail = String(ppCapture?.payer?.email_address || '').trim();
+      const payerName = [ppCapture?.payer?.name?.given_name, ppCapture?.payer?.name?.surname]
+        .filter(Boolean)
+        .join(' ')
+        .trim();
+
+      const buyerEmail = String(body.buyerEmail || payerEmail || member.email || '').trim();
+      const buyerName = String(body.buyerName || payerName || member.name || '').trim();
+      const capturedCurrency = String(captureObj?.amount?.currency_code || pricing.settlement.currency);
+      const capturedValueStr = String(captureObj?.amount?.value || pricing.settlement.valueStr);
+
+      const fulfilled = fulfillOrderAndUnlockVault({
+        db,
+        dataDir,
+        member,
+        locale,
+        pricing,
+        body,
+        orderId,
+        paypalOrderId: ppCapture.id || paypalOrderId,
+        paypalCaptureId: realCaptureId,
+        paymentMethod: 'PayPal Live',
+        buyerEmail,
+        buyerName,
+        liveCaptured: true,
+        capturedSettlement: {
+          ...pricing.settlement,
+          currency: capturedCurrency,
+          valueStr: capturedValueStr,
+        },
+      });
+
+      sendJson(res, 200, {
+        ok: true,
+        liveCaptured: true,
+        sessionId,
+        ...fulfilled,
+      });
+      return true;
+    } catch (err) {
+      sendJson(res, 400, { ok: false, error: err.message || 'PayPal capture-order error' });
+      return true;
+    }
+  }
+
+  // 9. POST /api/webhooks/paypal (and /api/platform/webhooks/paypal)
+  if (req.method === 'POST' && (pathname === '/api/webhooks/paypal' || pathname === '/api/platform/webhooks/paypal')) {
+    try {
+      const eventBody = await readJsonBody(req);
+      const eventId = String(eventBody?.id || '').trim();
+      const eventType = String(eventBody?.event_type || '').trim();
+
+      // Verify webhook signature via PayPal REST API when PAYPAL_WEBHOOK_ID and credentials are set
+      let signatureVerified = false;
+      if (ppCfg.webhookId && ppCfg.clientId && ppCfg.clientSecret) {
+        const transmissionId = readHeaderCaseInsensitive(req.headers, 'paypal-transmission-id');
+        const transmissionTime = readHeaderCaseInsensitive(req.headers, 'paypal-transmission-time');
+        const transmissionSig = readHeaderCaseInsensitive(req.headers, 'paypal-transmission-sig');
+        const certUrl = readHeaderCaseInsensitive(req.headers, 'paypal-cert-url');
+        const authAlgo = readHeaderCaseInsensitive(req.headers, 'paypal-auth-algo');
+
+        if (!transmissionId || !transmissionTime || !transmissionSig || !certUrl || !authAlgo) {
+          sendJson(res, 401, { ok: false, error: 'Missing PayPal webhook signature headers.' });
+          return true;
+        }
+
+        const accessToken = await getPayPalAccessToken(ppCfg.baseUrl, ppCfg.clientId, ppCfg.clientSecret);
+        const verifyResp = await fetch(`${ppCfg.baseUrl}/v1/notifications/verify-webhook-signature`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            auth_algo: authAlgo,
+            cert_url: certUrl,
+            transmission_id: transmissionId,
+            transmission_sig: transmissionSig,
+            transmission_time: transmissionTime,
+            webhook_id: ppCfg.webhookId,
+            webhook_event: eventBody,
+          }),
+        });
+        const verifyData = await verifyResp.json().catch(() => ({}));
+        if (!verifyResp.ok || verifyData.verification_status !== 'SUCCESS') {
+          sendJson(res, 401, { ok: false, error: 'PayPal webhook signature verification failed.' });
+          return true;
+        }
+        signatureVerified = true;
+      }
+
+      if (eventId && processedPayPalWebhookIds.has(eventId)) {
+        sendJson(res, 200, { ok: true, duplicate: true, eventId, eventType, verified: signatureVerified });
+        return true;
+      }
+      if (eventId) {
+        processedPayPalWebhookIds.add(eventId);
+      }
+
+      if (eventType === 'PAYMENT.CAPTURE.COMPLETED' || eventType === 'CHECKOUT.ORDER.APPROVED') {
+        try {
+          if (nodeFs && nodePath && dataDir) {
+            const webhookLogPath = nodePath.join(dataDir, 'paypal-webhooks.jsonl');
+            let alreadyInFile = false;
+            if (eventId && nodeFs.existsSync(webhookLogPath)) {
+              const lines = nodeFs.readFileSync(webhookLogPath, 'utf8').split(/\r?\n/).filter(Boolean);
+              alreadyInFile = lines.some((line) => {
+                try {
+                  return JSON.parse(line).eventId === eventId;
+                } catch {
+                  return false;
+                }
+              });
+            }
+            if (!alreadyInFile) {
+              const resource = eventBody?.resource || {};
+              const captureId = String(resource.id || '');
+              const amtVal = Number(resource?.amount?.value || resource?.purchase_units?.[0]?.amount?.value || 0);
+              const amtCur = String(
+                resource?.amount?.currency_code || resource?.purchase_units?.[0]?.amount?.currency_code || 'USD'
+              );
+              nodeFs.appendFileSync(
+                webhookLogPath,
+                JSON.stringify({
+                  ts: new Date().toISOString(),
+                  eventId,
+                  eventType,
+                  resourceId: captureId,
+                  currency: amtCur,
+                  value: amtVal,
+                  verified: signatureVerified,
+                }) + '\n',
+                'utf8'
+              );
+
+              if (eventType === 'PAYMENT.CAPTURE.COMPLETED' && captureId) {
+                const salesPath = nodePath.join(dataDir, 'confirmed-sales.jsonl');
+                let saleExists = false;
+                if (nodeFs.existsSync(salesPath)) {
+                  saleExists = nodeFs
+                    .readFileSync(salesPath, 'utf8')
+                    .split(/\r?\n/)
+                    .filter(Boolean)
+                    .some((line) => {
+                      try {
+                        const row = JSON.parse(line);
+                        return row.paypalCaptureId === captureId || row.providerOrderId === captureId;
+                      } catch {
+                        return false;
+                      }
+                    });
+                }
+                if (!saleExists) {
+                  const grossUsd = amtCur === 'JPY' ? Number((amtVal / 150).toFixed(2)) : amtVal;
+                  nodeFs.appendFileSync(
+                    salesPath,
+                    JSON.stringify({
+                      ts: new Date().toISOString(),
+                      provider: 'PayPal Webhook',
+                      liveCaptured: true,
+                      providerOrderId: captureId,
+                      paypalCaptureId: captureId,
+                      skuTag: '[GEMINI] SEOUL_PILLARS_PAYPAL_LIVE',
+                      currency: amtCur,
+                      finalAmount: amtVal,
+                      grossUsd,
+                    }) + '\n',
+                    'utf8'
+                  );
+                }
+              }
+            }
+          }
+        } catch {
+          // Non-blocking webhook persistence on serverless edge
+        }
+      }
+
+      sendJson(res, 200, {
+        ok: true,
+        eventId: eventId || null,
+        eventType: eventType || 'RECEIVED',
+        verified: signatureVerified,
+      });
+      return true;
+    } catch (err) {
+      sendJson(res, 400, { ok: false, error: err.message || 'Invalid PayPal webhook payload' });
+      return true;
+    }
+  }
+
   sendJson(res, 404, { ok: false, error: `Unknown platform endpoint: ${pathname}` });
   return true;
 }
 
-export async function handleGlobalPlatformEdge(request, url) {
-  if (!url || !url.pathname || !url.pathname.startsWith('/api/platform/')) {
+export async function handleGlobalPlatformEdge(request, url, env = {}) {
+  const isPlatformPath = Boolean(url && url.pathname && url.pathname.startsWith('/api/platform/'));
+  const isPayPalWebhookPath = Boolean(url && url.pathname === '/api/webhooks/paypal');
+  if (!isPlatformPath && !isPayPalWebhookPath) {
     return null;
   }
   let parsedBody = {};
@@ -1718,7 +2278,11 @@ export async function handleGlobalPlatformEdge(request, url) {
   let statusOut = 200;
   let headersOut = { 'Content-Type': 'application/json; charset=utf-8' };
   let bodyOut = '';
-  const mockReq = { method: request.method, body: parsedBody };
+  const mockReq = {
+    method: request.method,
+    headers: request.headers,
+    body: parsedBody,
+  };
   const mockRes = {
     writeHead(st, hdrs) {
       statusOut = st;
@@ -1728,7 +2292,7 @@ export async function handleGlobalPlatformEdge(request, url) {
       bodyOut = str || '';
     },
   };
-  await handleGlobalPlatformApi(mockReq, mockRes, url, null);
+  await handleGlobalPlatformApi(mockReq, mockRes, url, null, env);
   return new Response(request.method === 'HEAD' ? null : bodyOut, {
     status: statusOut,
     headers: headersOut,

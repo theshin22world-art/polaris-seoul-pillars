@@ -17,6 +17,8 @@
     LOGGED_OUT: 'gp_logged_out',
     UNLOCK_PREFIX: 'gp_unlocked_',
     UNLOCK_ORDER_PREFIX: 'gp_order_',
+    UNLOCK_TOKEN: 'gp_unlock_token',
+    UNLOCK_TOKEN_PREFIX: 'gp_unlock_token_',
   };
 
   const SUPPORTED = ['ko', 'en', 'id', 'ja'];
@@ -591,6 +593,12 @@
     selectedGateway: 'paypal',
     selectedCouponCode: '',
     paypalStep: false,
+    paypalConfig: {
+      liveEnabled: false,
+      clientId: null,
+      mode: 'live',
+      merchantEmail: 'theshin22world@gmail.com',
+    },
   };
 
   function safeGetStorage(key) {
@@ -849,6 +857,7 @@
       }
     }
     if (data.marketConfig) state.marketConfig = data.marketConfig;
+    state.paypalConfig = data.paypal || state.paypalConfig || { liveEnabled: false };
     state.member = data.member || null;
     state.coupons = Array.isArray(data.coupons) ? data.coupons : [];
     state.orders = Array.isArray(data.orders) ? data.orders : [];
@@ -1963,6 +1972,76 @@
   // ==========================================================================
   // 3. 2-Tier High-Margin Global Checkout & PayPal Express 0.5s Auto-Unlock
   // ==========================================================================
+  let loadedPayPalSdkKey = '';
+  let activePayPalSdkPromise = null;
+
+  function computePayPalSettlementClient(finalAmount, marketCurrency) {
+    const cur = String(marketCurrency || 'USD').trim().toUpperCase();
+    const rawNum = Math.max(0, Number(finalAmount) || 0);
+    if (cur === 'JPY') {
+      const jpyInt = Math.max(100, Math.round(rawNum));
+      return { currency: 'JPY', valueStr: String(jpyInt), numeric: jpyInt, converted: false };
+    }
+    if (cur === 'IDR') {
+      const usd = Math.max(1.0, Number((rawNum / 15800).toFixed(2)));
+      return { currency: 'USD', valueStr: usd.toFixed(2), numeric: usd, converted: true, fxRate: 15800 };
+    }
+    if (cur === 'KRW') {
+      const usd = Math.max(1.0, Number((rawNum / 1380).toFixed(2)));
+      return { currency: 'USD', valueStr: usd.toFixed(2), numeric: usd, converted: true, fxRate: 1380 };
+    }
+    const usdVal = Number(rawNum.toFixed(2));
+    return { currency: 'USD', valueStr: rawNum.toFixed(2), numeric: usdVal, converted: false };
+  }
+
+  function loadPayPalJsSdk(clientId, sdkCurrency) {
+    const cleanClientId = String(clientId || '').trim();
+    const cleanCur = sdkCurrency === 'JPY' ? 'JPY' : 'USD';
+    const nextKey = `${cleanClientId}:${cleanCur}`;
+
+    if (window.paypal && typeof window.paypal.Buttons === 'function' && loadedPayPalSdkKey === nextKey) {
+      return Promise.resolve(window.paypal);
+    }
+    if (activePayPalSdkPromise && loadedPayPalSdkKey === nextKey) {
+      return activePayPalSdkPromise;
+    }
+
+    document.querySelectorAll('script[data-gp-paypal-sdk]').forEach((oldScript) => {
+      if (oldScript.parentNode) oldScript.parentNode.removeChild(oldScript);
+    });
+    try {
+      delete window.paypal;
+    } catch {
+      window.paypal = undefined;
+    }
+
+    loadedPayPalSdkKey = nextKey;
+    activePayPalSdkPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src =
+        `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(cleanClientId)}` +
+        `&currency=${encodeURIComponent(cleanCur)}&intent=capture&commit=true`;
+      script.async = true;
+      script.setAttribute('data-gp-paypal-sdk', nextKey);
+      script.onload = () => {
+        if (window.paypal && typeof window.paypal.Buttons === 'function') {
+          resolve(window.paypal);
+        } else {
+          activePayPalSdkPromise = null;
+          reject(new Error('PayPal JS SDK loaded without Buttons module.'));
+        }
+      };
+      script.onerror = () => {
+        activePayPalSdkPromise = null;
+        loadedPayPalSdkKey = '';
+        reject(new Error('Unable to load PayPal JS SDK. Check network or client-id configuration.'));
+      };
+      document.head.appendChild(script);
+    });
+
+    return activePayPalSdkPromise;
+  }
+
   function pickBestCouponForTier(tier) {
     const mkt = state.marketConfig;
     if (!mkt) return null;
@@ -2064,12 +2143,202 @@
     const selectedGwObj =
       (mkt.gateways || []).find((g) => g.id === state.selectedGateway) || mkt.gateways[0];
 
-    // Step B: Authentic In-App PayPal Express Checkout Approval Sheet
+    // Step B: Dual-Mode PayPal Checkout Sheet (Live Official PayPal JS SDK Smart Buttons OR Instant Preview Fallback)
     if (state.paypalStep) {
       const buyerEmail = state.checkoutOpts?.buyerEmail || state.member?.email || 'emma.collins@gmail.com';
       const itemTitle =
         state.checkoutOpts?.title ||
         (state.selectedTier === 'bundle' ? mkt.pricing.bundle.name : mkt.pricing.single.name);
+      const isLivePayPal = Boolean(state.paypalConfig?.liveEnabled && state.paypalConfig?.clientId);
+      const sdkCurrency = mkt.currency === 'JPY' ? 'JPY' : 'USD';
+      const settlementPreview = computePayPalSettlementClient(chosenFinal, mkt.currency);
+      const fxSettlementLine =
+        mkt.currency === 'IDR'
+          ? loc === 'id'
+            ? `${chosenFinalDisplay} (Diselesaikan via PayPal Global dalam USD: $${settlementPreview.valueStr} USD)`
+            : `${chosenFinalDisplay} (Charged via PayPal Global in USD: $${settlementPreview.valueStr} USD)`
+          : mkt.currency === 'KRW'
+          ? loc === 'ko'
+            ? `${chosenFinalDisplay} (PayPal 글로벌 USD 정산: $${settlementPreview.valueStr} USD)`
+            : `${chosenFinalDisplay} (Charged via PayPal Global in USD: $${settlementPreview.valueStr} USD)`
+          : '';
+
+      if (isLivePayPal) {
+        const loadingMsg =
+          loc === 'ko'
+            ? 'PayPal 보안 결제 모듈 불러오는 중...'
+            : loc === 'id'
+            ? 'Memuat tombol resmi PayPal & Kartu...'
+            : loc === 'ja'
+            ? 'PayPal公式決済ボタンを読み込み中...'
+            : 'Loading official PayPal & Card checkout...';
+
+        bd.innerHTML = `
+          <div class="gp-sheet">
+            <div class="gp-sheet-head">
+              <div class="gp-sheet-title-wrap">
+                <div class="gp-sheet-eyebrow">PAYPAL OFFICIAL CHECKOUT</div>
+                <h3 class="gp-sheet-title">${escapeHtml(t.ppTitle)}</h3>
+              </div>
+              <button type="button" class="gp-close-btn" id="gpPpBackTopBtn" aria-label="Close">×</button>
+            </div>
+            <div class="gp-sheet-body">
+              <div class="gp-pp-sheet">
+                <div class="gp-pp-header">
+                  <div class="gp-pp-logo">Pay<span>Pal</span></div>
+                  <div class="gp-pp-merchant">ViBiVi Science Lab</div>
+                </div>
+
+                <div class="gp-pp-row">
+                  <span>${escapeHtml(t.ppMerchantLabel)}</span>
+                  <strong>ViBiVi Science Lab · PayPal Business</strong>
+                </div>
+                <div class="gp-pp-row">
+                  <span>Item</span>
+                  <strong style="text-align:right;max-width:210px;">${escapeHtml(itemTitle)}</strong>
+                </div>
+                ${
+                  chosenDiscount > 0
+                    ? `<div class="gp-pp-row" style="color:#15803d;">
+                        <span>Coupon (${escapeHtml(activeCoupon.code)})</span>
+                        <strong>-${escapeHtml(formatMoney(chosenDiscount, mkt.currency, loc))}</strong>
+                      </div>`
+                    : ''
+                }
+                <div class="gp-pp-row" style="border-bottom:none;padding-top:12px;font-size:16px;">
+                  <strong>Total (${escapeHtml(mkt.currency)})</strong>
+                  <strong style="color:#003087;font-size:20px;">${escapeHtml(chosenFinalDisplay)}</strong>
+                </div>
+                ${
+                  fxSettlementLine
+                    ? `<div style="margin-top:4px;padding:8px 10px;border-radius:9px;background:#eff6ff;border:1px solid #bfdbfe;font-size:11.5px;color:#1e3a8a;font-weight:700;line-height:1.45;">
+                        ${escapeHtml(fxSettlementLine)}
+                      </div>`
+                    : ''
+                }
+
+                <div style="margin-top:10px;padding:9px 11px;border-radius:10px;background:#f3f4f6;font-size:11.5px;color:#374151;">
+                  🛡️ ${escapeHtml(t.ppProtection)}
+                </div>
+
+                <div id="gpPayPalSdkError" style="display:none;margin-top:10px;padding:9px 11px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:12px;font-weight:700;"></div>
+
+                <div id="gpPayPalSmartButtons" style="margin-top:14px;min-height:48px;">
+                  <div id="gpPayPalSdkLoading" style="text-align:center;padding:14px 8px;font-size:12.5px;color:#4b5563;font-weight:700;">
+                    ${escapeHtml(loadingMsg)}
+                  </div>
+                </div>
+
+                <button type="button" id="gpBtnCancelPayPal" style="width:100%;margin-top:8px;background:none;border:none;color:#6b7280;font-size:12.5px;font-weight:700;cursor:pointer;padding:6px;">
+                  ${escapeHtml(t.ppCancelBtn)}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const goBackLive = () => {
+          state.paypalStep = false;
+          renderCheckoutModal();
+        };
+        bd.querySelector('#gpPpBackTopBtn')?.addEventListener('click', goBackLive);
+        bd.querySelector('#gpBtnCancelPayPal')?.addEventListener('click', goBackLive);
+
+        const showPpError = (msg) => {
+          const errEl = bd.querySelector('#gpPayPalSdkError');
+          if (errEl) {
+            errEl.textContent = msg;
+            errEl.style.display = 'block';
+          }
+          showToast(msg);
+        };
+
+        loadPayPalJsSdk(state.paypalConfig.clientId, sdkCurrency)
+          .then((paypalNs) => {
+            const mountEl = bd.querySelector('#gpPayPalSmartButtons');
+            if (!mountEl || !state.paypalStep) return;
+            mountEl.innerHTML = '';
+
+            paypalNs
+              .Buttons({
+                style: {
+                  layout: 'vertical',
+                  color: 'gold',
+                  shape: 'rect',
+                  label: 'pay',
+                },
+                createOrder: async () => {
+                  const errEl = bd.querySelector('#gpPayPalSdkError');
+                  if (errEl) errEl.style.display = 'none';
+                  const opts = state.checkoutOpts || {};
+                  const botId = opts.botId || detectActiveBotId();
+                  const tierCfg = mkt?.pricing?.[state.selectedTier];
+                  const created = await apiFetch('/api/platform/paypal/create-order', 'POST', {
+                    sessionId: state.sessionId,
+                    locale: state.locale,
+                    botId,
+                    sku: opts.sku || tierCfg?.sku,
+                    tier: state.selectedTier,
+                    couponCode: activeCoupon?.code || '',
+                    customSubtotal: singleBase,
+                    title: itemTitle,
+                  });
+                  if (!created || !created.paypalOrderId) {
+                    throw new Error('Failed to initialize PayPal order ID.');
+                  }
+                  return created.paypalOrderId;
+                },
+                onApprove: async (ppData) => {
+                  const opts = state.checkoutOpts || {};
+                  const botId = opts.botId || detectActiveBotId();
+                  const tierCfg = mkt?.pricing?.[state.selectedTier];
+                  const captured = await apiFetch('/api/platform/paypal/capture-order', 'POST', {
+                    paypalOrderId: ppData.orderID,
+                    sessionId: state.sessionId,
+                    locale: state.locale,
+                    botId,
+                    sku: opts.sku || tierCfg?.sku,
+                    tier: state.selectedTier,
+                    couponCode: activeCoupon?.code || '',
+                    customSubtotal: singleBase,
+                    title: itemTitle,
+                    reportUrl: opts.reportUrl || window.location.pathname + '?unlocked=1',
+                    buyerEmail: opts.buyerEmail || state.member?.email || '',
+                    buyerName: opts.buyerName || state.member?.name || '',
+                    birthSummary: opts.birthSummary || '',
+                    spiderAttribution: opts.spiderAttribution || null,
+                    utm: opts.utm || null,
+                  });
+                  finalizeCapturedOrderUnlock(botId, captured, opts.onUnlocked);
+                },
+                onCancel: () => {
+                  showToast(
+                    loc === 'ko'
+                      ? 'PayPal 결제가 취소되었습니다.'
+                      : loc === 'id'
+                      ? 'Pembayaran PayPal dibatalkan.'
+                      : loc === 'ja'
+                      ? 'PayPal決済がキャンセルされました。'
+                      : 'PayPal payment cancelled.'
+                  );
+                },
+                onError: (err) => {
+                  showPpError(err?.message || 'PayPal checkout error. Please try again.');
+                },
+              })
+              .render('#gpPayPalSmartButtons')
+              .catch((renderErr) => {
+                showPpError(renderErr?.message || 'Could not render PayPal Smart Buttons.');
+              });
+          })
+          .catch((sdkErr) => {
+            const loadingNode = bd.querySelector('#gpPayPalSdkLoading');
+            if (loadingNode) loadingNode.style.display = 'none';
+            showPpError(sdkErr?.message || 'PayPal SDK failed to initialize.');
+          });
+
+        return;
+      }
 
       bd.innerHTML = `
         <div class="gp-sheet">
@@ -2111,6 +2380,13 @@
                 <strong>Total (${escapeHtml(mkt.currency)})</strong>
                 <strong style="color:#003087;font-size:20px;">${escapeHtml(chosenFinalDisplay)}</strong>
               </div>
+              ${
+                fxSettlementLine
+                  ? `<div style="margin-top:4px;padding:8px 10px;border-radius:9px;background:#eff6ff;border:1px solid #bfdbfe;font-size:11.5px;color:#1e3a8a;font-weight:700;line-height:1.45;">
+                      ${escapeHtml(fxSettlementLine)}
+                    </div>`
+                  : ''
+              }
 
               <div style="margin-top:10px;padding:9px 11px;border-radius:10px;background:#f3f4f6;font-size:11.5px;color:#374151;">
                 🛡️ ${escapeHtml(t.ppProtection)}
@@ -2259,6 +2535,43 @@
     });
   }
 
+  function finalizeCapturedOrderUnlock(botId, data, onUnlockedCb) {
+    if (data.vault) state.vault = data.vault;
+    if (data.coupons) state.coupons = data.coupons;
+    if (data.order) {
+      state.orders = [data.order, ...state.orders.filter((o) => o.orderId !== data.order.orderId)];
+    }
+
+    const tokenToPersist = data.unlockToken || data.order?.unlockToken || data.order?.orderId || '';
+    if (tokenToPersist) {
+      safeSetStorage(STORAGE.UNLOCK_TOKEN, tokenToPersist);
+    }
+
+    const botsUnlocked =
+      state.selectedTier === 'bundle'
+        ? [botId, 'sera-love', 'mzb-main', 'reunion-main', 'marriage-destiny']
+        : [botId];
+    for (const b of botsUnlocked) {
+      safeSetStorage(STORAGE.UNLOCK_PREFIX + b, '1');
+      if (tokenToPersist) {
+        safeSetStorage(STORAGE.UNLOCK_TOKEN_PREFIX + b, tokenToPersist);
+      }
+      if (data.order) {
+        safeSetStorage(STORAGE.UNLOCK_ORDER_PREFIX + b, JSON.stringify(data.order));
+      }
+    }
+
+    syncHomeShellWithPlatform();
+    renderControlBar();
+    renderCheckoutModal(data.order);
+
+    // 0.5-second green capture checkmark followed by immediate unlock of active Saju reading
+    setTimeout(() => {
+      closeBackdrop('gpCheckoutBackdrop');
+      applyUnlockToCurrentPage(botId, data.order, onUnlockedCb);
+    }, 520);
+  }
+
   async function executeInstantCapture(paymentMethodName, couponCode, customSubtotal) {
     const opts = state.checkoutOpts || {};
     const botId = opts.botId || detectActiveBotId();
@@ -2282,33 +2595,7 @@
         title: opts.title || tierCfg?.name || document.title,
       });
 
-      // Update local client state & permanent unlock flags
-      if (data.vault) state.vault = data.vault;
-      if (data.coupons) state.coupons = data.coupons;
-      if (data.order) {
-        state.orders = [data.order, ...state.orders];
-      }
-
-      const botsUnlocked =
-        state.selectedTier === 'bundle'
-          ? [botId, 'sera-love', 'mzb-main', 'reunion-main', 'marriage-destiny']
-          : [botId];
-      for (const b of botsUnlocked) {
-        safeSetStorage(STORAGE.UNLOCK_PREFIX + b, '1');
-        if (data.order) {
-          safeSetStorage(STORAGE.UNLOCK_ORDER_PREFIX + b, JSON.stringify(data.order));
-        }
-      }
-
-      syncHomeShellWithPlatform();
-      renderControlBar();
-      renderCheckoutModal(data.order);
-
-      // 0.5-second green capture checkmark -> auto-unlock active report immediately!
-      setTimeout(() => {
-        closeBackdrop('gpCheckoutBackdrop');
-        triggerFunnelAutoUnlock(botId, data.order, opts.onUnlocked);
-      }, 520);
+      finalizeCapturedOrderUnlock(botId, data, opts.onUnlocked);
     } catch (err) {
       showToast(err.message || 'Payment capture error');
     }
@@ -2316,7 +2603,15 @@
 
   const localeListeners = new Set();
 
-  function triggerFunnelAutoUnlock(botId, order, customCallback) {
+  function applyUnlockToCurrentPage(botId, order, customCallback) {
+    const activeBot = botId || detectActiveBotId();
+    const token = order?.unlockToken || safeGetStorage(STORAGE.UNLOCK_TOKEN) || order?.orderId || '';
+    if (token) {
+      safeSetStorage(STORAGE.UNLOCK_TOKEN, token);
+      safeSetStorage(STORAGE.UNLOCK_TOKEN_PREFIX + activeBot, token);
+    }
+    safeSetStorage(STORAGE.UNLOCK_PREFIX + activeBot, '1');
+
     if (typeof customCallback === 'function') {
       try {
         customCallback(order);
@@ -2349,12 +2644,16 @@
       }
     }
 
-    // 3. Broadcast global custom event for Reunion / Edition-B / any listener
+    // 3. Broadcast global custom event for Reunion / Marriage / Edition-B / any listener
     window.dispatchEvent(
       new CustomEvent('gp:unlocked', {
-        detail: { botId, order, unlockToken: order?.unlockToken },
+        detail: { botId: activeBot, order, unlockToken: token || order?.unlockToken },
       })
     );
+  }
+
+  function triggerFunnelAutoUnlock(botId, order, customCallback) {
+    applyUnlockToCurrentPage(botId, order, customCallback);
   }
 
   function isBotUnlocked(botId) {
@@ -2535,7 +2834,7 @@
           return;
         }
 
-        // Home floating coupon bar / claim coupon button / Kakao save button -> route to GlobalPlatform Auth / Wallet in Global Locales
+        // Home floating coupon bar / claim coupon button / Kakao save button: route to GlobalPlatform Auth / Wallet in Global Locales
         const homeSaveTrigger = target.closest('#yyKakaoSaveBtn');
         if (homeSaveTrigger && state.locale !== 'ko') {
           e.preventDefault();
@@ -2563,7 +2862,7 @@
           }
         }
 
-        // Sera Global Card button (#btnPayGlobalCard) in any locale -> zero Gumroad!
+        // Sera Global Card button (#btnPayGlobalCard) in any locale: zero Gumroad!
         const seraGlobalBtn = target.closest('#btnPayGlobalCard');
         if (seraGlobalBtn) {
           e.preventDefault();
@@ -2682,6 +2981,7 @@
     return {
       locale: state.locale,
       sessionId: state.sessionId,
+      paypalConfig: state.paypalConfig,
       marketConfig: state.marketConfig,
       member: state.member,
       coupons: state.coupons,
@@ -2721,6 +3021,7 @@
     openAccountDrawer,
     openCouponWallet,
     openCheckout,
+    applyUnlockToCurrentPage,
     applyGlobalSurgery,
     getLocalizedPartnerClue,
     getLocalizedPartnerClueDetail,

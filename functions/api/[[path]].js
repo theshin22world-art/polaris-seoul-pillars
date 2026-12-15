@@ -30,9 +30,13 @@ export async function onRequest(context) {
     return json(200, { ok: true, service: 'polaris-seoul-pillars', runtime: 'cloudflare-edge', flagships: ['mzb-880066', 'sera-880058', 'reunion-880063', 'marriage-880039'] });
   }
 
-  if (url.pathname.startsWith('/api/platform/') || (request.method === 'POST' && url.pathname === '/api/checkout')) {
+  if (
+    url.pathname.startsWith('/api/platform/') ||
+    (request.method === 'POST' && url.pathname === '/api/checkout') ||
+    (request.method === 'POST' && url.pathname === '/api/webhooks/paypal')
+  ) {
     const targetUrl = url.pathname === '/api/checkout' ? new URL('/api/platform/checkout', url.origin) : url;
-    const gpResp = await handleGlobalPlatformEdge(request, targetUrl);
+    const gpResp = await handleGlobalPlatformEdge(request, targetUrl, env);
     if (gpResp) return gpResp;
   }
 

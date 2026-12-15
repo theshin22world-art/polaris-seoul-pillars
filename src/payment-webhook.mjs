@@ -54,7 +54,8 @@ export function recordConfirmedSale(dataDir, { providerOrderId, skuTag, grossUsd
       .filter(Boolean)
       .some((line) => {
         try {
-          return JSON.parse(line).providerOrderId === providerOrderId;
+          const row = JSON.parse(line);
+          return row.providerOrderId === providerOrderId || row.paypalCaptureId === providerOrderId;
         } catch {
           return false;
         }
@@ -94,5 +95,79 @@ export function recordConfirmedSale(dataDir, { providerOrderId, skuTag, grossUsd
       amount_krw: grossKrw,
       memo: `${normalizedSku} order=${providerOrderId} ($${Number(grossUsd).toFixed(2)})`,
     },
+  };
+}
+
+/**
+ * Verifies a PayPal Webhook event via PayPal REST v1 /v1/notifications/verify-webhook-signature
+ * when PAYPAL_WEBHOOK_ID, PAYPAL_CLIENT_ID, and PAYPAL_CLIENT_SECRET are configured.
+ */
+export async function verifyPayPalWebhookSignature({ headers = {}, eventBody = {}, env = {} }) {
+  const clientId = String(env.PAYPAL_CLIENT_ID || '').trim();
+  const clientSecret = String(env.PAYPAL_CLIENT_SECRET || '').trim();
+  const webhookId = String(env.PAYPAL_WEBHOOK_ID || '').trim();
+  const mode = String(env.PAYPAL_MODE || 'live').trim().toLowerCase() === 'sandbox' ? 'sandbox' : 'live';
+  const baseUrl = mode === 'sandbox' ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com';
+
+  if (!webhookId || !clientId || !clientSecret) {
+    return { verified: false, skipped: true };
+  }
+
+  const getHdr = (key) => {
+    const low = key.toLowerCase();
+    if (typeof headers.get === 'function') return String(headers.get(key) || headers.get(low) || '').trim();
+    for (const [k, v] of Object.entries(headers)) {
+      if (k.toLowerCase() === low) return Array.isArray(v) ? String(v[0] || '').trim() : String(v || '').trim();
+    }
+    return '';
+  };
+
+  const authAlgo = getHdr('paypal-auth-algo');
+  const certUrl = getHdr('paypal-cert-url');
+  const transmissionId = getHdr('paypal-transmission-id');
+  const transmissionSig = getHdr('paypal-transmission-sig');
+  const transmissionTime = getHdr('paypal-transmission-time');
+
+  if (!authAlgo || !certUrl || !transmissionId || !transmissionSig || !transmissionTime) {
+    return { verified: false, skipped: false, error: 'Missing PayPal transmission signature headers' };
+  }
+
+  const basic = Buffer.from(`${clientId}:${clientSecret}`, 'utf8').toString('base64');
+  const tokResp = await fetch(`${baseUrl}/v1/oauth2/token`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Basic ${basic}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+      Accept: 'application/json',
+    },
+    body: 'grant_type=client_credentials',
+  });
+  const tokData = await tokResp.json().catch(() => ({}));
+  if (!tokResp.ok || !tokData.access_token) {
+    return { verified: false, skipped: false, error: 'PayPal OAuth token exchange failed' };
+  }
+
+  const verifyResp = await fetch(`${baseUrl}/v1/notifications/verify-webhook-signature`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${tokData.access_token}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      auth_algo: authAlgo,
+      cert_url: certUrl,
+      transmission_id: transmissionId,
+      transmission_sig: transmissionSig,
+      transmission_time: transmissionTime,
+      webhook_id: webhookId,
+      webhook_event: eventBody,
+    }),
+  });
+  const verifyData = await verifyResp.json().catch(() => ({}));
+  return {
+    verified: verifyResp.ok && verifyData.verification_status === 'SUCCESS',
+    skipped: false,
+    status: verifyData.verification_status || 'FAILURE',
   };
 }

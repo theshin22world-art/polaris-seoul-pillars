@@ -279,7 +279,7 @@ export function createAppServer() {
 
     if (req.method === 'POST' && url.pathname === '/api/checkout') {
       const aliasUrl = new URL('/api/platform/checkout', url.origin);
-      if (await handleGlobalPlatformApi(req, res, aliasUrl, DATA_DIR)) {
+      if (await handleGlobalPlatformApi(req, res, aliasUrl, DATA_DIR, process.env)) {
         return;
       }
     }
@@ -477,8 +477,8 @@ export function createAppServer() {
       }
     }
 
-    // Global Localized Auth, Member Profile, Coupon Wallet, PayPal/PG Checkout & Vault API
-    if (await handleGlobalPlatformApi(req, res, url, DATA_DIR)) {
+    // Global Localized Auth, Member Profile, Coupon Wallet, PayPal Orders v2, Webhook & Vault API
+    if (await handleGlobalPlatformApi(req, res, url, DATA_DIR, process.env)) {
       return;
     }
 
