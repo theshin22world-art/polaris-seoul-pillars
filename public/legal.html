@@ -96,7 +96,7 @@
       <a class="brand" href="/">SEOUL PILLARS · GLOBAL LEGAL CENTER</a>
       <div class="lang-bar">
         <button type="button" class="lang-btn on" data-l="en">EN</button>
-        <button type="button" class="lang-btn" data-l="ms">MS</button>
+        <button type="button" class="lang-btn" data-l="id">ID</button>
         <button type="button" class="lang-btn" data-l="ja">JA</button>
         <button type="button" class="lang-btn" data-l="ko">KO</button>
       </div>
@@ -126,34 +126,34 @@
         ],
         refundTitle: '2. Refund, Cancellation & Instant Digital Delivery Policy',
         refundBody: [
-          'Transparent Pricing: Single Full Reading is USD $17.90 (MYR 79.00 / JPY 2,680) and Complete Destiny Bundle is USD $26.90 (MYR 119.00 / JPY 3,980). One-time purchase only; zero recurring subscriptions or hidden auto-rebills.',
+          'Transparent Pricing: Single Full Reading is USD $17.90 (IDR Rp 149.000 / JPY 2,680) and Complete Destiny Bundle is USD $26.90 (IDR Rp 219.000 / JPY 3,980). One-time purchase only; zero recurring subscriptions or hidden auto-rebills.',
           '7-Day Unread Refund Guarantee: Any order whose unlocked full chapters have not yet been opened is eligible for a 100% full refund within 7 days of purchase.',
           'Technical Issue Guarantee: If a duplicate charge occurs or a report fails to render properly, contact wichonl@vibivi.co.kr with your Order ID or buyer email for a full refund or instant re-issuance within 24 business hours.'
         ],
         privacyTitle: '3. Privacy & Data Protection Policy',
         privacyBody: [
           'Information Collected: Name/nickname, birth date, optional birth hour, gender, birth timezone city (solely to compute astronomical Four Pillars coordinates), and email address for receipt and vault recovery.',
-          'Payment Security: Payment credentials (PayPal, Visa, Mastercard, FPX, GrabPay, PayPay) are processed directly by PCI-DSS Level 1 certified payment gateways. ViBiVi Science Lab never stores raw card numbers.',
+          'Payment Security: Payment credentials (PayPal, Visa, Mastercard, QRIS, GoPay, OVO, DANA, ShopeePay, PayPay) are processed directly by PCI-DSS Level 1 certified payment gateways. ViBiVi Science Lab never stores raw card numbers.',
           'Data Deletion: Users may request complete deletion of their profile and reading history at any time via wichonl@vibivi.co.kr.'
         ]
       },
-      ms: {
-        termsTitle: '1. Terma Perkhidmatan & Penafian Hiburan',
+      id: {
+        termsTitle: '1. Ketentuan Layanan & Penafian Hiburan',
         termsBody: [
-          'SEOUL PILLARS (dikendalikan oleh ViBiVi Science Lab) menyediakan laporan digital personaliti Empat Tiang (Saju) secara segera.',
-          'Penafian: Semua laporan keserasian dan kalendar masa disediakan khusus untuk hiburan, budaya, dan refleksi diri sahaja, bukan nasihat perubatan, undang-undang, atau kewangan.',
-          'Penghantaran Digital: Laporan penuh dibuka serta-merta di skrin selepas pengesahan pembayaran dan disimpan di dalam Arkib (My Vault).'
+          'SEOUL PILLARS (dioperasikan oleh ViBiVi Science Lab) menyediakan laporan digital Takdir Cinta & Analisis Karakter Saju Korea (Empat Pilar / BaZi) secara instan.',
+          'Penafian: Seluruh hasil analisis kecocokan, jodoh, dan kalender waktu disediakan khusus untuk hiburan, wawasan budaya, dan refleksi diri, bukan nasihat medis, psikologis, hukum, atau investasi keuangan.',
+          'Pengiriman Digital Instan: Laporan lengkap langsung terbuka di layar dalam 0,5 detik setelah konfirmasi pembayaran dan tersimpan permanen di Brankas Bacaan (My Vault).'
         ],
-        refundTitle: '2. Polisi Bayaran Balik & Pembatalan (7 Hari)',
+        refundTitle: '2. Kebijakan Pengembalian Dana & Pembatalan (7 Hari)',
         refundBody: [
-          'Harga Telus (Sekali Bayar Sahaja): Bacaan Tunggal RM 79.00 / Pakej Lengkap RM 119.00. Tiada caj langganan bulanan tersembunyi.',
-          'Jaminan Bayaran Balik 7 Hari: Pesanan yang belum dibuka kandungan penuhnya layak mendapat bayaran balik 100% dalam tempoh 7 hari.',
-          'Sokongan Pelanggan: Hubungi wichonl@vibivi.co.kr bagi sebarang isu teknikal atau caj berganda (diproses dalam 24 jam bekerja).'
+          'Harga Transparan (Sekali Bayar Saja): Bacaan Lengkap Tunggal Rp 149.000 / Paket Takdir Lengkap Rp 219.000. Tidak ada biaya langganan bulanan atau tagihan berulang tersembunyi.',
+          'Jaminan Refund 100% dalam 7 Hari: Pesanan yang bab lengkapnya belum dibuka berhak mendapatkan pengembalian dana penuh 100% dalam waktu 7 hari sejak pembelian.',
+          'Layanan Pelanggan: Hubungi wichonl@vibivi.co.kr untuk kendala teknis atau pembayaran ganda (diproses dalam 24 jam kerja).'
         ],
-        privacyTitle: '3. Polisi Privasi Data Peribadi',
+        privacyTitle: '3. Kebijakan Privasi & Perlindungan Data Pribadi',
         privacyBody: [
-          'Data Dikumpul: Nama panggilan, tarikh & waktu lahir, jantina, zon masa, serta e-mel untuk penghantaran resit dan pemulihan laporan.',
-          'Keselamatan Pembayaran: Semua transaksi PayPal, FPX, GrabPay dan kad diproses melalui gerbang pembayaran bertauliah PCI-DSS.'
+          'Data yang Dikumpulkan: Nama panggilan, tanggal lahir, jam lahir opsional, jenis kelamin, zona waktu kota kelahiran (WIB/WITA/WIT), serta email untuk pengiriman tanda terima dan pemulihan arsip.',
+          'Keamanan Pembayaran: Seluruh transaksi QRIS, GoPay, OVO, DANA, ShopeePay, Visa/Mastercard, dan PayPal diproses langsung oleh gerbang pembayaran bersertifikasi PCI-DSS Level 1.'
         ]
       },
       ja: {
@@ -195,6 +195,7 @@
     };
 
     let curLang = new URLSearchParams(location.search).get('lang') || 'en';
+    if (curLang === 'ms') curLang = 'id';
     if (!DOCS[curLang]) curLang = 'en';
     let curSec = location.pathname.includes('refund') ? 'refund' : location.pathname.includes('privacy') ? 'privacy' : 'all';
 

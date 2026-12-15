@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T04:37:35.602Z",
+  "updatedAt": "2026-12-15T02:36:43.612Z",
   "members": {
     "mem_preset_en": {
       "memberId": "mem_preset_en",
@@ -49,7 +49,7 @@
         "dayMasterLabels": {
           "ko": "무토(戊土)",
           "en": "Yang Earth (戊土)",
-          "ms": "Tanah Yang (戊土)",
+          "id": "Tanah Yang (戊土)",
           "ja": "戊土 (つちのえ)"
         },
         "pillars": {
@@ -71,52 +71,52 @@
       "createdAt": "2026-04-01T00:00:00.000Z",
       "updatedAt": "2026-04-18T00:00:00.000Z"
     },
-    "mem_preset_ms": {
-      "memberId": "mem_preset_ms",
+    "mem_preset_id": {
+      "memberId": "mem_preset_id",
       "isPreset": true,
-      "locale": "ms",
-      "name": "Nur Aisyah Lim",
+      "locale": "id",
+      "name": "Nadia Putri Wijaya",
       "nameRoman": "",
-      "email": "aisyah.lim@gmail.com",
-      "phone": "+60 12-384-9921",
+      "email": "nadia.putri@gmail.com",
+      "phone": "+62 812-8492-3310",
       "provider": "whatsapp_google",
       "providerBadge": "Google · WhatsApp Verified",
       "birthDate": "1999-03-12",
       "birthHour": "11:15",
       "calendarType": "solar",
       "gender": "female",
-      "cityKey": "KUALA_LUMPUR",
-      "cityLabel": "Kuala Lumpur, Malaysia",
-      "timezone": "Asia/Kuala_Lumpur",
+      "cityKey": "JAKARTA",
+      "cityLabel": "Jakarta, Indonesia",
+      "timezone": "Asia/Jakarta",
       "marketingOptIn": true,
       "savedPaymentMethods": [
         {
-          "id": "pm_ms_grab",
-          "type": "GrabPay",
-          "label": "GrabPay eWallet (+60 12-384-9921)",
-          "detail": "Utama · Pengesahan Segera",
+          "id": "pm_id_qris",
+          "type": "QRIS",
+          "label": "QRIS · GoPay (+62 812-8492-3310)",
+          "detail": "Utama · Konfirmasi Instan WIB",
           "isDefault": true
         },
         {
-          "id": "pm_ms_fpx",
-          "type": "FPX",
-          "label": "Maybank2u FPX •••• 6614",
-          "detail": "Kuala Lumpur, MY",
+          "id": "pm_id_ewallet",
+          "type": "OVO / DANA",
+          "label": "OVO · DANA · ShopeePay",
+          "detail": "Jakarta Selatan, ID",
           "isDefault": false
         },
         {
-          "id": "pm_ms_pp",
+          "id": "pm_id_pp",
           "type": "PayPal",
-          "label": "PayPal (aisyah.lim@gmail.com)",
+          "label": "PayPal (nadia.putri@gmail.com)",
           "detail": "ViBiVi Global",
           "isDefault": false
         }
       ],
-      "defaultPaymentMethod": "GrabPay eWallet (+60 12-384-9921)",
+      "defaultPaymentMethod": "QRIS · GoPay (+62 812-8492-3310)",
       "chart": {
-        "cityKey": "KUALA_LUMPUR",
-        "cityLabel": "Kuala Lumpur, Malaysia",
-        "timezone": "Asia/Kuala_Lumpur",
+        "cityKey": "JAKARTA",
+        "cityLabel": "Jakarta, Indonesia",
+        "timezone": "Asia/Jakarta",
         "stemHanja": "癸",
         "dayElement": "Water",
         "dayPillarHanja": "癸亥",
@@ -125,24 +125,24 @@
         "dayMasterLabels": {
           "ko": "계수(癸水)",
           "en": "Yin Water (癸水)",
-          "ms": "Air Yin (癸水)",
+          "id": "Air Yin (癸水)",
           "ja": "癸水 (みずのと)"
         },
         "pillars": {
           "year": "己卯",
           "month": "丁卯",
           "day": "癸亥",
-          "hour": "丁巳"
+          "hour": "戊午"
         },
         "elementCounts": {
           "Wood": 2,
-          "Fire": 3,
-          "Earth": 1,
+          "Fire": 2,
+          "Earth": 2,
           "Metal": 0,
           "Water": 2
         },
-        "ohengTextKo": "목2 · 화3 · 토1 · 금0 · 수2",
-        "ohengTextGlobal": "Wood 2 · Fire 3 · Earth 1 · Metal 0 · Water 2"
+        "ohengTextKo": "목2 · 화2 · 토2 · 금0 · 수2",
+        "ohengTextGlobal": "Wood 2 · Fire 2 · Earth 2 · Metal 0 · Water 2"
       },
       "createdAt": "2026-04-01T00:00:00.000Z",
       "updatedAt": "2026-04-18T00:00:00.000Z"
@@ -201,7 +201,7 @@
         "dayMasterLabels": {
           "ko": "병화(丙火)",
           "en": "Yang Fire (丙火)",
-          "ms": "Api Yang (丙火)",
+          "id": "Api Yang (丙火)",
           "ja": "丙火 (ひのえ)"
         },
         "pillars": {
@@ -270,7 +270,7 @@
         "dayMasterLabels": {
           "ko": "정화(丁火)",
           "en": "Yin Fire (丁火)",
-          "ms": "Api Yin (丁火)",
+          "id": "Api Yin (丁火)",
           "ja": "丁火 (ひのと)"
         },
         "pillars": {
@@ -301,10 +301,10 @@
       "isPresetSession": true,
       "createdAt": "2026-04-18T00:00:00.000Z"
     },
-    "sess_preset_ms": {
-      "sessionId": "sess_preset_ms",
-      "memberId": "mem_preset_ms",
-      "locale": "ms",
+    "sess_preset_id": {
+      "sessionId": "sess_preset_id",
+      "memberId": "mem_preset_id",
+      "locale": "id",
       "isPresetSession": true,
       "createdAt": "2026-04-18T00:00:00.000Z"
     },
@@ -336,13 +336,12 @@
         "reusableWelcome": true,
         "status": "ACTIVE",
         "claimedAt": "2026-04-18T00:00:00.000Z",
-        "usedCount": 2,
-        "lastUsedAt": "2026-12-13T04:37:35.602Z"
+        "usedCount": 1
       },
       {
         "code": "BUNDLE5",
         "title": "$5.00 OFF Complete Bundle",
-        "description": "Exclusive $5.00 savings on Complete Destiny Bundle ($26.90 -> $21.90)",
+        "description": "Exclusive $5.00 savings on Complete Destiny Bundle ($26.90 down to $21.90)",
         "discountAmount": 5,
         "currency": "USD",
         "displayDiscount": "-$5.00",
@@ -353,14 +352,14 @@
         "usedCount": 0
       }
     ],
-    "mem_preset_ms": [
+    "mem_preset_id": [
       {
-        "code": "WELCOME10",
-        "title": "RM 10.00 Diskaun Ahli Baru",
-        "description": "Diskaun automatik untuk bacaan pertama anda",
-        "discountAmount": 10,
-        "currency": "MYR",
-        "displayDiscount": "-RM 10.00",
+        "code": "WELCOME20K",
+        "title": "Diskon Member Baru Rp 20.000",
+        "description": "Otomatis memotong harga bacaan pertama kamu",
+        "discountAmount": 20000,
+        "currency": "IDR",
+        "displayDiscount": "-Rp 20.000",
         "minTier": "any",
         "reusableWelcome": true,
         "status": "ACTIVE",
@@ -368,12 +367,12 @@
         "usedCount": 1
       },
       {
-        "code": "BUNDLE18",
-        "title": "RM 18.00 Diskaun Pakej Lengkap",
-        "description": "Jimat RM 18.00 untuk Pakej Takdir Lengkap (RM 119 -> RM 101)",
-        "discountAmount": 18,
-        "currency": "MYR",
-        "displayDiscount": "-RM 18.00",
+        "code": "BUNDLE35K",
+        "title": "Diskon Paket Lengkap Rp 35.000",
+        "description": "Hemat Rp 35.000 untuk Paket Takdir Lengkap (Rp 219.000 jadi Rp 184.000)",
+        "discountAmount": 35000,
+        "currency": "IDR",
+        "displayDiscount": "-Rp 35.000",
         "minTier": "bundle",
         "reusableWelcome": false,
         "status": "ACTIVE",
@@ -398,7 +397,7 @@
       {
         "code": "BUNDLE600",
         "title": "完全パック ¥600 OFF",
-        "description": "完全運命バンドル専用特別割引（¥3,980 -> ¥3,380）",
+        "description": "完全運命バンドル専用特別割引（¥3,980 から ¥3,380）",
         "discountAmount": 600,
         "currency": "JPY",
         "displayDiscount": "-¥600",
@@ -441,32 +440,6 @@
   "ordersByMember": {
     "mem_preset_en": [
       {
-        "orderId": "GEM-PP-20261213-D533F4",
-        "paypalCaptureId": "PAYPAL-CAP-9D21AD358A",
-        "locale": "en",
-        "botId": "880063",
-        "sku": "reunion_prescription",
-        "tier": "single",
-        "title": "Guardian Reunion Saju Prescription",
-        "paymentMethod": "PayPal Express",
-        "merchant": "ViBiVi Science Lab · PayPal Business",
-        "buyerName": "Emma Collins",
-        "buyerEmail": "emma.collins@gmail.com",
-        "birthSummary": "1997-08-24 19:30 (America/New_York)",
-        "subtotal": 17.9,
-        "discount": 3,
-        "finalAmount": 14.9,
-        "currency": "USD",
-        "displaySubtotal": "$17.90",
-        "displayDiscount": "-$3.00",
-        "displayFinalAmount": "$14.90",
-        "couponCode": "WELCOME3",
-        "status": "CAPTURED",
-        "unlockToken": "GEM-SP_GEM-PP-20261213-D533F4",
-        "reportUrl": "/bot/880063/result?step=full",
-        "createdAt": "2026-12-13T04:37:35.602Z"
-      },
-      {
         "orderId": "GEM-PP-20260418-EN01",
         "paypalCaptureId": "PAYPAL-CAP-89X41209US",
         "locale": "en",
@@ -491,28 +464,28 @@
         "createdAt": "2026-04-18T02:14:00.000Z"
       }
     ],
-    "mem_preset_ms": [
+    "mem_preset_id": [
       {
-        "orderId": "GEM-PP-20260418-MS01",
-        "paypalCaptureId": "PAYPAL-CAP-77M49201MY",
-        "locale": "ms",
+        "orderId": "GEM-PP-20260418-ID01",
+        "paypalCaptureId": "QRIS-CAP-77J49201ID",
+        "locale": "id",
         "botId": "sera-love",
-        "sku": "GP-MS-SINGLE-7900",
+        "sku": "GP-ID-SINGLE-149000",
         "tier": "single",
         "title": "Takdir Cinta & Benang Merah Sera (13 Bab Lengkap)",
-        "paymentMethod": "GrabPay / Maybank2u FPX",
-        "merchant": "ViBiVi Science Lab · PayPal Business",
-        "buyerName": "Nur Aisyah Lim",
-        "buyerEmail": "aisyah.lim@gmail.com",
-        "birthSummary": "1999-03-12 11:15 (Asia/Kuala_Lumpur)",
-        "subtotal": 79,
-        "discount": 10,
-        "finalAmount": 69,
-        "currency": "MYR",
-        "displayFinalAmount": "RM 69.00",
-        "couponCode": "WELCOME10",
+        "paymentMethod": "QRIS · GoPay",
+        "merchant": "ViBiVi Science Lab · QRIS & PayPal Business",
+        "buyerName": "Nadia Putri Wijaya",
+        "buyerEmail": "nadia.putri@gmail.com",
+        "birthSummary": "1999-03-12 11:15 (Asia/Jakarta)",
+        "subtotal": 149000,
+        "discount": 20000,
+        "finalAmount": 129000,
+        "currency": "IDR",
+        "displayFinalAmount": "Rp 129.000",
+        "couponCode": "WELCOME20K",
         "status": "CAPTURED",
-        "unlockToken": "GEM-SP_GEM-PP-20260418-MS01",
+        "unlockToken": "GEM-SP_GEM-PP-20260418-ID01",
         "reportUrl": "/sera.html?unlocked=1",
         "createdAt": "2026-04-18T03:20:00.000Z"
       }
@@ -573,21 +546,9 @@
   "vaultByMember": {
     "mem_preset_en": {
       "unlockedBots": [
-        "sera-love",
-        "880063"
+        "sera-love"
       ],
       "items": [
-        {
-          "botId": "880063",
-          "title": "Guardian Reunion Saju Prescription",
-          "status": "CAPTURED · UNLOCKED",
-          "orderId": "GEM-PP-20261213-D533F4",
-          "paypalCaptureId": "PAYPAL-CAP-9D21AD358A",
-          "displayAmount": "$14.90",
-          "url": "/bot/880063/result?step=full",
-          "thumb": "/assets/sera/hero_match.jpg",
-          "unlockedAt": "2026-12-13T04:37:35.602Z"
-        },
         {
           "botId": "sera-love",
           "title": "Sera's Midnight Love & Red-Thread Dossier",
@@ -599,7 +560,7 @@
         }
       ]
     },
-    "mem_preset_ms": {
+    "mem_preset_id": {
       "unlockedBots": [
         "sera-love"
       ],
@@ -607,8 +568,8 @@
         {
           "botId": "sera-love",
           "title": "Takdir Cinta & Benang Merah Sera",
-          "status": "DIBUKA PENUH",
-          "orderId": "GEM-PP-20260418-MS01",
+          "status": "TERBUKA PENUH",
+          "orderId": "GEM-PP-20260418-ID01",
           "url": "/sera.html?unlocked=1",
           "thumb": "/assets/sera/hero_match.jpg",
           "unlockedAt": "2026-04-18T03:20:00.000Z"

@@ -1,7 +1,7 @@
 // Pure Odari 9:16 Vertical Ad Creative & Motion Video Pack Renderer
 // Generates:
-//   - 9 localized 1080x1920 PNG posters (3 products x 3 markets: us_en, my_ms, jp_ja)
-//   - 3 choreographed 9:16 WebM motion ads (~8.8s each at 540x960)
+//   - 9 localized 1080x1920 PNG posters (3 products x 3 markets: us_en, id_id, jp_ja)
+//   - 4 choreographed 9:16 WebM motion ads (~8.9s each at 540x960, US + ID)
 //   - public/ad-creatives/manifest.json
 // Strictly enforces GEMINI.md Sec 5 symbol & aesthetic rules.
 
@@ -101,47 +101,47 @@ const CREATIVES = [
       { prefix: 'Solar', value: 'Day [??]', blurred: true, lockTag: 'DAY [??]' },
       { prefix: 'Partner', value: 'Initial [J / K]', blurred: false },
     ],
-    offerPill: 'Free Chart Preview · Full 13-Ch $14.90 w/ Code',
+    offerPill: 'Free Preview · Full 13-Ch $17.90 (Code WELCOME3)',
     ctaText: 'Enter Birth Date : Unlock Exact Day',
     psychologicalAngle:
       'Pattern Interrupt + Dark-Romance Visual Novel Intimacy + Zeigarnik Hyper-Specificity (exposes exact collision month 10 and initials J/K while blurring the exact solar day to force click-through without triggering generic AI skepticism).',
   },
   {
-    id: '01_sera_love_my_ms',
+    id: '01_sera_love_id_id',
     productKey: '01_sera_love',
-    market: 'my_ms',
-    lang: 'ms',
+    market: 'id_id',
+    lang: 'id',
     accent: '#D8B77A',
     eyebrow: 'SERA · SALON TENGAH MALAM SEOUL',
-    sessionTag: 'ENJIN SURIA KASI · BAB 01/13',
-    headlineTop: 'Bukan ramalan bintang kabur.',
-    headlineAccent: 'Bulan tepat & huruf awal jodoh anda.',
+    sessionTag: 'MESIN SURYA KASI · BAB 01/13',
+    headlineTop: 'Bukan ramalan zodiak samar.',
+    headlineAccent: 'Bulan tepat & inisial nama jodohmu.',
     heroImage: '/assets/sera/hero_match.jpg',
     heroVideo: '/assets/sera/hero_match.webm',
     avatarImage: '/assets/sera/closeup_gaze.jpg',
     insetImage: '/assets/sera/spouse_male.jpg',
-    insetCaption: 'ARKETIP PASANGAN',
-    speakerName: 'SERA · BACAAN CINTA TEPAT',
-    dialogue: '"Simpan ayat manis itu. Istana Pasangan anda sudah kunci bulan sebenar pertemuan kamu."',
-    chartTitle: 'IMBASAN ISTANA PASANGAN 4 TIANG',
-    chartMeta: 'GARIS SURIA DIKUNCI',
+    insetCaption: 'TIPE PASANGAN',
+    speakerName: 'SERA · BACAAN CINTA BLAK-BLAKAN',
+    dialogue: '"Simpan kata manis itu. Istana Pasanganmu sudah mengunci bulan pertemuan kalian."',
+    chartTitle: 'PEMINDAIAN ISTANA PASANGAN 4 PILAR',
+    chartMeta: 'BUJUR SURYA TERKUNCI',
     pillars: [
       { label: 'JAM', hanja: '??', sub: 'Tanpa Jam OK', active: false },
       { label: 'HARI · JODOH', hanja: '丙午', sub: 'Kuda Api', active: true },
       { label: 'BULAN', hanja: '己亥', sub: 'Tanah Yin', active: false },
       { label: 'TAHUN', hanja: '壬申', sub: 'Air Yang', active: false },
     ],
-    payoffLabel: 'TETINGKAP PERTEMUAN TAKDIR',
-    payoffBadge: 'TARIKH DIKUNCI',
+    payoffLabel: 'JENDELA TAKDIR PERTEMUAN',
+    payoffBadge: 'TANGGAL DIKUNCI',
     seraSlots: [
       { prefix: '2027', value: 'Bulan [10]', blurred: false },
-      { prefix: 'Suria', value: 'Hari [??]', blurred: true, lockTag: 'HARI [??]' },
-      { prefix: 'Jodoh', value: 'Huruf Awal [J / K]', blurred: false },
+      { prefix: 'Surya', value: 'Tanggal [??]', blurred: true, lockTag: 'TGL [??]' },
+      { prefix: 'Jodoh', value: 'Inisial [J / K]', blurred: false },
     ],
-    offerPill: 'Pratonton Carta Percuma · 13 Bab Penuh RM 67',
-    ctaText: 'Masukkan Tarikh Lahir : Buka Hari Tepat',
+    offerPill: 'Pratinjau Gratis · 13 Bab Rp 149.000 (WELCOME20K)',
+    ctaText: 'Masukkan Tanggal Lahir : Buka Tanggal Tepat',
     psychologicalAngle:
-      'Localized Malay Direct-Response Curiosity Gap + Visual-Novel Intimacy (anchors concrete Bulan [10] and Huruf Awal [J / K] while locking Hari [??] behind birth-date entry at localized RM 67 anchor).',
+      'Localized Indonesian Direct-Response Curiosity Gap + Visual-Novel Intimacy (anchors concrete Bulan [10] and Inisial [J / K] while locking Tanggal [??] behind birth-date entry at localized Rp 149.000 anchor).',
   },
   {
     id: '01_sera_love_jp_ja',
@@ -175,7 +175,7 @@ const CREATIVES = [
       { prefix: '節気日', value: '日 [??日]', blurred: true, lockTag: '日付 [??]' },
       { prefix: '相手', value: 'イニシャル [J / K]', blurred: false },
     ],
-    offerPill: '無料命式プレビュー · 全13章フル鑑定 ¥2,280',
+    offerPill: '無料命式プレビュー · 全13章フル鑑定 ¥2,680',
     ctaText: '生年月日を入力して日付のロックを解除',
     psychologicalAngle:
       'Japanese Precision Authority + Cold Noir Intimacy (contrasts vague fortune-telling against exact Day-Branch Spouse Palace astronomy, revealing October 2027 and initials J/K while gating exact day).',
@@ -225,56 +225,56 @@ const CREATIVES = [
     reunionWarning: 'Do NOT text during Clash week.',
     reunionWindowPrefix: 'Golden Window opens:',
     reunionWindowBlurred: '[ ?? · 5 Days ]',
-    offerPill: 'Free Cross-Pillar Scan · Full Reunion Rx $14.90 w/ Code',
+    offerPill: 'Free Cross-Pillar Scan · Full Reunion Rx $17.90 (WELCOME3)',
     ctaText: 'Check Our 2 Birth Dates : Reveal 5-Day Window',
     psychologicalAngle:
       'Zero-Marketing Loss Aversion + Double-Bind Freeze + Relief/Curiosity Fusion (stops impulsive self-sabotage text via Clash Week warning, proves 78% Longing remains underneath, and locks the 5-day Golden Contact Window).',
   },
   {
-    id: '02_guardian_reunion_my_ms',
+    id: '02_guardian_reunion_id_id',
     productKey: '02_guardian_reunion',
-    market: 'my_ms',
-    lang: 'ms',
+    market: 'id_id',
+    lang: 'id',
     accent: '#E05A6B',
-    eyebrow: 'KLINIK REUNION MALAM · 02:14 AM',
+    eyebrow: 'KLINIK BALIKAN TENGAH MALAM · 02:14 WIB',
     sessionTag: 'ANALISIS SILANG 8 AKSARA',
-    headlineTop: 'Sebelum hantar mesej lewat malam,',
-    headlineAccent: 'semak sama ada minggu ini Clash.',
+    headlineTop: 'Sebelum chat mantan jam 2 pagi,',
+    headlineAccent: 'cek apakah minggu ini minggu Clash.',
     heroImage: '/assets/yongyong/reunion_hero.png',
     heroVideo: null,
     avatarImage: '/assets/yongyong/reunion_hero.png',
     insetImage: '/assets/yongyong/reunion_thread.png',
     insetCaption: 'BENANG TAKDIR',
-    speakerName: 'KAUNSELOR MALAM · KES #409',
-    dialogue: '"Letak telefon anda. Mesej sewaktu minggu Clash hanya mengunci pintu hatinya."',
-    chartTitle: 'RAJAH SILANG CLASH & HARMONI 2 ORANG',
+    speakerName: 'KONSELOR MALAM · KASUS #409',
+    dialogue: '"Taruh HP kamu. Chat saat minggu Clash justru mengunci gengsi dan pertahanan hatinya."',
+    chartTitle: 'DIAGRAM SILANG CLASH & HARMONI 2 ORANG',
     chartMeta: 'IKATAN TERSEMBUNYI : 78%',
     crossDiagram: {
-      youLabel: 'ANDA · 辛酉',
+      youLabel: 'KAMU · 辛酉',
       youSub: 'Logam Yin',
-      partnerLabel: 'DIA · 乙卯',
+      partnerLabel: 'MANTAN · 乙卯',
       partnerSub: 'Kayu Yin',
-      clashTag: 'LUARAN : 卯酉 CLASH (DIAM)',
-      harmonyTag: 'BATANG RAHSIA : 丙辛 HARMONI',
+      clashTag: 'LUAR : 卯酉 CLASH (DIAM)',
+      harmonyTag: 'BATANG BATIN : 丙辛 HARMONI',
     },
-    thermometerLabel: 'TERMOMETER HATI TERSEMBUNYI',
+    thermometerLabel: 'TERMOMETER RINDU TERSEMBUNYI',
     thermometerPct: '78%',
     stages: [
       { name: 'Dingin', active: false },
-      { name: 'Berjaga', active: false },
-      { name: 'Terkenang', active: false },
+      { name: 'Waspada', active: false },
+      { name: 'Teringat', active: false },
       { name: 'Rindu [78%]', active: true },
-      { name: 'Sedia', active: false },
+      { name: 'Siap', active: false },
     ],
-    payoffLabel: 'PRESKRIPSI HUBUNGAN 90 HARI',
+    payoffLabel: 'RESEP KONTAK 90 HARI KE DEPAN',
     payoffBadge: '5 HARI DIKUNCI',
-    reunionWarning: 'JANGAN mesej waktu minggu Clash.',
-    reunionWindowPrefix: 'Tetingkap Emas dibuka:',
+    reunionWarning: 'JANGAN chat saat minggu Clash.',
+    reunionWindowPrefix: 'Golden Window terbuka:',
     reunionWindowBlurred: '[ ?? · 5 Hari ]',
-    offerPill: 'Imbasan Silang Percuma · Preskripsi Penuh RM 67',
-    ctaText: 'Semak 2 Tarikh Lahir : Buka 5 Hari Emas',
+    offerPill: 'Cek Silang Gratis · Laporan Rp 149.000 (WELCOME20K)',
+    ctaText: 'Cek 2 Tanggal Lahir : Buka 5 Hari Emas',
     psychologicalAngle:
-      'Loss-Aversion Mistake Prevention + Emotional Validation (warns Malay audience against texting during Clash week while validating 78% hidden longing and locking the exact 5-day contact window).',
+      'Loss-Aversion Mistake Prevention + Emotional Validation (warns Indonesian audience against texting ex during Clash week while validating 78% hidden longing and locking the exact 5-day contact window).',
   },
   {
     id: '02_guardian_reunion_jp_ja',
@@ -317,7 +317,7 @@ const CREATIVES = [
     reunionWarning: '冲の週は連絡厳禁。相手の防衛線が固まります。',
     reunionWindowPrefix: '復縁ゴールデン期間:',
     reunionWindowBlurred: '[ ??月??日 · 5日間 ]',
-    offerPill: '無料クロス命式診断 · 復縁処方フル鑑定 ¥2,280',
+    offerPill: '無料クロス命式診断 · 復縁処方フル鑑定 ¥2,680',
     ctaText: '二人の生年月日で復縁の5日間を開く',
     psychologicalAngle:
       'High-Tension Midnight Loss Aversion + Hidden Stem Attachment Proof (addresses fear of permanent block/unread messages in Japan market while quantifying 78% hidden longing and locking the 5-day contact window).',
@@ -358,47 +358,47 @@ const CREATIVES = [
       { label: '2027 WEALTH SURGE', visible: 'Month', locked: '[ ?? ]', sub: 'Cashflow Spike Window' },
       { label: 'RELATIONSHIP TRAP', visible: 'Month [11]', locked: 'Day [ ?? ]', sub: 'Peach-Blossom Clash' },
     ],
-    offerPill: 'Free True-Solar Audit · Full Master Reading $14.90 w/ Code',
+    offerPill: 'Free True-Solar Audit · Full Reading $17.90 (WELCOME3)',
     ctaText: 'Run True KASI Chart : Unlock 2027 Surge Month',
     psychologicalAngle:
       'Elimination Method (disqualifies free ChatGPT via real solar-term boundary error) + Authority Shock ([WARNING : ELEMENT IMBALANCE] 62% Fire / 0% Water) + Dual Gain/Loss Curiosity Gap (2027 Wealth Surge vs Month 11 Relationship Trap).',
   },
   {
-    id: '03_mz_monk_my_ms',
+    id: '03_mz_monk_id_id',
     productKey: '03_mz_monk',
-    market: 'my_ms',
-    lang: 'ms',
+    market: 'id_id',
+    lang: 'id',
     accent: '#D94E3B',
-    eyebrow: 'MZ MONK · AUDIT SURIA KASI SEBENAR',
-    sessionTag: 'BAZI KLASIK · 100% TEPAT',
-    headlineTop: 'Berhenti tanya ChatGPT BaZi anda :',
-    headlineAccent: 'kiraan sempadan suria itu salah.',
+    eyebrow: 'BIKSU MZ · AUDIT SURYA KASI ASLI',
+    sessionTag: 'SAJU KLASIK · 200 KASUS TERUJI',
+    headlineTop: 'Stop tanya Saju ke ChatGPT :',
+    headlineAccent: 'hitungan batas kalender suryanya meleset.',
     heroImage: '/assets/yongyong/mzb_hero.png',
     heroVideo: null,
     avatarImage: '/assets/yongyong/mzb_hero.png',
     insetImage: '/assets/yongyong/mzb_ribbons.png',
-    insetCaption: 'SEMPADAN SURIA',
-    speakerName: 'MZ MONK · BACAAN MASTER TANPA TAPIS',
-    dialogue: '"Lahir dekat peralihan suria? Bot biasa baca carta orang lain. Lihat lebihan Api sebenar anda."',
+    insetCaption: 'BATAS SURYA',
+    speakerName: 'BIKSU MZ · BACAAN MASTER TANPA FILTER',
+    dialogue: '"Lahir dekat pergantian musim surya? Bot biasa baca bagan orang lain. Lihat lonjakan Api kamu."',
     chartTitle: '[ WARNING : ELEMENT IMBALANCE ]',
-    chartMeta: 'PELARASAN SURIA -32M',
+    chartMeta: 'KOREKSI SURYA -32M',
     elements: [
       { name: 'KAYU', pct: 14, status: '', alert: false },
-      { name: 'API', pct: 62, status: 'TERLEBIH', alert: true },
+      { name: 'API', pct: 62, status: 'BERLEBIH', alert: true },
       { name: 'TANAH', pct: 16, status: '', alert: false },
       { name: 'LOGAM', pct: 8, status: '', alert: false },
-      { name: 'AIR', pct: 0, status: 'SIFAR', alert: true },
+      { name: 'AIR', pct: 0, status: 'KOSONG', alert: true },
     ],
-    payoffLabel: 'LONJAKAN REZEKI & PERANGKAP CINTA 2027',
+    payoffLabel: 'LONJAKAN CUAN & JEBAKAN ASMARA 2027',
     payoffBadge: 'AUDIT DIKUNCI',
     monkCards: [
-      { label: 'LONJAKAN REZEKI 2027', visible: 'Bulan', locked: '[ ?? ]', sub: 'Kemuncak Aliran Tunai' },
-      { label: 'PERANGKAP HUBUNGAN', visible: 'Bulan [11]', locked: 'Hari [ ?? ]', sub: 'Pertembungan Emosi' },
+      { label: 'LONJAKAN REZEKI 2027', visible: 'Bulan', locked: '[ ?? ]', sub: 'Puncak Arus Kas' },
+      { label: 'JEBAKAN HUBUNGAN', visible: 'Bulan [11]', locked: 'Tgl [ ?? ]', sub: 'Benturan Bunga Persik' },
     ],
-    offerPill: 'Audit Suria Sebenar Percuma · Bacaan Penuh RM 67',
-    ctaText: 'Semak Carta KASI Sebenar : Buka Bulan Rezeki',
+    offerPill: 'Audit Surya Gratis · 10 Bab Rp 149.000 (WELCOME20K)',
+    ctaText: 'Cek Bagan KASI Asli : Buka Bulan Lonjakan',
     psychologicalAngle:
-      'Competitor Elimination (invalidates free LLM BaZi errors) + Element Imbalance Diagnostic Alarm + Wealth Surge / Relationship Trap Asymmetry tailored for MY market.',
+      'Competitor Elimination (invalidates free LLM Saju errors) + Element Imbalance Diagnostic Alarm + Wealth Surge / Relationship Trap Asymmetry tailored for Indonesia market.',
   },
   {
     id: '03_mz_monk_jp_ja',
@@ -432,7 +432,7 @@ const CREATIVES = [
       { label: '2027 財運急騰ピーク', visible: '急騰月', locked: '[ ??月 ]', sub: '偏財・資金流入の好機' },
       { label: '人間関係・恋愛の罠', visible: '[11月]', locked: '[ ??日 ]', sub: '桃花冲の警戒期間' },
     ],
-    offerPill: '無料真太陽時チェック · 本格四柱推命フル鑑定 ¥2,280',
+    offerPill: '無料真太陽時チェック · 本格四柱推命フル鑑定 ¥2,680',
     ctaText: '正確な節入り命式で2027年の急騰月を見る',
     psychologicalAngle:
       'Elimination of Free LLM Substitute (exposes solar-term Setsuiri miscalculation in ChatGPT) + Blunt Master Monk Diagnostic Shock + 2027 Wealth Peak & November Trap Lock.',
@@ -562,7 +562,7 @@ function renderDiagnosticMiddle(c) {
   }
 
   // 03_mz_monk
-  const normalWord = c.lang === 'ja' ? '適正' : c.lang === 'ms' ? 'STABIL' : 'NORMAL';
+  const normalWord = c.lang === 'ja' ? '適正' : c.lang === 'id' ? 'STABIL' : 'NORMAL';
   const elemRows = c.elements
     .map(
       (el) => `
@@ -626,7 +626,7 @@ function buildCreativeHtml(c, { motion = false } = {}) {
       : '';
 
   const stampText =
-    c.lang === 'ja' ? '節入り境界精密監査' : c.lang === 'ms' ? 'AUDIT SEMPADAN SURIA' : 'SOLAR BOUNDARY AUDIT';
+    c.lang === 'ja' ? '節入り境界精密監査' : c.lang === 'id' ? 'AUDIT BATAS SURYA' : 'SOLAR BOUNDARY AUDIT';
   const templeStampOverlay =
     c.productKey === '03_mz_monk'
       ? `<div class="monk-stamp">${stampText}</div>`
@@ -1730,11 +1730,12 @@ async function main() {
     }
     await posterContext.close();
 
-    // 2. Record 3 Real 9:16 Animated Motion Ad Videos (.webm, ~8.9s each at 540x960)
+    // 2. Record 4 Real 9:16 Animated Motion Ad Videos (.webm, ~8.9s each at 540x960, US + ID)
     const VIDEO_JOBS = [
       { creativeId: '01_sera_love_us_en', filename: 'video_01_sera_us_en.webm', durationMs: 8900 },
       { creativeId: '02_guardian_reunion_us_en', filename: 'video_02_reunion_us_en.webm', durationMs: 8900 },
       { creativeId: '03_mz_monk_us_en', filename: 'video_03_mzb_us_en.webm', durationMs: 8900 },
+      { creativeId: '01_sera_love_id_id', filename: 'video_01_sera_id_id.webm', durationMs: 8900 },
     ];
 
     // Warm font cache once before video contexts

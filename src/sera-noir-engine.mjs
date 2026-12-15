@@ -1301,7 +1301,7 @@ export function buildSeraNoirReport(input = {}) {
         vibeFree: partnerSpec.vibeShort,
         personalityBlur: partnerSpec.personality,
         routeBlur: routeSpec.short,
-        surnameFree: ['en', 'ms', 'ja'].includes(String(input.locale || '').toLowerCase())
+        surnameFree: ['en', 'id', 'ms', 'ja'].includes(String(input.locale || '').toLowerCase())
           ? surnameClue.globalInitials
           : surnameClue.previewSingle,
         partnerInitialGlobal: surnameClue.globalInitials,

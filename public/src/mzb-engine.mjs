@@ -1,6 +1,6 @@
 // MZ법사 정통사주 (Bot 880066) — Authentic Korean Manse-ryeok Ten-Gods, 12-Unseong & 10-Chapter Narrative Engine
 // Consumes real astronomical Four Pillars from ./saju-engine.mjs and Korean Lunar KST conversion from ./sera-noir-engine.mjs,
-// producing deeply branched preview cards + 10-chapter report across Day Master (10), Day Branch (12), Season (4), Ten-Gods (5), and Locales (ko/en/ms/ja).
+// producing deeply branched preview cards + 10-chapter report across Day Master (10), Day Branch (12), Season (4), Ten-Gods (5), and Locales (ko/en/id/ja).
 
 import { STEMS, BRANCHES, gregorianToJdn, makePillar, calculateSaju } from './saju-engine.mjs';
 import { convertLunarToSolarKst } from './sera-noir-engine.mjs';
@@ -9,7 +9,7 @@ export const ELEMENT_META = {
   Wood: {
     ko: '목',
     en: 'Wood',
-    ms: 'Kayu',
+    id: 'Kayu',
     ja: '木',
     hanja: '木',
     color: '#2e8b57',
@@ -22,7 +22,7 @@ export const ELEMENT_META = {
   Fire: {
     ko: '화',
     en: 'Fire',
-    ms: 'Api',
+    id: 'Api',
     ja: '火',
     hanja: '火',
     color: '#e03e2d',
@@ -35,7 +35,7 @@ export const ELEMENT_META = {
   Earth: {
     ko: '토',
     en: 'Earth',
-    ms: 'Tanah',
+    id: 'Tanah',
     ja: '土',
     hanja: '土',
     color: '#d49b27',
@@ -48,7 +48,7 @@ export const ELEMENT_META = {
   Metal: {
     ko: '금',
     en: 'Metal',
-    ms: 'Logam',
+    id: 'Logam',
     ja: '金',
     hanja: '金',
     color: '#c8cdd6',
@@ -61,7 +61,7 @@ export const ELEMENT_META = {
   Water: {
     ko: '수',
     en: 'Water',
-    ms: 'Air',
+    id: 'Air',
     ja: '水',
     hanja: '水',
     color: '#3b6fd4',
@@ -157,61 +157,61 @@ export const HERO_VERDICTS = {
   0: {
     ko: '우뚝 선 거목의 우두머리 팔자',
     en: 'Born as a Towering Pine Leader',
-    ms: 'Takdir Pemimpin Pohon Gergasi',
+    id: 'Takdir Pemimpin Pohon Raksasa',
     ja: '天を突く巨木のリーダー宿命',
   },
   1: {
     ko: '바람에도 꺾이지 않는 외유내강 팔자',
     en: 'Unbreakable Silk-Over-Steel Destiny',
-    ms: 'Takdir Lembut di Luar, Besi di Dalam',
+    id: 'Takdir Lembut di Luar, Baja di Dalam',
     ja: '嵐にも折れない外柔内剛の宿命',
   },
   2: {
     ko: '어딜 가나 판의 중심에 서는 태양 팔자',
     en: 'Radiant High-Noon Sun Centerpiece',
-    ms: 'Takdir Matahari Pusat Perhatian',
+    id: 'Takdir Matahari Pusat Perhatian',
     ja: 'どこにいても主役になる太陽の宿命',
   },
   3: {
     ko: '조용히 핵심을 꿰뚫는 촛불·달빛 팔자',
     en: 'Laser-Focused Midnight Flame Destiny',
-    ms: 'Takdir Api Bulan Penembus Rahsia',
+    id: 'Takdir Cahaya Bulan Penembus Inti',
     ja: '静かに本質を射抜く月光・灯火の宿命',
   },
   4: {
     ko: '사람과 돈이 모여드는 큰 산의 팔자',
     en: 'Grand Mountain Magnet for People & Wealth',
-    ms: 'Takdir Gunung Agung Penarik Rezeki',
+    id: 'Takdir Gunung Agung Magnet Rezeki & Relasi',
     ja: '人と富が集まる泰山の宿命',
   },
   5: {
     ko: '실속과 문서를 알차게 품는 옥토 팔자',
     en: 'Fertile Earth Keeper of Prime Assets',
-    ms: 'Takdir Tanah Subur Penyimpan Aset',
+    id: 'Takdir Tanah Subur Pengumpul Aset Nyata',
     ja: '実利と資産を着実に育てる沃土の宿命',
   },
   6: {
     ko: '한 번 결단하면 판을 뒤집는 원석 팔자',
     en: 'Game-Changing Forged Blade Destiny',
-    ms: 'Takdir Besi Waja Pengubah Keadaan',
+    id: 'Takdir Baja Tempa Pembalik Keadaan',
     ja: '一度決断すれば盤面を覆す原石の宿命',
   },
   7: {
     ko: '예리한 안목으로 귀한 대접 받는 보석 팔자',
     en: 'Razor-Sharp Royal Diamond Destiny',
-    ms: 'Takdir Permata Tajam Dihormati Ramai',
+    id: 'Takdir Permata Tajam Berkelas Tinggi',
     ja: '鋭い審美眼で貴ばれる宝石の宿命',
   },
   8: {
     ko: '스케일이 남다른 큰 바다의 승부사 팔자',
     en: 'Deep-Ocean High-Stakes Strategist',
-    ms: 'Takdir Lautan Luas Berjiwa Besar',
+    id: 'Takdir Samudra Luas Strategis Skala Besar',
     ja: '桁違いの器を持つ大海原の勝負師宿命',
   },
   9: {
     ko: '사람 마음을 읽고 스며드는 지략가 팔자',
     en: 'Mind-Reading Mist Tactician Destiny',
-    ms: 'Takdir Embun Bijaksana Pembaca Hati',
+    id: 'Takdir Embun Cerdas Pembaca Pikiran',
     ja: '人の心を読み解き浸透する知略家の宿命',
   },
 };
@@ -614,91 +614,96 @@ const WEALTH_ARCHETYPES = {
     key: 'siksang_brand',
     nameKo: '식상생재 기술·브랜드 폭발형',
     nameEn: 'Skill & Personal-Brand Multiplier',
-    nameMs: 'Pengganda Kemahiran & Jenama Diri',
+    nameId: 'Pengganda Keahlian & Personal Brand',
     nameJa: '食傷生財・技術ブランド爆発型',
     headlineTop: '넌 내 기술과 이름값이 곧 돈이 되는',
     headlineRed: '식상생재 브랜드 폭발형 팔자구나',
     headlineTopEn: 'Your rare skill & personal brand ignite',
     headlineRedEn: 'exponential creator-wealth flow',
-    headlineTopMs: 'Kemahiran dan nama anda sendiri mencetuskan',
-    headlineRedMs: 'aliran kekayaan jenama yang luar biasa',
+    headlineTopId: 'Keahlian dan nama pribadimu memicu',
+    headlineRedId: 'lonjakan rezeki personal brand yang pesat',
     headlineTopJa: 'あなたの技術と名前そのものが富を生む',
     headlineRedJa: '食傷生財のブランド爆発型宿命だ',
     baseGauge: 64,
     strategySummary: '남의 월급봉투만 쳐다볼 사주가 아니야. 네 기획력·전문 기술·콘텐츠가 입소문을 타는 순간 단가와 현금흐름이 계단식으로 점프하는 구조다.',
     strategySummaryEn: 'Your output stars directly feed your wealth palace: monetizing specialized skills, IP, or your own brand unlocks nonlinear income jumps.',
+    strategySummaryId: 'Bintang ekspresi kamu langsung mengaliri Istana Finansial: monetisasi keahlian khusus, karya kreatif, atau personal brand membuka lonjakan penghasilan berkali lipat.',
   },
   pyeonjae_scale: {
     key: 'pyeonjae_scale',
     nameKo: '편재대발 사업·투자 스케일형',
     nameEn: 'Venture & Market-Wave High-Scaler',
-    nameMs: 'Peneraju Skala Perniagaan & Pelaburan',
+    nameId: 'Penggerak Skala Bisnis & Investasi Besar',
     nameJa: '偏財大発・事業投資スケール型',
     headlineTop: '넌 푼돈이 아니라 큰 물결을 타서',
     headlineRed: '한 번에 자릿수를 바꿀 큰 그릇이야',
     headlineTopEn: 'Built not for pennies, but for riding',
     headlineRedEn: 'major market waves into 7-figure scale',
-    headlineTopMs: 'Bukan sekadar simpanan kecil, anda ditakdirkan',
-    headlineRedMs: 'menunggang gelombang besar ke skala jutawan',
+    headlineTopId: 'Bukan cuma recehan, kamu ditakdirkan',
+    headlineRedId: 'menangkap gelombang pasar ke skala miliaran',
     headlineTopJa: '小銭ではなく大きな潮流を掴んで',
     headlineRedJa: '一気に桁を変える偏財大発の器だ',
     baseGauge: 76,
     strategySummary: '고정급보다 시장의 흐름, 사업 확장, 인센티브, 우량 투자 타이밍을 잡았을 때 목돈이 덩어리로 꽂히는 편재(偏財) 승부사 구조야.',
-    strategySummaryEn: 'Dynamic windfall wealth (Pyeonjae) dominates your chart—strategic deals, equity, and market expansion multiply your net worth rapidly.',
+    strategySummaryEn: 'Dynamic windfall wealth (Pyeonjae) dominates your chart: strategic deals, equity, and market expansion multiply your net worth rapidly.',
+    strategySummaryId: 'Rezeki skala besar (Pyeonjae) mendominasi Sajumu: ekspansi bisnis, komisi strategis, dan momentum investasi melipatgandakan nilai asetmu dengan cepat.',
   },
   jeongjae_asset: {
     key: 'jeongjae_asset',
     nameKo: '정재축적 문서·알짜자산 수성형',
     nameEn: 'Prime Real-Asset & Document Compounder',
-    nameMs: 'Pengumpul Aset Kukuh & Dokumen Utama',
+    nameId: 'Pengumpul Properti & Aset Kokoh',
     nameJa: '正財蓄積・不動産優良資産守成型',
     headlineTop: '넌 새는 돈 없이 차곡차곡 문서를 쥐어',
     headlineRed: '결국 알짜 건물·자산가가 될 팔자야',
     headlineTopEn: 'Zero leakage, steady compounding into',
     headlineRedEn: 'prime real estate & sovereign assets',
-    headlineTopMs: 'Tiada kebocoran, aset dan dokumen terkumpul',
-    headlineRedMs: 'menjadi kekayaan hartanah yang kukuh',
+    headlineTopId: 'Tanpa kebocoran uang, aset dan sertifikat terkumpul',
+    headlineRedId: 'menjadi kekayaan properti yang kokoh',
     headlineTopJa: '漏れなく着実に権利と文書を積み上げ',
     headlineRedJa: '最終的に優良資産家になる正財宿命だ',
     baseGauge: 52,
     strategySummary: '일확천금 투기보다 흔들리지 않는 현금흐름을 부동산·청약·배당·우량 문서로 잠가둘 때 누구도 못 건드리는 알짜 부자가 되는 정재(正財) 명식이야.',
     strategySummaryEn: 'Orthodox wealth (Jeongjae) anchors your chart: locking cashflow into real estate, deeds, and compounding assets builds an unshakable fortress.',
+    strategySummaryId: 'Rezeki stabil (Jeongjae) menjadi jangkar Sajumu: mengunci arus kas ke properti, sertifikat, dan instrumen jangka panjang membangun benteng finansial anti-guncang.',
   },
   gwanin_jump: {
     key: 'gwanin_jump',
     nameKo: '관인상생 명예·연봉 점프형',
     nameEn: 'Prestige, License & Executive Jump',
-    nameMs: 'Lonjakan Kerjaya, Gelaran & Gaji Tinggi',
+    nameId: 'Lonjakan Karier, Jabatan & Penghasilan Eksekutif',
     nameJa: '官印相生・名誉年収ジャンプ型',
     headlineTop: '넌 직함과 라이선스가 올라갈수록',
     headlineRed: '몸값과 문서복이 함께 터지는 팔자야',
     headlineTopEn: 'Rising titles, credentials & authority',
     headlineRedEn: 'unlock executive compensation & deeds',
-    headlineTopMs: 'Semakin tinggi jawatan dan kelayakan anda,',
-    headlineRedMs: 'semakin besar lonjakan pendapatan & aset',
+    headlineTopId: 'Semakin tinggi jabatan dan kredibilitasmu,',
+    headlineRedId: 'semakin melesat lonjakan gaji & asetmu',
     headlineTopJa: '肩書きと資格・信頼が高まるほど',
     headlineRedJa: '報酬と文書運が一気に跳ねる官印宿命だ',
     baseGauge: 58,
     strategySummary: '돈을 무리하게 쫓기보다 내 직함·자격·스카우트 명예를 높이면 고연봉과 고급 정보, 문서 자산이 자연스럽게 따라붙는 관인상생(官印相生) 구조야.',
     strategySummaryEn: 'Authority and Seal stars align: upgrading your title, credentials, and institutional leverage attracts top-tier compensation and prime property.',
+    strategySummaryId: 'Bintang Otoritas dan Lisensi selaras: menaikkan posisi, sertifikasi, dan reputasi profesional otomatis menarik kompensasi level atas serta aset properti.',
   },
   bigeop_indep: {
     key: 'bigeop_indep',
     nameKo: '비겁독립 내 이름값·독립 파이프라인형',
     nameEn: 'Sovereign Founder & Independent Pipeline',
-    nameMs: 'Pengasas Bebas & Saluran Pendapatan Sendiri',
+    nameId: 'Founder Mandiri & Sumber Cuan Atas Nama Sendiri',
     nameJa: '比劫独立・自己名義パイプライン型',
     headlineTop: '넌 남 좋은 일 시키는 걸 끝내고',
     headlineRed: '내 명의 파이프라인으로 크게 일굴 팔자야',
     headlineTopEn: 'Once you stop building others’ dreams,',
     headlineRedEn: 'your own sovereign pipeline scales fast',
-    headlineTopMs: 'Sebaik membina saluran atas nama sendiri,',
-    headlineRedMs: 'kekayaan bebas anda melonjak dengan pantas',
+    headlineTopId: 'Begitu membangun bisnis atas nama sendiri,',
+    headlineRedId: 'arus finansial mandirimu langsung melesat kencang',
     headlineTopJa: '他人のための労働を卒業し自分の名義で',
     headlineRedJa: '独立パイプラインを築いて大成する宿命だ',
     baseGauge: 68,
     strategySummary: '동업이나 애매한 배분보다 100% 네 주도권과 지분이 명확한 독립 파이프라인을 구축할 때 수입의 상한선이 사라지는 독립군 재물 구조야.',
     strategySummaryEn: 'Self-star power demands full ownership: solo ventures, equity control, and direct monetization outperform shared partnerships.',
+    strategySummaryId: 'Energi mandiri menuntut kendali penuh: usaha milik sendiri, kepemilikan saham jelas, dan monetisasi langsung jauh lebih cuan dibanding bagi hasil abu-abu.',
   },
 };
 
@@ -711,14 +716,14 @@ const CRISIS_CLASH_PAIRS = {
     headlineRed: '수면 리듬과 욱하는 결정을 조심해야 해',
     headlineTopEn: 'When the Rat-Horse fire-water clash peaks,',
     headlineRedEn: 'guard against burnout & impulsive exits',
-    headlineTopMs: 'Apabila pertembungan Api-Air memuncak,',
-    headlineRedMs: 'elakkan keletihan mental & keputusan terburu-buru',
+    headlineTopId: 'Saat benturan Api-Air memuncak tajam,',
+    headlineRedId: 'jaga kualitas tidur & hindari keputusan impulsif',
     headlineTopJa: '子午の気が激しくぶつかる転換期には',
     headlineRedJa: '睡眠不足と衝動的な決断を最も警戒せよ',
     dipYear: 2026,
     seals: ['수면·번아웃 멘탈 과열 주의', '홧김에 던지는 사표·이별 금물'],
     sealsEn: ['Guard Sleep & Nervous Burnout', 'No Impulsive Resignation / Breakup'],
-    sealsMs: ['Jaga Tidur & Tekanan Mental', 'Jangan Buat Keputusan Emosi'],
+    sealsId: ['Jaga Tidur & Cegah Burnout Mental', 'Hindari Resign atau Putus Saat Emosi'],
     sealsJa: ['睡眠・メンタル過熱に注意', '感情的な退職・別れは厳禁'],
     detailKo: '물(子)과 불(午)이 정면으로 맞부딪치는 자오충 기운이 건드려질 땐, 평소 침착하던 너도 밤잠이 얕아지고 한순간 감정 스파크로 판을 엎고 싶어져. 밤 11시 이후에 내리는 결정은 무조건 다음 날 아침으로 미뤄야 손해를 막는다.',
   },
@@ -729,14 +734,14 @@ const CRISIS_CLASH_PAIRS = {
     headlineRed: '지인 금전 거래와 가족 문서를 조심해',
     headlineTopEn: 'During the Ox-Goat earth-vault clash,',
     headlineRedEn: 'never mix personal loans or family deeds',
-    headlineTopMs: 'Semasa pertembungan Tanah membuka peti aset,',
-    headlineRedMs: 'elakkan pinjaman kawan & dokumen keluarga',
+    headlineTopId: 'Saat benturan Tanah mengguncang brankas aset,',
+    headlineRedId: 'hindari pinjaman teman & urusan surat keluarga',
     headlineTopJa: '丑未の庫が開く転換期には',
     headlineRedJa: '知人との金銭貸借と家族文書に要注意だ',
     dipYear: 2027,
     seals: ['지인 금전 대여·보증 절대 금물', '가족·친척 공동명의 문서 주의'],
     sealsEn: ['Zero Personal Loans or Co-Signing', 'Verify Family & Joint Property Deeds'],
-    sealsMs: ['Elak Pinjaman & Jaminan Rakan', 'Semak Dokumen Kongsi Keluarga'],
+    sealsId: ['Jangan Pinjamkan Uang ke Teman', 'Cek Teliti Dokumen Aset Keluarga'],
     sealsJa: ['知人への金銭貸借・保証は厳禁', '親族・共同名義の契約書に注意'],
     detailKo: '축토와 미토가 부딪치면 잠겨 있던 금고(墓庫)가 흔들려. 남이 아니라 꼭 가까운 지인, 선후배, 가족이 아쉬운 소리를 하며 돈이나 명의를 빌려달라고 할 때가 최대 고비야. 차라리 소액을 선물하고 말지 대출·보증·공동명의는 절대 엮이지 마.',
   },
@@ -747,14 +752,14 @@ const CRISIS_CLASH_PAIRS = {
     headlineRed: '성급한 이직과 계약서 독소조항을 조심해',
     headlineTopEn: 'When Tiger-Monkey movement energy surges,',
     headlineRedEn: 'audit every contract clause before leaping',
-    headlineTopMs: 'Apabila tenaga pergerakan memuncak,',
-    headlineRedMs: 'semak setiap klausa kontrak sebelum berpindah',
+    headlineTopId: 'Saat energi perpindahan karier memuncak,',
+    headlineRedId: 'cek setiap pasal kontrak sebelum pindah',
     headlineTopJa: '寅申の駅馬が激しく動く時期には',
     headlineRedJa: '性急な転職と契約書の条項に目を光らせよ',
     dipYear: 2028,
     seals: ['계약서 특약·독소조항 정밀 확인', '급한 이동·운전 및 과속 주의'],
     sealsEn: ['Audit Fine Print & Exit Clauses', 'Caution in Travel, Driving & Moves'],
-    sealsMs: ['Semak Terma Tersembunyi Kontrak', 'Hati-hati Perjalanan & Perpindahan'],
+    sealsId: ['Periksa Pasal Tersembunyi di Kontrak', 'Hati-hati Saat Perjalanan & Pindah Kerja'],
     sealsJa: ['契約書の特約・不利条項を精査', '急な移動・運転・スケジュール過密注意'],
     detailKo: '인목과 신금이 부딪치는 인신충 시기에는 자리 변동, 부서 이동, 스카우트, 이사처럼 몸이 바쁘게 움직이는 일이 몰려와. 겉만 화려한 조건에 도장부터 찍지 말고 지분·위약금·업무 범위를 문서로 못 박아야 뒤탈이 없다.',
   },
@@ -765,14 +770,14 @@ const CRISIS_CLASH_PAIRS = {
     headlineRed: '가까운 사이 구설수와 예민한 손절을 조심해',
     headlineTopEn: 'As spotlight and Peach-Blossom tension rise,',
     headlineRedEn: 'watch out for gossip & razor-sharp fallouts',
-    headlineTopMs: 'Apabila tumpuan ramai meningkat,',
-    headlineRedMs: 'waspada gosip rapat & salah faham tajam',
+    headlineTopId: 'Saat sorotan dan daya tarik meningkat,',
+    headlineRedId: 'waspadai gosip orang dekat & salah paham',
     headlineTopJa: '卯酉の桃花と視線が集まる時期には',
     headlineRedJa: '身近な口舌トラブルと鋭すぎる絶縁に注意',
     dipYear: 2027,
     seals: ['사생활·비밀 공유 구설수 주의', '사소한 오해로 인한 귀인 손절 주의'],
     sealsEn: ['Keep Private Plans Confidential', 'Avoid Cutting Ties Over Minor Friction'],
-    sealsMs: ['Rahsiakan Rancangan Peribadi Anda', 'Elak Putus Hubungan Kerana Salah Faham'],
+    sealsId: ['Jaga Privasi Rencana Besarmu', 'Hindari Putus Relasi karena Salah Paham Kecil'],
     sealsJa: ['秘密の共有・口舌トラブル注意', '些細な誤解での人間関係リセット注意'],
     detailKo: '묘목과 유금이 맞서는 묘유충 구간에는 네가 잘나갈수록 주변의 은근한 시기와 말 옮기기가 끼어들기 쉬워. 아직 확정되지 않은 이직·연애·돈 자랑은 입 밖으로 내지 말고, 연인이나 동료에게 날 선 팩폭 한마디만 참으면 액운이 비켜간다.',
   },
@@ -783,14 +788,14 @@ const CRISIS_CLASH_PAIRS = {
     headlineRed: '묶이는 목돈과 자존심 기싸움을 조심해야 해',
     headlineTopEn: 'When Dragon-Dog authority clashes arrive,',
     headlineRedEn: 'keep cash liquid & drop ego standoffs',
-    headlineTopMs: 'Apabila pertembungan kuasa berlaku,',
-    headlineRedMs: 'pastikan aliran tunai cair & kawal ego',
+    headlineTopId: 'Saat benturan otoritas terjadi,',
+    headlineRedId: 'amankan dana tunai cair & redam adu ego',
     headlineTopJa: '辰戌の主導権がぶつかる転換期には',
     headlineRedJa: '資金の固定化と意地の張り合いに警戒せよ',
     dipYear: 2028,
     seals: ['현금 유동성 확보·묶인 자금 주의', '동업자·상사와의 자존심 대립 금물'],
     sealsEn: ['Protect Cash Liquidity Reserves', 'Avoid Ego Standoffs With Bosses/Partners'],
-    sealsMs: ['Kekalkan Rizab Tunai Cair', 'Elak Pertembungan Ego Dengan Rakan Kongsi'],
+    sealsId: ['Siapkan Cadangan Dana Tunai Likuid', 'Hindari Adu Ego dengan Atasan atau Partner'],
     sealsJa: ['現金の流動性確保・塩漬け投資注意', '上司やパートナーとの意地の衝突厳禁'],
     detailKo: '진토와 술토가 충돌하는 진술충 흐름에서는 내 고집과 상대의 고집이 정면으로 맞붙거나 현금이 긴 기간 묶이는 일이 생기기 쉬워. 현금 비중을 최소 30% 이상 비워두고, 이기는 말싸움보다 실리를 챙기는 유연함을 택해.',
   },
@@ -801,14 +806,14 @@ const CRISIS_CLASH_PAIRS = {
     headlineRed: '체력 방전과 단기 투기 유혹을 조심해야겠어',
     headlineTopEn: 'When Snake-Pig velocity overloads your schedule,',
     headlineRedEn: 'reject high-risk speculation & overwork',
-    headlineTopMs: 'Apabila jadual dan fikiran terlalu padat,',
-    headlineRedMs: 'tolak spekulasi berisiko tinggi & kerja berlebihan',
+    headlineTopId: 'Saat jadwal dan pikiran terlalu padat,',
+    headlineRedId: 'tolak spekulasi berisiko tinggi & kelelahan fisik',
     headlineTopJa: '巳亥の変動気が渦巻く時期には',
     headlineRedJa: '過労バーンアウトと短期投機の誘惑を断て',
     dipYear: 2026,
     seals: ['무리한 단타·레버리지 투기 금지', '면역력·소화기 과로 신호 주의'],
     sealsEn: ['No High-Leverage Short-Term Bets', 'Watch Immunity & Overwork Signals'],
-    sealsMs: ['Elak Spekulasi Jangka Pendek', 'Jaga Imuniti & Isyarat Keletihan Badan'],
+    sealsId: ['Hindari Spekulasi Instan Berisiko Tinggi', 'Jaga Imunitas & Sinyal Kelelahan Tubuh'],
     sealsJa: ['短期ハイリスク投機・レバレッジ厳禁', '過労による免疫・胃腸シグナルに注意'],
     detailKo: '사화와 해수가 부딪치는 사해충 구간에는 벌려놓은 일은 많은데 마음이 조급해져 한 방에 만회하려는 단타·변동성 유혹이 들어오기 쉬워. 몸의 배터리가 먼저 깎이면 판단력이 흐려지니 스케줄을 70%로 줄이고 본업 현금흐름만 단단히 잠가둬.',
   },
@@ -1130,15 +1135,15 @@ function buildLocalizedChaptersEn(ctx) {
       subs: ['壹 · Toxic attraction vs. soul-aligned partner', '貳 · Spouse Palace habits in deep intimacy', '參 · Communicating without pride standoffs'],
       body: [
         `Your Spouse Palace sits on ${saju.pillars.day.branch.hanja} (${saju.pillars.day.branch.animal}). You lose interest in clingy pursuers and fall for competent partners who reveal warmth only to you.`,
-        `Never test a partner silently for more than three days—clear, unguarded honesty transforms your relationship longevity.`,
+        `Never test a partner silently for more than three days: clear, unguarded honesty transforms your relationship longevity.`,
       ],
     },
     {
       num: '04',
       seal: '肆',
       title: `${nameInfo.full}'s Destined Partner & Marriage Window`,
-      subtitle: `Around 2027.${String(dates.loveMonth).padStart(2, '0')}.${String(dates.loveDay).padStart(2, '0')} — who enters your life`,
-      subs: ['壹 · Appearance, initials (${partnerInitialGlobal}) & MBTI montage'.replace('${partnerInitialGlobal}', partnerInitialGlobal), '貳 · Exact meeting timing & setting', '參 · Optimal marriage commitment window'],
+      subtitle: `Around 2027.${String(dates.loveMonth).padStart(2, '0')}.${String(dates.loveDay).padStart(2, '0')} · who enters your life`,
+      subs: [`壹 · Appearance, initials (${partnerInitialGlobal}) & MBTI montage`, '貳 · Exact meeting timing & setting', '參 · Optimal marriage commitment window'],
       body: [
         `Your Spouse Palace forms its strongest astronomical harmony around 2027-${String(dates.loveMonth).padStart(2, '0')}-${String(dates.loveDay).padStart(2, '0')}.`,
         `Expect someone with ${spouseTrait.mbti} energy, initials ${partnerInitialGlobal}, and an aura best met near creative lounges, travel, or curated gatherings (${partnerLook}).`,
@@ -1148,7 +1153,7 @@ function buildLocalizedChaptersEn(ctx) {
       num: '05',
       seal: '伍',
       title: `Lifetime Wealth Vessel: ${wealthArch.nameEn}`,
-      subtitle: `2027–2028 cashflow surge & ${wealthEstimateGlobal}+ asset roadmap`,
+      subtitle: `2027 to 2028 cashflow surge & ${wealthEstimateGlobal}+ asset roadmap`,
       subs: ['壹 · Active income vs. compounding asset deeds', '貳 · Sealing financial leakage windows', `參 · Peak harvest month: 2027.${String(dates.wealthMonth).padStart(2, '0')}`],
       body: [
         `${wealthArch.strategySummaryEn} Your chart supports a medium-to-long-term wealth vessel targeting the ${wealthEstimateGlobal}+ tier.`,
@@ -1170,8 +1175,8 @@ function buildLocalizedChaptersEn(ctx) {
       num: '07',
       seal: '柒',
       title: 'Upcoming Clash & Risk Defense',
-      subtitle: `${cautionYear}.${String(dates.cautionMonth).padStart(2, '0')}.${String(dates.cautionDay).padStart(2, '0')} — ${clashPair.headlineRedEn}`,
-      subs: ['壹 · Key dip window on your 2026–2029 curve', '貳 · Contract, loan & burnout early warnings', '參 · Physical & mental reset protocol'],
+      subtitle: `${cautionYear}.${String(dates.cautionMonth).padStart(2, '0')}.${String(dates.cautionDay).padStart(2, '0')} · ${clashPair.headlineRedEn}`,
+      subs: ['壹 · Key dip window on your 2026 to 2029 curve', '貳 · Contract, loan & burnout early warnings', '參 · Physical & mental reset protocol'],
       body: [
         `Authentic Saju warns before storms hit: watch ${cautionYear}-${String(dates.cautionMonth).padStart(2, '0')}-${String(dates.cautionDay).padStart(2, '0')}, when ${clashPair.sealsEn.join(' and ')} become critical.`,
         `Avoid co-signing, verbal-only deals, or post-midnight emotional decisions during that month.`,
@@ -1180,12 +1185,12 @@ function buildLocalizedChaptersEn(ctx) {
     {
       num: '08',
       seal: '捌',
-      title: '2026–2029 Annual Curve & 10-Year Luck Cycle',
+      title: '2026 to 2029 Annual Curve & 10-Year Luck Cycle',
       subtitle: 'Year-by-year offensive and defensive playbook',
-      subs: ['壹 · 2026–2027 ignition phase', '貳 · 2028–2029 consolidation & harvest', '參 · Your 10-year Daeun destination'],
+      subs: ['壹 · 2026 to 2027 ignition phase', '貳 · 2028 to 2029 consolidation & harvest', '參 · Your 10-year Daeun destination'],
       body: [
         `[2026 (${curve2026} pts)] Foundation pruning and energy alignment. [2027 (${curve2027} pts)] Major relationship and liquidity activation.`,
-        `[2028 (${curve2028} pts) -> 2029 (${curve2029} pts)] Steady upward consolidation in status, net worth, and partnership stability.`,
+        `[2028 (${curve2028} pts) through 2029 (${curve2029} pts)] Steady upward consolidation in status, net worth, and partnership stability.`,
       ],
     },
     {
@@ -1196,7 +1201,7 @@ function buildLocalizedChaptersEn(ctx) {
       subs: ['壹 · Root Saju cause behind your current tension', '貳 · Two immediate actions this month', '參 · Where you stand 6 months from now'],
       body: [
         concern
-          ? `Regarding your concern ("${concern}"), your natal Day Branch and incoming annual Luck show this friction is outgrowing an old shell—not failure.`
+          ? `Regarding your concern ("${concern}"), your natal Day Branch and incoming annual Luck show this friction is outgrowing an old shell, not failure.`
           : `Even without a long confession, your chart shows a fierce hunger to outgrow your current ceiling.`,
         `Focus 100% of your fire on one primary target over the next 90 days; Months ${dates.loveMonth} and ${dates.wealthMonth} will reward your discipline.`,
       ],
@@ -1208,8 +1213,133 @@ function buildLocalizedChaptersEn(ctx) {
       subtitle: 'Only those who read the tide command the ship',
       subs: ['壹 · Your lifelong guiding maxim', '貳 · Lucky element, color & timing remedies', '參 · Final blessing'],
       body: [
-        `Saju is not a prison—it is a marine weather map. Replenish ${ELEMENT_META[weakestEl.key].en} (${weakestEl.hanja}) energy and make key decisions with a clear morning mind.`,
+        `Saju is not a prison: it is a marine weather map. Replenish ${ELEMENT_META[weakestEl.key].en} (${weakestEl.hanja}) energy and make key decisions with a clear morning mind.`,
         `Born under ${dayPillarHanja}, you were never meant for a small, apologetic life. Step onto center stage.`,
+      ],
+    },
+  ];
+}
+
+function buildLocalizedChaptersId(ctx) {
+  const {
+    nameInfo, saju, dayPillarHanja, strongestEl, weakestEl,
+    spouseTrait, partnerInitialGlobal, dates,
+    wealthArch, clashPair, cautionYear,
+    curve2026, curve2027, curve2028, curve2029, concern,
+  } = ctx;
+  const dmId = `${ELEMENT_META[saju.pillars.day.stem.element].id} (${saju.pillars.day.stem.hanja})`;
+  return [
+    {
+      num: '01',
+      seal: '壹',
+      title: `Empat Pilar Saju Asli ${nameInfo.full} (${dayPillarHanja})`,
+      subtitle: 'Karakter inti Pilar Hari, keseimbangan Lima Elemen & titik buta tersembunyi',
+      subs: ['壹 · Keseimbangan Lima Elemen & Pelindung Yongsin', '貳 · Persona luar vs sifat asli saat tengah malam', '參 · Titik lemah terbesar & cara mengatasinya'],
+      body: [
+        `${nameInfo.full}, pilar pusat dirimu adalah ${dayPillarHanja} (${dmId}) dengan komando musim di Pilar Bulan ${saju.pillars.month.hanja}. Di dalam Sajumu, elemen ${ELEMENT_META[strongestEl.key].id} (${strongestEl.hanja}, ${strongestEl.pct}%) menjadi penggerak paling dominan.`,
+        `Karisma alami membuatmu tegas saat menghadapi tekanan, sedangkan mengisi ulang elemen terendahmu yaitu ${ELEMENT_META[weakestEl.key].id} (${weakestEl.hanja}, ${weakestEl.pct}%) adalah kunci stabilitas jangka panjangmu.`,
+        `Waspadai kebiasaan memikul semuanya sendirian sampai kelelahan. Belajar mendelegasikan lebih awal dan melunakkan nada bicara 10% akan melipatgandakan dukungan orang-orang penting.`,
+      ],
+    },
+    {
+      num: '02',
+      seal: '貳',
+      title: 'Daya Tarik Dohwa & Filter Relasi',
+      subtitle: `Skor pesona alami (${saju.dohwasal.score}/100) serta sosok pembawa hoki dalam hidupmu`,
+      subs: [`壹 · Aura pesona bawaan (${saju.dohwasal.score} poin)`, '貳 · Tipe penguras energi yang wajib dijauhi', '參 · Ciri sosok penolong (Cheoneul-Gwiin)'],
+      body: [
+        `Skor daya tarik alamilah Sajumu mencapai ${saju.dohwasal.score}/100. Tanpa perlu cari perhatian berlebihan, orang otomatis tertarik pada pembawaan dan ketenanganmu.`,
+        `Jauhi orang yang hanya manis di janji tanpa kejelasan angka. Sosok pembawa peluang terbaikmu punya kaitan erat dengan inisial ${partnerInitialGlobal} dan gaya kerja rapi.`,
+      ],
+    },
+    {
+      num: '03',
+      seal: '參',
+      title: 'Insting Asmara & Pola Hubungan Berulang',
+      subtitle: `Chemistry Istana Pasangan (${saju.pillars.day.branch.hanja}) dan pemicu baper`,
+      subs: ['壹 · Tarikan toxic vs pasangan yang menenangkan jiwa', '貳 · Sikap asli Istana Pasangan saat hubungan makin dalam', '參 · Cara komunikasi tanpa adu gengsi'],
+      body: [
+        `Istana Pasanganmu berada di cabang ${saju.pillars.day.branch.hanja}. Kamu cepat ilfeel pada orang yang terlalu posesif tanpa arah, dan justru jatuh hati pada sosok kompeten yang hangat khusus padamu.`,
+        `Jangan pernah mendiamkan pasangan lebih dari 3 hari sebagai ujian diam-diam. Kejujuran hangat tanpa gengsi akan mengubah total ketahanan hubunganmu.`,
+      ],
+    },
+    {
+      num: '04',
+      seal: '肆',
+      title: `Sosok Jodoh & Waktu Pernikahan ${nameInfo.full}`,
+      subtitle: `Sekitar 2027.${String(dates.loveMonth).padStart(2, '0')}.${String(dates.loveDay).padStart(2, '0')} · saat pintu jodoh terbuka kuat`,
+      subs: [`壹 · Aura wajah, inisial (${partnerInitialGlobal}) & karakter MBTI`, '貳 · Tanggal & suasana pertemuan pertama', '參 · Periode terbaik menuju komitmen serius'],
+      body: [
+        `Istana Pasanganmu membentuk harmoni astronomi terkuat sekitar tanggal 2027-${String(dates.loveMonth).padStart(2, '0')}-${String(dates.loveDay).padStart(2, '0')}.`,
+        `Sosok ini membawa energi ${spouseTrait.mbti} dengan petunjuk inisial ${partnerInitialGlobal}, paling mudah ditemui di kafe kreatif kawasan Senopati, Kemang, PIK, Bandung, atau lewat proyek kolaborasi.`,
+      ],
+    },
+    {
+      num: '05',
+      seal: '伍',
+      title: `Wadah Finansial Seumur Hidup: ${wealthArch.nameId}`,
+      subtitle: 'Lonjakan arus kas 2027 hingga 2028 & peta akumulasi aset jangka panjang',
+      subs: ['壹 · Penghasilan aktif vs aset properti & investasi', '貳 · Menutup celah kebocoran uang', `參 · Bulan puncak panen rezeki: 2027.${String(dates.wealthMonth).padStart(2, '0')}`],
+      body: [
+        `${wealthArch.strategySummaryId}`,
+        `Momentum likuiditas dan kontrak terbesar berikutnya terbuka sekitar ${dates.wealthDay}/${dates.wealthMonth}/2027. Segera kunci dana segar ke instrumen aset riil agar tidak habis untuk pengeluaran sesaat.`,
+      ],
+    },
+    {
+      num: '06',
+      seal: '陸',
+      title: 'Karier Terbaik & Strategi Menaikkan Nilai Diri 2x Lipat',
+      subtitle: 'Memaksimalkan kekuatan Pilar Bulan untuk lompatan posisi & penghasilan',
+      subs: ['壹 · Bidang industri paling menguntungkan untuk Sajumu', '貳 · Bulan terbaik negosiasi gaji & ekspansi', '參 · Strategi menghadapi rekan kerja & pesaing'],
+      body: [
+        `Dengan ${saju.pillars.month.hanja} menopang Istana Kariermu, pekerjaan monoton yang terlalu dikekang hanya menguras tenagamu, sedangkan otonomi di bidang strategi, brand, atau keahlian spesialis melipatgandakan hasilmu.`,
+        `Manfaatkan bulan ke-${dates.careerMonth} tahun 2027 untuk negosiasi kenaikan penghasilan, promosi posisi, atau ekspansi bisnis mandiri.`,
+      ],
+    },
+    {
+      num: '07',
+      seal: '柒',
+      title: 'Peringatan Benturan & Penangkal Risiko',
+      subtitle: `${cautionYear}.${String(dates.cautionMonth).padStart(2, '0')}.${String(dates.cautionDay).padStart(2, '0')} · ${clashPair.headlineRedId}`,
+      subs: ['壹 · Titik rawan utama pada kurva 2026 hingga 2029', '貳 · Peringatan dini kontrak, pinjaman & kelelahan', '參 · Protokol pemulihan energi fisik & mental'],
+      body: [
+        `Saju Korea sejati memberi peringatan sebelum badai tiba: waspadai periode sekitar ${cautionYear}-${String(dates.cautionMonth).padStart(2, '0')}-${String(dates.cautionDay).padStart(2, '0')}, saat aturan ${clashPair.sealsId.join(' serta ')} wajib dijaga ketat.`,
+        `Hindari meminjamkan uang karena sungkan, perjanjian lisan tanpa hitam di atas putih, atau mengambil keputusan besar lewat tengah malam.`,
+      ],
+    },
+    {
+      num: '08',
+      seal: '捌',
+      title: 'Kurva Tahunan 2026 hingga 2029 & Siklus Hoki 10 Tahun',
+      subtitle: 'Panduan strategi menyerang dan bertahan dari tahun ke tahun',
+      subs: ['壹 · Fase pemanasan & peluang 2026 hingga 2027', '貳 · Fase panen & penguatan aset 2028 hingga 2029', '參 · Arah besar siklus 10 tahun (Daeun)'],
+      body: [
+        `[2026 (${curve2026} poin)] Fase merapikan fondasi dan membuang relasi toksik. [2027 (${curve2027} poin)] Fase aktivasi besar untuk jodoh dan lonjakan finansial.`,
+        `[2028 (${curve2028} poin) menuju 2029 (${curve2029} poin)] Penguatan stabil dalam reputasi karier, nilai aset bersih, dan keharmonisan pasangan.`,
+      ],
+    },
+    {
+      num: '09',
+      seal: '玖',
+      title: 'Jawaban Jujur Master Saju MZ atas Pertanyaanmu',
+      subtitle: concern ? `Jawaban langsung untuk: "${concern}"` : 'Solusi tajam untuk persimpangan hidupmu saat ini',
+      subs: ['壹 · Akar penyebab dari sudut pandang Empat Pilar', '貳 · Dua langkah nyata bulan ini', '參 · Posisi hidupmu 6 bulan dari sekarang'],
+      body: [
+        concern
+          ? `Tentang kegelisahanmu ("${concern}"), struktur Pilar Hari dan siklus tahunan menunjukkan rasa sesak ini muncul karena wadahmu sudah terlalu besar untuk zona nyaman lama, bukan karena kegagalan.`
+          : `Meski kamu tidak menulis curhatan panjang, Sajumu menunjukkan ambisi kuat untuk menembus batas pencapaianmu saat ini.`,
+        `Fokuskan 100% energimu pada satu prioritas utama selama 90 hari ke depan; bulan ke-${dates.loveMonth} dan bulan ke-${dates.wealthMonth} akan membayar tuntas kedisiplinanmu.`,
+      ],
+    },
+    {
+      num: '10',
+      seal: '拾',
+      title: 'Pesan Penutup & Penjaga Hoki Lima Elemen',
+      subtitle: 'Hanya yang membaca arah arus yang mampu mengendalikan kapal',
+      subs: ['壹 · Prinsip pegangan seumur hidupmu', '貳 · Elemen, warna & waktu pembuka keberuntungan', '參 · Pesan penguat terakhir'],
+      body: [
+        `Saju bukanlah penjara takdir, melainkan peta cuaca samudra. Isi ulang energi ${ELEMENT_META[weakestEl.key].id} (${weakestEl.hanja}) dalam keseharianmu dan ambil keputusan penting di pagi hari saat pikiran jernih.`,
+        `Lahir di bawah pilar ${dayPillarHanja}, kamu sama sekali tidak ditakdirkan hidup kecil atau ragu-ragu. Melangkahlah dengan kepala tegak.`,
       ],
     },
   ];
@@ -1274,8 +1404,9 @@ export function buildMzbReport(profile = {}, precomputedSaju = null) {
         cityKey: 'SEOUL',
       });
 
-  const locale = String(profile.locale || 'ko').toLowerCase();
-  const isGlobalLocale = locale === 'en' || locale === 'ms' || locale === 'ja';
+  const rawLocale = String(profile.locale || profile.lang || 'ko').toLowerCase();
+  const locale = rawLocale === 'ms' || rawLocale.startsWith('ms-') || rawLocale === 'my' ? 'id' : rawLocale;
+  const isGlobalLocale = locale === 'en' || locale === 'id' || locale === 'ja';
 
   const nameInfo = parseKoreanName(profile.name || '김민지');
   const gender = profile.gender === 'male' ? 'male' : 'female';
@@ -1432,9 +1563,9 @@ export function buildMzbReport(profile = {}, precomputedSaju = null) {
       title:
         locale === 'ja'
           ? `配偶者宮(${dayBranch.hanja})の合が開き運命の縁が動く月`
-          : locale === 'ms'
+          : locale === 'id'
             ? `Bulan pintu jodoh Istana Pasangan (${dayBranch.hanja}) terbuka kuat`
-            : `Spouse Palace (${dayBranch.hanja}) Harmony — Destined Romance Window`,
+            : `Spouse Palace (${dayBranch.hanja}) Harmony · Destined Romance Window`,
     },
     {
       ym: `2027.${String(wealthMonth).padStart(2, '0')}`,
@@ -1444,9 +1575,9 @@ export function buildMzbReport(profile = {}, precomputedSaju = null) {
       title:
         locale === 'ja'
           ? `${wealthArch.nameJa}が点火し大きな財と契約が動く月`
-          : locale === 'ms'
-            ? `${wealthArch.nameMs} — Lonjakan Rezeki & Kontrak Utama`
-            : `${wealthArch.nameEn} — Peak Cashflow & Deal Surge`,
+          : locale === 'id'
+            ? `${wealthArch.nameId} · Lonjakan Rezeki & Kontrak Utama`
+            : `${wealthArch.nameEn} · Peak Cashflow & Deal Surge`,
     },
     {
       ym: `${cautionYear}.${String(cautionMonth).padStart(2, '0')}`,
@@ -1456,9 +1587,9 @@ export function buildMzbReport(profile = {}, precomputedSaju = null) {
       title:
         locale === 'ja'
           ? `${clashPair.sealsJa[0]}・慎重に守りを固めるべき警戒月`
-          : locale === 'ms'
-            ? `Amaran Pertembungan — ${clashPair.sealsMs[0]}`
-            : `Astronomical Clash Alert — ${clashPair.sealsEn[0]}`,
+          : locale === 'id'
+            ? `Peringatan Benturan · ${clashPair.sealsId[0]}`
+            : `Astronomical Clash Alert · ${clashPair.sealsEn[0]}`,
     },
   ];
 
@@ -1628,37 +1759,42 @@ export function buildMzbReport(profile = {}, precomputedSaju = null) {
     },
   ];
 
-  const chapters = isGlobalLocale
-    ? buildLocalizedChaptersEn({
-        nameInfo,
-        saju,
-        dayPillarHanja,
-        dmSecret,
-        strongestEl,
-        weakestEl,
-        spouseTrait,
-        partnerLook,
-        partnerInitialGlobal,
-        dates,
-        wealthArch,
-        wealthEstimateGlobal,
-        clashPair,
-        cautionYear,
-        curve2026,
-        curve2027,
-        curve2028,
-        curve2029,
-        concern,
-        seasonKey,
-        tenGodInfo,
-      })
-    : chaptersKo;
+  const globalChapterCtx = {
+    nameInfo,
+    saju,
+    dayPillarHanja,
+    dmSecret,
+    strongestEl,
+    weakestEl,
+    spouseTrait,
+    partnerLook,
+    partnerInitialGlobal,
+    dates,
+    wealthArch,
+    wealthEstimateGlobal,
+    clashPair,
+    cautionYear,
+    curve2026,
+    curve2027,
+    curve2028,
+    curve2029,
+    concern,
+    seasonKey,
+    tenGodInfo,
+  };
+
+  const chapters =
+    locale === 'id'
+      ? buildLocalizedChaptersId(globalChapterCtx)
+      : isGlobalLocale
+        ? buildLocalizedChaptersEn(globalChapterCtx)
+        : chaptersKo;
 
   const wealthHeadlineTop =
     locale === 'ja'
       ? wealthArch.headlineTopJa
-      : locale === 'ms'
-        ? wealthArch.headlineTopMs
+      : locale === 'id'
+        ? wealthArch.headlineTopId
         : locale === 'en'
           ? wealthArch.headlineTopEn
           : wealthArch.headlineTop;
@@ -1666,8 +1802,8 @@ export function buildMzbReport(profile = {}, precomputedSaju = null) {
   const wealthHeadlineRed =
     locale === 'ja'
       ? wealthArch.headlineRedJa
-      : locale === 'ms'
-        ? wealthArch.headlineRedMs
+      : locale === 'id'
+        ? wealthArch.headlineRedId
         : locale === 'en'
           ? wealthArch.headlineRedEn
           : wealthArch.headlineRed;
@@ -1675,8 +1811,8 @@ export function buildMzbReport(profile = {}, precomputedSaju = null) {
   const crisisHeadlineTop =
     locale === 'ja'
       ? clashPair.headlineTopJa
-      : locale === 'ms'
-        ? clashPair.headlineTopMs
+      : locale === 'id'
+        ? clashPair.headlineTopId
         : locale === 'en'
           ? clashPair.headlineTopEn
           : clashPair.headlineTop;
@@ -1684,8 +1820,8 @@ export function buildMzbReport(profile = {}, precomputedSaju = null) {
   const crisisHeadlineRed =
     locale === 'ja'
       ? clashPair.headlineRedJa
-      : locale === 'ms'
-        ? clashPair.headlineRedMs
+      : locale === 'id'
+        ? clashPair.headlineRedId
         : locale === 'en'
           ? clashPair.headlineRedEn
           : clashPair.headlineRed;
@@ -1693,8 +1829,8 @@ export function buildMzbReport(profile = {}, precomputedSaju = null) {
   const crisisSeals =
     locale === 'ja'
       ? clashPair.sealsJa
-      : locale === 'ms'
-        ? clashPair.sealsMs
+      : locale === 'id'
+        ? clashPair.sealsId
         : locale === 'en'
           ? clashPair.sealsEn
           : clashPair.seals;

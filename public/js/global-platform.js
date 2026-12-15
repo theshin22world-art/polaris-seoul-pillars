@@ -19,7 +19,7 @@
     UNLOCK_ORDER_PREFIX: 'gp_order_',
   };
 
-  const SUPPORTED = ['ko', 'en', 'ms', 'ja'];
+  const SUPPORTED = ['ko', 'en', 'id', 'ja'];
 
   const CITY_OPTIONS = [
     { key: 'NEW_YORK', label: 'New York, USA (America/New_York)' },
@@ -28,7 +28,10 @@
     { key: 'LONDON', label: 'London, UK (Europe/London)' },
     { key: 'TORONTO', label: 'Toronto, Canada (America/Toronto)' },
     { key: 'SYDNEY', label: 'Sydney, Australia (Australia/Sydney)' },
-    { key: 'KUALA_LUMPUR', label: 'Kuala Lumpur, Malaysia (Asia/Kuala_Lumpur)' },
+    { key: 'JAKARTA', label: 'Jakarta, Indonesia · WIB (Asia/Jakarta)' },
+    { key: 'BANDUNG', label: 'Bandung, Indonesia · WIB (Asia/Jakarta)' },
+    { key: 'SURABAYA', label: 'Surabaya, Indonesia · WIB (Asia/Jakarta)' },
+    { key: 'BALI', label: 'Bali, Indonesia · WITA (Asia/Makassar)' },
     { key: 'SINGAPORE', label: 'Singapore (Asia/Singapore)' },
     { key: 'TOKYO', label: 'Tokyo, Japan / 東京 (Asia/Tokyo)' },
     { key: 'SEOUL', label: 'Seoul, Korea / 서울 (Asia/Seoul)' },
@@ -38,31 +41,31 @@
   const PARTNER_CLUES = {
     Wood: {
       en: 'First Initial J · K · L (Creative studio / café lounge)',
-      ms: 'Huruf Awal A · K · N (Kafe / acara kerja kreatif)',
+      id: 'Inisial Nama A · K · R (Kafe Senopati / Kemang / studio kreatif)',
       ja: 'イニシャル K · M (カフェ・クリエイティブ職場)',
       ko: '성씨 초성 ㄱ · ㅋ 계열 (감각적인 카페 · 크리에이티브 모임)',
     },
     Fire: {
       en: 'First Initial D · N · R (Social gathering / fitness & outdoor)',
-      ms: 'Huruf Awal D · R · Z (Majlis rakan / acara sosial)',
+      id: 'Inisial Nama D · N · Z (Hangout teman PIK / acara komunitas Bandung)',
       ja: 'イニシャル R · T (友人の紹介・イベント会場)',
       ko: '성씨 초성 ㄴ · ㄷ · ㄹ 계열 (활기찬 모임 · 지인 합석 자리)',
     },
     Earth: {
       en: 'First Initial A · E · H (Trusted friend intro / neighborhood spot)',
-      ms: 'Huruf Awal H · I · S (Kenalan rapat / projek bersama)',
+      id: 'Inisial Nama F · H · S (Kenalan sahabat dekat / kafe Menteng & Surabaya)',
       ja: 'イニシャル A · Y (知人の紹介・落ち着いた食事会)',
       ko: '성씨 초성 ㅇ · ㅎ 계열 (신뢰하는 지인 소개 · 단골 생활권)',
     },
     Metal: {
       en: 'First Initial C · S · V (Professional project / evening bar)',
-      ms: 'Huruf Awal C · F · S (Urusan kerja / mesyuarat profesional)',
+      id: 'Inisial Nama B · C · V (Proyek kantor SCBD / evening lounge Jakarta)',
       ja: 'イニシャル S · N (仕事関係・セミナー・都心ラウンジ)',
       ko: '성씨 초성 ㅅ · ㅈ · ㅊ 계열 (직무 협업 · 도심 이브닝 라운지)',
     },
     Water: {
       en: 'First Initial B · M · W (Late-night dining / travel & waterfront)',
-      ms: 'Huruf Awal M · B · W (Percutian / makan malam santai)',
+      id: 'Inisial Nama M · P · W (Liburan Bali / dinner malam tepi pantai)',
       ja: 'イニシャル M · H (旅行先・夜のダイニング)',
       ko: '성씨 초성 ㅁ · ㅂ · ㅍ 계열 (여행지 · 물가 근처 심야 다이닝)',
     },
@@ -118,53 +121,53 @@
       complianceFooter:
         'For entertainment and self-reflection purposes only · 7-day unread refund policy · ViBiVi Science Lab',
     },
-    ms: {
-      loginBtn: 'Log Masuk',
-      couponPillPrefix: 'Diskaun',
-      authEyebrow: 'AKAUN AHLI & CARTA KELAHIRAN',
-      authTitle: 'Log Masuk & Simpan Profil Takdir',
-      demoKicker: 'PROFIL DEMO MALAYSIA SEDIA ADA',
-      orCustom: 'ATAU LOG MASUK / DAFTAR BARU',
-      nameLabel: 'Nama Penuh / Panggilan',
-      emailLabel: 'E-mel (Resit & Simpanan Kekal)',
-      phoneLabel: 'No. WhatsApp / Telefon',
-      birthDateLabel: 'Tarikh Lahir',
-      birthTimeLabel: 'Waktu Lahir',
-      genderLabel: 'Jantina',
+    id: {
+      loginBtn: 'Masuk',
+      couponPillPrefix: 'Diskon',
+      authEyebrow: 'AKUN MEMBER & BRANKAS SAJU',
+      authTitle: 'Masuk & Simpan Profil Tanggal Lahir',
+      demoKicker: 'PROFIL DEMO INDONESIA SIAP PAKAI',
+      orCustom: 'ATAU MASUK / DAFTAR BARU',
+      nameLabel: 'Nama Lengkap / Panggilan',
+      emailLabel: 'Email (Tanda Terima & Brankas Bacaan)',
+      phoneLabel: 'No. WhatsApp / HP',
+      birthDateLabel: 'Tanggal Lahir (Masehi)',
+      birthTimeLabel: 'Jam Lahir',
+      genderLabel: 'Jenis Kelamin',
       female: 'Perempuan',
-      male: 'Lelaki',
-      cityLabel: 'Bandar & Zon Masa',
-      saveLoginBtn: 'Log Masuk & Tebus Kupon RM 10.00',
-      acctEyebrow: 'PUSAT AHLI VIBIVI MALAYSIA',
-      acctTitle: 'Akaun Saya, Kupon & Arkib',
+      male: 'Laki-laki',
+      cityLabel: 'Kota & Zona Waktu (WIB / WITA)',
+      saveLoginBtn: 'Masuk & Klaim Kupon Rp 20.000',
+      acctEyebrow: 'PUSAT MEMBER VIBIVI INDONESIA',
+      acctTitle: 'Akun Saya, Kupon & Brankas',
       tabProfile: 'Profil',
       tabCoupons: 'Kupon',
-      tabOrders: 'Resit',
-      tabVault: 'Arkib',
-      saveProfileBtn: 'Simpan Maklumat Peribadi',
-      signOutBtn: 'Log Keluar',
-      switchDemoBtn: 'Guna Akaun Demo Aisyah (MY)',
-      promoPlaceholder: 'Masukkan kod kupon (WELCOME10 / BUNDLE18)',
-      claimBtn: 'Tebus',
-      savedPayTitle: 'Kaedah Pembayaran Tersimpan',
-      noOrders: 'Tiada rekod pembayaran lagi.',
-      openReadingBtn: 'Buka Laporan Penuh ->',
-      chkEyebrow: 'PEMBAYARAN BUKA KUNCI SEGERA 0.5S',
-      chkTitle: 'Pilih Pakej Bacaan Takdir Anda',
-      couponAppliedMsg: 'Kupon Diskaun Digunakan',
-      gatewayLabel: 'Kaedah Pembayaran (FPX · GrabPay · PayPal)',
+      tabOrders: 'Bukti Bayar',
+      tabVault: 'Brankas',
+      saveProfileBtn: 'Simpan Profil & Tanggal Lahir',
+      signOutBtn: 'Keluar',
+      switchDemoBtn: 'Gunakan Akun Demo Nadia (ID)',
+      promoPlaceholder: 'Masukkan kode kupon (WELCOME20K / BUNDLE35K)',
+      claimBtn: 'Klaim',
+      savedPayTitle: 'Metode Pembayaran Tersimpan',
+      noOrders: 'Belum ada riwayat pembayaran. Buka bacaan untuk melihat bukti resmi.',
+      openReadingBtn: 'Buka Laporan Lengkap Sekarang',
+      chkEyebrow: 'PEMBAYARAN BUKA INSTAN 0,5 DETIK',
+      chkTitle: 'Pilih Paket Takdir Cinta & Saju Korea',
+      couponAppliedMsg: 'Kupon Diskon Otomatis Aktif',
+      gatewayLabel: 'Metode Pembayaran (QRIS · GoPay · OVO · DANA · ShopeePay · Kartu · PayPal)',
       payWithPayPal: 'Bayar dengan PayPal',
       payNow: 'Bayar & Buka Bacaan Sekarang',
-      ppTitle: 'Pay with PayPal · Malaysia',
-      ppBuyerLabel: 'Akaun Pembeli',
-      ppMerchantLabel: 'Peniaga Rasmi',
-      ppProtection: 'Dilindungi oleh PayPal Buyer Protection · Buka Kunci Segera',
-      ppCompleteBtn: 'Sahkan Pembayaran (Complete Purchase)',
-      ppCancelBtn: 'Kembali',
-      unlockedSuccessTitle: 'Pembayaran Berjaya! Membuka Laporan...',
-      partnerInitialLabel: 'Huruf Awal & Isyarat Pertemuan',
+      ppTitle: 'Pay with PayPal · Indonesia',
+      ppBuyerLabel: 'Akun Pembeli',
+      ppMerchantLabel: 'Merchant Resmi',
+      ppProtection: 'Dilindungi PayPal Buyer Protection · Pengiriman Digital Instan',
+      ppCompleteBtn: 'Konfirmasi Pembayaran (Complete Purchase)',
+      ppCancelBtn: 'Kembali ke Pilihan Pembayaran',
+      unlockedSuccessTitle: 'Pembayaran Berhasil! Membuka Laporan...',
+      partnerInitialLabel: 'Inisial Nama & Sinyal Pertemuan',
       complianceFooter:
-        'Untuk tujuan hiburan dan refleksi diri sahaja · Polisi bayaran balik 7 hari (belum dibaca) · ViBiVi Science Lab · For entertainment and self-reflection purposes only',
+        'Khusus untuk hiburan dan refleksi diri · Jaminan pengembalian dana 7 hari (belum dibaca) · ViBiVi Science Lab · For entertainment and self-reflection purposes only',
     },
     ja: {
       loginBtn: 'ログイン',
@@ -196,7 +199,7 @@
       claimBtn: '登録',
       savedPayTitle: '登録済みのお支払い方法',
       noOrders: 'まだ決済履歴がありません。',
-      openReadingBtn: '解放済み鑑定書を開く ->',
+      openReadingBtn: '解放済み鑑定書を開く',
       chkEyebrow: '0.5秒即時アンロック決済',
       chkTitle: '鑑定プランの選択',
       couponAppliedMsg: '割引クーポン自動適用中',
@@ -244,7 +247,7 @@
       claimBtn: '등록',
       savedPayTitle: '등록된 간편결제 수단',
       noOrders: '아직 결제 내역이 없습니다.',
-      openReadingBtn: '해금된 리포트 바로 열기 ->',
+      openReadingBtn: '해금된 리포트 바로 열기',
       chkEyebrow: '0.5초 즉시 자동 해금 결제',
       chkTitle: '사주 리포트 열람 패키지 선택',
       couponAppliedMsg: '보유 할인쿠폰 자동 적용됨',
@@ -264,311 +267,311 @@
     },
   };
 
-  // Point ①: Visual-Novel & Platform Selector Translations for EN · MS · JA
+  // Point ①: Visual-Novel & Platform Selector Translations for EN · ID · JA
   const DOM_TRANSLATIONS = [
     // Home Shell (yongyong-home.html)
     {
       sel: '#yyLogoHomeBtn',
       en: 'SEOUL PILLARS',
-      ms: 'SEOUL PILLARS MY',
+      id: 'SEOUL PILLARS ID',
       ja: 'ソウル四柱推命',
     },
     {
       sel: '#yyCategoryNav .yy-cat-tab[data-cat="전체"]',
       en: 'Featured',
-      ms: 'Utama',
+      id: 'Populer',
       ja: 'すべて',
     },
     {
       sel: '#yyCategoryNav .yy-cat-tab[data-cat="무료"]',
       en: 'Free Quiz',
-      ms: 'Kuiz Percuma',
+      id: 'Kuis Gratis',
       ja: '無料診断',
     },
     {
       sel: '#yyCategoryNav .yy-cat-tab[data-cat="연애"]',
       en: 'Love VN',
-      ms: 'Cinta VN',
+      id: 'Cinta VN',
       ja: '恋愛ノベル',
     },
     {
       sel: '#yyCategoryNav .yy-cat-tab[data-cat="재회"]',
       en: 'Reunion',
-      ms: 'Kembali',
+      id: 'Mantan',
       ja: '復縁・本音',
     },
     {
       sel: '#yyCategoryNav .yy-cat-tab[data-cat="결혼"]',
       en: 'Soulmate',
-      ms: 'Jodoh',
+      id: 'Jodoh & Nikah',
       ja: '結婚・運命',
     },
     {
       sel: '#yyCategoryNav .yy-cat-tab[data-cat="총운"]',
       en: 'Life Destiny',
-      ms: 'Takdir Hidup',
+      id: 'Takdir Hidup',
       ja: '総合運命',
     },
     {
       sel: '#yyCategoryNav .yy-cat-tab[data-cat="가정"]',
       en: 'Family',
-      ms: 'Keluarga',
+      id: 'Keluarga',
       ja: '家庭',
     },
     {
       sel: '#yyCategoryNav .yy-cat-tab[data-cat="기타"]',
       en: 'Astrology',
-      ms: 'Astrologi',
+      id: 'Astrologi',
       ja: '占星術',
     },
     // Home Hero Cards: Promote Visual Novel Love & Destiny in Global Markets
     {
       sel: 'a[data-product-link="sera-love"] .yy-hero-pill',
       en: 'VISUAL NOVEL #1',
-      ms: 'NOVEL VISUAL #1',
+      id: 'NOVEL VISUAL #1',
       ja: '恋愛ノベル人気No.1',
     },
     {
       sel: 'a[data-product-link="sera-love"] .yy-hero-eyebrow',
       en: 'Midnight Love Oracle · Sera',
-      ms: 'Ramalan Cinta Tengah Malam · Sera',
+      id: 'Takdir Cinta Tengah Malam · Sera',
       ja: 'ミッドナイト直球恋愛鑑定 · セラ',
     },
     {
       sel: 'a[data-product-link="sera-love"] .yy-hero-title',
       en: "Sera's Love & Timing VN",
-      ms: 'Takdir Cinta & Tarikh Sera',
+      id: 'Takdir Cinta & Tanggal Jadian Sera',
       ja: 'セラの直球恋愛四柱ノベル',
     },
     {
       sel: 'a[data-product-link="sera-love"] .yy-hero-subtitle',
-      en: 'Skip empty comfort—discover the exact date & initial of your next romance ($17.90)',
-      ms: 'Bukan sekadar pujukan—ketahui tarikh tepat & huruf awal pasangan anda (RM 79)',
+      en: 'Skip empty comfort: discover the exact date & initial of your next romance ($17.90)',
+      id: 'Tanpa basa-basi: cek tanggal pasti, lokasi ketemu & inisial jodoh barumu (Rp 149.000)',
       ja: '慰めは不要。次の恋が始まる正確な日付とイニシャルを断言します (¥2,680)',
     },
     {
       sel: 'a[data-product-link="mzb-main"] .yy-hero-pill',
       en: 'MASTER SAJU VN',
-      ms: 'TAKDIR UTAMA',
+      id: 'SAJU UTAMA KOREA',
       ja: '正統四柱ノベル',
     },
     {
       sel: 'a[data-product-link="mzb-main"] .yy-hero-eyebrow',
       en: 'MZ Monk · 10-Chapter Masterpiece',
-      ms: 'Sami MZ · Analisis 10 Bab',
+      id: 'Master Saju MZ · Analisis Lengkap 10 Bab',
       ja: 'MZ法師 · 全10章精密鑑定',
     },
     {
       sel: 'a[data-product-link="mzb-main"] .yy-hero-title',
       en: 'Four Pillars Master Reading',
-      ms: 'Empat Tiang Takdir Lengkap',
+      id: 'Analisis Karakter & Takdir Saju Korea',
       ja: 'MZ法師の正統四柱推命',
     },
     {
       sel: 'a[data-product-link="mzb-main"] .yy-hero-subtitle',
       en: 'Unfiltered 10-chapter life, wealth, soulmate initial & 2027 turning points',
-      ms: '10 bab lengkap: cinta, kekayaan, huruf awal jodoh & titik perubahan 2027',
+      id: '10 bab jujur tanpa filter: cinta, karier, puncak finansial, inisial jodoh & hoki 2027',
       ja: '恋愛・財運・運命の相手のイニシャルまで暴く全10章の完全鑑定',
     },
     {
       sel: 'a[data-product-link="reunion-main"] .yy-hero-pill',
       en: 'REUNION SAJU · NEW',
-      ms: 'PERTEMUAN SEMULA · BARU',
+      id: 'BALIKAN MANTAN · BARU',
       ja: '復縁四柱推命 · NEW',
     },
     {
       sel: 'a[data-product-link="reunion-main"] .yy-hero-eyebrow',
       en: '2-Person Red-Thread Clinic',
-      ms: 'Klinik Benang Merah 2 Insan',
+      id: 'Klinik Benang Merah 2 Tanggal Lahir',
       ja: '二人の赤い糸・復縁処方クリニック',
     },
     {
       sel: 'a[data-product-link="reunion-main"] .yy-hero-title',
       en: 'Guardian Reunion Saju',
-      ms: 'Saju Pertemuan Semula',
+      id: 'Saju Balikan & Isi Hati Mantan',
       ja: '私を守る復縁四柱推命',
     },
     {
       sel: 'a[data-product-link="reunion-main"] .yy-hero-subtitle',
       en: 'Their hidden heart temperature, reunion %, and your exact 5-day Golden Window',
-      ms: 'Suhu hati sebenar si dia, peratus kembali & 5 hari Waktu Keemasan anda',
+      id: 'Suhu rindu tersembunyi mantan, persentase balikan & 5 hari Golden Window chat duluan',
       ja: 'あの人の本音温度・復縁確率・連絡すべきゴールデンタイム5日間を精密診断',
     },
     {
       sel: '#yyFloatingCouponText',
       en: 'Claim $3.00 Welcome Discount (WELCOME3)',
-      ms: 'Tebus Diskaun Ahli Baru RM 10.00 (WELCOME10)',
+      id: 'Klaim Diskon Member Baru Rp 20.000 (WELCOME20K)',
       ja: '初回登録 ¥400 OFF クーポンを受け取る (WELCOME400)',
     },
     {
       sel: 'a[data-product-link="marriage-destiny"] .yy-hero-pill',
       en: 'SPOUSE PALACE · 6-CH VN',
-      ms: 'ISTANA JODOH · 6 BAB VN',
+      id: 'ISTANA JODOH · 6 BAB VN',
       ja: '配偶者宮 · 全6章ノベル',
     },
     {
       sel: 'a[data-product-link="marriage-destiny"] .yy-hero-title',
       en: 'Fated Marriage & Spouse Saju',
-      ms: 'Saju Perkahwinan & Jodoh',
+      id: 'Saju Pernikahan & Jodoh Sejati',
       ja: '運命の結婚・配偶者鑑定',
     },
     {
       sel: 'a[data-product-link="marriage-destiny"] .yy-hero-subtitle',
       en: 'Your future spouse portrait vibe, career, wealth radar, and exact marriage year & month',
-      ms: 'Wajah bayangan jodoh, kerjaya, radar kewangan & tahun/bulan perkahwinan terbaik anda',
+      id: 'Aura wajah calon pasangan, karier, radar finansial & tahun bulan kapan nikah paling tepat',
       ja: '運命の結婚相手の顔立ち印象・職業・年収ポートフォリオ・婚期ピーク年月を6章で精密解読',
     },
     {
       sel: 'a.yy-rail-card[data-product-link="marriage-destiny"] .yy-mini-pill',
       en: 'CORE 4 · SPOUSE',
-      ms: 'TERAS 4 · JODOH',
+      id: 'INTI 4 · JODOH',
       ja: '人気4 · 結婚相手',
     },
     {
       sel: 'a.yy-rail-card[data-product-link="marriage-destiny"] .yy-rail-title',
       en: 'Fated Marriage Saju',
-      ms: 'Saju Perkahwinan Takdir',
+      id: 'Saju Kapan Nikah & Jodoh',
       ja: '運命の結婚四柱推命',
     },
     {
       sel: 'a.yy-rail-card[data-product-link="marriage-destiny"] .yy-rail-sub',
       en: 'Spouse face vibe · job · marriage date',
-      ms: 'Wajah · kerjaya · tarikh kahwin',
+      id: 'Aura wajah · karier · kapan nikah',
       ja: '配偶者の顔立ち・職業・婚期',
     },
     {
       sel: 'a.yy-editorial-card[data-product-link="marriage-destiny"] .yy-editorial-eyebrow',
       en: 'Engraved in Your Day-Branch Spouse Palace',
-      ms: 'Terukir Dalam Istana Pasangan Empat Tiang Anda',
+      id: 'Tertulis di Istana Pasangan Empat Pilar Saju Kamu',
       ja: '日支・配偶者宮に刻まれた伴侶の姿',
     },
     {
       sel: 'a.yy-editorial-card[data-product-link="marriage-destiny"] .yy-editorial-title',
       en: 'Fated Marriage & Spouse Saju',
-      ms: 'Saju Perkahwinan & Jodoh Takdir',
+      id: 'Saju Pernikahan & Takdir Jodoh',
       ja: '運命の結婚・配偶者四柱推命',
     },
     {
       sel: 'a.yy-editorial-card[data-product-link="marriage-destiny"] .yy-editorial-desc',
       en: 'Who you will marry and when: 6-chapter breakdown of spouse aura, career, wealth radar & passing lovers',
-      ms: 'Siapa & bila anda berkahwin: analisis 6 bab aura pasangan, kerjaya, radar harta & cinta persinggahan',
+      id: 'Siapa jodohmu & kapan nikah: kupas tuntas 6 bab aura pasangan, karier, radar finansial & cinta singgah',
       ja: '誰といつ結婚するのか：配偶者の印象・職業・資産レーダー・すれ違う縁まで全6章で徹底解剖',
     },
     {
       sel: 'a[data-product-link="yeonhwa-couple"] .yy-hero-title',
       en: 'Red-Thread Chemistry Lab',
-      ms: 'Makmal Keserasian Pasangan',
+      id: 'Lab Kecocokan Pasangan Saju',
       ja: '紅縁カップル相性・本音鑑定',
     },
     {
       sel: '#yySectionFree .yy-free-box-title',
       en: '1-Minute Free Personality & Signal Check',
-      ms: 'Ujian Isyarat Cinta Percuma (1 Minit)',
+      id: 'Cek Sinyal Cinta & Karakter Gratis (1 Menit)',
       ja: 'まずは無料で1分恋愛シグナル診断',
     },
     {
       sel: '#yySectionResume .yy-eyebrow',
       en: 'CONTINUE READING',
-      ms: 'SAMBUNG BACAAN',
+      id: 'LANJUTKAN BACAAN',
       ja: '鑑定の続きを見る',
     },
     // Home Bottom 5-Tab Nav
     {
       sel: '#yyBottomNav button[data-bottom-tab="home"] span',
       en: 'Home',
-      ms: 'Utama',
+      id: 'Beranda',
       ja: 'ホーム',
     },
     {
       sel: '#yyBottomNav button[data-bottom-tab="fortune"] span',
       en: 'Daily',
-      ms: 'Harian',
+      id: 'Harian',
       ja: '今日の運勢',
     },
     {
       sel: '#yyBottomNav button[data-bottom-tab="chat"] span',
       en: 'Visual VN',
-      ms: 'Novel VN',
+      id: 'Novel VN',
       ja: '対話鑑定',
     },
     {
       sel: '#yyBottomNav button[data-bottom-tab="vault"] span',
       en: 'Vault',
-      ms: 'Arkib',
+      id: 'Brankas',
       ja: '保管庫',
     },
     {
       sel: '#yyBottomNav button[data-bottom-tab="my"] span',
       en: 'Account',
-      ms: 'Akaun',
+      id: 'Akun',
       ja: 'マイページ',
     },
     // Sera Visual Novel (sera.html)
     {
       sel: '.sr-intro-eyebrow',
       en: 'Exact Month, Day, Meeting Spot & First Initial',
-      ms: 'Bulan, Hari, Lokasi Pertemuan & Huruf Awal Pasangan',
+      id: 'Bulan, Tanggal Pasti, Lokasi Ketemu & Inisial Nama Jodohmu',
       ja: '何月何日・どこで出会うか・イニシャルまで断言する',
     },
     {
       sel: '.sr-calli-main',
       en: "Sera's",
-      ms: 'Takdir Cinta',
+      id: 'Takdir Cinta',
       ja: 'セラの',
     },
     {
       sel: '.sr-calli-sub',
       en: 'Midnight Love Saju',
-      ms: 'Sera Midnight',
+      id: 'Sera Midnight',
       ja: '直球恋愛四柱',
     },
     {
       sel: '.sr-manifesto',
       en: 'Get comfort somewhere else.\nI only tell you the exact date\nyour next love begins.',
-      ms: 'Cari pujukan di tempat lain.\nSaya hanya beritahu tarikh tepat\ncinta baru anda bermula.',
+      id: 'Cari basa-basi manis di tempat lain.\nAku hanya kasih tahu tanggal pasti\nkapan kisah cintamu dimulai.',
       ja: '慰めなら他で受けて。\n私はあなたの恋が始まる\n正確な日付だけを教えるわ。',
     },
     {
       sel: '#btnStartWizard',
       en: 'Reveal When My Next Romance Starts',
-      ms: 'Semak Tarikh Cinta Saya Bermula',
+      id: 'Cek Tanggal Pasti Cintaku Dimulai',
       ja: 'いつ恋が始まるか今すぐ鑑定する',
     },
     {
       sel: '.sr-review-title',
       en: 'Readers Who Unlocked Their Exact Date',
-      ms: 'Pembaca Yang Telah Membuka Tarikh Mereka',
+      id: 'Cerita Pembaca yang Sudah Membuka Tanggal Jodohnya',
       ja: '一足先に運命の日付を受け取った読者の声',
     },
     {
       sel: '#btnOpenCheckout',
       en: 'Unlock Full 13-Chapter Reading ($17.90)',
-      ms: 'Buka Kunci 13 Bab Penuh (RM 79.00)',
+      id: 'Buka Lengkap 13 Bab Sekarang (Rp 149.000)',
       ja: '全13章フル鑑定書を今すぐ解放 (¥2,680)',
     },
     // MZ Monk Visual Novel (mzb.html)
     {
       sel: '.it-sub-calli',
       en: 'MZ MONK ORACLE',
-      ms: 'SAMI MZ TAKDIR',
+      id: 'MASTER SAJU MZ',
       ja: 'MZ法師・宿命鑑定',
     },
     {
       sel: '.it-main-calli',
       en: 'Master Saju',
-      ms: 'Empat Tiang',
+      id: 'Empat Pilar',
       ja: '正統四柱推命',
     },
     {
       sel: '#btnStartForm .peony-label',
       en: 'Enter Interactive Visual-Novel Reading',
-      ms: 'Mulakan Bacaan Interaktif Sekarang',
+      id: 'Mulai Analisis Saju Interaktif Sekarang',
       ja: 'MZ法師の対話ノベル鑑定を始める',
     },
     {
       sel: '#btnOpenPaywallLabel',
       en: 'Unlock Full 10-Chapter Dossier ($17.90)',
-      ms: 'Buka Laporan Lengkap 10 Bab (RM 79.00)',
+      id: 'Buka Laporan Lengkap 10 Bab (Rp 149.000)',
       ja: '全10章の完全鑑定書をアンロック (¥2,680)',
     },
   ];
@@ -619,17 +622,31 @@
       .replace(/'/g, '&#39;');
   }
 
+  function normalizeGpLocale(raw) {
+    const s = String(raw || '').trim().toLowerCase();
+    if (!s) return '';
+    if (s === 'ms' || s.startsWith('ms-') || s === 'my') return 'id';
+    if (s === 'id' || s.startsWith('id-') || s === 'in') return 'id';
+    if (s.startsWith('en')) return 'en';
+    if (s.startsWith('ja') || s.startsWith('jp')) return 'ja';
+    if (s.startsWith('ko') || s.startsWith('kr')) return 'ko';
+    return SUPPORTED.includes(s) ? s : '';
+  }
+
   function detectInitialLocale() {
     try {
       const params = new URLSearchParams(window.location.search || '');
-      const qLang = (params.get('lang') || params.get('locale') || '').toLowerCase();
-      if (SUPPORTED.includes(qLang)) {
+      const qLang = normalizeGpLocale(params.get('lang') || params.get('locale') || '');
+      if (qLang && SUPPORTED.includes(qLang)) {
         safeSetStorage(STORAGE.LOCALE, qLang);
         return qLang;
       }
     } catch {}
-    const saved = (safeGetStorage(STORAGE.LOCALE) || '').toLowerCase();
-    if (SUPPORTED.includes(saved)) return saved;
+    const saved = normalizeGpLocale(safeGetStorage(STORAGE.LOCALE) || '');
+    if (saved && SUPPORTED.includes(saved)) {
+      safeSetStorage(STORAGE.LOCALE, saved);
+      return saved;
+    }
     return 'ko';
   }
 
@@ -671,7 +688,10 @@
     const n = Number(amount) || 0;
     if (currency === 'KRW') return `${Math.round(n).toLocaleString('ko-KR')}원`;
     if (currency === 'JPY') return `¥${Math.round(n).toLocaleString('ja-JP')}`;
-    if (currency === 'MYR') return `RM ${n.toFixed(2)}`;
+    if (currency === 'IDR') {
+      const dotted = String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return `Rp ${dotted}`;
+    }
     return `$${n.toFixed(2)}`;
   }
 
@@ -895,7 +915,7 @@
     const active = (state.coupons || []).find((c) => c.status === 'ACTIVE' || c.status === 'AVAILABLE_ON_SIGNUP');
     if (active && active.displayDiscount) return active.displayDiscount;
     if (state.locale === 'en') return '-$3.00';
-    if (state.locale === 'ms') return '-RM 10';
+    if (state.locale === 'id') return '-Rp 20rb';
     if (state.locale === 'ja') return '-¥400';
     return '-2,000원';
   }
@@ -968,7 +988,7 @@
         const hanjaMatch = (dmPillText.textContent || '').match(/[甲乙丙丁戊己庚辛壬癸][木火土金水]?/);
         const h = hanjaMatch ? hanjaMatch[0] : '丁火';
         dmPillText.textContent =
-          loc === 'ja' ? `${h} マイ命式設定` : loc === 'ms' ? `${h} Profil Saju Saya` : `${h} My Birth Chart`;
+          loc === 'ja' ? `${h} マイ命式設定` : loc === 'id' ? `${h} Profil Saju Saya` : `${h} My Birth Chart`;
       }
     }
 
@@ -993,8 +1013,8 @@
             ? `${m.name}님 리포트가 준비됐어요`
             : loc === 'ja'
             ? `${m.name}様の精密命式レポート`
-            : loc === 'ms'
-            ? `Laporan Takdir ${m.name.split(' ')[0]} Sedia`
+            : loc === 'id'
+            ? `Laporan Saju ${m.name.split(' ')[0]} Siap Dibaca`
             : `${m.name.split(' ')[0]}'s Four Pillars Dossier Ready`;
       }
 
@@ -1056,7 +1076,7 @@
       const saveBtnLbl = document.getElementById('yyKakaoSaveBtnLabel');
       const saveSvg = saveBtn?.querySelector('svg');
       const skipBtn = document.getElementById('yyKakaoSkipBtn');
-      const uName = m?.name || (loc === 'ko' ? '서연' : loc === 'ja' ? '美咲' : loc === 'ms' ? 'Aisyah' : 'Emma');
+      const uName = m?.name || (loc === 'ko' ? '서연' : loc === 'ja' ? '美咲' : loc === 'id' ? 'Nadia' : 'Emma');
       const bDate = (m?.birthDate || '1997-05-15').replace(/-/g, '.');
 
       if (loc === 'ko') {
@@ -1081,13 +1101,13 @@
             btn: 'Sync Chart & Claim $3.00 Welcome Off',
             sk: 'Maybe later',
           },
-          ms: {
-            t: `${escapeHtml(uName)}, simpan carta Empat Tiang anda ke Arkib?`,
-            d: `Simpan dengan Google atau E-mel dalam 3 saat supaya <strong>tarikh lahir kekal tersimpan</strong> di semua peranti anda.`,
-            tl: 'Carta Sedia',
-            ch: `Tarikh Lahir · ${bDate}`,
-            btn: 'Simpan Carta & Tebus Diskaun RM 10',
-            sk: 'Nanti dahulu',
+          id: {
+            t: `${escapeHtml(uName)}, simpan profil Empat Pilar Saju ke Brankas kamu?`,
+            d: `Sinkronkan via Google atau Email dalam 3 detik supaya <strong>kamu tidak perlu ketik ulang tanggal lahir</strong> di HP atau perangkat lain.`,
+            tl: 'Profil Saju Siap',
+            ch: `Tanggal Lahir · ${bDate}`,
+            btn: 'Simpan Profil & Klaim Diskon Rp 20.000',
+            sk: 'Nanti saja',
           },
           ja: {
             t: `${escapeHtml(uName)}さん、鑑定中の四柱命式を保管庫に保存しますか？`,
@@ -1150,14 +1170,14 @@
             b: 'Claim $3.00 Welcome Off Now',
             f: 'Continue without discount',
           },
-          ms: {
-            h: 'Tunggu: baucar alu-aluan RM 10 anda belum ditebus',
-            k: 'BAUCAR ALU-ALUAN PERTAMA',
-            a: 'RM 10 OFF',
-            s: 'Tebus segera dengan Google atau E-mel (Kod: WELCOME10)',
-            n: 'Sah untuk mana-mana laporan penuh atau pakej kombo',
-            b: 'Tuntut Diskaun RM 10 Sekarang',
-            f: 'Teruskan tanpa diskaun',
+          id: {
+            h: 'Tunggu sebentar: voucher sambutan Rp 20.000 kamu belum diklaim',
+            k: 'VOUCHER MEMBER BARU',
+            a: 'DISKON Rp 20.000',
+            s: 'Otomatis aktif via Google / Email (Kode: WELCOME20K)',
+            n: 'Berlaku untuk Bacaan Lengkap Tunggal maupun Paket Takdir Lengkap',
+            b: 'Klaim Diskon Rp 20.000 Sekarang',
+            f: 'Lanjut tanpa diskon',
           },
           ja: {
             h: '今閉じると初回 ¥400 OFF クーポンが未適用のままになります',
@@ -1221,16 +1241,16 @@
     const ilganHead = document.getElementById('yyIlganRailHeading');
     if (ilganEye && ilganHead) {
       const dm = m?.chart?.dayMasterLabel || (loc === 'ko' ? '丁火 · 정화' : 'Day Master');
-      const uName = m?.name || (loc === 'ko' ? '서연' : loc === 'ja' ? '美咲' : loc === 'ms' ? 'Aisyah' : 'Emma');
+      const uName = m?.name || (loc === 'ko' ? '서연' : loc === 'ja' ? '美咲' : loc === 'id' ? 'Nadia' : 'Emma');
       if (loc === 'ko') {
         ilganEye.textContent = `丁火 · ${uName}님과 같은 일간`;
         ilganHead.textContent = `丁火 · 정화 일간들이 꼭 보던 사주`;
       } else if (loc === 'ja') {
         ilganEye.textContent = `${dm} · ${uName}さんと同じ日干タイプ`;
         ilganHead.textContent = `同じ日干の読者が最も読んでいる鑑定`;
-      } else if (loc === 'ms') {
-        ilganEye.textContent = `${dm} · Elemen Hari Lahir Sama Dengan ${uName}`;
-        ilganHead.textContent = `Bacaan Paling Popular Untuk Elemen Anda`;
+      } else if (loc === 'id') {
+        ilganEye.textContent = `${dm} · Pembaca dengan Elemen Hari Lahir Sama seperti ${uName}`;
+        ilganHead.textContent = `Bacaan Saju Paling Banyak Dibuka untuk Elemen Kamu`;
       } else {
         ilganEye.textContent = `${dm} · Readers Sharing ${uName}'s Day Master`;
         ilganHead.textContent = `Most Unlocked Readings For Your Day Pillar`;
@@ -1238,42 +1258,42 @@
     }
 
     const HOME_PHRASE_MAP = {
-      '가장 먼저 만나보는 핵심 사주 3종': { en: '4 CORE FLAGSHIP VISUAL-NOVEL READINGS', ms: '4 BACAAN UTAMA SAJU KOREA', ja: 'まず体験すべき代表4大プレミアム鑑定' },
-      '핵심 사주 3종 우선 오픈 · 순차 확장 라인업': { en: 'ALL FLAGSHIP & UPCOMING READINGS', ms: 'BARISAN PENUH BACAAN SAJU', ja: '全ラインナップ・順次公開シリーズ' },
-      '2030 실시간 인기': { en: 'TRENDING RIGHT NOW', ms: 'TRENDING SEKARANG', ja: 'リアルタイム人気ランキング' },
-      '지금 가장 많이 열람 중인 연애·재회 사주': { en: 'Most Unlocked Love, Reunion & Marriage Readings', ms: 'Bacaan Cinta, Kembali & Jodoh Paling Popular', ja: '今もっとも読まれている恋愛・復縁・結婚鑑定' },
-      '실제 이용 후기': { en: 'VERIFIED READER REVIEWS', ms: 'ULASAN PEMBACA SEBENAR', ja: '実際の鑑定レビュー' },
-      '먼저 본 사람들의 이야기': { en: 'What Readers Discovered In Their Chart', ms: 'Kisah Mereka Yang Telah Membuka Carta', ja: '一足先に命式を解読した読者の声' },
-      '내 연애는 언제 시작될까?': { en: 'When Does My Next Real Romance Begin?', ms: 'Bilakah Cinta Baru Saya Akan Bermula?', ja: '私の次の恋はいつ始まる？' },
-      '그 사람과 나, 얼마나 잘 맞을까?': { en: 'Marriage Timing & Deep Spouse Chemistry', ms: 'Waktu Perkahwinan & Keserasian Pasangan', ja: '結婚の時期と運命の相手との相性' },
-      '끝난 인연에도 다음이 있을까?': { en: 'Is That Broken Red Thread Truly Over?', ms: 'Masih Adakah Peluang Untuk Cinta Lama?', ja: '途切れたご縁に、もう一度続きはある？' },
-      '돈도 일도, 내 길을 찾고 싶을 때': { en: 'Wealth Ceiling, Career Pivot & Life Direction', ms: 'Kemuncak Rezeki, Kerjaya & Hala Tuju Hidup', ja: '金運・転職・人生の転機を知りたいとき' },
-      'MZ 법사 정통사주': { en: 'MZ Monk Master Four-Pillars', ms: 'Saju Takdir Penuh Sami MZ', ja: 'MZ法師 正統四柱推命' },
-      '홍련의 연애사주': { en: "Sera's Midnight Love Saju", ms: 'Takdir Cinta Sera Midnight', ja: 'セラの直球恋愛四柱推命' },
-      '나를 지키는 재회사주': { en: 'Guardian Reunion Saju', ms: 'Saju Pertemuan Semula', ja: '私を守る復縁四柱推命' },
-      '운명의 결혼사주': { en: 'Fated Marriage & Spouse Saju', ms: 'Saju Perkahwinan Takdir', ja: '運命の結婚四柱推命' },
-      '자미두수 10년 대운': { en: '10-Year Major Luck Cycle', ms: 'Kitaran Tuah 10 Tahun', ja: '紫微斗数 10年大運' },
-      '연화의 궁합연구소': { en: 'Red-Thread Couple Lab', ms: 'Makmal Keserasian Pasangan', ja: '紅縁カップル相性研究所' },
-      '황금열쇠 재물운': { en: 'Golden Key Wealth Vault', ms: 'Kunci Emas Rezeki', ja: '黄金の鍵・財運鑑定' },
-      '삼신할매 임신사주': { en: 'Fertility & Family Blessing', ms: 'Saju Zuriat & Keluarga', ja: '子宝・家族運四柱' },
-      '솔로탈출 연애 사주': { en: 'Solo Escape Romance Timing', ms: 'Saju Cinta Baru', ja: '恋人ができる時期鑑定' },
-      '유혹사주': { en: 'Fatal Attraction Aura', ms: 'Saju Daya Tarikan', ja: '魅惑・モテ期四柱' },
-      '자미두수 궁합': { en: 'Deep Astral Compatibility', ms: 'Keserasian Bintang Timur', ja: '紫微斗数 カップル相性' },
-      '도깨비 재회사주': { en: 'Midnight Ex-Mind Decoder', ms: 'Rahsia Hati Bekas Kekasih', ja: '真夜中の復縁本音鑑定' },
-      '베딕 점성술 재회운': { en: 'Astral Return Window', ms: 'Waktu Kembali Astrologi', ja: '占星術・復縁タイミング' },
-      '천궁 점성술': { en: 'Celestial Career Map', ms: 'Peta Kerjaya Astronomi', ja: '天宮キャリア占星術' },
-      '위로 대신 연애 시작 날짜': { en: 'Exact month, day & partner initial', ms: 'Tarikh tepat & huruf awal pasangan', ja: '慰め抜きの恋愛開始日・イニシャル' },
-      '그 사람의 후회 지수와 재회 타이밍': { en: 'Ex regret % & 5-day Golden Window', ms: 'Suhu rindu & 5 hari Waktu Keemasan', ja: 'あの人の未練温度と復縁ゴールデンタイム' },
-      '배우자의 외모·직업·혼인 적기': { en: 'Spouse aura · career · marriage date', ms: 'Wajah · kerjaya · tarikh kahwin', ja: '結婚相手の顔立ち・職業・婚期' },
-      '미래 배우자의 외모·직업·성격': { en: 'Future spouse face · job · character', ms: 'Wajah · kerjaya · sifat jodoh', ja: '未来の伴侶の印象・職業・性格' },
-      '혼인 적기와 배우자 복 정밀 분석': { en: 'Peak marriage year/month & wealth radar', ms: 'Tahun kahwin & radar rezeki pasangan', ja: '婚期ピーク年月と配偶者資産レーダー' },
-      '오픈 예정': { en: 'COMING SOON', ms: 'AKAN DATANG', ja: '公開予定' },
-      'TOP 1 · 평생총운': { en: 'CORE 1 · LIFE & WEALTH', ms: 'TERAS 1 · TAKDIR', ja: '人気1 · 総合・財運' },
-      'TOP 2 · 연애·인연': { en: 'CORE 2 · LOVE DATE', ms: 'TERAS 2 · CINTA', ja: '人気2 · 恋愛・出会い' },
-      'TOP 3 · 재회·속마음': { en: 'CORE 3 · REUNION RX', ms: 'TERAS 3 · KEMBALI', ja: '人気3 · 復縁・本音' },
-      'TOP 4 · 결혼·배우자': { en: 'CORE 4 · SPOUSE', ms: 'TERAS 4 · JODOH', ja: '人気4 · 結婚・伴侶' },
-      'TOP 4 · 혼인 적기': { en: 'CORE 4 · MARRIAGE DATE', ms: 'TERAS 4 · TARIKH KAHWIN', ja: '人気4 · 婚期ピーク' },
-      'NEW · 배우자 인상': { en: 'NEW · SPOUSE PORTRAIT', ms: 'BARU · WAJAH JODOH', ja: 'NEW · 配偶者の顔立ち' },
+      '가장 먼저 만나보는 핵심 사주 3종': { en: '4 CORE FLAGSHIP VISUAL-NOVEL READINGS', id: '4 BACAAN UTAMA SAJU KOREA POPULER', ja: 'まず体験すべき代表4大プレミアム鑑定' },
+      '핵심 사주 3종 우선 오픈 · 순차 확장 라인업': { en: 'ALL FLAGSHIP & UPCOMING READINGS', id: 'KOLEKSI LENGKAP BACAAN SAJU KOREA', ja: '全ラインナップ・順次公開シリーズ' },
+      '2030 실시간 인기': { en: 'TRENDING RIGHT NOW', id: 'TRENDING DI INDONESIA', ja: 'リアルタイム人気ランキング' },
+      '지금 가장 많이 열람 중인 연애·재회 사주': { en: 'Most Unlocked Love, Reunion & Marriage Readings', id: 'Bacaan Cinta, Balikan Mantan & Jodoh Paling Populer', ja: '今もっとも読まれている恋愛・復縁・結婚鑑定' },
+      '실제 이용 후기': { en: 'VERIFIED READER REVIEWS', id: 'ULASAN ASLI PEMBACA', ja: '実際の鑑定レビュー' },
+      '먼저 본 사람들의 이야기': { en: 'What Readers Discovered In Their Chart', id: 'Cerita Mereka yang Sudah Membuka Saju', ja: '一足先に命式を解読した読者の声' },
+      '내 연애는 언제 시작될까?': { en: 'When Does My Next Real Romance Begin?', id: 'Kapan Kisah Cinta Baruku Dimulai?', ja: '私の次の恋はいつ始まる？' },
+      '그 사람과 나, 얼마나 잘 맞을까?': { en: 'Marriage Timing & Deep Spouse Chemistry', id: 'Kapan Nikah & Kecocokan Jodoh Sejati', ja: '結婚の時期と運命の相手との相性' },
+      '끝난 인연에도 다음이 있을까?': { en: 'Is That Broken Red Thread Truly Over?', id: 'Masih Adakah Peluang Balikan Sama Mantan?', ja: '途切れたご縁に、もう一度続きはある？' },
+      '돈도 일도, 내 길을 찾고 싶을 때': { en: 'Wealth Ceiling, Career Pivot & Life Direction', id: 'Puncak Finansial, Karier & Arah Hidup 2027', ja: '金運・転職・人生の転機を知りたいとき' },
+      'MZ 법사 정통사주': { en: 'MZ Monk Master Four-Pillars', id: 'Analisis Saju Korea Master MZ', ja: 'MZ法師 正統四柱推命' },
+      '홍련의 연애사주': { en: "Sera's Midnight Love Saju", id: 'Takdir Cinta Sera Midnight', ja: 'セラの直球恋愛四柱推命' },
+      '나를 지키는 재회사주': { en: 'Guardian Reunion Saju', id: 'Saju Balikan & Isi Hati Mantan', ja: '私を守る復縁四柱推命' },
+      '운명의 결혼사주': { en: 'Fated Marriage & Spouse Saju', id: 'Saju Pernikahan & Jodoh Sejati', ja: '運命の結婚四柱推命' },
+      '자미두수 10년 대운': { en: '10-Year Major Luck Cycle', id: 'Siklus Hoki Besar 10 Tahun', ja: '紫微斗数 10年大運' },
+      '연화의 궁합연구소': { en: 'Red-Thread Couple Lab', id: 'Lab Kecocokan Pasangan Saju', ja: '紅縁カップル相性研究所' },
+      '황금열쇠 재물운': { en: 'Golden Key Wealth Vault', id: 'Kunci Emas Rezeki & Finansial', ja: '黄金の鍵・財運鑑定' },
+      '삼신할매 임신사주': { en: 'Fertility & Family Blessing', id: 'Saju Keturunan & Keluarga', ja: '子宝・家族運四柱' },
+      '솔로탈출 연애 사주': { en: 'Solo Escape Romance Timing', id: 'Saju Lepas Lajang & Cinta Baru', ja: '恋人ができる時期鑑定' },
+      '유혹사주': { en: 'Fatal Attraction Aura', id: 'Saju Daya Tarik & Pesona', ja: '魅惑・モテ期四柱' },
+      '자미두수 궁합': { en: 'Deep Astral Compatibility', id: 'Kecocokan Bintang Timur', ja: '紫微斗数 カップル相性' },
+      '도깨비 재회사주': { en: 'Midnight Ex-Mind Decoder', id: 'Isi Hati Terdalam Mantan', ja: '真夜中の復縁本音鑑定' },
+      '베딕 점성술 재회운': { en: 'Astral Return Window', id: 'Waktu Balikan Astrologi', ja: '占星術・復縁タイミング' },
+      '천궁 점성술': { en: 'Celestial Career Map', id: 'Peta Karier Astronomi', ja: '天宮キャリア占星術' },
+      '위로 대신 연애 시작 날짜': { en: 'Exact month, day & partner initial', id: 'Tanggal pasti & inisial nama jodoh', ja: '慰め抜きの恋愛開始日・イニシャル' },
+      '그 사람의 후회 지수와 재회 타이밍': { en: 'Ex regret % & 5-day Golden Window', id: 'Suhu rindu mantan & 5 hari waktu emas', ja: 'あの人の未練温度と復縁ゴールデンタイム' },
+      '배우자의 외모·직업·혼인 적기': { en: 'Spouse aura · career · marriage date', id: 'Aura wajah · karier · kapan nikah', ja: '結婚相手の顔立ち・職業・婚期' },
+      '미래 배우자의 외모·직업·성격': { en: 'Future spouse face · job · character', id: 'Wajah · karier · karakter calon jodoh', ja: '未来の伴侶の印象・職業・性格' },
+      '혼인 적기와 배우자 복 정밀 분석': { en: 'Peak marriage year/month & wealth radar', id: 'Tahun nikah terbaik & radar finansial pasangan', ja: '婚期ピーク年月と配偶者資産レーダー' },
+      '오픈 예정': { en: 'COMING SOON', id: 'SEGERA HADIR', ja: '公開予定' },
+      'TOP 1 · 평생총운': { en: 'CORE 1 · LIFE & WEALTH', id: 'INTI 1 · TAKDIR & KARIER', ja: '人気1 · 総合・財運' },
+      'TOP 2 · 연애·인연': { en: 'CORE 2 · LOVE DATE', id: 'INTI 2 · TANGGAL CINTA', ja: '人気2 · 恋愛・出会い' },
+      'TOP 3 · 재회·속마음': { en: 'CORE 3 · REUNION RX', id: 'INTI 3 · BALIKAN MANTAN', ja: '人気3 · 復縁・本音' },
+      'TOP 4 · 결혼·배우자': { en: 'CORE 4 · SPOUSE', id: 'INTI 4 · JODOH SEJATI', ja: '人気4 · 結婚・伴侶' },
+      'TOP 4 · 혼인 적기': { en: 'CORE 4 · MARRIAGE DATE', id: 'INTI 4 · KAPAN NIKAH', ja: '人気4 · 婚期ピーク' },
+      'NEW · 배우자 인상': { en: 'NEW · SPOUSE PORTRAIT', id: 'BARU · WAJAH JODOH', ja: 'NEW · 配偶者の顔立ち' },
     };
 
     document
@@ -1303,7 +1323,7 @@
           <div style="font-size:12px;color:#9a9a9a;">${escapeHtml(primaryCoupon.description || '')}</div>
         </div>
         <button type="button" class="gp-promo-apply-btn" id="gpHomeOpenWalletBtn">
-          ${loc === 'ko' ? '쿠폰함 열기' : loc === 'ja' ? '一覧を見る' : loc === 'ms' ? 'Lihat Dompet' : 'Open Wallet'}
+          ${loc === 'ko' ? '쿠폰함 열기' : loc === 'ja' ? '一覧を見る' : loc === 'id' ? 'Buka Dompet Kupon' : 'Open Wallet'}
         </button>
       `;
       myCouponBox.querySelector('#gpHomeOpenWalletBtn')?.addEventListener('click', () => openCouponWallet());
@@ -1347,7 +1367,7 @@
         </div>
         <div class="yy-panel-card" style="margin-top:12px;">
           <strong style="display:block;font-size:15px;font-weight:800;margin-bottom:10px;">
-            ${loc === 'ko' ? '결제 및 영수증 내역 (PayPal / PG)' : loc === 'ja' ? '決済・領収書履歴' : loc === 'ms' ? 'Sejarah Pembayaran & Resit' : 'Payment & Receipt History'}
+            ${loc === 'ko' ? '결제 및 영수증 내역 (PayPal / PG)' : loc === 'ja' ? '決済・領収書履歴' : loc === 'id' ? 'Riwayat Pembayaran & Bukti Resmi' : 'Payment & Receipt History'}
           </strong>
           ${
             state.orders.length
@@ -1436,7 +1456,7 @@
     const preset = mkt.presetPreview;
     const bd = getOrCreateBackdrop('gpAuthBackdrop');
 
-    const defaultCity = mkt.defaultCityKey || (loc === 'en' ? 'NEW_YORK' : loc === 'ms' ? 'KUALA_LUMPUR' : loc === 'ja' ? 'TOKYO' : 'SEOUL');
+    const defaultCity = mkt.defaultCityKey || (loc === 'en' ? 'NEW_YORK' : loc === 'id' ? 'JAKARTA' : loc === 'ja' ? 'TOKYO' : 'SEOUL');
     const socials = mkt.socialProviders || [
       { id: 'google', label: 'Continue with Google' },
       { id: 'apple', label: 'Continue with Apple' },
@@ -1462,7 +1482,7 @@
                   : ''
               }
             </div>
-            <span style="font-size:18px;font-weight:900;color:#f2cc7a;">-></span>
+            <span style="font-size:16px;font-weight:900;color:#f2cc7a;">OK</span>
           </button>
 
           <div class="gp-social-stack">
@@ -1510,7 +1530,7 @@
 
             <div class="gp-field">
               <label>${escapeHtml(t.phoneLabel)}</label>
-              <input type="tel" class="gp-input" id="gpAuthPhone" placeholder="${loc === 'ms' ? '+60 12-384-9921' : loc === 'ja' ? '090-1234-5678' : loc === 'ko' ? '010-1234-5678' : '+1 (212) 555-0194'}" />
+              <input type="tel" class="gp-input" id="gpAuthPhone" placeholder="${loc === 'id' ? '+62 812-8492-3310' : loc === 'ja' ? '090-1234-5678' : loc === 'ko' ? '010-1234-5678' : '+1 (212) 555-0194'}" />
             </div>
 
             <div class="gp-form-row2">
@@ -1668,10 +1688,10 @@
             </div>
 
             <div class="gp-pillars-grid">
-              <div class="gp-pillar-cell"><div class="gp-pillar-lbl">${loc === 'ko' ? '시주' : 'HOUR'}</div><div class="gp-pillar-val">${escapeHtml(p.hour || '—')}</div></div>
-              <div class="gp-pillar-cell"><div class="gp-pillar-lbl">${loc === 'ko' ? '일주' : 'DAY'}</div><div class="gp-pillar-val" style="color:var(--gp-gold);">${escapeHtml(p.day || '—')}</div></div>
-              <div class="gp-pillar-cell"><div class="gp-pillar-lbl">${loc === 'ko' ? '월주' : 'MONTH'}</div><div class="gp-pillar-val">${escapeHtml(p.month || '—')}</div></div>
-              <div class="gp-pillar-cell"><div class="gp-pillar-lbl">${loc === 'ko' ? '년주' : 'YEAR'}</div><div class="gp-pillar-val">${escapeHtml(p.year || '—')}</div></div>
+              <div class="gp-pillar-cell"><div class="gp-pillar-lbl">${loc === 'ko' ? '시주' : 'HOUR'}</div><div class="gp-pillar-val">${escapeHtml(p.hour || '-')}</div></div>
+              <div class="gp-pillar-cell"><div class="gp-pillar-lbl">${loc === 'ko' ? '일주' : 'DAY'}</div><div class="gp-pillar-val" style="color:var(--gp-gold);">${escapeHtml(p.day || '-')}</div></div>
+              <div class="gp-pillar-cell"><div class="gp-pillar-lbl">${loc === 'ko' ? '월주' : 'MONTH'}</div><div class="gp-pillar-val">${escapeHtml(p.month || '-')}</div></div>
+              <div class="gp-pillar-cell"><div class="gp-pillar-lbl">${loc === 'ko' ? '년주' : 'YEAR'}</div><div class="gp-pillar-val">${escapeHtml(p.year || '-')}</div></div>
             </div>
             <div style="font-size:11.5px;color:var(--gp-muted);margin-top:8px;text-align:center;">
               ${escapeHtml(loc === 'ko' ? m.chart?.ohengTextKo : m.chart?.ohengTextGlobal)}
@@ -1977,7 +1997,7 @@
     const loc = state.locale;
     const t = UI_I18N[loc] || UI_I18N.en;
     const mkt = state.marketConfig || {
-      currency: loc === 'ko' ? 'KRW' : loc === 'ja' ? 'JPY' : loc === 'ms' ? 'MYR' : 'USD',
+      currency: loc === 'ko' ? 'KRW' : loc === 'ja' ? 'JPY' : loc === 'id' ? 'IDR' : 'USD',
       merchantName: 'ViBiVi Science Lab · PayPal Business',
       pricing: {
         single: { tier: 'single', name: 'Single Full Reading', subtitle: 'Complete Personalized Dossier', price: 17.90, origPrice: 29.00 },
@@ -2363,9 +2383,9 @@
   function updateGlobalPaywallLabels(locale) {
     const mkt = state.marketConfig;
     const singleDisp =
-      locale === 'en' ? '$17.90' : locale === 'ms' ? 'RM 79.00' : locale === 'ja' ? '¥2,680' : null;
+      locale === 'en' ? '$17.90' : locale === 'id' ? 'Rp 149.000' : locale === 'ja' ? '¥2,680' : null;
     const bundleDisp =
-      locale === 'en' ? '$26.90' : locale === 'ms' ? 'RM 119.00' : locale === 'ja' ? '¥3,980' : null;
+      locale === 'en' ? '$26.90' : locale === 'id' ? 'Rp 219.000' : locale === 'ja' ? '¥3,980' : null;
 
     const globalCardBtn = document.getElementById('btnPayGlobalCard');
     if (globalCardBtn) {
@@ -2410,8 +2430,8 @@
         ? { terms: '이용약관', refund: '환불정책', privacy: '개인정보처리방침', biz: '사업자정보' }
         : locale === 'ja'
         ? { terms: '利用規約', refund: '返金ポリシー', privacy: 'プライバシー', biz: '特定商取引法表記' }
-        : locale === 'ms'
-        ? { terms: 'Terma', refund: 'Polisi Bayaran Balik', privacy: 'Privasi', biz: 'Maklumat Syarikat' }
+        : locale === 'id'
+        ? { terms: 'Ketentuan Layanan', refund: 'Kebijakan Refund 7 Hari', privacy: 'Privasi', biz: 'Informasi Resmi' }
         : { terms: 'Terms of Service', refund: '7-Day Refund Policy', privacy: 'Privacy Policy', biz: 'Merchant Disclosure' };
     footer.innerHTML = `
       <div>${escapeHtml(t.complianceFooter)}</div>
@@ -2444,7 +2464,7 @@
     // ② Partner Initial & Meeting Signal Localization
     localizeVisiblePartnerClueCells(loc);
 
-    // ③ USD 17.90 / 26.90 (RM 79 / 119, ¥2,680 / ¥3,980) High-Margin 2-Tier Pricing
+    // ③ USD 17.90 / 26.90 (Rp 149.000 / 219.000, ¥2,680 / ¥3,980) High-Margin 2-Tier Pricing
     updateGlobalPaywallLabels(loc);
 
     // ⑤ PG & Ad-Account Compliance Footer
@@ -2452,9 +2472,8 @@
   }
 
   async function setLocale(nextLocale) {
-    const loc = SUPPORTED.includes(String(nextLocale || '').toLowerCase())
-      ? String(nextLocale).toLowerCase()
-      : 'ko';
+    const norm = normalizeGpLocale(nextLocale);
+    const loc = norm && SUPPORTED.includes(norm) ? norm : 'ko';
     state.locale = loc;
     safeSetStorage(STORAGE.LOCALE, loc);
     applyGlobalSurgery(loc);
@@ -2534,7 +2553,7 @@
           return;
         }
 
-        // Propagate active ?lang=en|ms|ja when clicking internal funnel links (/bot/*, /sera*, /reunion*, /marriage*, /mzb*)
+        // Propagate active ?lang=en|id|ja when clicking internal funnel links (/bot/*, /sera*, /reunion*, /marriage*, /mzb*)
         const funnelAnchor = target.closest('a[href]');
         if (funnelAnchor && state.locale !== 'ko' && !e.metaKey && !e.ctrlKey) {
           const rawHref = funnelAnchor.getAttribute('href') || '';
@@ -2558,14 +2577,14 @@
                 ? '세라의 직설 연애사주 13장 완본'
                 : state.locale === 'ja'
                 ? 'セラの直球恋愛四柱推命（全13章）'
-                : state.locale === 'ms'
-                ? 'Takdir Cinta & Benang Merah Sera (13 Bab)'
+                : state.locale === 'id'
+                ? 'Takdir Cinta & Benang Merah Sera (13 Bab Lengkap)'
                 : "Sera's Midnight Love & Red-Thread Dossier (13 Chapters)",
           });
           return;
         }
 
-        // In Global Mode (EN · MS · JA), intercept Korean KRW paywall openers directly into 2-Tier Global Checkout
+        // In Global Mode (EN · ID · JA), intercept Korean KRW paywall openers directly into 2-Tier Global Checkout
         if (state.locale !== 'ko') {
           const mzbTrigger = target.closest('#btnOpenPaywall, [data-pay-method], #mzbShell [data-lock-trigger="1"]');
           if (mzbTrigger) {
@@ -2578,8 +2597,8 @@
               title:
                 state.locale === 'ja'
                   ? 'MZ法師 正統四柱推命 全10章完全版'
-                  : state.locale === 'ms'
-                  ? 'Empat Tiang Takdir Sami MZ (10 Bab Lengkap)'
+                  : state.locale === 'id'
+                  ? 'Analisis Karakter & Takdir Saju Korea Master MZ (10 Bab Lengkap)'
                   : 'MZ Monk Four Pillars Master Dossier (10 Chapters)',
             });
             return;
@@ -2594,8 +2613,8 @@
               title:
                 state.locale === 'ja'
                   ? 'セラの直球恋愛四柱推命（全13章）'
-                  : state.locale === 'ms'
-                  ? 'Takdir Cinta & Benang Merah Sera (13 Bab)'
+                  : state.locale === 'id'
+                  ? 'Takdir Cinta & Benang Merah Sera (13 Bab Lengkap)'
                   : "Sera's Midnight Love & Red-Thread Dossier (13 Chapters)",
             });
             return;

@@ -27,19 +27,19 @@ function randomHex(byteLen = 4) {
   return Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-const SUPPORTED_LOCALES = new Set(['en', 'ms', 'ja', 'ko']);
+const SUPPORTED_LOCALES = new Set(['en', 'id', 'ja', 'ko']);
 
 const STEM_LABELS = {
-  甲: { ko: '갑목(甲木)', en: 'Yang Wood (甲木)', ms: 'Kayu Yang (甲木)', ja: '甲木 (きのえ)' },
-  乙: { ko: '을목(乙木)', en: 'Yin Wood (乙木)', ms: 'Kayu Yin (乙木)', ja: '乙木 (きのと)' },
-  丙: { ko: '병화(丙火)', en: 'Yang Fire (丙火)', ms: 'Api Yang (丙火)', ja: '丙火 (ひのえ)' },
-  丁: { ko: '정화(丁火)', en: 'Yin Fire (丁火)', ms: 'Api Yin (丁火)', ja: '丁火 (ひのと)' },
-  戊: { ko: '무토(戊土)', en: 'Yang Earth (戊土)', ms: 'Tanah Yang (戊土)', ja: '戊土 (つちのえ)' },
-  己: { ko: '기토(己土)', en: 'Yin Earth (己土)', ms: 'Tanah Yin (己土)', ja: '己土 (つちのと)' },
-  庚: { ko: '경금(庚金)', en: 'Yang Metal (庚金)', ms: 'Logam Yang (庚金)', ja: '庚金 (かのえ)' },
-  辛: { ko: '신금(辛金)', en: 'Yin Metal (辛金)', ms: 'Logam Yin (辛金)', ja: '辛金 (かのと)' },
-  壬: { ko: '임수(壬水)', en: 'Yang Water (壬水)', ms: 'Air Yang (壬水)', ja: '壬水 (みずのえ)' },
-  癸: { ko: '계수(癸水)', en: 'Yin Water (癸水)', ms: 'Air Yin (癸水)', ja: '癸水 (みずのと)' },
+  甲: { ko: '갑목(甲木)', en: 'Yang Wood (甲木)', id: 'Kayu Yang (甲木)', ja: '甲木 (きのえ)' },
+  乙: { ko: '을목(乙木)', en: 'Yin Wood (乙木)', id: 'Kayu Yin (乙木)', ja: '乙木 (きのと)' },
+  丙: { ko: '병화(丙火)', en: 'Yang Fire (丙火)', id: 'Api Yang (丙火)', ja: '丙火 (ひのえ)' },
+  丁: { ko: '정화(丁火)', en: 'Yin Fire (丁火)', id: 'Api Yin (丁火)', ja: '丁火 (ひのと)' },
+  戊: { ko: '무토(戊土)', en: 'Yang Earth (戊土)', id: 'Tanah Yang (戊土)', ja: '戊土 (つちのえ)' },
+  己: { ko: '기토(己土)', en: 'Yin Earth (己土)', id: 'Tanah Yin (己土)', ja: '己土 (つちのと)' },
+  庚: { ko: '경금(庚金)', en: 'Yang Metal (庚金)', id: 'Logam Yang (庚金)', ja: '庚金 (かのえ)' },
+  辛: { ko: '신금(辛金)', en: 'Yin Metal (辛金)', id: 'Logam Yin (辛金)', ja: '辛金 (かのと)' },
+  壬: { ko: '임수(壬水)', en: 'Yang Water (壬水)', id: 'Air Yang (壬水)', ja: '壬水 (みずのえ)' },
+  癸: { ko: '계수(癸水)', en: 'Yin Water (癸水)', id: 'Air Yin (癸水)', ja: '癸水 (みずのと)' },
 };
 
 export const MARKET_CONFIGS = {
@@ -121,7 +121,7 @@ export const MARKET_CONFIGS = {
       {
         code: 'BUNDLE5',
         title: '$5.00 OFF Complete Bundle',
-        description: 'Exclusive $5.00 savings on Complete Destiny Bundle ($26.90 -> $21.90)',
+        description: 'Exclusive $5.00 savings on Complete Destiny Bundle ($26.90 down to $21.90)',
         discountAmount: 5.00,
         currency: 'USD',
         displayDiscount: '-$5.00',
@@ -133,48 +133,69 @@ export const MARKET_CONFIGS = {
       'For entertainment and self-reflection purposes only · 7-day unread refund policy · ViBiVi Science Lab',
   },
 
-  ms: {
-    locale: 'ms',
-    regionLabel: 'Malaysia / SEA',
-    flag: '🇲🇾',
-    merchantName: 'ViBiVi Science Lab · PayPal Business',
-    currency: 'MYR',
-    currencySymbol: 'RM ',
-    decimals: 2,
-    defaultCityKey: 'KUALA_LUMPUR',
-    defaultTimezone: 'Asia/Kuala_Lumpur',
+  id: {
+    locale: 'id',
+    regionLabel: 'Indonesia (WIB)',
+    flag: '🇮🇩',
+    merchantName: 'ViBiVi Science Lab · QRIS & PayPal Business',
+    currency: 'IDR',
+    currencySymbol: 'Rp ',
+    decimals: 0,
+    defaultCityKey: 'JAKARTA',
+    defaultTimezone: 'Asia/Jakarta',
     socialProviders: [
-      { id: 'google', label: 'Log Masuk dengan Google' },
-      { id: 'whatsapp', label: 'Log Masuk WhatsApp OTP' },
-      { id: 'apple', label: 'Log Masuk dengan Apple' },
+      { id: 'google', label: 'Masuk dengan Google' },
+      { id: 'whatsapp', label: 'Masuk via WhatsApp OTP' },
+      { id: 'apple', label: 'Masuk dengan Apple' },
     ],
-    demoButtonLabel: '1-Click Demo: Aisyah (MY)',
+    demoButtonLabel: 'Demo 1-Klik: Nadia (ID)',
     pricing: {
       single: {
         tier: 'single',
-        sku: 'GP-MS-SINGLE-7900',
-        name: 'Bacaan Penuh Tunggal (Buka Segera)',
-        subtitle: 'Laporan Lengkap Empat Tiang & Takdir Cinta (≈ USD 17.90)',
-        price: 79.00,
-        origPrice: 129.00,
-        display: 'RM 79.00',
-        origDisplay: 'RM 129.00',
-        usdApprox: '≈ USD 17.90',
+        sku: 'GP-ID-SINGLE-149000',
+        name: 'Bacaan Lengkap Tunggal (Buka Instan)',
+        subtitle: 'Takdir Cinta & Analisis Karakter Saju Korea Lengkap',
+        price: 149000,
+        origPrice: 249000,
+        display: 'Rp 149.000',
+        origDisplay: 'Rp 249.000',
+        usdApprox: 'IDR 149.000',
       },
       bundle: {
         tier: 'bundle',
-        sku: 'GP-MS-BUNDLE-11900',
-        name: 'Pakej Takdir Lengkap (Semua Bacaan)',
-        subtitle: 'Cinta & Jodoh + Takdir Hidup + Pertemuan Semula 2027 (≈ USD 26.90)',
-        badge: 'MOST POPULAR · NILAI TERBAIK',
-        price: 119.00,
-        origPrice: 239.00,
-        display: 'RM 119.00',
-        origDisplay: 'RM 239.00',
-        usdApprox: '≈ USD 26.90',
+        sku: 'GP-ID-BUNDLE-219000',
+        name: 'Paket Takdir Lengkap (Semua Bacaan)',
+        subtitle: 'Takdir Cinta & Pernikahan + Saju 10 Bab + Balikan Mantan & Kalender 2027',
+        badge: 'PALING POPULER · HEMAT TERBAIK',
+        price: 219000,
+        origPrice: 449000,
+        display: 'Rp 219.000',
+        origDisplay: 'Rp 449.000',
+        usdApprox: 'IDR 219.000',
       },
     },
     gateways: [
+      {
+        id: 'qris',
+        name: 'QRIS Instan (Semua Bank & E-Wallet)',
+        subtitle: 'BCA · Mandiri · BRI · GoPay · OVO · DANA · ShopeePay (Buka 0,5 Detik)',
+        badge: 'POPULER ID',
+        isPayPal: false,
+      },
+      {
+        id: 'ewallet_id',
+        name: 'GoPay / OVO / DANA / ShopeePay',
+        subtitle: 'Konfirmasi Otomatis Instan di Layar',
+        badge: 'INSTAN',
+        isPayPal: false,
+      },
+      {
+        id: 'card',
+        name: 'Visa / Mastercard',
+        subtitle: 'Kartu Debit & Kredit Lokal maupun Internasional',
+        badge: 'SSL',
+        isPayPal: false,
+      },
       {
         id: 'paypal',
         name: 'PayPal',
@@ -182,52 +203,31 @@ export const MARKET_CONFIGS = {
         badge: 'GLOBAL',
         isPayPal: true,
       },
-      {
-        id: 'fpx',
-        name: 'FPX Online Banking',
-        subtitle: 'Maybank2u · CIMB Clicks · Public Bank · RHB',
-        badge: 'POPULAR MY',
-        isPayPal: false,
-      },
-      {
-        id: 'ewallet_my',
-        name: "GrabPay / Touch 'n Go eWallet",
-        subtitle: 'Pengesahan Segera 0.5 Saat',
-        badge: 'INSTANT',
-        isPayPal: false,
-      },
-      {
-        id: 'card',
-        name: 'Visa / Mastercard',
-        subtitle: 'Kad Kredit & Debit Antarabangsa / Tempatan',
-        badge: 'SSL',
-        isPayPal: false,
-      },
     ],
     couponsCatalog: [
       {
-        code: 'WELCOME10',
-        title: 'RM 10.00 Diskaun Ahli Baru',
-        description: 'Diskaun automatik untuk bacaan pertama anda',
-        discountAmount: 10.00,
-        currency: 'MYR',
-        displayDiscount: '-RM 10.00',
+        code: 'WELCOME20K',
+        title: 'Diskon Member Baru Rp 20.000',
+        description: 'Otomatis memotong harga bacaan pertama kamu',
+        discountAmount: 20000,
+        currency: 'IDR',
+        displayDiscount: '-Rp 20.000',
         minTier: 'any',
         reusableWelcome: true,
       },
       {
-        code: 'BUNDLE18',
-        title: 'RM 18.00 Diskaun Pakej Lengkap',
-        description: 'Jimat RM 18.00 untuk Pakej Takdir Lengkap (RM 119 -> RM 101)',
-        discountAmount: 18.00,
-        currency: 'MYR',
-        displayDiscount: '-RM 18.00',
+        code: 'BUNDLE35K',
+        title: 'Diskon Paket Lengkap Rp 35.000',
+        description: 'Hemat Rp 35.000 untuk Paket Takdir Lengkap (Rp 219.000 jadi Rp 184.000)',
+        discountAmount: 35000,
+        currency: 'IDR',
+        displayDiscount: '-Rp 35.000',
         minTier: 'bundle',
         reusableWelcome: false,
       },
     ],
     complianceNote:
-      'Untuk tujuan hiburan dan refleksi diri sahaja · Polisi bayaran balik 7 hari (belum dibaca) · ViBiVi Science Lab',
+      'Khusus untuk hiburan dan refleksi diri · Jaminan pengembalian dana 7 hari (belum dibaca) · ViBiVi Science Lab',
   },
 
   ja: {
@@ -315,7 +315,7 @@ export const MARKET_CONFIGS = {
       {
         code: 'BUNDLE600',
         title: '完全パック ¥600 OFF',
-        description: '完全運命バンドル専用特別割引（¥3,980 -> ¥3,380）',
+        description: '完全運命バンドル専用特別割引（¥3,980 から ¥3,380）',
         discountAmount: 600,
         currency: 'JPY',
         displayDiscount: '-¥600',
@@ -428,7 +428,16 @@ export const MARKET_CONFIGS = {
 function normalizeLocale(raw) {
   const clean = String(raw || 'ko').trim().toLowerCase();
   if (clean.startsWith('en')) return 'en';
-  if (clean.startsWith('ms') || clean.startsWith('my')) return 'ms';
+  if (
+    clean === 'id' ||
+    clean.startsWith('id-') ||
+    clean.startsWith('id_') ||
+    clean === 'in' ||
+    clean.startsWith('ms') ||
+    clean.startsWith('my')
+  ) {
+    return 'id';
+  }
   if (clean.startsWith('ja') || clean.startsWith('jp')) return 'ja';
   if (SUPPORTED_LOCALES.has(clean)) return clean;
   return 'ko';
@@ -438,7 +447,10 @@ export function formatCurrencyAmount(amount, currency = 'USD', locale = 'en') {
   const num = Number(amount) || 0;
   if (currency === 'KRW') return `${Math.round(num).toLocaleString('ko-KR')}원`;
   if (currency === 'JPY') return `¥${Math.round(num).toLocaleString('ja-JP')}`;
-  if (currency === 'MYR') return `RM ${num.toFixed(2)}`;
+  if (currency === 'IDR') {
+    const dotted = String(Math.round(num)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return `Rp ${dotted}`;
+  }
   return `$${num.toFixed(2)}`;
 }
 
@@ -498,7 +510,7 @@ function computeMemberChartSummary(birthDate, birthHour, cityKey = 'SEOUL', loca
       year: chart.pillars.year.hanja,
       month: chart.pillars.month.hanja,
       day: chart.pillars.day.hanja,
-      hour: parts.birthTimeKnown && chart.pillars.hour ? chart.pillars.hour.hanja : '—',
+      hour: parts.birthTimeKnown && chart.pillars.hour ? chart.pillars.hour.hanja : '-',
     },
     elementCounts: counts,
     ohengTextKo: `목${counts.Wood || 0} · 화${counts.Fire || 0} · 토${counts.Earth || 0} · 금${counts.Metal || 0} · 수${counts.Water || 0}`,
@@ -576,64 +588,64 @@ function buildInitialSeedDatabase() {
       ],
     },
     {
-      locale: 'ms',
-      memberId: 'mem_preset_ms',
-      sessionId: 'sess_preset_ms',
-      name: 'Nur Aisyah Lim',
-      email: 'aisyah.lim@gmail.com',
-      phone: '+60 12-384-9921',
+      locale: 'id',
+      memberId: 'mem_preset_id',
+      sessionId: 'sess_preset_id',
+      name: 'Nadia Putri Wijaya',
+      email: 'nadia.putri@gmail.com',
+      phone: '+62 812-8492-3310',
       provider: 'whatsapp_google',
       providerBadge: 'Google · WhatsApp Verified',
       birthDate: '1999-03-12',
       birthHour: '11:15',
       calendarType: 'solar',
       gender: 'female',
-      cityKey: 'KUALA_LUMPUR',
+      cityKey: 'JAKARTA',
       marketingOptIn: true,
       savedPaymentMethods: [
         {
-          id: 'pm_ms_grab',
-          type: 'GrabPay',
-          label: 'GrabPay eWallet (+60 12-384-9921)',
-          detail: 'Utama · Pengesahan Segera',
+          id: 'pm_id_qris',
+          type: 'QRIS',
+          label: 'QRIS · GoPay (+62 812-8492-3310)',
+          detail: 'Utama · Konfirmasi Instan WIB',
           isDefault: true,
         },
         {
-          id: 'pm_ms_fpx',
-          type: 'FPX',
-          label: 'Maybank2u FPX •••• 6614',
-          detail: 'Kuala Lumpur, MY',
+          id: 'pm_id_ewallet',
+          type: 'OVO / DANA',
+          label: 'OVO · DANA · ShopeePay',
+          detail: 'Jakarta Selatan, ID',
           isDefault: false,
         },
         {
-          id: 'pm_ms_pp',
+          id: 'pm_id_pp',
           type: 'PayPal',
-          label: 'PayPal (aisyah.lim@gmail.com)',
+          label: 'PayPal (nadia.putri@gmail.com)',
           detail: 'ViBiVi Global',
           isDefault: false,
         },
       ],
       sampleOrder: {
-        orderId: 'GEM-PP-20260418-MS01',
-        paypalCaptureId: 'PAYPAL-CAP-77M49201MY',
-        locale: 'ms',
+        orderId: 'GEM-PP-20260418-ID01',
+        paypalCaptureId: 'QRIS-CAP-77J49201ID',
+        locale: 'id',
         botId: 'sera-love',
-        sku: 'GP-MS-SINGLE-7900',
+        sku: 'GP-ID-SINGLE-149000',
         tier: 'single',
         title: 'Takdir Cinta & Benang Merah Sera (13 Bab Lengkap)',
-        paymentMethod: 'GrabPay / Maybank2u FPX',
-        merchant: 'ViBiVi Science Lab · PayPal Business',
-        buyerName: 'Nur Aisyah Lim',
-        buyerEmail: 'aisyah.lim@gmail.com',
-        birthSummary: '1999-03-12 11:15 (Asia/Kuala_Lumpur)',
-        subtotal: 79.00,
-        discount: 10.00,
-        finalAmount: 69.00,
-        currency: 'MYR',
-        displayFinalAmount: 'RM 69.00',
-        couponCode: 'WELCOME10',
+        paymentMethod: 'QRIS · GoPay',
+        merchant: 'ViBiVi Science Lab · QRIS & PayPal Business',
+        buyerName: 'Nadia Putri Wijaya',
+        buyerEmail: 'nadia.putri@gmail.com',
+        birthSummary: '1999-03-12 11:15 (Asia/Jakarta)',
+        subtotal: 149000,
+        discount: 20000,
+        finalAmount: 129000,
+        currency: 'IDR',
+        displayFinalAmount: 'Rp 129.000',
+        couponCode: 'WELCOME20K',
         status: 'CAPTURED',
-        unlockToken: 'GEM-SP_GEM-PP-20260418-MS01',
+        unlockToken: 'GEM-SP_GEM-PP-20260418-ID01',
         reportUrl: '/sera.html?unlocked=1',
         createdAt: '2026-04-18T03:20:00.000Z',
       },
@@ -641,8 +653,8 @@ function buildInitialSeedDatabase() {
         {
           botId: 'sera-love',
           title: 'Takdir Cinta & Benang Merah Sera',
-          status: 'DIBUKA PENUH',
-          orderId: 'GEM-PP-20260418-MS01',
+          status: 'TERBUKA PENUH',
+          orderId: 'GEM-PP-20260418-ID01',
           url: '/sera.html?unlocked=1',
           thumb: '/assets/sera/hero_match.jpg',
           unlockedAt: '2026-04-18T03:20:00.000Z',
@@ -957,13 +969,13 @@ function findPromoDefinition(rawCode, locale = 'en') {
   const universalMap = {
     VIBIVI10: {
       en: { amount: 3.00, disp: '-$3.00', title: 'ViBiVi VIP $3.00 OFF' },
-      ms: { amount: 12.00, disp: '-RM 12.00', title: 'Diskaun VIP ViBiVi RM 12.00' },
+      id: { amount: 25000, disp: '-Rp 25.000', title: 'Diskon VIP ViBiVi Rp 25.000' },
       ja: { amount: 450, disp: '-¥450', title: 'ViBiVi VIP ¥450 OFF クーポン' },
       ko: { amount: 3000, disp: '-3,000원', title: 'ViBiVi 특별 3,000원 할인' },
     },
     PAYPALVIP: {
       en: { amount: 4.00, disp: '-$4.00', title: 'PayPal Express $4.00 Bonus' },
-      ms: { amount: 15.00, disp: '-RM 15.00', title: 'Bonus PayPal RM 15.00' },
+      id: { amount: 30000, disp: '-Rp 30.000', title: 'Bonus QRIS & PayPal Rp 30.000' },
       ja: { amount: 500, disp: '-¥500', title: 'PayPal決済特典 ¥500 OFF' },
       ko: { amount: 4000, disp: '-4,000원', title: 'PayPal 제휴 4,000원 할인' },
     },
@@ -1096,15 +1108,15 @@ function buildProviderBadge(provider, locale) {
 
 function buildDefaultSavedPaymentMethods(provider, email, phone, locale) {
   const p = String(provider || '').toLowerCase();
-  if (locale === 'ms') {
+  if (locale === 'id') {
     return [
       {
         id: `pm_${randomHex(3)}`,
-        type: p.includes('whatsapp') ? 'GrabPay' : 'FPX',
+        type: p.includes('whatsapp') ? 'GoPay' : 'QRIS',
         label: p.includes('whatsapp')
-          ? `GrabPay eWallet (${phone || '+60 12-384-9921'})`
-          : 'Maybank2u FPX Online Banking',
-        detail: 'Primary · Instant Unlock',
+          ? `GoPay · QRIS (${phone || '+62 812-8492-3310'})`
+          : 'QRIS Instan (BCA · Mandiri · GoPay · OVO)',
+        detail: 'Utama · Buka Instan',
         isDefault: true,
       },
       {
@@ -1147,7 +1159,7 @@ function buildDefaultSavedPaymentMethods(provider, email, phone, locale) {
   }
   return [
     {
-      id: `pm_${crypto.randomBytes(3).toString('hex')}`,
+      id: `pm_${randomHex(3)}`,
       type: 'PayPal',
       label: `PayPal (${email})`,
       detail: 'Primary · Express Buyer Protection',
@@ -1174,7 +1186,7 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
   const db = loadPlatformDb(dataDir);
   const pathname = url.pathname;
 
-  // 1. GET /api/platform/bootstrap?locale=en|ms|ja|ko&sessionId=...
+  // 1. GET /api/platform/bootstrap?locale=en|id|ja|ko&sessionId=...
   if ((req.method === 'GET' || req.method === 'HEAD') && pathname === '/api/platform/bootstrap') {
     const locale = normalizeLocale(url.searchParams.get('locale'));
     const requestedSessionId = url.searchParams.get('sessionId') || '';
@@ -1224,8 +1236,8 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
       const provider = String(body.provider || 'email').trim();
       const rawEmail = String(body.email || '').trim().toLowerCase();
       const fallbackDefaults = {
-        en: { name: ' Sophia Bennett', email: 'sophia.bennett@gmail.com', phone: '+1 (310) 555-0148', birth: '1998-04-19', hour: '18:00' },
-        ms: { name: 'Farah Nadia', email: 'farah.nadia@gmail.com', phone: '+60 17-293-8810', birth: '1999-07-22', hour: '13:30' },
+        en: { name: 'Sophia Bennett', email: 'sophia.bennett@gmail.com', phone: '+1 (310) 555-0148', birth: '1998-04-19', hour: '18:00' },
+        id: { name: 'Rania Putri', email: 'rania.putri@gmail.com', phone: '+62 813-2940-8810', birth: '1999-07-22', hour: '13:30' },
         ja: { name: '高橋 結衣', email: 'yui.takahashi@line.jp', phone: '080-3921-4410', birth: '1997-09-14', hour: '20:00' },
         ko: { name: '김민지', email: 'minji.kim@kakao.com', phone: '010-7321-8840', birth: '1998-02-14', hour: '15:00' },
       }[locale];
@@ -1424,8 +1436,8 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
               ? '유효하지 않은 쿠폰 코드입니다. (예: YONG2000, VIP5000)'
               : locale === 'ja'
               ? '無効なクーポンコードです。(例: WELCOME400, BUNDLE600)'
-              : locale === 'ms'
-              ? 'Kod kupon tidak sah. (Contoh: WELCOME10, BUNDLE18)'
+              : locale === 'id'
+              ? 'Kode kupon tidak valid. (Contoh: WELCOME20K, BUNDLE35K)'
               : 'Invalid promo code. Try WELCOME3 or BUNDLE5.',
         });
         return true;
@@ -1620,8 +1632,8 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
               ? '결제 완료 · 즉시 열람'
               : locale === 'ja'
               ? '決済完了 · 解放済み'
-              : locale === 'ms'
-              ? 'DIBAYAR · DIBUKA PENUH'
+              : locale === 'id'
+              ? 'LUNAS · TERBUKA PENUH'
               : 'CAPTURED · UNLOCKED',
           orderId,
           paypalCaptureId,
@@ -1641,8 +1653,8 @@ export async function handleGlobalPlatformApi(req, res, url, dataDir) {
         const usdEquiv =
           market.currency === 'USD'
             ? finalAmount
-            : market.currency === 'MYR'
-            ? Number((finalAmount / 4.42).toFixed(2))
+            : market.currency === 'IDR'
+            ? Number((finalAmount / 15880).toFixed(2))
             : market.currency === 'JPY'
             ? Number((finalAmount / 150).toFixed(2))
             : Number((finalAmount / 1380).toFixed(2));

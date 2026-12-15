@@ -856,16 +856,22 @@
   }
 
   function getCurrentSeraLocale() {
+    const norm = (v) => {
+      const s = String(v || '').trim().toLowerCase();
+      if (s === 'ms' || s.startsWith('ms-') || s === 'my') return 'id';
+      if (s.startsWith('id')) return 'id';
+      return s;
+    };
     try {
       if (window.GlobalPlatform && typeof window.GlobalPlatform.getLocale === 'function') {
-        const gpLoc = window.GlobalPlatform.getLocale();
-        if (gpLoc) return String(gpLoc).toLowerCase();
+        const gpLoc = norm(window.GlobalPlatform.getLocale());
+        if (gpLoc) return gpLoc;
       }
-      const stored = localStorage.getItem('gp_locale') || localStorage.getItem('yy_locale');
-      if (stored) return String(stored).toLowerCase();
+      const stored = norm(localStorage.getItem('gp_locale') || localStorage.getItem('yy_locale'));
+      if (stored) return stored;
     } catch {}
-    const htmlLang = (document.documentElement.lang || 'ko').slice(0, 2).toLowerCase();
-    return ['ko', 'en', 'ms', 'ja'].includes(htmlLang) ? htmlLang : 'ko';
+    const htmlLang = norm((document.documentElement.lang || 'ko').slice(0, 2));
+    return ['ko', 'en', 'id', 'ja'].includes(htmlLang) ? htmlLang : 'ko';
   }
 
   function persistFormDraft() {
@@ -2279,7 +2285,7 @@
       return;
     }
     const loc = getCurrentSeraLocale();
-    if (['en', 'ms', 'ja'].includes(loc) && triggerSeraGlobalCheckout()) {
+    if (['en', 'id', 'ja'].includes(loc) && triggerSeraGlobalCheckout()) {
       return;
     }
     if ($('checkoutContactLabel')) {

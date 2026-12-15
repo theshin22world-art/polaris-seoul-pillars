@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-14T18:16:56.761Z",
+  "generatedAt": "2026-12-15T02:45:29.961Z",
   "title": "Global K-Saju 100M KRW/Month Parallel DAG & Spiderweb Marketing Pack",
   "baseProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev",
   "targetBrandDomain": "https://lunapillars.com",
@@ -8,39 +8,39 @@
     "monthlyTargetKrw": 100000000,
     "monthlyTargetUsd": 72000,
     "dailyTargetUsd": 2400,
-    "blendedAovUsd": 19.8,
-    "dailyPaidOrdersTotal": 122,
+    "blendedAovUsd": 16.55,
+    "dailyPaidOrdersTotal": 145,
     "pricingTiers": {
-      "singleEntryUsd": "14.90 ~ 17.90 (with Welcome Code)",
-      "dualFullBundleUsd": "26.90 (4-Funnel Complete Destiny Bundle)",
+      "singleEntryUsd": "$17.90 US · Rp 149.000 ID · JPY 2,680 JP (Welcome Codes: WELCOME3 / WELCOME20K / WELCOME400)",
+      "dualFullBundleUsd": "$26.90 US · Rp 219.000 ID · JPY 3,980 JP (4-Funnel Complete Destiny Bundle)",
       "spiderwebCrossUpsellRate": "28% second-thread conversion via zero-retype birth handoff"
     },
     "marketSplit": [
       {
         "market": "US / Tier-1 English (US, CA, UK, AU)",
         "locale": "en",
-        "dailyOrders": 65,
-        "dailyGrossUsd": 1287,
-        "monthlyGrossUsd": 38610,
+        "dailyOrders": 60,
+        "dailyGrossUsd": 1320,
+        "monthlyGrossUsd": 39600,
         "localPriceDisplay": "$17.90 Single / $26.90 Bundle (Code: WELCOME3)",
         "coreDriver": "Pinterest evergreen search + Meta/TikTok Guillotine + Reddit value threads"
       },
       {
-        "market": "Malaysia & Singapore (MY, SG)",
-        "locale": "ms",
-        "dailyOrders": 32,
-        "dailyGrossUsd": 618,
-        "monthlyGrossUsd": 18540,
-        "localPriceDisplay": "RM 79 Single / RM 119 Bundle (Code: WELCOME10)",
-        "coreDriver": "Xiaohongshu (RED) + Lemon8 MY + Threads MY viral screenshots + FPX/GrabPay"
+        "market": "Indonesia (ID · Bahasa Indonesia)",
+        "locale": "id",
+        "dailyOrders": 65,
+        "dailyGrossUsd": 680,
+        "monthlyGrossUsd": 20400,
+        "localPriceDisplay": "Rp 149.000 Single / Rp 219.000 Bundle (Rp 10,8M/day ~ $680 · Code: WELCOME20K)",
+        "coreDriver": "TikTok Indonesia + X Menfess (@tanyarlfes / @womanfeeds_id) + IG Reels/Threads ID + Lemon8 ID + QRIS/GoPay/OVO/DANA"
       },
       {
         "market": "Japan (JP)",
         "locale": "ja",
-        "dailyOrders": 25,
-        "dailyGrossUsd": 495,
-        "monthlyGrossUsd": 14850,
-        "localPriceDisplay": "JPY 2,680 Single / JPY 3,980 Bundle (Code: WELCOME400)",
+        "dailyOrders": 20,
+        "dailyGrossUsd": 400,
+        "monthlyGrossUsd": 12000,
+        "localPriceDisplay": "JPY 2,680 Single / JPY 3,980 Bundle (JPY 62,000/day ~ $400 · Code: WELCOME400)",
         "coreDriver": "X (Twitter JP) quote-RT threads + note.com/Ameba SEO + Lemon8 JP carousels"
       }
     ]
@@ -53,21 +53,21 @@
       "owner": "Odari Infra + CEO 20,900 KRW Approval",
       "summary": "Cloudflare Workers production edge (polaris-seoul-pillars) is live with HTTPS. Custom brand domain lunapillars.com is queued in MuseGate Approvals (APR-20261215-001) for 1-click registration and instant DNS CNAME binding.",
       "deliverables": [
-        "Cloudflare Edge Worker HTTPS live across EN, MS, JA, KO",
+        "Cloudflare Edge Worker HTTPS live across EN, ID, JA, KO",
         "Gabia lunapillars.com ticket staged in MuseGate Firewall (20,900 KRW)",
         "Zero-downtime Worker route alias ready on DNS propagation"
       ]
     },
     {
       "trackId": "TRACK_02",
-      "name": "Track 2 : Global PG Live Keys (PayPal / Card MoR / Eximbay FPX+JCB)",
+      "name": "Track 2 : Global PG Live Keys (PayPal / Card MoR / QRIS+GoPay+OVO+DANA+JCB)",
       "status": "CEO_1CLICK_GATE",
       "owner": "CEO Account Auth + Odari Instant Env Binding",
-      "summary": "Legal compliance (/legal: 7-day unread refund, corporate disclosure, entertainment notice) and 0.5s instant unblur webhook ledger are complete. Ready to bind live keys the moment PayPal Live Client ID and Eximbay/MoR MID arrive.",
+      "summary": "Legal compliance (/legal: 7-day unread refund, corporate disclosure, entertainment notice) and 0.5s instant unblur webhook ledger are complete. Ready to bind live keys for PayPal, QRIS/E-Wallets (Indonesia), and JCB/PayPay (Japan).",
       "deliverables": [
-        "PG underwriting compliance page (/legal?lang=en) live",
+        "PG underwriting compliance page (/legal?lang=id & /legal?lang=en) live",
         "0.5s client unblur + Vault persistence + GEM- order prefix active",
-        "PayPal Business unlock & Eximbay FPX/JCB live key slot ready"
+        "QRIS · GoPay · OVO · DANA · ShopeePay · Visa/Mastercard · PayPal checkout rails wired"
       ]
     },
     {
@@ -78,7 +78,7 @@
       "summary": "All 4 flagship funnels (Sera Love /sera, MZ Monk /mzb, Reunion /reunion, Fated Marriage /marriage) are wired with public/js/spiderweb-mesh.js. Birth data saves once to luna_birth_profile_v1 and unlocks 1-tap readings across all sibling threads.",
       "deliverables": [
         "luna_birth_profile_v1 real-time storage & query handoff across 4 funnels",
-        "3-card Connected Destiny Threads rail localized in KO, EN, MS, JA",
+        "3-card Connected Destiny Threads rail localized in KO, EN, ID, JA",
         "luna_spider_attr_v1 first-touch, last-touch & hop trail attached to /api/events and /api/checkout"
       ]
     },
@@ -87,22 +87,22 @@
       "name": "Track 4 : Paid Social Guillotine Testing (Meta, TikTok, Pinterest, Shorts)",
       "status": "READY_TO_FIRE",
       "owner": "Odari Ad Studio (/ad-kit)",
-      "summary": "6 rendered 9:16 WebM motion videos and 24 localized 1080x1920 posters (Odari pure hooks + Yongyong #1 winner clones) are staged with strict Guillotine rules ($7 CTR < 1.3% OFF, $18 zero-sale OFF, $25 ROAS >= 160% SCALE).",
+      "summary": "8 rendered 9:16 WebM motion videos and 21 localized 1080x1920 posters (Odari pure hooks + Yongyong #1 winner clones) are staged with strict Guillotine rules ($7 CTR under 1.3% OFF, $18 zero-sale OFF, $25 ROAS 160%+ SCALE).",
       "deliverables": [
-        "US/MY/JP 9:16 motion videos & posters live in /ad-kit",
-        "Competitor gap confirmed: 0 English & 0 Malaysia Meta ads by Yongyong",
-        "Guillotine CPA <= $5 kill/scale automation thresholds locked"
+        "US/ID/JP 9:16 motion videos & posters live in /ad-kit",
+        "Competitor gap confirmed: 0 English & 0 Indonesia Meta ads by Yongyong",
+        "Guillotine CPA under $5 kill/scale automation thresholds locked"
       ]
     },
     {
       "trackId": "TRACK_05",
-      "name": "Track 5 : Native Local-Site Spiderweb Seeding (US / Malaysia / Japan Portals)",
+      "name": "Track 5 : Native Local-Site Spiderweb Seeding (US / Indonesia / Japan Portals)",
       "status": "READY_TO_FIRE",
       "owner": "Odari Spiderweb Vault (/spiderweb)",
-      "summary": "14 high-intent regional platforms mapped across US, Malaysia/SG, and Japan with 36 native value-first posts, threads, carousels, and Q&A scripts pre-wired with unique ref_node and UTM deep links.",
+      "summary": "14 high-intent regional platforms mapped across US, Indonesia, and Japan with 36 native value-first posts, menfess threads, carousels, and forum reviews pre-wired with unique ref_node and UTM deep links.",
       "deliverables": [
         "US: Pinterest Boards, Reddit 7 subreddits, Quora, Substack/Medium, TikTok/Reels",
-        "MY/SG: Xiaohongshu (RED), Lemon8 MY, Threads/X MY, LowYat/Cari/Dcard, IG Poll",
+        "ID: TikTok Indonesia, X Menfess (@tanyarlfes / @womanfeeds_id), IG Reels & Threads ID, Lemon8 ID, Female Daily / Kaskus H2H",
         "JP: X Quote-RT threads, note.com & Ameba SEO articles, Lemon8 JP, LINE VOOM"
       ]
     },
@@ -114,7 +114,7 @@
       "summary": "Free preview email/contact capture (/api/sera/report, /api/preview-lead) logs birth-chart archetype + UTM source so unpaid visitors receive D+1 Spouse Palace teaser and D+3 Welcome Code reminder links pre-filled with their birth chart.",
       "deliverables": [
         "Lead capture JSONL with UTM & spiderAttribution tagging active",
-        "Welcome coupons WELCOME3 (-$3), WELCOME10 (-RM 10), WELCOME400 (-JPY 400) live",
+        "Welcome coupons WELCOME3 (-$3), WELCOME20K (-Rp 20.000), WELCOME400 (-JPY 400) live",
         "Pre-filled return deep links restore reading in 1 tap without re-entry"
       ]
     }
@@ -122,7 +122,7 @@
   "localSiteMap": {
     "en": {
       "marketTitle": "United States & Global English (US, CA, UK, AU)",
-      "dailyGoal": "65 Paid Orders / Day ($1,287/day)",
+      "dailyGoal": "60 Paid Orders / Day ($1,320/day)",
       "nodes": [
         {
           "platform": "Pinterest (Organic Pin Boards + Pinterest Consideration Ads)",
@@ -178,67 +178,69 @@
         }
       ]
     },
-    "ms": {
-      "marketTitle": "Malaysia & Singapore (MY, SG)",
-      "dailyGoal": "32 Paid Orders / Day ($618/day)",
+    "id": {
+      "marketTitle": "Indonesia (ID · Jakarta, Bandung, Surabaya, Bali)",
+      "dailyGoal": "65 Paid Orders / Day (Rp 10,8M/day ~ $680/day)",
       "nodes": [
         {
-          "platform": "Xiaohongshu (RED / MY & SG Region)",
-          "priority": "TIER 1 #1 DISCOVERY",
-          "audienceFit": "Absolute #1 search-and-save platform in Malaysia & Singapore for BaZi/Saju, marriage timing, reunion reading, and Korean lifestyle trends.",
+          "platform": "TikTok Indonesia (#ramalanjodoh #sajukorea #takdircinta)",
+          "priority": "TIER 1 #1 IMPULSE ENGINE",
+          "audienceFit": "World #1 TikTok K-wave & Gen-Z/Millennial women audience (20-35 across Jakarta, Bandung, Surabaya, Bali) obsessed with K-drama romance, jodoh timing, and blurred spouse reveals.",
           "bestFunnels": [
-            "Fated Marriage (/marriage)",
-            "MZ Monk (/mzb)",
-            "Guardian Reunion (/reunion)"
+            "Sera Meet-Cute (/sera?lang=id)",
+            "Fated Marriage (/marriage?lang=id)",
+            "Guardian Reunion (/reunion?lang=id)"
           ],
-          "tactic": "Post 4-slide visual notes showing Spouse Palace traits + RM 190k+ career radar + KASI solar-term accuracy vs ChatGPT, driving bio/comment traffic to ?lang=ms."
+          "tactic": "Post 15s POV screen-reveal videos showing October 14 Senopati dialogue & blurred future spouse portrait with pinned top comment link + code WELCOME20K (-Rp 20.000) and instant QRIS/GoPay checkout."
         },
         {
-          "platform": "Lemon8 (Malaysia & Singapore)",
-          "priority": "TIER 1 VISUAL VIRAL",
-          "audienceFit": "Rapidly growing among 20-34 women in KL, Penang, JB, and Singapore for relationship quizzes, jodoh checklists, and self-discovery carousels.",
+          "platform": "X (Twitter Indonesia Menfess / Base : @tanyarlfes & @womanfeeds_id)",
+          "priority": "TIER 1 MENFESS VIRAL",
+          "audienceFit": "Indonesia highest-velocity anonymous confession & relationship thread ecosystem where \"Guys jujur merinding banget nyobain Saju Korea ini...\" screenshots hit 500k+ views overnight.",
           "bestFunnels": [
-            "Sera Meet-Cute (/sera)",
-            "Fated Marriage (/marriage)"
+            "Sera Meet-Cute (/sera?lang=id)",
+            "Guardian Reunion (/reunion?lang=id)",
+            "MZ Monk (/mzb?lang=id)"
           ],
-          "tactic": "Publish clean dark-and-gold 5-card carousels (\"Tarikh Tepat & Kawasan Pertemuan Jodoh 2027\") with instant birth-date check prompts."
+          "tactic": "Deploy 2-screenshot menfess-style review threads highlighting Jaksel/Bandung first-date direction hits, 78% mantan rindu thermometer, and 2024 burnout vs 2027 Big Luck curve."
         },
         {
-          "platform": "Threads MY & X (Twitter Malaysia)",
-          "priority": "TIER 1 SCREENSHOT VIRAL",
-          "audienceFit": "High-velocity Malay/Manglish quote-threads where \"meremang bulu roma / accurate gila\" reading screenshots go viral overnight.",
+          "platform": "Instagram Reels & Threads Indonesia (Jaksel / Bandung Gen-Z Confessions)",
+          "priority": "TIER 1 SOCIAL CONFESSION",
+          "audienceFit": "High-purchasing-power urban professionals in Senopati, SCBD, PIK, Kemang, Menteng, and Bandung actively sharing curhat percintaan, kapan nikah, and mantan no-contact threads.",
           "bestFunnels": [
-            "Sera Meet-Cute (/sera)",
-            "Guardian Reunion (/reunion)",
-            "MZ Monk (/mzb)"
+            "Fated Marriage (/marriage?lang=id)",
+            "Guardian Reunion (/reunion?lang=id)",
+            "Sera Meet-Cute (/sera?lang=id)"
           ],
-          "tactic": "Seed authentic reaction threads highlighting specific street/month hits and 2024 burnout vs 2027 Big Luck curve accuracy."
+          "tactic": "Run Threads curhat hooks + IG Story 2-option polls (\"Pilih tahu Tanggal Tepat Ketemu Jodoh atau Wajah & Gaji Calon Suami?\") driving 1-tap QRIS/ShopeePay conversions."
         },
         {
-          "platform": "TikTok MY & Instagram Reels MY (Poll & Link Sticker)",
-          "priority": "TIER 1 PAID + ORGANIC",
-          "audienceFit": "Zero competition from Korean Saju incumbents in Bahasa Melayu; ultra-low CPM paired with GrabPay & FPX local checkout.",
+          "platform": "Lemon8 Indonesia (4-Slide Self-Discovery & Couple Compatibility Guides)",
+          "priority": "TIER 1 VISUAL SAVE & SHARE",
+          "audienceFit": "Fastest-growing save-for-later lifestyle & relationship guide platform among 20-34 Indonesian women searching for Takdir Cinta & Analisis Karakter Saju Korea.",
           "bestFunnels": [
-            "Fated Marriage (/marriage)",
-            "Sera Meet-Cute (/sera)"
+            "Fated Marriage (/marriage?lang=id)",
+            "MZ Monk (/mzb?lang=id)"
           ],
-          "tactic": "Run localized Malay 9:16 posters & Story polls (\"Wajah Jodoh vs Tarikh Kahwin\") with WELCOME10 (-RM 10) code."
+          "tactic": "Publish 4-slide dark-and-gold visual guides (\"4 Rahsia Istana Pasangan dari Tanggal Lahir Kamu: Wajah Jodoh, Karier Rp 480Jt+, & Kapan Nikah\") with Pratinjau Gratis CTA."
         },
         {
-          "platform": "LowYat Forum (Cupid Corner), Cari Forum & Dcard MY/SG",
-          "priority": "TIER 2 COMMUNITY SEED",
-          "audienceFit": "Active relationship advice, breakup recovery, and metaphysics discussion boards across KL and Singapore.",
+          "platform": "Female Daily Forum & Kaskus Heart to Heart (H2H)",
+          "priority": "TIER 2 HIGH-TRUST REVIEW",
+          "audienceFit": "Long-form Google-indexed Indonesian discussion boards where women and couples search honest reviews on marriage readiness, pranikah compatibility, and ex-reunion accuracy.",
           "bestFunnels": [
-            "Guardian Reunion (/reunion)",
-            "Fated Marriage (/marriage)"
+            "Fated Marriage (/marriage?lang=id)",
+            "Guardian Reunion (/reunion?lang=id)",
+            "MZ Monk (/mzb?lang=id)"
           ],
-          "tactic": "Share respectful chart-comparison insights in relationship threads for users asking about breakup timing or marriage readiness."
+          "tactic": "Publish detailed honest experience threads comparing KASI astronomical Saju vs generic ChatGPT calculations, highlighting Tanpa Jam Lahir accuracy and WELCOME20K voucher."
         }
       ]
     },
     "ja": {
       "marketTitle": "Japan (JP)",
-      "dailyGoal": "25 Paid Orders / Day ($495/day)",
+      "dailyGoal": "20 Paid Orders / Day (JPY 62,000/day ~ $400/day)",
       "nodes": [
         {
           "platform": "X (Twitter Japan)",
@@ -291,7 +293,7 @@
     "totalCopyAssets": 36,
     "byMarket": {
       "en": 12,
-      "ms": 12,
+      "id": 12,
       "ja": 12
     }
   },
@@ -501,208 +503,208 @@
       "brandDomainUrl": "https://lunapillars.com/mzb?lang=en&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=us_sw_tt_burnout_bigluck&utm_content=tt_12_2024_burnout_2027_peak&ref_node=sw_us_12"
     },
     {
-      "id": "MY-01",
-      "market": "ms",
-      "platform": "Xiaohongshu (RED MY/SG)",
-      "subChannel": "KL & SG K-Trend / Metaphysics Note",
+      "id": "ID-01",
+      "market": "id",
+      "platform": "TikTok Indonesia",
+      "subChannel": "POV & Pinned Comment (#ramalanjodoh #sajukorea #takdircinta)",
       "funnel": "marriage",
-      "funnelLabel": "Saju Perkahwinan (/marriage?lang=ms)",
-      "source": "xiaohongshu",
-      "campaign": "my_sw_xhs_wajah_jodoh",
-      "content": "xhs_01_spouse_palace_my",
-      "headline": "Gadis KL & SG Tengah Cuba Saju Perkahwinan Korea Ini: Bayangan Wajah Jodoh, Kerjaya & Tahun Kahwin 2027!",
-      "body": "Bukan tilik nasib kabur yang cakap \"jodoh hampir tiba\". Saju Empat Tiang Korea (Istana Pasangan) ini baca terus daripada tarikh lahir anda (tak tahu waktu lahir pun boleh!): aura wajah bakal pasangan, beza umur 3 tahun, bidang kerjaya & radar pendapatan RM 190k+, serta 6 jenis cinta sementara yang wajib dielakkan sebelum kahwin. Guna kod WELCOME10 untuk diskaun RM 10!",
-      "refNode": "sw_my_01",
-      "relativePath": "/marriage?lang=ms&utm_source=xiaohongshu&utm_medium=spiderweb&utm_campaign=my_sw_xhs_wajah_jodoh&utm_content=xhs_01_spouse_palace_my&ref_node=sw_my_01",
-      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=ms&utm_source=xiaohongshu&utm_medium=spiderweb&utm_campaign=my_sw_xhs_wajah_jodoh&utm_content=xhs_01_spouse_palace_my&ref_node=sw_my_01",
-      "brandDomainUrl": "https://lunapillars.com/marriage?lang=ms&utm_source=xiaohongshu&utm_medium=spiderweb&utm_campaign=my_sw_xhs_wajah_jodoh&utm_content=xhs_01_spouse_palace_my&ref_node=sw_my_01"
-    },
-    {
-      "id": "MY-02",
-      "market": "ms",
-      "platform": "Xiaohongshu (RED MY/SG)",
-      "subChannel": "Career & 2027 Rezeki Audit Note",
-      "funnel": "mzb",
-      "funnelLabel": "Sami MZ Saju Asli (/mzb?lang=ms)",
-      "source": "xiaohongshu",
-      "campaign": "my_sw_xhs_chatgpt_saju_fix",
-      "content": "xhs_02_kasi_10bab_rezeki",
-      "headline": "Kenapa Kira BaZi / Saju Guna ChatGPT Selalu Lari Sehari? Cuba Enjin Astronomi KASI 10-Bab Ini!",
-      "body": "Ramai tak perasan pertukaran bulan Saju ikut minit tepat kalendar suria (Jeolgi), sebab tu ChatGPT selalu salah Tiang Hari. Audit 10-Bab Sami MZ ini kira tepat keseimbangan 5 Elemen anda, bulan lonjakan rezeki 2027, kelemahan tersembunyi, dan graf risiko 2026 hingga 2029. Semak carta asas percuma sekarang (Kod: WELCOME10).",
-      "refNode": "sw_my_02",
-      "relativePath": "/mzb?lang=ms&utm_source=xiaohongshu&utm_medium=spiderweb&utm_campaign=my_sw_xhs_chatgpt_saju_fix&utm_content=xhs_02_kasi_10bab_rezeki&ref_node=sw_my_02",
-      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=ms&utm_source=xiaohongshu&utm_medium=spiderweb&utm_campaign=my_sw_xhs_chatgpt_saju_fix&utm_content=xhs_02_kasi_10bab_rezeki&ref_node=sw_my_02",
-      "brandDomainUrl": "https://lunapillars.com/mzb?lang=ms&utm_source=xiaohongshu&utm_medium=spiderweb&utm_campaign=my_sw_xhs_chatgpt_saju_fix&utm_content=xhs_02_kasi_10bab_rezeki&ref_node=sw_my_02"
-    },
-    {
-      "id": "MY-03",
-      "market": "ms",
-      "platform": "Xiaohongshu (RED MY/SG)",
-      "subChannel": "Relationship & Breakup Clinic Note",
-      "funnel": "reunion",
-      "funnelLabel": "Saju Pertemuan Semula (/reunion?lang=ms)",
-      "source": "xiaohongshu",
-      "campaign": "my_sw_xhs_reunion_clinic",
-      "content": "xhs_03_termometer_rindu",
-      "headline": "Jangan Mesej Ex Masa Minggu Pertembungan (Clash)! Semak Dulu Suhu Rindu 5 Tahap Si Dia",
-      "body": "Kalau hantar mesej panjang masa 8 aksara tengah bertembung, memang dia makin menjauh. Masukkan kedua-dua tarikh lahir untuk tengok sama ada hati si dia masih di tahap Rindu Mendalam, berapa peratus peluang kembali bersama, dan 5 hari Waktu Keemasan dalam 90 hari akan datang bila ego dia turun. Kod diskaun: WELCOME10 (-RM 10).",
-      "refNode": "sw_my_03",
-      "relativePath": "/reunion?lang=ms&utm_source=xiaohongshu&utm_medium=spiderweb&utm_campaign=my_sw_xhs_reunion_clinic&utm_content=xhs_03_termometer_rindu&ref_node=sw_my_03",
-      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=ms&utm_source=xiaohongshu&utm_medium=spiderweb&utm_campaign=my_sw_xhs_reunion_clinic&utm_content=xhs_03_termometer_rindu&ref_node=sw_my_03",
-      "brandDomainUrl": "https://lunapillars.com/reunion?lang=ms&utm_source=xiaohongshu&utm_medium=spiderweb&utm_campaign=my_sw_xhs_reunion_clinic&utm_content=xhs_03_termometer_rindu&ref_node=sw_my_03"
-    },
-    {
-      "id": "MY-04",
-      "market": "ms",
-      "platform": "Lemon8 MY / SG",
-      "subChannel": "5-Slide Visual Love Carousel",
-      "funnel": "sera",
-      "funnelLabel": "Saju Cinta Sera (/sera?lang=ms)",
-      "source": "lemon8",
-      "campaign": "my_sw_lemon8_tarikh_jodoh",
-      "content": "lm8_04_meetcute_kl",
-      "headline": "Bila Cinta Sebenar Bermula? Saju Korea Sera Tunjuk Tarikh Malam, Kawasan Pertemuan & Huruf Awal Nama!",
-      "body": "Penat baca ramalan bintang umum? Salon Midnight Sera kira terus gabungan Bunga Pic (Dohwasal) dan Istana Pasangan anda dalam bentuk cerita 10 babak: bulan dan hari pintu cinta terbuka, arah lokasi malam di bandar, huruf awal nama pasangan, serta tabiat lama yang perlu dijaga. Cuba pratonton percuma tanpa perlu daftar kad!",
-      "refNode": "sw_my_04",
-      "relativePath": "/sera?lang=ms&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=my_sw_lemon8_tarikh_jodoh&utm_content=lm8_04_meetcute_kl&ref_node=sw_my_04",
-      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=ms&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=my_sw_lemon8_tarikh_jodoh&utm_content=lm8_04_meetcute_kl&ref_node=sw_my_04",
-      "brandDomainUrl": "https://lunapillars.com/sera?lang=ms&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=my_sw_lemon8_tarikh_jodoh&utm_content=lm8_04_meetcute_kl&ref_node=sw_my_04"
-    },
-    {
-      "id": "MY-05",
-      "market": "ms",
-      "platform": "Lemon8 MY / SG",
-      "subChannel": "6-Card Marriage Blueprint Carousel",
-      "funnel": "marriage",
-      "funnelLabel": "Saju Perkahwinan (/marriage?lang=ms)",
-      "source": "lemon8",
-      "campaign": "my_sw_lemon8_6bab_kahwin",
-      "content": "lm8_05_6bab_istana_pasangan",
-      "headline": "6 Rahsia Dalam Istana Pasangan Tarikh Lahir Anda: Wajah, Gaji, Tanggungjawab & Bulan Puncak Kahwin",
-      "body": "Slide 1: Aura wajah & personaliti pasangan. Slide 2: Corak perkahwinan carta lahir anda. Slide 3: Radar 5 paksi aset & indeks tanggungjawab keluarga. Slide 4: Graf puncak perkahwinan 2026-2030. Slide 5: 6 jenis cinta sementara sebelum jumpa jodoh sebenar. Klik pautan untuk buka carta peribadi anda!",
-      "refNode": "sw_my_05",
-      "relativePath": "/marriage?lang=ms&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=my_sw_lemon8_6bab_kahwin&utm_content=lm8_05_6bab_istana_pasangan&ref_node=sw_my_05",
-      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=ms&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=my_sw_lemon8_6bab_kahwin&utm_content=lm8_05_6bab_istana_pasangan&ref_node=sw_my_05",
-      "brandDomainUrl": "https://lunapillars.com/marriage?lang=ms&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=my_sw_lemon8_6bab_kahwin&utm_content=lm8_05_6bab_istana_pasangan&ref_node=sw_my_05"
-    },
-    {
-      "id": "MY-06",
-      "market": "ms",
-      "platform": "Threads MY",
-      "subChannel": "Viral Screenshot Reaction Thread",
-      "funnel": "sera",
-      "funnelLabel": "Saju Cinta Sera (/sera?lang=ms)",
-      "source": "threads",
-      "campaign": "my_sw_threads_meremang_sera",
-      "content": "th_06_accurate_gila_date",
-      "headline": "Weh serius meremang bulu roma. Saju Korea ni bukan bagi ayat manis tapi terus petik tarikh & huruf awal nama!",
-      "body": "Ingatkan macam kuiz biasa, sekali masukkan tarikh lahir dekat Sera Love Saju ni dia huraikan tepat kenapa hubungan lepas dingin masuk minggu ke-3, lepas tu siap bagi tarikh pintu cinta 2027 terbuka dengan kawasan pertemuan pertama. Tak tahu waktu lahir pun boleh kira 3 tiang dengan jujur. Korang cubalah sendiri dekat pautan ni.",
-      "refNode": "sw_my_06",
-      "relativePath": "/sera?lang=ms&utm_source=threads&utm_medium=spiderweb&utm_campaign=my_sw_threads_meremang_sera&utm_content=th_06_accurate_gila_date&ref_node=sw_my_06",
-      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=ms&utm_source=threads&utm_medium=spiderweb&utm_campaign=my_sw_threads_meremang_sera&utm_content=th_06_accurate_gila_date&ref_node=sw_my_06",
-      "brandDomainUrl": "https://lunapillars.com/sera?lang=ms&utm_source=threads&utm_medium=spiderweb&utm_campaign=my_sw_threads_meremang_sera&utm_content=th_06_accurate_gila_date&ref_node=sw_my_06"
-    },
-    {
-      "id": "MY-07",
-      "market": "ms",
-      "platform": "Threads MY / X Malaysia",
-      "subChannel": "Late-Night Relationship Thread",
-      "funnel": "reunion",
-      "funnelLabel": "Saju Pertemuan Semula (/reunion?lang=ms)",
-      "source": "twitter_x",
-      "campaign": "my_sw_x_tahan_teks_ex",
-      "content": "x_07_2am_nocontact_my",
-      "headline": "Untuk sesiapa yang tengah tahan diri daripada mesej ex pukul 2 pagi ni: semak dulu minggu ni Clash atau Golden Window",
-      "body": "Kadang-kadang bukan dia dah lupakan kau, tapi Tiang Hari dia jenis Logam/Air yang perlukan alasan praktikal dan waktu transit yang betul untuk turunkan ego. Dekat Saju Pertemuan Semula ni siap keluar matriks mana 8 aksara korang serasi, mana yang berlaga, dan ayat pembuka 1 baris yang paling selamat.",
-      "refNode": "sw_my_07",
-      "relativePath": "/reunion?lang=ms&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=my_sw_x_tahan_teks_ex&utm_content=x_07_2am_nocontact_my&ref_node=sw_my_07",
-      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=ms&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=my_sw_x_tahan_teks_ex&utm_content=x_07_2am_nocontact_my&ref_node=sw_my_07",
-      "brandDomainUrl": "https://lunapillars.com/reunion?lang=ms&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=my_sw_x_tahan_teks_ex&utm_content=x_07_2am_nocontact_my&ref_node=sw_my_07"
-    },
-    {
-      "id": "MY-08",
-      "market": "ms",
-      "platform": "Threads MY / X Malaysia",
-      "subChannel": "Big Luck & Burnout Recovery Thread",
-      "funnel": "mzb",
-      "funnelLabel": "Sami MZ Saju Asli (/mzb?lang=ms)",
-      "source": "threads",
-      "campaign": "my_sw_threads_bigluck_2027",
-      "content": "th_08_2024_penat_2027_naik",
-      "headline": "Patutlah tahun 2024-2025 rasa penat macam kayuh seorang diri. Tengok graf 4 tahun Sami MZ ni baru faham aliran elemen!",
-      "body": "Dia tunjuk elemen apa yang terlebih sampai buat kita cepat burnout, bulan bila rezeki 2027 melonjak, dan siapa jenis kawan atau rakan kongsi yang patut kita jarakkan. Bahasa dia terus terang tapi sangat tepat dengan apa yang jadi. Boleh semak carta 4 tiang percuma dulu.",
-      "refNode": "sw_my_08",
-      "relativePath": "/mzb?lang=ms&utm_source=threads&utm_medium=spiderweb&utm_campaign=my_sw_threads_bigluck_2027&utm_content=th_08_2024_penat_2027_naik&ref_node=sw_my_08",
-      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=ms&utm_source=threads&utm_medium=spiderweb&utm_campaign=my_sw_threads_bigluck_2027&utm_content=th_08_2024_penat_2027_naik&ref_node=sw_my_08",
-      "brandDomainUrl": "https://lunapillars.com/mzb?lang=ms&utm_source=threads&utm_medium=spiderweb&utm_campaign=my_sw_threads_bigluck_2027&utm_content=th_08_2024_penat_2027_naik&ref_node=sw_my_08"
-    },
-    {
-      "id": "MY-09",
-      "market": "ms",
-      "platform": "LowYat Forum / Dcard MY",
-      "subChannel": "Cupid Corner & Relationship Board",
-      "funnel": "marriage",
-      "funnelLabel": "Saju Perkahwinan (/marriage?lang=ms)",
-      "source": "lowyat_dcard",
-      "campaign": "my_sw_forum_marriage_timing",
-      "content": "fm_09_jodoh_timing_test",
-      "headline": "Tested Korean Four Pillars (Saju Perkahwinan) for marriage timing & partner profile without birth time",
-      "body": "Sharing for anyone curious about Korean Saju vs regular Chinese BaZi apps: this engine uses KASI solar longitude and supports Bahasa Melayu / English + FPX/GrabPay. What stood out most was Chapter 5 filtering \"passing lovers\" vs your actual Spouse Palace stabilizing element, so you stop wasting years on high-drama matches.",
-      "refNode": "sw_my_09",
-      "relativePath": "/marriage?lang=ms&utm_source=lowyat_dcard&utm_medium=spiderweb&utm_campaign=my_sw_forum_marriage_timing&utm_content=fm_09_jodoh_timing_test&ref_node=sw_my_09",
-      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=ms&utm_source=lowyat_dcard&utm_medium=spiderweb&utm_campaign=my_sw_forum_marriage_timing&utm_content=fm_09_jodoh_timing_test&ref_node=sw_my_09",
-      "brandDomainUrl": "https://lunapillars.com/marriage?lang=ms&utm_source=lowyat_dcard&utm_medium=spiderweb&utm_campaign=my_sw_forum_marriage_timing&utm_content=fm_09_jodoh_timing_test&ref_node=sw_my_09"
-    },
-    {
-      "id": "MY-10",
-      "market": "ms",
-      "platform": "Cari Forum / Metaphysics MY",
-      "subChannel": "Five-Element & Career Timing Discussion",
-      "funnel": "mzb",
-      "funnelLabel": "Sami MZ Saju Asli (/mzb?lang=ms)",
-      "source": "cari_forum",
-      "campaign": "my_sw_cari_5elemen_2027",
-      "content": "cr_10_astronomi_kasi",
-      "headline": "Analisis Empat Tiang Korea Berasaskan 3 Kitab Klasik & Astronomi KASI (Semakan 5 Elemen & Kerjaya 2027)",
-      "body": "Bagi yang suka kaji keseimbangan Kayu, Api, Tanah, Logam, dan Air: platform ini memaparkan pecahan peratusan elemen serta garis masa risiko dan peluang kewangan 2026 hingga 2029 tanpa ralat sempadan kalendar suria. Sesuai untuk rancang pertukaran kerja atau bisnes sebelum masuk kitaran 2027.",
-      "refNode": "sw_my_10",
-      "relativePath": "/mzb?lang=ms&utm_source=cari_forum&utm_medium=spiderweb&utm_campaign=my_sw_cari_5elemen_2027&utm_content=cr_10_astronomi_kasi&ref_node=sw_my_10",
-      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=ms&utm_source=cari_forum&utm_medium=spiderweb&utm_campaign=my_sw_cari_5elemen_2027&utm_content=cr_10_astronomi_kasi&ref_node=sw_my_10",
-      "brandDomainUrl": "https://lunapillars.com/mzb?lang=ms&utm_source=cari_forum&utm_medium=spiderweb&utm_campaign=my_sw_cari_5elemen_2027&utm_content=cr_10_astronomi_kasi&ref_node=sw_my_10"
-    },
-    {
-      "id": "MY-11",
-      "market": "ms",
-      "platform": "Instagram Story Poll MY",
-      "subChannel": "2-Option Poll + Link Sticker",
-      "funnel": "sera",
-      "funnelLabel": "Saju Cinta Sera (/sera?lang=ms)",
-      "source": "instagram",
-      "campaign": "my_sw_ig_poll_cinta",
-      "content": "ig_11_story_poll_my",
-      "headline": "undi cepat: Korang lagi nak tahu TARIKH TEPAT jumpa cinta baru atau WAJAH & GAJI bakal pasangan kahwin?",
-      "body": "Lepas masukkan tarikh lahir sekali sahaja, sistem 거미줄 (Spiderweb) terus pautkan kedua-dua bacaan tanpa perlu taip semula! Klik pautan di bawah untuk mula dengan Saju Cinta Sera + tebus kod WELCOME10 (-RM 10).",
-      "refNode": "sw_my_11",
-      "relativePath": "/sera?lang=ms&utm_source=instagram&utm_medium=spiderweb&utm_campaign=my_sw_ig_poll_cinta&utm_content=ig_11_story_poll_my&ref_node=sw_my_11",
-      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=ms&utm_source=instagram&utm_medium=spiderweb&utm_campaign=my_sw_ig_poll_cinta&utm_content=ig_11_story_poll_my&ref_node=sw_my_11",
-      "brandDomainUrl": "https://lunapillars.com/sera?lang=ms&utm_source=instagram&utm_medium=spiderweb&utm_campaign=my_sw_ig_poll_cinta&utm_content=ig_11_story_poll_my&ref_node=sw_my_11"
-    },
-    {
-      "id": "MY-12",
-      "market": "ms",
-      "platform": "TikTok MY Script",
-      "subChannel": "15s Vertical Hook (#sajukorea #jodohmalaysia)",
-      "funnel": "reunion",
-      "funnelLabel": "Saju Pertemuan Semula (/reunion?lang=ms)",
+      "funnelLabel": "Saju Pernikahan & Jodoh (/marriage?lang=id)",
       "source": "tiktok",
-      "campaign": "my_sw_tt_minggu_ego_jatuh",
-      "content": "tt_12_ex_mesej_dulu",
-      "headline": "POV: Bila kau semak Saju Pertemuan Semula Korea dan nampak minggu tepat bila ego si dia jatuh & teringat kau semula",
-      "body": "Teks skrin: \"Kami tak bagi markah kabur 85% serasi. Terus keluar: 1) Sebab sebenar hati dia masih tertarik, 2) Ketakutan rahsia yang tahan dia malam ni, 3) 5 hari Waktu Keemasan untuk buka balik komunikasi.\" Kapsyen: Klik pautan bio + kod WELCOME10.",
-      "refNode": "sw_my_12",
-      "relativePath": "/reunion?lang=ms&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=my_sw_tt_minggu_ego_jatuh&utm_content=tt_12_ex_mesej_dulu&ref_node=sw_my_12",
-      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=ms&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=my_sw_tt_minggu_ego_jatuh&utm_content=tt_12_ex_mesej_dulu&ref_node=sw_my_12",
-      "brandDomainUrl": "https://lunapillars.com/reunion?lang=ms&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=my_sw_tt_minggu_ego_jatuh&utm_content=tt_12_ex_mesej_dulu&ref_node=sw_my_12"
+      "campaign": "id_sw_tt_wajah_jodoh",
+      "content": "tt_01_spouse_palace_id",
+      "headline": "POV: Nyobain Saju Pernikahan Korea yang lagi rame dan keluar bayangan wajah jodoh, gaji, sampai kapan nikah!",
+      "body": "Teks layar: \"Capek baca zodiak samar yang cuma bilang jodoh sudah dekat. Cuma modal Tanggal Lahir (tanpa jam lahir tetap bisa, Pratinjau Gratis!), Istana Pasangan Saju Korea ini bongkar aura wajah calon pasangan, selisih usia 3 tahun, bidang karier Rp 480 Jt+/thn, sampai 6 tipe cinta sesaat yang wajib dihindari sebelum nikah.\" Komentar disematkan: Cek bagan Gratis di link + kode WELCOME20K hemat Rp 20.000 (bisa QRIS/GoPay/ShopeePay).",
+      "refNode": "sw_id_01",
+      "relativePath": "/marriage?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_wajah_jodoh&utm_content=tt_01_spouse_palace_id&ref_node=sw_id_01",
+      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_wajah_jodoh&utm_content=tt_01_spouse_palace_id&ref_node=sw_id_01",
+      "brandDomainUrl": "https://lunapillars.com/marriage?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_wajah_jodoh&utm_content=tt_01_spouse_palace_id&ref_node=sw_id_01"
+    },
+    {
+      "id": "ID-02",
+      "market": "id",
+      "platform": "TikTok Indonesia",
+      "subChannel": "15s Screen-Reveal POV (#takdircinta #sajukorea #ramalanjodoh)",
+      "funnel": "sera",
+      "funnelLabel": "Saju Cinta Sera (/sera?lang=id)",
+      "source": "tiktok",
+      "campaign": "id_sw_tt_sera_senopati",
+      "content": "tt_02_oct14_meetcute_id",
+      "headline": "POV: Dimarahin pembaca Saju Korea tengah malam tapi langsung dikasih tanggal tepat & inisial nama pacar berikutnya",
+      "body": "Teks layar: \"14 Oktober malam di kafe area Senopati. Sosok tinggi dan kalem akhirnya berani menyapamu duluan. Sera Salon Tengah Malam menghitung astronomi KASI dari Tanggal Lahir kamu jadi 10 adegan takdir cinta: bulan pintu jodoh 2027 terbuka, area pertemuan di Jakarta/Bandung, sampai inisial namanya.\" Komentar disematkan: Klik link buat Pratinjau Gratis + pakai kode WELCOME20K!",
+      "refNode": "sw_id_02",
+      "relativePath": "/sera?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_sera_senopati&utm_content=tt_02_oct14_meetcute_id&ref_node=sw_id_02",
+      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_sera_senopati&utm_content=tt_02_oct14_meetcute_id&ref_node=sw_id_02",
+      "brandDomainUrl": "https://lunapillars.com/sera?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_sera_senopati&utm_content=tt_02_oct14_meetcute_id&ref_node=sw_id_02"
+    },
+    {
+      "id": "ID-03",
+      "market": "id",
+      "platform": "TikTok Indonesia",
+      "subChannel": "15s Late-Night Ex Hook (#balikanmantan #sajukorea #takdircinta)",
+      "funnel": "reunion",
+      "funnelLabel": "Klinik Balikan Mantan (/reunion?lang=id)",
+      "source": "tiktok",
+      "campaign": "id_sw_tt_tahan_chat_mantan",
+      "content": "tt_03_2am_clash_mantan_id",
+      "headline": "POV: Hampir chat mantan jam 2 pagi WIB, untung cek dulu minggu ini Clash atau Golden Window!",
+      "body": "Teks layar: \"Di Saju Korea, nekat chat mantan pas minggu Clash bikin gengsinya makin terkunci rapat, padahal termometer rindu tersembunyinya masih 78%! Cek kedua Tanggal Lahir kalian buat buka 5 hari Golden Window saat pertahanan hatinya runtuh dan dia siap membalas.\" Komentar disematkan: Cek skor Gratis di link tersemat + voucher WELCOME20K (-Rp 20.000).",
+      "refNode": "sw_id_03",
+      "relativePath": "/reunion?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_tahan_chat_mantan&utm_content=tt_03_2am_clash_mantan_id&ref_node=sw_id_03",
+      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_tahan_chat_mantan&utm_content=tt_03_2am_clash_mantan_id&ref_node=sw_id_03",
+      "brandDomainUrl": "https://lunapillars.com/reunion?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_tahan_chat_mantan&utm_content=tt_03_2am_clash_mantan_id&ref_node=sw_id_03"
+    },
+    {
+      "id": "ID-04",
+      "market": "id",
+      "platform": "X (Twitter Indonesia Menfess / Base)",
+      "subChannel": "@tanyarlfes & @womanfeeds_id Viral Thread",
+      "funnel": "sera",
+      "funnelLabel": "Saju Cinta Sera (/sera?lang=id)",
+      "source": "twitter_x",
+      "campaign": "id_sw_x_menfess_sera",
+      "content": "x_04_merinding_sera_id",
+      "headline": "Guys jujur merinding banget nyobain Saju Korea ini, bukan ngasih kata manis tapi langsung nyebut tanggal & inisial nama!",
+      "body": "Awalnya kirain kuis percintaan biasa, pas masukin Tanggal Lahir di Saju Cinta Sera dia nebak tepat banget kenapa hubunganku sebelumnya selalu dingin pas masuk minggu ke-3. Terus langsung keluar bulan pintu jodoh 2027 kebuka, arah lokasi pertemuan pertama di Jaksel, sama inisial nama pasangan. Nggak tahu jam lahir juga tetap akurat pakai 3 pilar, ada Pratinjau Gratis lagi. Coba cek punya kalian di link bawah (kode WELCOME20K diskon Rp 20.000).",
+      "refNode": "sw_id_04",
+      "relativePath": "/sera?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_sera&utm_content=x_04_merinding_sera_id&ref_node=sw_id_04",
+      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_sera&utm_content=x_04_merinding_sera_id&ref_node=sw_id_04",
+      "brandDomainUrl": "https://lunapillars.com/sera?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_sera&utm_content=x_04_merinding_sera_id&ref_node=sw_id_04"
+    },
+    {
+      "id": "ID-05",
+      "market": "id",
+      "platform": "X (Twitter Indonesia Menfess / Base)",
+      "subChannel": "@tanyarlfes Late-Night Curhat Mantan Thread",
+      "funnel": "reunion",
+      "funnelLabel": "Klinik Balikan Mantan (/reunion?lang=id)",
+      "source": "twitter_x",
+      "campaign": "id_sw_x_menfess_mantan",
+      "content": "x_05_termometer_mantan_id",
+      "headline": "Guys jujur merinding banget nyobain Saju Balikan Korea ini pas lagi nahan diri nggak ngechat mantan tengah malam...",
+      "body": "Ternyata bukan karena dia udah lupa, tapi Pilar Hari dia tipe Logam Yin yang gengsinya tinggi banget kalau dihubungi pas minggu Clash. Di laporan 2 Tanggal Lahir ini langsung keluar matriks 8 aksara kita tarik-menarik di mana, suhu rindu 5 tahap dia sekarang di angka berapa persen, sampai 5 hari Golden Window dan kalimat pembuka WA 1 baris paling aman. Yang lagi galau gagal move on wajib tes Gratis dulu!",
+      "refNode": "sw_id_05",
+      "relativePath": "/reunion?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mantan&utm_content=x_05_termometer_mantan_id&ref_node=sw_id_05",
+      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mantan&utm_content=x_05_termometer_mantan_id&ref_node=sw_id_05",
+      "brandDomainUrl": "https://lunapillars.com/reunion?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mantan&utm_content=x_05_termometer_mantan_id&ref_node=sw_id_05"
+    },
+    {
+      "id": "ID-06",
+      "market": "id",
+      "platform": "X (Twitter Indonesia Menfess / Base)",
+      "subChannel": "@womanfeeds_id Career Burnout & Big Luck Thread",
+      "funnel": "mzb",
+      "funnelLabel": "Biksu MZ Saju Asli (/mzb?lang=id)",
+      "source": "twitter_x",
+      "campaign": "id_sw_x_menfess_mzb",
+      "content": "x_06_chatgpt_meleset_mzb_id",
+      "headline": "Guys jujur merinding banget nyobain Saju Korea Biksu MZ ini: pantesan tanya Saju di ChatGPT hasilnya suka meleset sehari!",
+      "body": "Baru tahu pergantian bulan Saju Korea itu ikut menit astronomi matahari (KASI Jeolgi), makanya bot AI biasa sering salah baca Pilar Hari kita. Pas cek Takdir Cinta & Analisis Karakter Saju Korea 10 bab ini, grafik tahun paling burnout 2024 sama bulan lonjakan cuan Big Luck 2027 langsung kebaca jelas banget tanpa basa-basi. Sekali isi Tanggal Lahir otomatis nyambung ke Saju Jodoh juga!",
+      "refNode": "sw_id_06",
+      "relativePath": "/mzb?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mzb&utm_content=x_06_chatgpt_meleset_mzb_id&ref_node=sw_id_06",
+      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mzb&utm_content=x_06_chatgpt_meleset_mzb_id&ref_node=sw_id_06",
+      "brandDomainUrl": "https://lunapillars.com/mzb?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mzb&utm_content=x_06_chatgpt_meleset_mzb_id&ref_node=sw_id_06"
+    },
+    {
+      "id": "ID-07",
+      "market": "id",
+      "platform": "Instagram Reels & Threads Indonesia",
+      "subChannel": "Jakarta / Bandung Gen-Z Relationship Confession",
+      "funnel": "marriage",
+      "funnelLabel": "Saju Pernikahan & Jodoh (/marriage?lang=id)",
+      "source": "threads",
+      "campaign": "id_sw_threads_jaksel_nikah",
+      "content": "th_07_kapan_nikah_jaksel",
+      "headline": "Curhat anak Jaksel & Bandung umur 25 ke atas: daripada swipe aplikasi kencan capek hati, mending cek Istana Pasangan Saju Korea dulu",
+      "body": "Jujur kaget banget karena laporan Saju Pernikahan ini membedakan mana \"cinta lewat doang yang bikin drama\" vs mana calon pasangan sah yang elemennya menstabilkan hidup kita. Lengkap dari kesan wajah, selisih usia, potensi karier di area SCBD/Kemang/Bandung, sampai puncak bulan kapan nikah antara 2026 sampai 2030. Pratinjau Gratis tersedia, bayar full cuma Rp 129.000 pakai kode WELCOME20K via QRIS!",
+      "refNode": "sw_id_07",
+      "relativePath": "/marriage?lang=id&utm_source=threads&utm_medium=spiderweb&utm_campaign=id_sw_threads_jaksel_nikah&utm_content=th_07_kapan_nikah_jaksel&ref_node=sw_id_07",
+      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=id&utm_source=threads&utm_medium=spiderweb&utm_campaign=id_sw_threads_jaksel_nikah&utm_content=th_07_kapan_nikah_jaksel&ref_node=sw_id_07",
+      "brandDomainUrl": "https://lunapillars.com/marriage?lang=id&utm_source=threads&utm_medium=spiderweb&utm_campaign=id_sw_threads_jaksel_nikah&utm_content=th_07_kapan_nikah_jaksel&ref_node=sw_id_07"
+    },
+    {
+      "id": "ID-08",
+      "market": "id",
+      "platform": "Instagram Reels & Threads Indonesia",
+      "subChannel": "IG Story 2-Option Poll & Threads Confession",
+      "funnel": "sera",
+      "funnelLabel": "Saju Cinta Sera (/sera?lang=id)",
+      "source": "instagram",
+      "campaign": "id_sw_ig_poll_jodoh_id",
+      "content": "ig_08_poll_tanggal_vs_wajah",
+      "headline": "Polling jujur malam ini: Kalian lebih penasaran TANGGAL TEPAT ketemu pacar baru atau WAJAH & GAJI jodoh pernikahan nanti?",
+      "body": "Kabar baiknya, cukup masukkan Tanggal Lahir satu kali saja, sistem Spiderweb otomatis menghubungkan Saju Cinta Sera, Saju Pernikahan, Klinik Mantan, dan Biksu MZ tanpa ketik ulang! Klik link buat mulai Pratinjau Gratis dari Sera + klaim voucher WELCOME20K (-Rp 20.000).",
+      "refNode": "sw_id_08",
+      "relativePath": "/sera?lang=id&utm_source=instagram&utm_medium=spiderweb&utm_campaign=id_sw_ig_poll_jodoh_id&utm_content=ig_08_poll_tanggal_vs_wajah&ref_node=sw_id_08",
+      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=id&utm_source=instagram&utm_medium=spiderweb&utm_campaign=id_sw_ig_poll_jodoh_id&utm_content=ig_08_poll_tanggal_vs_wajah&ref_node=sw_id_08",
+      "brandDomainUrl": "https://lunapillars.com/sera?lang=id&utm_source=instagram&utm_medium=spiderweb&utm_campaign=id_sw_ig_poll_jodoh_id&utm_content=ig_08_poll_tanggal_vs_wajah&ref_node=sw_id_08"
+    },
+    {
+      "id": "ID-09",
+      "market": "id",
+      "platform": "Lemon8 Indonesia",
+      "subChannel": "4-Slide Visual Self-Discovery & Couple Guide",
+      "funnel": "marriage",
+      "funnelLabel": "Saju Pernikahan & Jodoh (/marriage?lang=id)",
+      "source": "lemon8",
+      "campaign": "id_sw_lemon8_4slide_jodoh",
+      "content": "lm8_09_4slide_istana_pasangan",
+      "headline": "4 Slide Panduan Takdir Cinta & Analisis Karakter Saju Korea dari Tanggal Lahir: Cek Wajah Jodoh & Kapan Nikah!",
+      "body": "Slide 1: Cara kerja Istana Pasangan (Pilar Hari) tanpa perlu tahu jam lahir. Slide 2: Aura wajah, postur, & selisih usia calon pasanganmu. Slide 3: Radar 5 sumbu finansial, karier, & indeks tanggung jawab keluarga. Slide 4: Grafik tahun puncak pernikahan 2026-2030 & 6 tipe orang yang cuma numpang lewat. Simpan postingan ini & cek bagan Gratis kamu di link bio!",
+      "refNode": "sw_id_09",
+      "relativePath": "/marriage?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_4slide_jodoh&utm_content=lm8_09_4slide_istana_pasangan&ref_node=sw_id_09",
+      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_4slide_jodoh&utm_content=lm8_09_4slide_istana_pasangan&ref_node=sw_id_09",
+      "brandDomainUrl": "https://lunapillars.com/marriage?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_4slide_jodoh&utm_content=lm8_09_4slide_istana_pasangan&ref_node=sw_id_09"
+    },
+    {
+      "id": "ID-10",
+      "market": "id",
+      "platform": "Lemon8 Indonesia",
+      "subChannel": "4-Slide 5-Element & 2027 Luck Guide",
+      "funnel": "mzb",
+      "funnelLabel": "Biksu MZ Saju Asli (/mzb?lang=id)",
+      "source": "lemon8",
+      "campaign": "id_sw_lemon8_5elemen_cuan",
+      "content": "lm8_10_4slide_5elemen_id",
+      "headline": "4 Slide Self-Discovery Saju Korea: Elemen Apa yang Berlebih di Dirimu & Kapan Puncak Cuan 2027 Terbuka?",
+      "body": "Slide 1: Kenapa keseimbangan Kayu, Api, Tanah, Logam, dan Air menentukan pola burnout kerja & cinta. Slide 2: Bedanya hitungan astronomi KASI asli vs bot ChatGPT. Slide 3: Peta potensi kekayaan & karier terbaik sesuai Elemen Pelindung (Yongsin). Slide 4: Kalender 4 tahun (2026-2029) buat hindari jebakan kontrak & hubungan toksik. Tes bagan dasar Gratis sekarang (Kode: WELCOME20K).",
+      "refNode": "sw_id_10",
+      "relativePath": "/mzb?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_5elemen_cuan&utm_content=lm8_10_4slide_5elemen_id&ref_node=sw_id_10",
+      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_5elemen_cuan&utm_content=lm8_10_4slide_5elemen_id&ref_node=sw_id_10",
+      "brandDomainUrl": "https://lunapillars.com/mzb?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_5elemen_cuan&utm_content=lm8_10_4slide_5elemen_id&ref_node=sw_id_10"
+    },
+    {
+      "id": "ID-11",
+      "market": "id",
+      "platform": "Female Daily Forum / Kaskus Heart to Heart",
+      "subChannel": "Female Daily Wedding & Relationship Honest Review",
+      "funnel": "reunion",
+      "funnelLabel": "Klinik Balikan Mantan (/reunion?lang=id)",
+      "source": "femaledaily_kaskus",
+      "campaign": "id_sw_fd_review_balikan",
+      "content": "fd_11_honest_review_reunion_id",
+      "headline": "[Honest Review] Nyobain Saju Korea buat Cek Peluang Balikan sama Mantan vs Move On ke Jodoh Baru 2027",
+      "body": "Halo semuanya, mau sharing review jujur setelah nyobain Klinik Balikan Saju Korea dalam Bahasa Indonesia. Yang bikin beda dari tarot/zodiak biasa: dia membandingkan 8 aksara dari dua Tanggal Lahir secara objektif. Kalau memang secara elemen lebih sehat move on karena jodoh pernikahan 2027 sudah dekat, dia bilang jujur; tapi kalau ikatan batinnya masih kuat, dikasih tanggal 5 hari Golden Window dan jam WIB terbaik buat mulai chat lagi. Pembayaran gampang banget pakai QRIS/GoPay/OVO dan langsung terbuka detik itu juga.",
+      "refNode": "sw_id_11",
+      "relativePath": "/reunion?lang=id&utm_source=femaledaily_kaskus&utm_medium=spiderweb&utm_campaign=id_sw_fd_review_balikan&utm_content=fd_11_honest_review_reunion_id&ref_node=sw_id_11",
+      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=id&utm_source=femaledaily_kaskus&utm_medium=spiderweb&utm_campaign=id_sw_fd_review_balikan&utm_content=fd_11_honest_review_reunion_id&ref_node=sw_id_11",
+      "brandDomainUrl": "https://lunapillars.com/reunion?lang=id&utm_source=femaledaily_kaskus&utm_medium=spiderweb&utm_campaign=id_sw_fd_review_balikan&utm_content=fd_11_honest_review_reunion_id&ref_node=sw_id_11"
+    },
+    {
+      "id": "ID-12",
+      "market": "id",
+      "platform": "Female Daily Forum / Kaskus Heart to Heart",
+      "subChannel": "Kaskus H2H Career, Karakter & Pranikah Review",
+      "funnel": "mzb",
+      "funnelLabel": "Biksu MZ Saju Asli (/mzb?lang=id)",
+      "source": "kaskus_h2h",
+      "campaign": "id_sw_kaskus_mzb_pranikah",
+      "content": "kk_12_review_karakter_saju_id",
+      "headline": "[Review Jujur] Takdir Cinta & Analisis Karakter Saju Korea 10 Bab (Akurasi Timing Nikah, Karier, & Siklus 10 Tahun)",
+      "body": "Buat agan dan sista di H2H yang lagi di persimpangan karier atau rencana nikah 1-2 tahun ke depan: platform Saju Empat Pilar berbasis astronomi KASI Korea ini sekarang udah rilis versi Bahasa Indonesia penuh. Gaya bahasanya to-the-point, membedah kelemahan karakter kita, kecocokan pasangan, sampai grafik risiko finansial 2026-2029. Bisa cek bagan 4 pilar Gratis dulu sebelum buka 10 bab lengkap (Rp 149.000, potong Rp 20.000 pakai WELCOME20K).",
+      "refNode": "sw_id_12",
+      "relativePath": "/mzb?lang=id&utm_source=kaskus_h2h&utm_medium=spiderweb&utm_campaign=id_sw_kaskus_mzb_pranikah&utm_content=kk_12_review_karakter_saju_id&ref_node=sw_id_12",
+      "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=id&utm_source=kaskus_h2h&utm_medium=spiderweb&utm_campaign=id_sw_kaskus_mzb_pranikah&utm_content=kk_12_review_karakter_saju_id&ref_node=sw_id_12",
+      "brandDomainUrl": "https://lunapillars.com/mzb?lang=id&utm_source=kaskus_h2h&utm_medium=spiderweb&utm_campaign=id_sw_kaskus_mzb_pranikah&utm_content=kk_12_review_karakter_saju_id&ref_node=sw_id_12"
     },
     {
       "id": "JP-01",

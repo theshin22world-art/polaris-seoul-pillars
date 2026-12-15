@@ -255,129 +255,129 @@ const UI_I18N = {
     pwNote: 'Instant on-screen access immediately after checkout. No hidden subscription.',
   },
 
-  ms: {
-    brandTitle: 'Saju Pertemuan Semula',
-    reenterBtn: 'Tukar Tarikh Lahir',
-    badgeCategory: 'Saju Reunion',
-    introTitle: 'Saju Pertemuan Semula',
-    introSubtitle: 'Benang Merah Yang Disangka Terputus',
-    introWhisper: '“Penat berjaga malam melihat telefon seorang diri?<br/>Daripada suhu rindu yang masih tinggal dalam carta si dia hinggalah 5 hari Waktu Emas,<br/>saya akan membaca kedua-dua carta dengan jujur demi melindungi hati anda.”',
-    introClinicCaption: 'Klinik Myeongri Malam · Analisis Silang 2 Carta Astronomi',
-    feat1Title: 'Termometer Hati 5 Tahap Si Dia',
-    feat1Desc: 'Walaupun kelihatan dingin di luar, Tiang Hari dan Istana Pasangannya mendedahkan sama ada hatinya berada di tahap Mula Reda, Dingin Luaran, Masih Terikat, Rindu Mendalam, atau Harapan Bertaut.',
-    feat2Title: 'Imbasan Transit 90 Hari: 5 Hari Waktu Emas',
-    feat2Desc: 'Menentukan 5 hari berturut-turut apabila transit harian membuka pintu Istana Pasangan si dia—lengkap dengan skrip mesej satu baris.',
-    feat3Title: 'Penawar Tarikan (合) & Pertembungan (沖) Carta',
-    feat3Desc: 'Memetakan setiap titik tarikan dan geseran antara 8 aksara anda berdua supaya luka lama tidak berulang.',
-    reviewsTitle: 'Catatan Pembaca Sebenar',
-    reviewsBadge: 'Analisis 2 Carta Saju',
+  id: {
+    brandTitle: 'Saju Balikan & Isi Hati Mantan',
+    reenterBtn: 'Ubah Tanggal Lahir',
+    badgeCategory: 'Saju Balikan',
+    introTitle: 'Saju Balikan & Isi Hati Mantan',
+    introSubtitle: 'Benang Merah yang Dikira Sudah Putus',
+    introWhisper: '“Capek begadang tiap malam cuma buat lihat layar HP sendirian?<br/>Dari suhu rindu yang masih tersisa di Saju dia sampai 5 hari Golden Window,<br/>aku bakal baca jujur kedua tanggal lahir kalian supaya hatimu nggak makin terluka.”',
+    introClinicCaption: 'Klinik Saju Tengah Malam · Analisis Silang 2 Tanggal Lahir',
+    feat1Title: 'Termometer Rindu 5 Tahap di Hati Mantan',
+    feat1Desc: 'Walau sikapnya kelihatan dingin di luar, Pilar Hari dan Istana Pasangannya mengungkap apakah hatinya sedang Mulai Move On, Dingin di Permukaan, Masih Gagal Move On, Kangen Berat, atau Diam-diam Pengen Balikan.',
+    feat2Title: 'Scan Transit 90 Hari: 5 Hari Golden Window',
+    feat2Desc: 'Menemukan 5 hari berturut-turut saat transit harian membuka pertahanan Istana Pasangan si dia, lengkap dengan contoh chat pembuka 1 kalimat.',
+    feat3Title: 'Penawar Tarikan (合) & Benturan (沖) 8 Pilar',
+    feat3Desc: 'Memetakan titik kecocokan dan gesekan dari 8 karakter Saju kalian berdua supaya luka lama tidak terulang lagi.',
+    reviewsTitle: 'Cerita Pembaca yang Sudah Membuka Resep',
+    reviewsBadge: 'Analisis Silang 2 Saju',
     reviews: [
-      { author: 'Nurul A. · Tiang Hari Im-Sul', tag: 'Waktu Emas Tepat', text: 'Saya telah disekat dan hampir putus asa, tetapi pada malam ketiga Waktu Emas dalam preskripsi ini, sekatan dibuka dan dia bertanya khabar dahulu.' },
-      { author: 'Farah M. · Tiang Hari Jeong-Myo', tag: 'Termometer: Rindu Mendalam', text: 'Penjelasan bahawa Tiang Hari Logam memerlukan alasan praktikal dan bukannya mesej emosi panjang sangat tepat dengan sikapnya.' },
-      { author: 'amelia T. · Tiang Hari Gap-Ja', tag: 'Matriks Pertembungan Jelas', text: 'Melihat titik pertembungan antara carta kami memberi ketenangan besar dan panduan jelas untuk menjaga harga diri saya.' },
+      { author: 'Nadia P. · Pilar Hari Im-Sul', tag: 'Golden Window Akurat', text: 'WA aku sempat diblokir dan hampir nyerah, tapi tepat malam ke-3 Golden Window di hasil Saju ini, blokirannya dibuka dan dia chat duluan nanya kabar.' },
+      { author: 'Rania S. · Pilar Hari Jeong-Myo', tag: 'Termometer: Kangen Berat', text: 'Penjelasan kalau mantan berelemen Logam butuh alasan praktis dan bukan chat curhat panjang beneran kena banget sama sifat aslinya.' },
+      { author: ' Tasya K. · Pilar Hari Gap-Ja', tag: 'Matriks Benturan Jelas', text: 'Melihat titik benturan di antara dua Saju kami bikin hati jauh lebih tenang dan tahu batasan jelas buat jaga harga diri sendiri.' },
     ],
-    introCta: 'Mulakan Diagnosis Pertemuan Semula',
+    introCta: 'Mulai Cek Peluang Balikan Sekarang',
     prevBtn: 'Kembali',
-    nextBtn: 'Seterusnya',
-    submitFormBtn: 'Lihat Diagnosis Pertemuan Semula',
+    nextBtn: 'Lanjut',
+    submitFormBtn: 'Lihat Hasil & Resep Balikan',
     female: 'Perempuan',
-    male: 'Lelaki',
-    solar: 'Solar',
-    lunar: 'Lunar',
-    timeUnknown: 'Tidak tahu waktu lahir',
-    unknownTile: 'Tiada',
-    step1Q: 'Pertama sekali, beritahu nama anda',
-    step1Sub: 'Pilih nama dan jantina anda untuk carta preskripsi.',
-    step1Ph: 'Aisyah',
-    step2Q: (s) => `${s}, bilakah tarikh lahir anda?`,
-    step2Sub: 'Masukkan 8 digit (YYYY.MM.DD) dan pilih kalendar Solar atau Lunar.',
-    step3Q: 'Adakah anda tahu waktu lahir anda?',
-    step3Sub: 'Format 24 jam (cth. 14 : 30), atau pilih Tidak tahu waktu lahir.',
-    step4Q: 'Apakah nama insan yang masih di hati anda?',
-    step4Sub: 'Nama panggilan atau nama ringkas sudah memadai.',
-    step4Ph: 'Adam',
-    step5Q: (p) => `Bilakah tarikh lahir ${p}?`,
-    step5Sub: 'Untuk mengira Tiang Hari dan Istana Pasangannya dengan tepat.',
-    step6Q: (p) => `Adakah anda tahu waktu lahir ${p}?`,
-    step6Sub: 'Pilih Tidak tahu waktu lahir jika tidak pasti—analisis 3 tiang tetap tepat.',
-    step7Q: (_pWa, p) => `Apakah status hubungan anda\ndengan ${p} sekarang?`,
-    step7Sub: 'Peraturan tindakan dan skrip mesej pertama disesuaikan mengikut status ini.',
+    male: 'Laki-laki',
+    solar: 'Masehi',
+    lunar: 'Imlek',
+    timeUnknown: 'Tidak tahu jam lahir',
+    unknownTile: 'Tidak Tahu',
+    step1Q: 'Pertama, siapa nama panggilanmu?',
+    step1Sub: 'Pilih nama dan jenis kelaminmu untuk lembar analisis Saju.',
+    step1Ph: 'Nadia',
+    step2Q: (s) => `${s}, berapa tanggal lahirmu?`,
+    step2Sub: 'Ketik 8 angka (YYYY.MM.DD) dan pilih kalender Masehi atau Imlek.',
+    step3Q: 'Apakah kamu tahu jam lahirmu?',
+    step3Sub: 'Format 24 jam (mis. 14 : 30), atau pilih Tidak tahu jam lahir.',
+    step4Q: 'Siapa nama mantan atau dia yang masih di hatimu?',
+    step4Sub: 'Nama panggilan atau inisial singkat juga bisa.',
+    step4Ph: 'Dimas',
+    step5Q: (p) => `Berapa tanggal lahir ${p}?`,
+    step5Sub: 'Untuk menghitung Pilar Hari dan Istana Pasangan dia secara akurat.',
+    step6Q: (p) => `Apakah kamu tahu jam lahir ${p}?`,
+    step6Sub: 'Pilih Tidak tahu jam lahir jika ragu, analisis 3 pilar tetap akurat.',
+    step7Q: (_pWa, p) => `Bagaimana kondisi hubunganmu\ndengan ${p} saat ini?`,
+    step7Sub: 'Aturan sikap dan kalimat chat pertama disesuaikan dengan kondisi ini.',
     statusChoices: [
-      { key: 'recent', label: 'Baru sahaja berpisah' },
-      { key: 'still_talking', label: 'Sudah berpisah, tetapi masih berhubung' },
-      { key: 'long_no_contact', label: 'Sudah lama terputus hubungan' },
-      { key: 'blocked', label: 'Sedang disekat (Blocked)' },
+      { key: 'recent', label: 'Baru saja putus' },
+      { key: 'still_talking', label: 'Sudah putus, tapi masih kadang chat' },
+      { key: 'long_no_contact', label: 'Sudah lama lost contact' },
+      { key: 'blocked', label: 'Sedang diblokir (Blocked)' },
     ],
-    step8Q: 'Ke mana harus kami simpan preskripsi anda?',
-    step8Sub: 'Masukkan e-mel atau WhatsApp untuk menyimpan bacaan anda secara kekal.',
-    step8Ph: 'emel@contoh.com / WhatsApp',
-    errName: 'Sila masukkan nama.',
-    errDate: 'Sila masukkan tarikh lahir yang sah (YYYY.MM.DD).',
-    errContact: 'Sila masukkan e-mel atau nombor WhatsApp anda.',
-    loadTitle: 'Preskripsi Reunion',
-    loadLabels: ['Nama Anda', 'Si Dia', 'Benang Merah', 'Waktu Emas', 'Peluang'],
+    step8Q: 'Ke mana hasil lengkapmu harus disimpan?',
+    step8Sub: 'Masukkan email atau nomor WhatsApp agar laporan tersimpan permanen di Brankas.',
+    step8Ph: 'email@kamu.com / WhatsApp',
+    errName: 'Mohon isi nama panggilan terlebih dahulu.',
+    errDate: 'Mohon isi tanggal lahir yang valid (YYYY.MM.DD).',
+    errContact: 'Mohon isi email atau nomor WhatsApp kamu.',
+    loadTitle: 'Resep Saju Balikan',
+    loadLabels: ['Nama Kamu', 'Si Dia', 'Benang Merah', 'Waktu Emas', 'Peluang'],
     loadMsgs: [
-      'Membuka kedua-dua carta Empat Tiang Saju...',
-      'Mengukur suhu rindu dalam Istana Pasangannya...',
-      'Mengimbas transit 90 hari untuk 5 hari Waktu Emas...',
-      'Menyiapkan Preskripsi Pertemuan Semula anda...',
+      'Membuka kedua bagan Empat Pilar Saju...',
+      'Mengukur suhu rindu di Istana Pasangan dia...',
+      'Memindai transit 90 hari untuk 5 hari Golden Window...',
+      'Menyusun resep Saju Balikan khusus untukmu...',
     ],
     heroCouple: (_sWa, p, s) => `${s} & ${p}`,
-    heroProbLabel: 'Kebarangkalian Pertemuan Semula',
-    empathyLead: (sCall) => `${sCall}, pasti berat menanggung rindu seorang diri setiap malam.<br/>Di sebalik sikap dingin di permukaan, benang merah antara dua carta ini masih jelas bersambung.`,
-    ch1Title: 'Carta Empat Tiang Dua Jiwa',
-    ch1Sub: 'Jejak jodoh yang masih aktif dalam Saju anda berdua',
-    manseKicker: 'Dua Jiwa Dalam Empat Tiang',
-    manseHeading: 'Carta Saju Berpasangan',
-    myChartLabel: '01 · Carta Saya',
-    partnerChartLabel: '02 · Carta Si Dia',
-    rowLabelHeader: 'Lapisan',
-    rowStem: 'Batang',
-    rowBranch: 'Cabang',
-    calTitle: 'Waktu Emas Reunion',
-    calFootTitle: 'Jangan Lepaskan 5 Hari Ini',
+    heroProbLabel: 'Persentase Peluang Balikan',
+    empathyLead: (sCall) => `${sCall}, pasti berat menahan kangen sendirian setiap malam.<br/>Di balik sikap dinginnya di permukaan, benang merah di antara dua Saju kalian sebenarnya masih terhubung jelas.`,
+    ch1Title: 'Bagan Empat Pilar Dua Hati',
+    ch1Sub: 'Jejak jodoh yang masih aktif di antara tanggal lahir kalian',
+    manseKicker: 'Dua Tanggal Lahir dalam Empat Pilar',
+    manseHeading: 'Perbandingan Saju Berpasangan',
+    myChartLabel: '01 · Saju Saya',
+    partnerChartLabel: '02 · Saju Si Dia',
+    rowLabelHeader: 'Bagian',
+    rowStem: 'Langit',
+    rowBranch: 'Bumi',
+    calTitle: 'Golden Window Balikan',
+    calFootTitle: 'Jangan Lewatkan 5 Hari Emas Ini',
     calFootBody: (p, trigHtml, nextHtml) =>
-      `Sepanjang lima hari ini, tenaga ${trigHtml} menyentuh hati ${p} dan membangkitkan kerinduan kuat terhadap kenangan lalu. Jika terlepas, peluang seterusnya hanya tiba ${nextHtml} bulan lagi.`,
-    rulesLeadQuote: 'Semakin kuat keinginan menghantar mesej, tarik nafas perlahan.<br/>Sekarang bukan masa mencurahkan segalanya—<br/>tetapi masa mengembalikan ketenangan diri anda.',
-    ruleBadge: 'Peraturan Tindakan',
+      `Selama 5 hari ini, energi ${trigHtml} menyentuh Istana Pasangan ${p} dan membangkitkan rasa kangen kuat pada kenangan bersama. Jika terlewat, jendela berikutnya baru terbuka ${nextHtml} bulan lagi.`,
+    rulesLeadQuote: 'Semakin gatal ingin chat duluan, tarik napas pelan-pelan.<br/>Sekarang bukan waktunya menumpahkan semua emosi,<br/>melainkan waktunya mengembalikan daya tarik dan ketenanganmu.',
+    ruleBadge: 'Aturan Sikap Wajib',
     ch5Eyebrow: 'CHAPTER 05',
-    ch5Title: 'Preskripsi Tuah Lima Unsur',
-    ch5Sub: 'Membersihkan tenaga lama & menetapkan masa mesej pertama',
-    rxYongsin: 'Unsur Pelindung (Yongsin)',
-    rxTime: 'Waktu Terbaik Menghantar Mesej',
-    rxColor: 'Warna & Aura Tuah',
-    rxDir: 'Arah Pembuka Tenaga',
-    rxClear: 'Barang Lama Perlu Dibersihkan',
-    rxScriptLbl: 'Skrip Mesej 1 Baris Mengikut Tiang Hari Si Dia',
-    copyBtn: 'Salin Skrip Mesej',
-    copiedBtn: 'Disalin ♥',
-    threadBubble: (p) => `Sepenting mana pun hati ${p},<br/>hati anda juga sama berharga.`,
-    collisionLead: 'Agar Luka Lama Tidak Berulang',
-    matrixTitle: 'Titik Tarikan & Pertembungan Dua Carta',
+    ch5Title: 'Resep Hoki Lima Elemen',
+    ch5Sub: 'Membersihkan energi macet & memilih jam terbaik kirim chat pertama',
+    rxYongsin: 'Elemen Pelindung (Yongsin)',
+    rxTime: 'Jam Terbaik Kirim Chat',
+    rxColor: 'Warna & Vibe Pembawa Hoki',
+    rxDir: 'Arah Pembuka Energi',
+    rxClear: 'Barang Lama yang Perlu Dibereskan',
+    rxScriptLbl: 'Kalimat Chat Pembuka 1 Baris Sesuai Pilar Hari Dia',
+    copyBtn: 'Salin Kalimat Chat',
+    copiedBtn: 'Tersalin ♥',
+    threadBubble: (p) => `Sepenting apa pun perasaan ${p},<br/>hatimu sendiri tetap jauh lebih berharga.`,
+    collisionLead: 'Supaya Luka yang Sama Tidak Terulang',
+    matrixTitle: 'Titik Tarikan & Benturan Dua Saju',
     hapCount: (n) => `Tarikan (合) ${n}`,
-    chungCount: (m) => `Geseran (沖) ${m}`,
-    newLoveBubble1: 'Adakah kembali bersama<br/>benar-benar pilihan terbaik?',
-    newLoveBubble2: 'Jodoh baharu yang serasi<br/>juga sudah kelihatan.',
-    timerLabel: 'Akses Segera',
-    globalPriceLbl: 'Preskripsi Penuh 6 Bab',
-    globalPriceVal: 'RM 79',
-    ctaUnlock: 'Buka Preskripsi Penuh · RM 79',
-    ctaJumpUnlocked: 'Baca Preskripsi Penuh 6 Bab ↓',
-    vaultBanner: '✓ Semua Kabur Dibuka · Disimpan Kekal Dalam Peti Bacaan',
-    pwBadge: 'Klinik Myeongri Malam · Akses Segera',
-    pwTitle: 'Buka Preskripsi Pertemuan Semula Lengkap',
-    pwDesc: 'Lihat tarikh tepat 5 hari Waktu Emas, skrip mesej pertama, peraturan tindakan, dan kesemua 6 bab mendalam serta-merta.',
-    pwSingleName: 'Saju Pertemuan Semula — Preskripsi Lengkap 6 Bab',
-    pwSingleSub: 'Matriks 2 Carta + Kalendar Waktu Emas + Skrip Mesej + 6 Bab',
-    pwSingleOrig: 'RM 129',
-    pwSingleNow: 'RM 79',
-    pwBundleName: 'Pakej Reunion + Ramalan Jodoh Baharu 2027',
-    pwBundleSub: 'Termasuk Preskripsi Reunion Penuh + Laporan Cinta Baharu',
-    pwBundleOrig: 'RM 198',
-    pwBundleNow: 'RM 119',
-    pwBtnSingle: 'Buka Preskripsi Lengkap · RM 79',
-    pwBtnBundle: 'Buka Pakej Lengkap · RM 119',
-    pwNote: 'Akses penuh serta-merta di skrin selepas pengesahan. Tiada caj berulang.',
+    chungCount: (m) => `Benturan (沖) ${m}`,
+    newLoveBubble1: 'Apakah balikan sama mantan<br/>benar-benar jalan terbaik?',
+    newLoveBubble2: 'Jodoh baru yang jauh lebih cocok<br/>juga sudah terlihat di Sajumu.',
+    timerLabel: 'Akses Instan',
+    globalPriceLbl: 'Resep Lengkap 6 Bab',
+    globalPriceVal: 'Rp 149.000',
+    ctaUnlock: 'Buka Resep Lengkap · Rp 149.000',
+    ctaJumpUnlocked: 'Baca Resep Lengkap 6 Bab',
+    vaultBanner: '✓ Semua Blur Terbuka · Tersimpan Permanen di Brankas Bacaan',
+    pwBadge: 'Klinik Saju Tengah Malam · Buka Instan 0,5 Detik',
+    pwTitle: 'Buka Resep Lengkap Saju Balikan 6 Bab',
+    pwDesc: 'Lihat tanggal pasti 5 hari Golden Window, kalimat chat pembuka, aturan sikap, dan seluruh 6 bab analisis mendalam sekarang juga.',
+    pwSingleName: 'Saju Balikan & Isi Hati Mantan (Lengkap 6 Bab)',
+    pwSingleSub: 'Matriks 2 Saju + Kalender Golden Window + Contoh Chat + 6 Bab',
+    pwSingleOrig: 'Rp 249.000',
+    pwSingleNow: 'Rp 149.000',
+    pwBundleName: 'Paket Lengkap Balikan + Takdir Cinta & Jodoh 2027',
+    pwBundleSub: 'Termasuk Resep Balikan Lengkap + Semua Bacaan Utama Platform',
+    pwBundleOrig: 'Rp 449.000',
+    pwBundleNow: 'Rp 219.000',
+    pwBtnSingle: 'Buka Resep Lengkap · Rp 149.000',
+    pwBtnBundle: 'Buka Paket Lengkap · Rp 219.000',
+    pwNote: 'Langsung terbuka penuh di layar setelah pembayaran QRIS / E-Wallet / PayPal. Sekali bayar tanpa langganan.',
   },
 
   ja: {
@@ -562,7 +562,7 @@ function pad2(n) {
 function normalizeLocale(raw) {
   const s = String(raw || '').toLowerCase().trim();
   if (s.startsWith('en')) return 'en';
-  if (s.startsWith('ms') || s.startsWith('my')) return 'ms';
+  if (s === 'id' || s.startsWith('id-') || s === 'in' || s.startsWith('ms') || s.startsWith('my')) return 'id';
   if (s.startsWith('ja') || s.startsWith('jp')) return 'ja';
   if (s.startsWith('ko') || s.startsWith('kr')) return 'ko';
   return '';
@@ -704,9 +704,9 @@ function setLocale(nextLoc, { notifyPlatform = true } = {}) {
   // Swap default Korean sample names smoothly when testing non-KO locales if still untouched defaults
   if (norm !== 'ko' && state.input.self.name === '김민지' && state.input.partner.name === '박준호') {
     if (norm === 'en') { state.input.self.name = 'Minji'; state.input.partner.name = 'Junho'; }
-    if (norm === 'ms') { state.input.self.name = 'Aisyah'; state.input.partner.name = 'Adam'; }
+    if (norm === 'id') { state.input.self.name = 'Nadia'; state.input.partner.name = 'Dimas'; }
     if (norm === 'ja') { state.input.self.name = '美咲'; state.input.partner.name = '蓮'; }
-  } else if (norm === 'ko' && ['Minji', 'Aisyah', '美咲'].includes(state.input.self.name)) {
+  } else if (norm === 'ko' && ['Minji', 'Nadia', 'Aisyah', '美咲'].includes(state.input.self.name)) {
     state.input.self.name = '김민지';
     state.input.partner.name = '박준호';
   }
@@ -1187,7 +1187,7 @@ function renderMansePersonTableHtml(cols, labelTop, birthDisplay, personName, t)
                    <span class="ru-tile-hanja">${escapeHtml(c.stem.hanja)}</span>
                    <span class="ru-tile-sub">${escapeHtml(c.stem.sub)}</span>
                  </div>`
-              : `<div class="ru-tile el-unknown"><span class="ru-tile-hanja">—</span></div>`
+              : `<div class="ru-tile el-unknown"><span class="ru-tile-hanja">-</span></div>`
           )
           .join('')}
 
@@ -1199,7 +1199,7 @@ function renderMansePersonTableHtml(cols, labelTop, birthDisplay, personName, t)
                    <span class="ru-tile-hanja">${escapeHtml(c.branch.hanja)}</span>
                    <span class="ru-tile-sub">${escapeHtml(c.branch.sub)}</span>
                  </div>`
-              : `<div class="ru-tile el-unknown"><span class="ru-tile-hanja">—</span></div>`
+              : `<div class="ru-tile el-unknown"><span class="ru-tile-hanja">-</span></div>`
           )
           .join('')}
       </div>
@@ -1303,7 +1303,7 @@ function renderMatrixRowsHtml(cols, highlightCols, unknownText) {
                  <span class="ru-tile-hanja">${escapeHtml(c.stem.hanja)}</span>
                  <span class="ru-tile-sub">${escapeHtml(c.stem.sub)}</span>
                </div>`
-            : `<div class="ru-mtile el-unknown"><span class="ru-tile-hanja">—</span><span class="ru-tile-sub">${escapeHtml(unknownText)}</span></div>`
+            : `<div class="ru-mtile el-unknown"><span class="ru-tile-hanja">-</span><span class="ru-tile-sub">${escapeHtml(unknownText)}</span></div>`
         )
         .join('')}
     </div>
@@ -1315,7 +1315,7 @@ function renderMatrixRowsHtml(cols, highlightCols, unknownText) {
                  <span class="ru-tile-hanja">${escapeHtml(c.branch.hanja)}</span>
                  <span class="ru-tile-sub">${escapeHtml(c.branch.sub)}</span>
                </div>`
-            : `<div class="ru-mtile el-unknown"><span class="ru-tile-hanja">—</span><span class="ru-tile-sub">${escapeHtml(unknownText)}</span></div>`
+            : `<div class="ru-mtile el-unknown"><span class="ru-tile-hanja">-</span><span class="ru-tile-sub">${escapeHtml(unknownText)}</span></div>`
         )
         .join('')}
     </div>
@@ -1766,11 +1766,12 @@ function triggerPaywallCheckout() {
       krwOrig: 58000,
       krwBundle: 52900,
       usdSingle: 17.9,
-      myrSingle: 79,
+      idrSingle: 149000,
       jpySingle: 2680,
+      title: UI_I18N[state.locale]?.brandTitle || 'Guardian Reunion Saju Reading',
       titleKo: '나를 지키는 재회사주',
       titleEn: 'Guardian Reunion Saju Reading',
-      titleMs: 'Saju Pertemuan Semula (Reunion)',
+      titleId: 'Saju Balikan & Isi Hati Mantan (6 Bab)',
       titleJa: '私を守る復縁四柱推命',
       onUnlocked: (receipt) => unlockFullPrescription(receipt),
       onSuccess: (receipt) => unlockFullPrescription(receipt),
@@ -1826,10 +1827,13 @@ function initEvents() {
   });
 
   // Listen to GlobalPlatform locale / unlock broadcasts
-  window.addEventListener('gp:locale-changed', (e) => {
+  const onGpLoc = (e) => {
     const loc = e.detail?.locale || e.detail?.lang || e.detail;
     if (loc) setLocale(loc, { notifyPlatform: false });
-  });
+  };
+  window.addEventListener('gp:locale-changed', onGpLoc);
+  window.addEventListener('gp:locale-change', onGpLoc);
+  window.addEventListener('gp-locale-change', onGpLoc);
   window.addEventListener('gp:market-changed', (e) => {
     const loc = e.detail?.locale || e.detail?.lang;
     if (loc) setLocale(loc, { notifyPlatform: false });

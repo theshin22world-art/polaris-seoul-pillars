@@ -1,6 +1,6 @@
 {
   "packName": "Pure Odari Global K-Saju 9:16 Vertical Ad Creative & Motion Video Pack",
-  "generatedAt": "2026-12-14T16:56:09.460Z",
+  "generatedAt": "2026-12-15T02:42:31.087Z",
   "constitutionCompliance": {
     "zeroUnicodeEmojis": true,
     "zeroEmOrEnDashes": true,
@@ -9,7 +9,7 @@
     "safeZoneFormat": "9:16 Meta Reels / TikTok / YouTube Shorts (top 84px, bottom 148px physical safe margins at 1080x1920)"
   },
   "postersCount": 9,
-  "videosCount": 3,
+  "videosCount": 4,
   "posters": [
     {
       "id": "01_sera_love_us_en",
@@ -21,29 +21,29 @@
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 695798,
+      "fileSizeBytes": 697101,
       "headline": "Not vague zodiac fluff. The exact month & initial you meet.",
       "dialogue": "\"Save the manifestation talk. Your Spouse Palace already locked the month you two collide.\"",
-      "offer": "Free Chart Preview · Full 13-Ch $14.90 w/ Code",
+      "offer": "Free Preview · Full 13-Ch $17.90 (Code WELCOME3)",
       "cta": "Enter Birth Date : Unlock Exact Day",
       "psychologicalAngle": "Pattern Interrupt + Dark-Romance Visual Novel Intimacy + Zeigarnik Hyper-Specificity (exposes exact collision month 10 and initials J/K while blurring the exact solar day to force click-through without triggering generic AI skepticism)."
     },
     {
-      "id": "01_sera_love_my_ms",
+      "id": "01_sera_love_id_id",
       "product": "01_sera_love",
-      "market": "my_ms",
-      "lang": "ms",
-      "path": "/ad-creatives/posters/01_sera_love_my_ms.png",
-      "file": "public/ad-creatives/posters/01_sera_love_my_ms.png",
+      "market": "id_id",
+      "lang": "id",
+      "path": "/ad-creatives/posters/01_sera_love_id_id.png",
+      "file": "public/ad-creatives/posters/01_sera_love_id_id.png",
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 693528,
-      "headline": "Bukan ramalan bintang kabur. Bulan tepat & huruf awal jodoh anda.",
-      "dialogue": "\"Simpan ayat manis itu. Istana Pasangan anda sudah kunci bulan sebenar pertemuan kamu.\"",
-      "offer": "Pratonton Carta Percuma · 13 Bab Penuh RM 67",
-      "cta": "Masukkan Tarikh Lahir : Buka Hari Tepat",
-      "psychologicalAngle": "Localized Malay Direct-Response Curiosity Gap + Visual-Novel Intimacy (anchors concrete Bulan [10] and Huruf Awal [J / K] while locking Hari [??] behind birth-date entry at localized RM 67 anchor)."
+      "fileSizeBytes": 695820,
+      "headline": "Bukan ramalan zodiak samar. Bulan tepat & inisial nama jodohmu.",
+      "dialogue": "\"Simpan kata manis itu. Istana Pasanganmu sudah mengunci bulan pertemuan kalian.\"",
+      "offer": "Pratinjau Gratis · 13 Bab Rp 149.000 (WELCOME20K)",
+      "cta": "Masukkan Tanggal Lahir : Buka Tanggal Tepat",
+      "psychologicalAngle": "Localized Indonesian Direct-Response Curiosity Gap + Visual-Novel Intimacy (anchors concrete Bulan [10] and Inisial [J / K] while locking Tanggal [??] behind birth-date entry at localized Rp 149.000 anchor)."
     },
     {
       "id": "01_sera_love_jp_ja",
@@ -55,10 +55,10 @@
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 707932,
+      "fileSizeBytes": 708086,
       "headline": "曖昧な占いはもう終わり。 運命の相手と出会う月とイニシャル。",
       "dialogue": "「慰めは他で聞いて。あなたの配偶者宮には、二人が出会う月日まで刻まれているわ。」",
-      "offer": "無料命式プレビュー · 全13章フル鑑定 ¥2,280",
+      "offer": "無料命式プレビュー · 全13章フル鑑定 ¥2,680",
       "cta": "生年月日を入力して日付のロックを解除",
       "psychologicalAngle": "Japanese Precision Authority + Cold Noir Intimacy (contrasts vague fortune-telling against exact Day-Branch Spouse Palace astronomy, revealing October 2027 and initials J/K while gating exact day)."
     },
@@ -72,29 +72,29 @@
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 784525,
+      "fileSizeBytes": 785664,
       "headline": "Before you send that 2 AM text, check if tonight is a Clash week.",
       "dialogue": "\"Put your phone down. Texting during an Earthly Clash locks their defenses for good.\"",
-      "offer": "Free Cross-Pillar Scan · Full Reunion Rx $14.90 w/ Code",
+      "offer": "Free Cross-Pillar Scan · Full Reunion Rx $17.90 (WELCOME3)",
       "cta": "Check Our 2 Birth Dates : Reveal 5-Day Window",
       "psychologicalAngle": "Zero-Marketing Loss Aversion + Double-Bind Freeze + Relief/Curiosity Fusion (stops impulsive self-sabotage text via Clash Week warning, proves 78% Longing remains underneath, and locks the 5-day Golden Contact Window)."
     },
     {
-      "id": "02_guardian_reunion_my_ms",
+      "id": "02_guardian_reunion_id_id",
       "product": "02_guardian_reunion",
-      "market": "my_ms",
-      "lang": "ms",
-      "path": "/ad-creatives/posters/02_guardian_reunion_my_ms.png",
-      "file": "public/ad-creatives/posters/02_guardian_reunion_my_ms.png",
+      "market": "id_id",
+      "lang": "id",
+      "path": "/ad-creatives/posters/02_guardian_reunion_id_id.png",
+      "file": "public/ad-creatives/posters/02_guardian_reunion_id_id.png",
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 773795,
-      "headline": "Sebelum hantar mesej lewat malam, semak sama ada minggu ini Clash.",
-      "dialogue": "\"Letak telefon anda. Mesej sewaktu minggu Clash hanya mengunci pintu hatinya.\"",
-      "offer": "Imbasan Silang Percuma · Preskripsi Penuh RM 67",
-      "cta": "Semak 2 Tarikh Lahir : Buka 5 Hari Emas",
-      "psychologicalAngle": "Loss-Aversion Mistake Prevention + Emotional Validation (warns Malay audience against texting during Clash week while validating 78% hidden longing and locking the exact 5-day contact window)."
+      "fileSizeBytes": 779926,
+      "headline": "Sebelum chat mantan jam 2 pagi, cek apakah minggu ini minggu Clash.",
+      "dialogue": "\"Taruh HP kamu. Chat saat minggu Clash justru mengunci gengsi dan pertahanan hatinya.\"",
+      "offer": "Cek Silang Gratis · Laporan Rp 149.000 (WELCOME20K)",
+      "cta": "Cek 2 Tanggal Lahir : Buka 5 Hari Emas",
+      "psychologicalAngle": "Loss-Aversion Mistake Prevention + Emotional Validation (warns Indonesian audience against texting ex during Clash week while validating 78% hidden longing and locking the exact 5-day contact window)."
     },
     {
       "id": "02_guardian_reunion_jp_ja",
@@ -106,10 +106,10 @@
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 805429,
+      "fileSizeBytes": 805564,
       "headline": "深夜に連絡を送ってしまう前に。 今週が「冲」の警戒期か確認して。",
       "dialogue": "「今夜は送らないで。冲の週に連絡すると、相手の心の防衛線が完全に固まります。」",
-      "offer": "無料クロス命式診断 · 復縁処方フル鑑定 ¥2,280",
+      "offer": "無料クロス命式診断 · 復縁処方フル鑑定 ¥2,680",
       "cta": "二人の生年月日で復縁の5日間を開く",
       "psychologicalAngle": "High-Tension Midnight Loss Aversion + Hidden Stem Attachment Proof (addresses fear of permanent block/unread messages in Japan market while quantifying 78% hidden longing and locking the 5-day contact window)."
     },
@@ -123,29 +123,29 @@
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 651463,
+      "fileSizeBytes": 650849,
       "headline": "Stop asking ChatGPT your BaZi : it calculates your lunar boundary wrong.",
       "dialogue": "\"Born near a solar shift? Generic bots read a stranger's chart. Look at your real Fire overload.\"",
-      "offer": "Free True-Solar Audit · Full Master Reading $14.90 w/ Code",
+      "offer": "Free True-Solar Audit · Full Reading $17.90 (WELCOME3)",
       "cta": "Run True KASI Chart : Unlock 2027 Surge Month",
       "psychologicalAngle": "Elimination Method (disqualifies free ChatGPT via real solar-term boundary error) + Authority Shock ([WARNING : ELEMENT IMBALANCE] 62% Fire / 0% Water) + Dual Gain/Loss Curiosity Gap (2027 Wealth Surge vs Month 11 Relationship Trap)."
     },
     {
-      "id": "03_mz_monk_my_ms",
+      "id": "03_mz_monk_id_id",
       "product": "03_mz_monk",
-      "market": "my_ms",
-      "lang": "ms",
-      "path": "/ad-creatives/posters/03_mz_monk_my_ms.png",
-      "file": "public/ad-creatives/posters/03_mz_monk_my_ms.png",
+      "market": "id_id",
+      "lang": "id",
+      "path": "/ad-creatives/posters/03_mz_monk_id_id.png",
+      "file": "public/ad-creatives/posters/03_mz_monk_id_id.png",
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 640283,
-      "headline": "Berhenti tanya ChatGPT BaZi anda : kiraan sempadan suria itu salah.",
-      "dialogue": "\"Lahir dekat peralihan suria? Bot biasa baca carta orang lain. Lihat lebihan Api sebenar anda.\"",
-      "offer": "Audit Suria Sebenar Percuma · Bacaan Penuh RM 67",
-      "cta": "Semak Carta KASI Sebenar : Buka Bulan Rezeki",
-      "psychologicalAngle": "Competitor Elimination (invalidates free LLM BaZi errors) + Element Imbalance Diagnostic Alarm + Wealth Surge / Relationship Trap Asymmetry tailored for MY market."
+      "fileSizeBytes": 646118,
+      "headline": "Stop tanya Saju ke ChatGPT : hitungan batas kalender suryanya meleset.",
+      "dialogue": "\"Lahir dekat pergantian musim surya? Bot biasa baca bagan orang lain. Lihat lonjakan Api kamu.\"",
+      "offer": "Audit Surya Gratis · 10 Bab Rp 149.000 (WELCOME20K)",
+      "cta": "Cek Bagan KASI Asli : Buka Bulan Lonjakan",
+      "psychologicalAngle": "Competitor Elimination (invalidates free LLM Saju errors) + Element Imbalance Diagnostic Alarm + Wealth Surge / Relationship Trap Asymmetry tailored for Indonesia market."
     },
     {
       "id": "03_mz_monk_jp_ja",
@@ -157,10 +157,10 @@
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 671988,
+      "fileSizeBytes": 672342,
       "headline": "ChatGPTで四柱推命を見るな : 節入り時刻の計算がズレている。",
       "dialogue": "「節入りの前後に生まれたなら別人の命式だ。この火気62%の偏り、放置すると危ないぞ。」",
-      "offer": "無料真太陽時チェック · 本格四柱推命フル鑑定 ¥2,280",
+      "offer": "無料真太陽時チェック · 本格四柱推命フル鑑定 ¥2,680",
       "cta": "正確な節入り命式で2027年の急騰月を見る",
       "psychologicalAngle": "Elimination of Free LLM Substitute (exposes solar-term Setsuiri miscalculation in ChatGPT) + Blunt Master Monk Diagnostic Shock + 2027 Wealth Peak & November Trap Lock."
     }
@@ -177,7 +177,7 @@
       "height": 960,
       "aspectRatio": "9:16",
       "durationSeconds": 8.9,
-      "fileSizeBytes": 1602353,
+      "fileSizeBytes": 1482415,
       "choreography": {
         "act1_0_to_2_2s": "Pattern-interrupt hook headline reveal + live character portrait motion + character-by-character visual-novel typing dialogue",
         "act2_2_2_to_5_2s": "Real Four-Pillars astronomical chart & live diagnostic gauge animation (Spouse Palace / 78% Heart Thermometer / 5-Element Imbalance bars)",
@@ -197,7 +197,7 @@
       "height": 960,
       "aspectRatio": "9:16",
       "durationSeconds": 8.9,
-      "fileSizeBytes": 1428445,
+      "fileSizeBytes": 1426829,
       "choreography": {
         "act1_0_to_2_2s": "Pattern-interrupt hook headline reveal + live character portrait motion + character-by-character visual-novel typing dialogue",
         "act2_2_2_to_5_2s": "Real Four-Pillars astronomical chart & live diagnostic gauge animation (Spouse Palace / 78% Heart Thermometer / 5-Element Imbalance bars)",
@@ -217,7 +217,7 @@
       "height": 960,
       "aspectRatio": "9:16",
       "durationSeconds": 8.9,
-      "fileSizeBytes": 1146717,
+      "fileSizeBytes": 1147172,
       "choreography": {
         "act1_0_to_2_2s": "Pattern-interrupt hook headline reveal + live character portrait motion + character-by-character visual-novel typing dialogue",
         "act2_2_2_to_5_2s": "Real Four-Pillars astronomical chart & live diagnostic gauge animation (Spouse Palace / 78% Heart Thermometer / 5-Element Imbalance bars)",
@@ -225,6 +225,26 @@
       },
       "headline": "Stop asking ChatGPT your BaZi : it calculates your lunar boundary wrong.",
       "psychologicalAngle": "Elimination Method (disqualifies free ChatGPT via real solar-term boundary error) + Authority Shock ([WARNING : ELEMENT IMBALANCE] 62% Fire / 0% Water) + Dual Gain/Loss Curiosity Gap (2027 Wealth Surge vs Month 11 Relationship Trap)."
+    },
+    {
+      "id": "video_01_sera_id_id",
+      "sourceCreativeId": "01_sera_love_id_id",
+      "product": "01_sera_love",
+      "market": "id_id",
+      "path": "/ad-creatives/videos/video_01_sera_id_id.webm",
+      "file": "public/ad-creatives/videos/video_01_sera_id_id.webm",
+      "width": 540,
+      "height": 960,
+      "aspectRatio": "9:16",
+      "durationSeconds": 8.9,
+      "fileSizeBytes": 1475098,
+      "choreography": {
+        "act1_0_to_2_2s": "Pattern-interrupt hook headline reveal + live character portrait motion + character-by-character visual-novel typing dialogue",
+        "act2_2_2_to_5_2s": "Real Four-Pillars astronomical chart & live diagnostic gauge animation (Spouse Palace / 78% Heart Thermometer / 5-Element Imbalance bars)",
+        "act3_5_2_to_8_9s": "Zeigarnik blur lock pulse on exact date/window + Reels/TikTok safe-zone localized offer & ivory CTA slide-up with light sweep"
+      },
+      "headline": "Bukan ramalan zodiak samar. Bulan tepat & inisial nama jodohmu.",
+      "psychologicalAngle": "Localized Indonesian Direct-Response Curiosity Gap + Visual-Novel Intimacy (anchors concrete Bulan [10] and Inisial [J / K] while locking Tanggal [??] behind birth-date entry at localized Rp 149.000 anchor)."
     }
   ]
 }

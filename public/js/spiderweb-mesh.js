@@ -1,7 +1,7 @@
 // GLOBAL K-SAJU SPIDERWEB MESH ENGINE V1 (public/js/spiderweb-mesh.js)
 // 1. Unified Birth Profile Persistence & Cross-Funnel Auto-Hydration (luna_birth_profile_v1)
 // 2. 1-Tap Instant Reading Bar on Intro/Form Stages (zero re-typing across Sera, MZB, Reunion, Marriage)
-// 3. 3-Card "Connected Destiny Threads" Cross-Funnel Rail on Result Stages (KO / EN / MS / JA localized)
+// 3. 3-Card "Connected Destiny Threads" Cross-Funnel Rail on Result Stages (KO / EN / ID / JA localized)
 // 4. Multi-Touch Attribution Engine (luna_spider_attr_v1) attached automatically to /api/events & /api/checkout
 // Strict compliance with GEMINI.md Sec 5: zero emojis, zero em-dashes, zero text arrows, zero angle quotes, explicit px CSS.
 
@@ -47,7 +47,7 @@
     var params = new URLSearchParams(window.location.search);
     var q = (params.get('lang') || params.get('locale') || params.get('market') || '').toLowerCase();
     if (q.indexOf('en') === 0) return 'en';
-    if (q.indexOf('ms') === 0 || q.indexOf('my') === 0) return 'ms';
+    if (q === 'id' || q.indexOf('id-') === 0 || q === 'in' || q.indexOf('ms') === 0 || q.indexOf('my') === 0) return 'id';
     if (q.indexOf('ja') === 0 || q.indexOf('jp') === 0) return 'ja';
     if (q.indexOf('ko') === 0 || q.indexOf('kr') === 0) return 'ko';
 
@@ -55,10 +55,12 @@
       var gpLoc = window.GlobalPlatform && typeof window.GlobalPlatform.getLocale === 'function'
         ? window.GlobalPlatform.getLocale()
         : '';
-      if (gpLoc && ['ko', 'en', 'ms', 'ja'].indexOf(gpLoc) >= 0) return gpLoc;
+      if (gpLoc === 'ms') gpLoc = 'id';
+      if (gpLoc && ['ko', 'en', 'id', 'ja'].indexOf(gpLoc) >= 0) return gpLoc;
 
       var bodyLoc = (document.body && document.body.dataset && document.body.dataset.locale) || '';
-      if (bodyLoc && ['ko', 'en', 'ms', 'ja'].indexOf(bodyLoc) >= 0) return bodyLoc;
+      if (bodyLoc === 'ms') bodyLoc = 'id';
+      if (bodyLoc && ['ko', 'en', 'id', 'ja'].indexOf(bodyLoc) >= 0) return bodyLoc;
 
       var stored = (
         localStorage.getItem('gp_locale') ||
@@ -68,7 +70,7 @@
         ''
       ).toLowerCase();
       if (stored.indexOf('en') === 0) return 'en';
-      if (stored.indexOf('ms') === 0) return 'ms';
+      if (stored === 'id' || stored.indexOf('id-') === 0 || stored.indexOf('ms') === 0) return 'id';
       if (stored.indexOf('ja') === 0) return 'ja';
       if (stored.indexOf('ko') === 0) return 'ko';
     } catch (e) {}
@@ -499,7 +501,7 @@
   }
 
   /* ==========================================================================
-     3. CONNECTED DESTINY THREADS COPY & CROSS-TRAP MESH (KO / EN / MS / JA)
+     3. CONNECTED DESTINY THREADS COPY & CROSS-TRAP MESH (KO / EN / ID / JA)
      ========================================================================== */
   var COPY = {
     ko: {
@@ -580,42 +582,42 @@
         }
       }
     },
-    ms: {
-      quickBarLabel: 'Profil Tarikh Lahir Tersimpan',
-      quickBarCta: 'Bacaan Segera 1-Sentuhan (Tanpa Taip Semula)',
-      quickBarReunionCta: 'Isi Carta Saya Automatik & Semak Si Dia',
+    id: {
+      quickBarLabel: 'Profil Tanggal Lahir Tersimpan',
+      quickBarCta: 'Baca Instan 1-Klik (Tanpa Ketik Ulang)',
+      quickBarReunionCta: 'Isi Otomatis Sajuku & Cek Mantan Saja',
       meshKicker: 'CONNECTED DESTINY THREADS',
-      meshTitle: '3 Rangkaian Takdir Berkaitan Daripada Carta Lahir Anda',
-      meshSub: 'Tarikh dan waktu lahir anda dipautkan secara automatik supaya bacaan seterusnya dibuka serta-merta tanpa menaip semula.',
-      ctaOpen: 'Buka Segera Dengan Carta Saya',
+      meshTitle: '3 Jaring Takdir Terhubung dari Tanggal Lahir Kamu',
+      meshSub: 'Tanggal dan jam lahirmu otomatis terbawa sehingga bacaan berikutnya langsung terbuka dalam 1 klik tanpa ketik ulang.',
+      ctaOpen: 'Buka Langsung dengan Profil Sajuku',
       cards: {
         marriage: {
-          tag: 'POTRET ISTANA PASANGAN & TAHUN KAHWIN',
-          title: 'Saju Perkahwinan Takdir : Wajah & Kerjaya Jodoh',
-          hookFromSera: 'Selepas pertemuan pertama, bilakah anda benar-benar berkahwin? Semak bayangan wajah, kerjaya, gaji, dan bulan puncak perkahwinan.',
-          hookFromReunion: 'Adakah bekas kekasih itu jodoh Istana Pasangan sebenar anda, atau pasangan perkahwinan baru hadir pada 2027?',
-          hookFromMzb: 'Buka potret Istana Pasangan anda: aura wajah bakal pasangan, beza umur, radar kewangan 5 paksi, dan tahun perkahwinan.'
+          tag: 'POTRET ISTANA PASANGAN & KAPAN NIKAH',
+          title: 'Saju Pernikahan & Jodoh : Wajah & Karier Calon Pasangan',
+          hookFromSera: 'Setelah pertemuan pertama, kapan kamu benar-benar menikah? Cek aura wajah, karier, penghasilan Rupiah, dan bulan puncak pernikahanmu.',
+          hookFromReunion: 'Apakah mantanmu itu jodoh Istana Pasangan sejati, atau justru pasangan hidup barumu yang sesungguhnya hadir di 2027?',
+          hookFromMzb: 'Buka langsung Istana Pasangan di Pilar Harimu: aura wajah jodoh, selisih usia, radar finansial 5 sumbu, dan tahun pernikahan.'
         },
         sera: {
-          tag: 'CERITA 10 BABAK & TARIKH TEPAT',
-          title: 'Saju Cinta Sera : Tarikh Tepat & Huruf Awal Nama',
-          hookFromMarriage: 'Lihat kisah 10 babak, tarikh malam sebenar, kawasan pertemuan, dan dialog pertama hari anda berdua mula bertemu.',
-          hookFromReunion: 'Jika cinta baru terbuka dahulu, ketahui tarikh tepat, lokasi malam, dan huruf awal nama pasangan seterusnya.',
-          hookFromMzb: 'Ketahui tarikh kalendar tepat, waktu malam terbaik, dan huruf awal nama insan yang bakal hadir dalam hidup anda.'
+          tag: 'CERITA 10 ADEGAN & TANGGAL PASTI',
+          title: 'Takdir Cinta Sera : Tanggal Ketemu & Inisial Nama',
+          hookFromMarriage: 'Lihat 10 adegan pertemuan pertama, tanggal malam spesifik, area nongkrong Jakarta/Bandung, dan kalimat sapaan pertamanya.',
+          hookFromReunion: 'Kalau kisah cinta baru justru terbuka lebih dulu, cek tanggal pasti, lokasi ketemu, dan inisial nama jodoh barumu.',
+          hookFromMzb: 'Cek tanggal kalender spesifik, jam malam terbaik, dan inisial nama seseorang yang bakal bikin hatimu berdebar lagi.'
         },
         reunion: {
-          tag: 'TERMOMETER RINDU & 5 HARI KEEMASAN',
-          title: 'Saju Pertemuan Semula : Isi Hati Tersembunyi Si Dia',
-          hookFromSera: 'Masih teringat seseorang dari masa lalu? Ukur 5 tahap suhu rindu si dia dan 5 hari Waktu Keemasan untuk dihubungi.',
-          hookFromMarriage: 'Masih ada persoalan belum selesai dengan bekas kekasih? Bandingkan 8 aksara kedua-dua carta untuk kepastian penuh.',
-          hookFromMzb: 'Semak sama ada si dia masih menyimpan rasa rindu dalam diam serta tarikh 5 hari terbaik dalam tempoh 90 hari.'
+          tag: 'TERMOMETER RINDU & 5 HARI GOLDEN WINDOW',
+          title: 'Saju Balikan Mantan : Isi Hati Tersembunyi & Resep Chat',
+          hookFromSera: 'Masih kepikiran seseorang dari masa lalu? Ukur 5 tahap suhu rindu mantan dan 5 hari Golden Window untuk mulai chat lagi.',
+          hookFromMarriage: 'Masih ada cerita yang mengganjal dengan mantan? Bandingkan 8 karakter Saju kalian berdua untuk kepastian penuh.',
+          hookFromMzb: 'Cek apakah dia diam-diam masih kangen kamu malam ini serta 5 hari terbaik dalam 90 hari ke depan saat pertahanannya luluh.'
         },
         mzb: {
-          tag: '10 BAB TAKDIR HIDUP & LONJAKAN REZEKI',
-          title: 'Sami MZ Saju Asli : Lengkung Rezeki & Kerjaya 10 Tahun',
-          hookFromSera: 'Selain cinta, semak keseimbangan 5 elemen, bulan lonjakan rezeki 2027, puncak kerjaya, dan perangkap hubungan.',
-          hookFromMarriage: 'Lengkung Kemuncak Rezeki & Kerjaya 10 Tahun: lihat bagaimana aliran kewangan anda meningkat bersama takdir perkahwinan.',
-          hookFromReunion: 'Fahami mengapa kitaran lepas terasa berat melalui audit penuh 10 bab Empat Tiang dan radar risiko 2026 hingga 2029.'
+          tag: '10 BAB TAKDIR HIDUP & PUNCAK FINANSIAL',
+          title: 'Master Saju MZ : Kurva Rezeki & Karier 10 Tahun',
+          hookFromSera: 'Lebih dari sekadar asmara: cek keseimbangan 5 elemen, bulan lonjakan rezeki 2027, puncak karier, dan jebakan relasi.',
+          hookFromMarriage: 'Kurva Puncak Finansial & Karier 10 Tahun: lihat bagaimana hoki aset pribadimu melesat seiring garis waktu pernikahanmu.',
+          hookFromReunion: 'Pahami kenapa setahun terakhir terasa menguras emosi lewat audit lengkap 10 bab Empat Pilar Saju dan radar risiko 2026-2029.'
         }
       }
     },

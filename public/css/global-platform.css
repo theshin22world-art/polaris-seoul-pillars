@@ -885,92 +885,92 @@
 }
 
 /* ==========================================================================
-   6. POINT ⑤ AD-ACCOUNT BAN LANDMINE REMOVAL IN GLOBAL MODE (EN · MS · JA)
+   6. POINT ⑤ AD-ACCOUNT BAN LANDMINE REMOVAL IN GLOBAL MODE (EN · ID · JA)
    - Hide inflated fake review counts
    - Hide fake resetting urgency countdown timers
    - Hide free-pass cheat buttons unless ?qa_admin=1
    - Style PG-compliant ViBiVi Science Lab footer
    ========================================================================== */
 html[data-gp-locale="en"] #introReviewCount,
-html[data-gp-locale="ms"] #introReviewCount,
+html[data-gp-locale="id"] #introReviewCount,
 html[data-gp-locale="ja"] #introReviewCount,
 html[data-gp-locale="en"] .sr-rating-count,
-html[data-gp-locale="ms"] .sr-rating-count,
+html[data-gp-locale="id"] .sr-rating-count,
 html[data-gp-locale="ja"] .sr-rating-count,
 html[data-gp-locale="en"] .rv-rating-pill,
-html[data-gp-locale="ms"] .rv-rating-pill,
+html[data-gp-locale="id"] .rv-rating-pill,
 html[data-gp-locale="ja"] .rv-rating-pill,
 html[data-gp-locale="en"] #srFloatingToast,
-html[data-gp-locale="ms"] #srFloatingToast,
+html[data-gp-locale="id"] #srFloatingToast,
 html[data-gp-locale="ja"] #srFloatingToast,
 html[data-gp-locale="en"] .cred-grid,
-html[data-gp-locale="ms"] .cred-grid,
+html[data-gp-locale="id"] .cred-grid,
 html[data-gp-locale="ja"] .cred-grid,
 html[data-gp-locale="en"] [data-fake-counter],
-html[data-gp-locale="ms"] [data-fake-counter],
+html[data-gp-locale="id"] [data-fake-counter],
 html[data-gp-locale="ja"] [data-fake-counter] {
   display: none !important;
 }
 
 /* Hide fake resetting 00:17:00 / 00:19:59 countdown timers in Global Mode */
 html[data-gp-locale="en"] #countdownTimer,
-html[data-gp-locale="ms"] #countdownTimer,
+html[data-gp-locale="id"] #countdownTimer,
 html[data-gp-locale="ja"] #countdownTimer,
 html[data-gp-locale="en"] .countdown-box,
-html[data-gp-locale="ms"] .countdown-box,
+html[data-gp-locale="id"] .countdown-box,
 html[data-gp-locale="ja"] .countdown-box,
 html[data-gp-locale="en"] #srCountdown,
-html[data-gp-locale="ms"] #srCountdown,
+html[data-gp-locale="id"] #srCountdown,
 html[data-gp-locale="ja"] #srCountdown,
 html[data-gp-locale="en"] #teaserCountdown,
-html[data-gp-locale="ms"] #teaserCountdown,
+html[data-gp-locale="id"] #teaserCountdown,
 html[data-gp-locale="ja"] #teaserCountdown,
 html[data-gp-locale="en"] #discountStickyBar:not(.is-unlocked-banner),
-html[data-gp-locale="ms"] #discountStickyBar:not(.is-unlocked-banner),
+html[data-gp-locale="id"] #discountStickyBar:not(.is-unlocked-banner),
 html[data-gp-locale="ja"] #discountStickyBar:not(.is-unlocked-banner),
 html[data-gp-locale="en"] #exitTimerSub,
-html[data-gp-locale="ms"] #exitTimerSub,
+html[data-gp-locale="id"] #exitTimerSub,
 html[data-gp-locale="ja"] #exitTimerSub,
 html[data-gp-locale="en"] .sr-exit-timer,
-html[data-gp-locale="ms"] .sr-exit-timer,
+html[data-gp-locale="id"] .sr-exit-timer,
 html[data-gp-locale="ja"] .sr-exit-timer,
 html[data-gp-locale="en"] .ru-timer-box,
-html[data-gp-locale="ms"] .ru-timer-box,
+html[data-gp-locale="id"] .ru-timer-box,
 html[data-gp-locale="ja"] .ru-timer-box,
 html[data-gp-locale="en"] #reunionTimerVal,
-html[data-gp-locale="ms"] #reunionTimerVal,
+html[data-gp-locale="id"] #reunionTimerVal,
 html[data-gp-locale="ja"] #reunionTimerVal,
 html[data-gp-locale="en"] [data-countdown],
-html[data-gp-locale="ms"] [data-countdown],
+html[data-gp-locale="id"] [data-countdown],
 html[data-gp-locale="ja"] [data-countdown] {
   display: none !important;
 }
 
 /* Hide Free-Pass cheat buttons in Global Mode unless ?qa_admin=1 */
 html[data-gp-locale="en"]:not([data-gp-qa-admin="1"]) #btnPayInstant,
-html[data-gp-locale="ms"]:not([data-gp-qa-admin="1"]) #btnPayInstant,
+html[data-gp-locale="id"]:not([data-gp-qa-admin="1"]) #btnPayInstant,
 html[data-gp-locale="ja"]:not([data-gp-qa-admin="1"]) #btnPayInstant,
 html[data-gp-locale="en"]:not([data-gp-qa-admin="1"]) #simModalBackdrop,
-html[data-gp-locale="ms"]:not([data-gp-qa-admin="1"]) #simModalBackdrop,
+html[data-gp-locale="id"]:not([data-gp-qa-admin="1"]) #simModalBackdrop,
 html[data-gp-locale="ja"]:not([data-gp-qa-admin="1"]) #simModalBackdrop,
 html[data-gp-locale="en"]:not([data-gp-qa-admin="1"]) .sim-unlock-btn,
-html[data-gp-locale="ms"]:not([data-gp-qa-admin="1"]) .sim-unlock-btn,
+html[data-gp-locale="id"]:not([data-gp-qa-admin="1"]) .sim-unlock-btn,
 html[data-gp-locale="ja"]:not([data-gp-qa-admin="1"]) .sim-unlock-btn,
 html[data-gp-locale="en"]:not([data-gp-qa-admin="1"]) [data-free-pass],
-html[data-gp-locale="ms"]:not([data-gp-qa-admin="1"]) [data-free-pass],
+html[data-gp-locale="id"]:not([data-gp-qa-admin="1"]) [data-free-pass],
 html[data-gp-locale="ja"]:not([data-gp-qa-admin="1"]) [data-free-pass],
 html[data-gp-locale="en"]:not([data-gp-qa-admin="1"]) #btnFreePass,
-html[data-gp-locale="ms"]:not([data-gp-qa-admin="1"]) #btnFreePass,
+html[data-gp-locale="id"]:not([data-gp-qa-admin="1"]) #btnFreePass,
 html[data-gp-locale="ja"]:not([data-gp-qa-admin="1"]) #btnFreePass {
   display: none !important;
 }
 
 /* Replace KR-only domestic corporate registration block in Global Mode */
 html[data-gp-locale="en"] #yyFooterToggleBtn,
-html[data-gp-locale="ms"] #yyFooterToggleBtn,
+html[data-gp-locale="id"] #yyFooterToggleBtn,
 html[data-gp-locale="ja"] #yyFooterToggleBtn,
 html[data-gp-locale="en"] #yyFooterDetails,
-html[data-gp-locale="ms"] #yyFooterDetails,
+html[data-gp-locale="id"] #yyFooterDetails,
 html[data-gp-locale="ja"] #yyFooterDetails {
   display: none !important;
 }
@@ -988,7 +988,7 @@ html[data-gp-locale="ja"] #yyFooterDetails {
 }
 
 html[data-gp-locale="en"] .gp-compliance-footer,
-html[data-gp-locale="ms"] .gp-compliance-footer,
+html[data-gp-locale="id"] .gp-compliance-footer,
 html[data-gp-locale="ja"] .gp-compliance-footer {
   display: block;
 }

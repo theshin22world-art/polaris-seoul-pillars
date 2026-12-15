@@ -1,5 +1,5 @@
 // Verification Gate for Fated Marriage Saju Engine (Bot 880039 & /marriage)
-// Tests 8 diverse profiles across 4 locales (KO, EN, MS, JA), solar/lunar conversion,
+// Tests 8 diverse profiles across 4 locales (KO, EN, ID, JA), solar/lunar conversion,
 // known time vs timeUnknown 3-pillar handling, mirror byte-identity, and GEMINI.md Sec 5 symbol compliance.
 
 import assert from 'node:assert/strict';
@@ -112,7 +112,7 @@ const PROFILES = [
   },
 ];
 
-const LOCALES = ['ko', 'en', 'ms', 'ja'];
+const LOCALES = ['ko', 'en', 'id', 'ja'];
 const FORBIDDEN_CHARS_RE = /[\u2013\u2014\u2190-\u2199\u2039\u203A\u00AB\u00BB]|\p{Extended_Pictographic}/u;
 
 function assertSymbolClean(text, label) {
@@ -187,7 +187,7 @@ for (const prof of PROFILES) {
     // Verify Localized Currency Band
     if (loc === 'ko') assert.ok(rep.spouseProfile.incomeBand.includes('원'), 'KO income must use KRW 원');
     if (loc === 'en') assert.ok(rep.spouseProfile.incomeBand.includes('$'), 'EN income must use USD $');
-    if (loc === 'ms') assert.ok(rep.spouseProfile.incomeBand.includes('RM'), 'MS income must use MYR RM');
+    if (loc === 'id') assert.ok(rep.spouseProfile.incomeBand.includes('Rp'), 'ID income must use IDR Rp');
     if (loc === 'ja') assert.ok(rep.spouseProfile.incomeBand.includes('円'), 'JA income must use JPY 円');
 
     // Verify Symbol Constitution on generated payload
@@ -226,5 +226,9 @@ assert.equal(knownRep.pillarGrid[0].known, true);
 assert.equal(unknownRep.pillarGrid[0].known, false);
 assert.notDeepEqual(knownRep.elementPcts, unknownRep.elementPcts, '4-pillar vs 3-pillar element percentages must differ');
 assert.notDeepEqual(knownRep.wealthRadar, unknownRep.wealthRadar, '4-pillar vs 3-pillar wealth radar must differ');
+
+const legacyMsRep = buildMarriageReport({ ...PROFILES[0], locale: 'ms' });
+assert.equal(legacyMsRep.locale, 'id', 'Legacy ?lang=ms must alias cleanly to Bahasa Indonesia (id)');
+assert.ok(legacyMsRep.spouseProfile.incomeBand.includes('Rp'), 'Legacy ms alias must output IDR Rp');
 
 console.log('\nALL MARRIAGE SAJU VERIFICATION GATES PASSED 100%!');

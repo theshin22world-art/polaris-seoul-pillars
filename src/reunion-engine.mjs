@@ -1,6 +1,6 @@
 // GUARDIAN REUNION SAJU ENGINE (나를 지키는 재회사주 — Bot 880063 & /reunion)
 // 100% Real Astronomical 2-Person Saju Compatibility, Cross-Pillar Attraction/Collision Matrix,
-// 90-Day Transit Golden-Time Scanner, Emotional Thermometer, and Multi-Locale (KO/EN/MS/JA) Prescription Generator.
+// 90-Day Transit Golden-Time Scanner, Emotional Thermometer, and Multi-Locale (KO/EN/ID/JA) Prescription Generator.
 
 import {
   STEMS,
@@ -28,11 +28,11 @@ const PRODUCED_BY = { Fire: 'Wood', Earth: 'Fire', Metal: 'Earth', Water: 'Metal
 const CONTROLLED_BY = { Earth: 'Wood', Metal: 'Fire', Water: 'Earth', Wood: 'Metal', Fire: 'Water' };
 
 export const ELEMENT_META = {
-  Wood: { ko: '목', hanja: '木', en: 'Wood', ms: 'Kayu', ja: '木', css: 'wood' },
-  Fire: { ko: '화', hanja: '火', en: 'Fire', ms: 'Api', ja: '火', css: 'fire' },
-  Earth: { ko: '토', hanja: '土', en: 'Earth', ms: 'Tanah', ja: '土', css: 'earth' },
-  Metal: { ko: '금', hanja: '金', en: 'Metal', ms: 'Logam', ja: '金', css: 'metal' },
-  Water: { ko: '수', hanja: '水', en: 'Water', ms: 'Air', ja: '水', css: 'water' },
+  Wood: { ko: '목', hanja: '木', en: 'Wood', id: 'Kayu', ja: '木', css: 'wood' },
+  Fire: { ko: '화', hanja: '火', en: 'Fire', id: 'Api', ja: '火', css: 'fire' },
+  Earth: { ko: '토', hanja: '土', en: 'Earth', id: 'Tanah', ja: '土', css: 'earth' },
+  Metal: { ko: '금', hanja: '金', en: 'Metal', id: 'Logam', ja: '金', css: 'metal' },
+  Water: { ko: '수', hanja: '水', en: 'Water', id: 'Air', ja: '水', css: 'water' },
 };
 
 const DTF_DANGI_PROBE = new Intl.DateTimeFormat('en-US-u-ca-dangi', {
@@ -214,29 +214,29 @@ function computeYongsinElement(chart) {
 }
 
 const STEM_HAP_INFO = {
-  '0-5': { ko: '갑기합토(甲己合土)', en: 'Gap-Gi Earth Union', ms: 'Gabungan Tanah Gap-Gi', ja: '甲己合土' },
-  '5-0': { ko: '갑기합토(甲己合土)', en: 'Gap-Gi Earth Union', ms: 'Gabungan Tanah Gap-Gi', ja: '甲己合土' },
-  '1-6': { ko: '을경합금(乙庚合金)', en: 'Eul-Gyeong Metal Union', ms: 'Gabungan Logam Eul-Gyeong', ja: '乙庚合金' },
-  '6-1': { ko: '을경합금(乙庚合金)', en: 'Eul-Gyeong Metal Union', ms: 'Gabungan Logam Eul-Gyeong', ja: '乙庚合金' },
-  '2-7': { ko: '병신합수(丙辛合水)', en: 'Byeong-Sin Water Union', ms: 'Gabungan Air Byeong-Sin', ja: '丙辛合水' },
-  '7-2': { ko: '병신합수(丙辛合水)', en: 'Byeong-Sin Water Union', ms: 'Gabungan Air Byeong-Sin', ja: '丙辛合水' },
-  '3-8': { ko: '정임합목(丁壬合木)', en: 'Jeong-Im Wood Union', ms: 'Gabungan Kayu Jeong-Im', ja: '丁壬合木' },
-  '8-3': { ko: '정임합목(丁壬合木)', en: 'Jeong-Im Wood Union', ms: 'Gabungan Kayu Jeong-Im', ja: '丁壬合木' },
-  '4-9': { ko: '무계합화(戊癸合火)', en: 'Mu-Gye Fire Union', ms: 'Gabungan Api Mu-Gye', ja: '戊癸合火' },
-  '9-4': { ko: '무계합화(戊癸合火)', en: 'Mu-Gye Fire Union', ms: 'Gabungan Api Mu-Gye', ja: '戊癸合火' },
+  '0-5': { ko: '갑기합토(甲己合土)', en: 'Gap-Gi Earth Union', id: 'Harmoni Tanah Gap-Gi', ja: '甲己合土' },
+  '5-0': { ko: '갑기합토(甲己合土)', en: 'Gap-Gi Earth Union', id: 'Harmoni Tanah Gap-Gi', ja: '甲己合土' },
+  '1-6': { ko: '을경합금(乙庚合金)', en: 'Eul-Gyeong Metal Union', id: 'Harmoni Logam Eul-Gyeong', ja: '乙庚合金' },
+  '6-1': { ko: '을경합금(乙庚合金)', en: 'Eul-Gyeong Metal Union', id: 'Harmoni Logam Eul-Gyeong', ja: '乙庚合金' },
+  '2-7': { ko: '병신합수(丙辛合水)', en: 'Byeong-Sin Water Union', id: 'Harmoni Air Byeong-Sin', ja: '丙辛合水' },
+  '7-2': { ko: '병신합수(丙辛合水)', en: 'Byeong-Sin Water Union', id: 'Harmoni Air Byeong-Sin', ja: '丙辛合水' },
+  '3-8': { ko: '정임합목(丁壬合木)', en: 'Jeong-Im Wood Union', id: 'Harmoni Kayu Jeong-Im', ja: '丁壬合木' },
+  '8-3': { ko: '정임합목(丁壬合木)', en: 'Jeong-Im Wood Union', id: 'Harmoni Kayu Jeong-Im', ja: '丁壬合木' },
+  '4-9': { ko: '무계합화(戊癸合火)', en: 'Mu-Gye Fire Union', id: 'Harmoni Api Mu-Gye', ja: '戊癸合火' },
+  '9-4': { ko: '무계합화(戊癸合火)', en: 'Mu-Gye Fire Union', id: 'Harmoni Api Mu-Gye', ja: '戊癸合火' },
 };
 
 const PILLAR_COL_LABELS = {
   ko: ['시주', '일주', '월주', '년주'],
   en: ['Hour', 'Day', 'Month', 'Year'],
-  ms: ['Jam', 'Hari', 'Bulan', 'Tahun'],
+  id: ['Jam', 'Hari', 'Bulan', 'Tahun'],
   ja: ['時柱', '日柱', '月柱', '年柱'],
 };
 
 function normalizeLocale(raw) {
   const s = String(raw || 'ko').toLowerCase().trim();
   if (s.startsWith('en')) return 'en';
-  if (s.startsWith('ms') || s.startsWith('my')) return 'ms';
+  if (s === 'id' || s.startsWith('id-') || s === 'in' || s.startsWith('ms') || s.startsWith('my')) return 'id';
   if (s.startsWith('ja') || s.startsWith('jp')) return 'ja';
   return 'ko';
 }
@@ -300,7 +300,7 @@ function computeCrossPillarMatrix(selfResolved, partnerResolved, locale) {
     const subLabel = (item, elMeta) => {
       if (locale === 'ko') return `${item.ko} · ${elMeta.ko}`;
       if (locale === 'ja') return `${item.hanja} · ${elMeta.ja}`;
-      if (locale === 'ms') return `${item.en} · ${elMeta.ms}`;
+      if (locale === 'id') return `${item.en} · ${elMeta.id}`;
       return `${item.en} · ${elMeta.en}`;
     };
     return {
@@ -364,8 +364,8 @@ function computeCrossPillarMatrix(selfResolved, partnerResolved, locale) {
         const info = STEM_HAP_INFO[hapKey];
         const labelMap = {
           ko: `${colLabels[sCol]}·${colLabels[pCol]} ${info.ko}`,
-          en: `${colLabels[sCol]}–${colLabels[pCol]} ${info.en} (${sStem.hanja}${pStem.hanja})`,
-          ms: `${colLabels[sCol]}–${colLabels[pCol]} ${info.ms} (${sStem.hanja}${pStem.hanja})`,
+          en: `${colLabels[sCol]} / ${colLabels[pCol]} ${info.en} (${sStem.hanja}${pStem.hanja})`,
+          id: `${colLabels[sCol]} / ${colLabels[pCol]} ${info.id} (${sStem.hanja}${pStem.hanja})`,
           ja: `${colLabels[sCol]}・${colLabels[pCol]} ${info.ja}`,
         };
         attractions.push({
@@ -386,8 +386,8 @@ function computeCrossPillarMatrix(selfResolved, partnerResolved, locale) {
       if (YUKHAP_MAP[sBranch.idx] === pBranch.idx) {
         const labelMap = {
           ko: `${colLabels[sCol]}·${colLabels[pCol]} ${sBranch.ko}${pBranch.ko} 육합(${sBranch.hanja}${pBranch.hanja}合)`,
-          en: `${colLabels[sCol]}–${colLabels[pCol]} Six-Harmony (${sBranch.hanja}${pBranch.hanja}合)`,
-          ms: `${colLabels[sCol]}–${colLabels[pCol]} Harmoni Enam (${sBranch.hanja}${pBranch.hanja}合)`,
+          en: `${colLabels[sCol]} / ${colLabels[pCol]} Six-Harmony (${sBranch.hanja}${pBranch.hanja}合)`,
+          id: `${colLabels[sCol]} / ${colLabels[pCol]} Harmoni Enam (${sBranch.hanja}${pBranch.hanja}合)`,
           ja: `${colLabels[sCol]}・${colLabels[pCol]} ${sBranch.hanja}${pBranch.hanja}支合`,
         };
         attractions.push({
@@ -406,8 +406,8 @@ function computeCrossPillarMatrix(selfResolved, partnerResolved, locale) {
         // 3. Earthly Branch Three-Harmony (지지 삼합 반합)
         const labelMap = {
           ko: `${colLabels[sCol]}·${colLabels[pCol]} ${sBranch.ko}${pBranch.ko} 삼합(${sBranch.hanja}${pBranch.hanja}合)`,
-          en: `${colLabels[sCol]}–${colLabels[pCol]} Trine Harmony (${sBranch.hanja}${pBranch.hanja}合)`,
-          ms: `${colLabels[sCol]}–${colLabels[pCol]} Harmoni Tiga (${sBranch.hanja}${pBranch.hanja}合)`,
+          en: `${colLabels[sCol]} / ${colLabels[pCol]} Trine Harmony (${sBranch.hanja}${pBranch.hanja}合)`,
+          id: `${colLabels[sCol]} / ${colLabels[pCol]} Harmoni Tiga (${sBranch.hanja}${pBranch.hanja}合)`,
           ja: `${colLabels[sCol]}・${colLabels[pCol]} ${sBranch.hanja}${pBranch.hanja}三合`,
         };
         attractions.push({
@@ -428,8 +428,8 @@ function computeCrossPillarMatrix(selfResolved, partnerResolved, locale) {
       if (CHUNG_MAP[sBranch.idx] === pBranch.idx) {
         const labelMap = {
           ko: `${colLabels[sCol]}·${colLabels[pCol]} ${sBranch.ko}${pBranch.ko}충(${sBranch.hanja}${pBranch.hanja}沖)`,
-          en: `${colLabels[sCol]}–${colLabels[pCol]} Direct Clash (${sBranch.hanja}${pBranch.hanja}沖)`,
-          ms: `${colLabels[sCol]}–${colLabels[pCol]} Pertembungan (${sBranch.hanja}${pBranch.hanja}沖)`,
+          en: `${colLabels[sCol]} / ${colLabels[pCol]} Direct Clash (${sBranch.hanja}${pBranch.hanja}沖)`,
+          id: `${colLabels[sCol]} / ${colLabels[pCol]} Benturan (${sBranch.hanja}${pBranch.hanja}沖)`,
           ja: `${colLabels[sCol]}・${colLabels[pCol]} ${sBranch.hanja}${pBranch.hanja}冲`,
         };
         collisions.push({
@@ -450,8 +450,8 @@ function computeCrossPillarMatrix(selfResolved, partnerResolved, locale) {
       if (WONJIN_MAP[sBranch.idx] === pBranch.idx) {
         const labelMap = {
           ko: `${colLabels[sCol]}·${colLabels[pCol]} ${sBranch.ko}${pBranch.ko} 원진(${sBranch.hanja}${pBranch.hanja}怨嗔)`,
-          en: `${colLabels[sCol]}–${colLabels[pCol]} Emotional Misread (${sBranch.hanja}${pBranch.hanja} Wonjin)`,
-          ms: `${colLabels[sCol]}–${colLabels[pCol]} Salah Faham Halus (${sBranch.hanja}${pBranch.hanja} Wonjin)`,
+          en: `${colLabels[sCol]} / ${colLabels[pCol]} Emotional Misread (${sBranch.hanja}${pBranch.hanja} Wonjin)`,
+          id: `${colLabels[sCol]} / ${colLabels[pCol]} Salah Paham Halus (${sBranch.hanja}${pBranch.hanja} Wonjin)`,
           ja: `${colLabels[sCol]}・${colLabels[pCol]} ${sBranch.hanja}${pBranch.hanja}怨嗔`,
         };
         collisions.push({
@@ -641,7 +641,7 @@ function computeGoldenTimeWindow(selfChart, partnerChart, referenceDateInput, lo
   const fallbackTrigger = {
     ko: `${partnerChart.pillars.day.branch.ko}지 배우자궁 합(合)`,
     en: `${partnerChart.pillars.day.branch.hanja} Spouse-Palace Harmony`,
-    ms: `Harmoni Istana Pasangan ${partnerChart.pillars.day.branch.hanja}`,
+    id: `Harmoni Istana Pasangan ${partnerChart.pillars.day.branch.hanja}`,
     ja: `${partnerChart.pillars.day.branch.hanja}配偶者宮の合`,
   }[locale];
 
@@ -649,12 +649,12 @@ function computeGoldenTimeWindow(selfChart, partnerChart, referenceDateInput, lo
   const nextChanceMonths = 2 + ((pDayBranch + sDayStem + targetMonth) % 4); // 2 ~ 5 months
 
   const monthNamesEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const monthNamesMs = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+  const monthNamesId = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
   const formattedMonth = {
     ko: `${targetMonth}월`,
     en: monthNamesEn[targetMonth - 1],
-    ms: monthNamesMs[targetMonth - 1],
+    id: monthNamesId[targetMonth - 1],
     ja: `${targetMonth}月`,
   }[locale];
 
@@ -662,8 +662,8 @@ function computeGoldenTimeWindow(selfChart, partnerChart, referenceDateInput, lo
   const endD = goldenSlice[4];
   const formattedRange = {
     ko: `${startD.month}월 ${startD.day}일 ~ ${endD.month}월 ${endD.day}일 (피크 ${peakRec.month}월 ${peakRec.day}일)`,
-    en: `${monthNamesEn[startD.month - 1]} ${startD.day} – ${monthNamesEn[endD.month - 1]} ${endD.day} (Peak: ${monthNamesEn[peakRec.month - 1]} ${peakRec.day})`,
-    ms: `${startD.day} ${monthNamesMs[startD.month - 1]} – ${endD.day} ${monthNamesMs[endD.month - 1]} (Kemuncak: ${peakRec.day} ${monthNamesMs[peakRec.month - 1]})`,
+    en: `${monthNamesEn[startD.month - 1]} ${startD.day} to ${monthNamesEn[endD.month - 1]} ${endD.day} (Peak: ${monthNamesEn[peakRec.month - 1]} ${peakRec.day})`,
+    id: `${startD.day} ${monthNamesId[startD.month - 1]} s/d ${endD.day} ${monthNamesId[endD.month - 1]} (Puncak: ${peakRec.day} ${monthNamesId[peakRec.month - 1]})`,
     ja: `${startD.month}月${startD.day}日〜${endD.month}月${endD.day}日（ピーク：${peakRec.month}月${peakRec.day}日）`,
   }[locale];
 
@@ -698,12 +698,12 @@ const PARTNER_DM_MIND = [
       coreNeed: 'a calm signal of respect without blame or score-keeping',
       scriptCore: 'Passed by that place you once recommended and hoped your week has been treating you well.',
     },
-    ms: {
-      trait: 'Hari Gap-Kayu (甲木) — Maruah Sebagai Perisai',
-      outer: 'Secara luaran kelihatan sibuk dan tegas kerana sukar untuk menarik balik kata perpisahan.',
-      hesitationBlur: 'ego tercalar jika menghubungi dahulu tetapi anda sudah tawar hati',
-      coreNeed: 'isyarat hormat yang tenang tanpa menyalahkan sesiapa',
-      scriptCore: 'Teringat tempat yang awak pernah cadangkan dulu, harap minggu awak berjalan lancar.',
+    id: {
+      trait: 'Pilar Hari Gap-Kayu (甲木) · Gengsi Tinggi Sebagai Perisai',
+      outer: 'Dari luar kelihatan makin sibuk dan tegas karena gengsinya berat kalau harus menarik kembali kata putus.',
+      hesitationBlur: 'gengsinya runtuh kalau dia chat duluan tapi ternyata kamu sudah move on',
+      coreNeed: 'sinyal respek yang tenang tanpa menyalahkan siapa pun',
+      scriptCore: 'Tadi sempat lewat tempat yang pernah kamu rekomendasiin, semoga minggu kamu lancar terus ya.',
     },
     ja: {
       trait: 'プライドが心の支柱である甲木（きのえ）の日干',
@@ -729,12 +729,12 @@ const PARTNER_DM_MIND = [
       coreNeed: 'gentle warmth with zero pressure and emotional safety',
       scriptCore: 'The change in weather reminded me of you—no pressure to reply fast, just hoping you are well.',
     },
-    ms: {
-      trait: 'Hari Eul-Kayu (乙木) — Ingatan Yang Melingkar Lama',
-      outer: 'Tersenyum di hadapan orang ramai, namun sering membaca semula mesej lama apabila bersendirian pada waktu malam.',
-      hesitationBlur: 'takut kembali bersama hanya untuk terluka oleh kitaran yang sama',
-      coreNeed: 'suasana lembut tanpa desakan serta rasa selamat emosi',
-      scriptCore: 'Cuaca hari ini buat saya teringat awak—tiada tekanan, cuma harap awak sihat sahaja.',
+    id: {
+      trait: 'Pilar Hari Eul-Kayu (乙木) · Kenangan yang Sulit Lepas',
+      outer: 'Tetap ramah di depan teman-teman, tapi malam hari sering diam-diam baca ulang chat lama kalian.',
+      hesitationBlur: 'takut kalau balikan nanti bakal terluka lagi oleh masalah yang sama',
+      coreNeed: 'sapaan hangat tanpa tuntutan dan rasa aman secara emosional',
+      scriptCore: 'Cuaca belakangan berubah terus jadi sempat kepikiran kamu. Nggak usah buru-buru balas, semoga sehat selalu ya.',
     },
     ja: {
       trait: '絆の余韻を誰보다長く抱く乙木（きのと）の日干',
@@ -760,12 +760,12 @@ const PARTNER_DM_MIND = [
       coreNeed: 'a bright, light-hearted opening rather than a heavy interrogation',
       scriptCore: 'Saw something you used to love today and smiled—has your busy schedule calmed down lately?',
     },
-    ms: {
-      trait: 'Hari Byeong-Api (丙火) — Kehangatan Yang Merindui Cahaya',
-      outer: 'Kelihatan tegas ketika berpisah dalam emosi, tetapi kini paling merasai kekosongan tanpa kehadiran anda.',
-      hesitationBlur: 'bimbang langkah pertama kelihatan canggung atau terburu-buru',
-      coreNeed: 'pembuka bicara yang ringan dan cerah, bukannya perbincangan berat',
-      scriptCore: 'Ternampak sesuatu kegemaran awak hari ini—jadual sibuk awak dah reda sikit ke?',
+    id: {
+      trait: 'Pilar Hari Byeong-Api (丙火) · Kehampaan Setelah Emosi Reda',
+      outer: 'Sempat kelihatan tegas waktu putus karena emosi sesaat, tapi sekarang justru paling merasa kosong tanpa kamu.',
+      hesitationBlur: 'khawatir kalau mulai chat duluan bakal terasa canggung atau terkesan plin-plan',
+      coreNeed: 'pembuka obrolan yang ringan dan cerah, bukan bahasan berat',
+      scriptCore: 'Tadi nggak sengaja lihat hal favoritmu jadi senyum sendiri. Kerjaan sibukmu kemarin sudah mulai santai?',
     },
     ja: {
       trait: '情熱が引いた後に深い空白を感じる丙火（ひのえ）の日干',
@@ -791,12 +791,12 @@ const PARTNER_DM_MIND = [
       coreNeed: 'sincere, understated warmth and unhurried patience',
       scriptCore: 'As the dust settled, the moments I felt grateful for came back stronger than the hard ones. Hope you are well.',
     },
-    ms: {
-      trait: 'Hari Jeong-Api (丁火) — Bara Malam Yang Masih Menyala',
-      outer: 'Tenang menjalani rutin harian, tetapi mengulang semula perbualan terakhir setiap kali bersendirian di waktu malam.',
-      hesitationBlur: 'takut ditolak dengan dingin sekiranya menghantar mesej dahulu',
-      coreNeed: 'kehangatan ikhlas yang ringkas serta kesabaran tanpa mendesak',
-      scriptCore: 'Bila hati dah tenang sikit, kenangan yang baik lebih banyak teringat. Harap awak baik-baik sahaja.',
+    id: {
+      trait: 'Pilar Hari Jeong-Api (丁火) · Bara Rindu Tengah Malam',
+      outer: 'Siang hari tampak tenang menjalani aktivitas, tapi tiap lampu kamar mati selalu memutar ulang obrolan terakhir kalian.',
+      hesitationBlur: 'takut direspon dingin dan cuek kalau dia beranikan diri chat duluan',
+      coreNeed: 'kehangatan tulus yang singkat serta kesabaran tanpa mendesak',
+      scriptCore: 'Setelah pikiran lebih tenang, ternyata hal-hal baik dari kamu yang paling sering keingat. Semoga kamu baik-baik saja ya.',
     },
     ja: {
       trait: '消えたようで心の種火が最も長く残る丁火（ひのと）の日干',
@@ -822,12 +822,12 @@ const PARTNER_DM_MIND = [
       coreNeed: 'steady emotional composure and an easy, grounded topic to reply to',
       scriptCore: 'Remembered something practical I meant to ask—how have work and your energy been lately?',
     },
-    ms: {
-      trait: 'Hari Mu-Tanah (戊土) — Gunung Tenang Yang Sukar Melupakan',
-      outer: 'Lambat mempamerkan emosi pada awalnya, namun rasa rindu semakin berat apabila masa berlalu.',
-      hesitationBlur: 'risau kelihatan tidak bertanggungjawab tanpa kepastian penyelesaian',
-      coreNeed: 'kestabilan emosi dan topik perbualan harian yang bersahaja',
-      scriptCore: 'Teringat satu perkara yang nak ditanya dulu—kerja dan kesihatan awak macam mana sekarang?',
+    id: {
+      trait: 'Pilar Hari Mu-Tanah (戊土) · Gunung Pendiam yang Susah Move On',
+      outer: 'Awalnya tampak datar karena lambat memproses emosi, tapi makin lama justru rasa menyesalnya makin menumpuk berat.',
+      hesitationBlur: 'takut terlihat tidak bertanggung jawab kalau belum yakin masalah kemarin bisa beres',
+      coreNeed: 'sikap tenang yang stabil dan topik praktis sehari-hari yang gampang dibalas',
+      scriptCore: 'Tiba-tiba keingat satu hal yang kemarin sempat mau kutanyain. Kerjaan dan kondisi kamu belakangan gimana?',
     },
     ja: {
       trait: '山のように寡黙でも情が深く残る戊土（つちのえ）の日干',
@@ -853,12 +853,12 @@ const PARTNER_DM_MIND = [
       coreNeed: 'gentle everyday care that feels safe and welcoming',
       scriptCore: 'The evening air reminded me of our usual walk—stay warm and take good care this week.',
     },
-    ms: {
-      trait: 'Hari Gi-Tanah (己土) — Merindui Kemesraan Yang Biasa',
-      outer: 'Rutin kecil harian masih mengingatkan tentang anda, meninggalkan rasa sunyi setiap kali pulang ke rumah.',
-      hesitationBlur: 'terlalu memikirkan ayat agar luka lama tidak terbuka semula',
-      coreNeed: 'ucapan prihatin yang lembut dan menenangkan hati',
-      scriptCore: 'Angin petang ini ingatkan jalan yang kita selalu lalu—jaga diri dan kesihatan ya.',
+    id: {
+      trait: 'Pilar Hari Gi-Tanah (己土) · Merindukan Kehangatan yang Akrab',
+      outer: 'Kebiasaan kecil sehari-hari masih mengingatkan dia padamu, bikin hati terasa sepi tiap perjalanan pulang.',
+      hesitationBlur: 'kebanyakan mikir memilih kata supaya kekecewaan lama nggak kebuka lagi',
+      coreNeed: 'perhatian kecil yang tulus, hangat, dan menenangkan',
+      scriptCore: 'Angin sore hari ini ngingetin jalan yang biasa kita lewatin bareng. Jaga kesehatan dan jangan telat makan ya.',
     },
     ja: {
       trait: '慣れ親しんだ温もりを忘れられない己土（つちのと）の日干',
@@ -884,12 +884,12 @@ const PARTNER_DM_MIND = [
       coreNeed: 'a crisp, practical reason to reply rather than heavy emotional pleading',
       scriptCore: 'Quick check-in—just wondered how that matter you mentioned last month ended up.',
     },
-    ms: {
-      trait: 'Hari Gyeong-Logam (庚金) — Tegas Di Luar, Setia Di Dalam',
-      outer: 'Nampak tegas ketika membuat keputusan, namun dalam diam menyesali kata-kata yang terlalu keras.',
-      hesitationBlur: 'tiada alasan atau sebab praktikal untuk memulakan semula perbualan',
-      coreNeed: 'sebab ringkas yang kemas dan matang tanpa rayuan emosi berlebihan',
-      scriptCore: 'Saja tanya sekejap—urusan yang awak pernah cerita dulu dah selesai dengan baik ke?',
+    id: {
+      trait: 'Pilar Hari Gyeong-Logam (庚金) · Tegas di Luar, Setia di Dalam',
+      outer: 'Waktu putus kelihatan menarik garis tegas, padahal dalam hati terus menyesali ucapannya yang terlalu keras.',
+      hesitationBlur: 'belum menemukan alasan praktis yang pas buat melewati batas yang dia buat sendiri',
+      coreNeed: 'alasan singkat yang rapi dan dewasa tanpa drama emosional panjang',
+      scriptCore: 'Mau nanya sebentar, urusan yang waktu itu sempat kamu ceritain bulan lalu sudah beres dengan lancar?',
     },
     ja: {
       trait: '鋭く見えても一度結んだ縁に義理堅い庚金（かのえ）の日干',
@@ -915,12 +915,12 @@ const PARTNER_DM_MIND = [
       coreNeed: 'seeing you poised and thriving, paired with a tasteful, low-stakes compliment',
       scriptCore: 'Thought of your taste on something today and wanted to say hi—hope life has been peaceful lately.',
     },
-    ms: {
-      trait: 'Hari Sin-Logam (辛金) — Perisai Halus Menyembunyikan Rindu',
-      outer: 'Membina dinding dingin supaya tidak terluka, padahal paling peka memerhati perubahan profil anda.',
-      hesitationBlur: 'takut harga diri terluka teruk sekiranya mesej tidak dilayan',
-      coreNeed: 'melihat anda tenang dan terurus, disertai sapaan halus yang menghargai citarasanya',
-      scriptCore: 'Teringat citarasa awak tentang sesuatu hari ini—harap hari-hari awak tenang belakangan ini.',
+    id: {
+      trait: 'Pilar Hari Sin-Logam (辛金) · Perisai Dingin Penutup Rasa Kangen',
+      outer: 'Sengaja pasang tembok dingin biar nggak sakit hati, padahal dia yang paling peka ngecek perubahan foto profil dan story kamu.',
+      hesitationBlur: 'takut harga dirinya hancur kalau dia mulai duluan tapi dicuekin',
+      coreNeed: 'melihat kamu tampil rapi dan bahagia, ditambah sapaan halus yang menghargai seleranya',
+      scriptCore: 'Tadi kepikiran selera kamu soal sesuatu dan pengen nyapa sebentar. Semoga hari-harimu tenang belakangan ini.',
     },
     ja: {
       trait: '繊細で凛とした防御壁の裏に傷を隠す辛金（かのと）の日干',
@@ -946,12 +946,12 @@ const PARTNER_DM_MIND = [
       coreNeed: 'spacious freedom without pressure for labels, timed gently in the evening',
       scriptCore: 'Quiet night air made me wonder how you have been—no rush to answer, just wishing you a restful evening.',
     },
-    ms: {
-      trait: 'Hari Im-Air (壬水) — Lautan Tenang Dengan Arus Rindu Di Dasar',
-      outer: 'Nampak bersahaja di luar, tetapi memendam rindu seorang diri tanpa menceritakan kepada sesiapa.',
-      hesitationBlur: 'sedar bahawa sebaik perasaan dibuka, gelombang emosi sukar dikawal',
-      coreNeed: 'ruang bebas tanpa desakan jawapan segera, terutamanya pada waktu malam yang tenang',
-      scriptCore: 'Malam yang tenang buat saya teringat awak—tak perlu balas segera, semoga malam awak damai.',
+    id: {
+      trait: 'Pilar Hari Im-Air (壬水) · Permukaan Tenang, Ombak Rindu di Dasar',
+      outer: 'Di luar kelihatan santai bergaul seperti biasa, tapi memendam rasa kangen sendirian tanpa cerita ke satu teman pun.',
+      hesitationBlur: 'sadar kalau perasaannya dibuka sedikit saja, gelombang rindunya bakal sulit ditahan',
+      coreNeed: 'ruang lega tanpa desakan status, dikirim lembut pada malam yang tenang',
+      scriptCore: 'Udara malam ini tenang banget jadi sempat kepikiran kabar kamu. Santai aja balasnya, selamat istirahat malam ini ya.',
     },
     ja: {
       trait: '深い海のように本音を秘めて夜ごとに揺れる壬水（みずのえ）の日干',
@@ -977,12 +977,12 @@ const PARTNER_DM_MIND = [
       coreNeed: 'a tender sign that there is no resentment left between you',
       scriptCore: 'A song we used to listen to came on today and made me smile—hope your days have been gentle.',
     },
-    ms: {
-      trait: 'Hari Gye-Air (癸水) — Embun Halus Yang Sarat Kenangan',
-      outer: 'Satu lagu atau suasana mudah mengembalikan ingatan tentang anda; di dalam hati, kisah ini belum berakhir.',
-      hesitationBlur: 'takut anda sudah benar-benar melangkah ke kehidupan baharu tanpanya',
-      coreNeed: 'tanda lembut bahawa tiada dendam atau kemarahan yang tersisa',
-      scriptCore: 'Terdengar lagu yang kita selalu dengar dulu dan tersenyum sekejap—harap awak sentiasa tenang.',
+    id: {
+      trait: 'Pilar Hari Gye-Air (癸水) · Embun Pagi yang Penuh Ingatan',
+      outer: 'Satu lagu atau aroma hujan saja langsung bikin ingatannya tentangmu hidup lagi; di dalam hatinya cerita kalian belum selesai.',
+      hesitationBlur: 'diam-diam takut kamu sudah benar-benar bahagia di hidup baru tanpanya',
+      coreNeed: 'tanda hangat bahwa sudah tidak ada rasa marah atau dendam di antara kalian',
+      scriptCore: 'Tadi lagu yang dulu sering kita dengerin bareng tiba-tiba keputar dan bikin senyum. Semoga kamu sehat dan tenang terus ya.',
     },
     ja: {
       trait: '小さな記憶ひとつで心が潤み揺れる癸水（みずのと）の日干',
@@ -997,7 +997,7 @@ const PARTNER_DM_MIND = [
 const THERMOMETER_STAGES = {
   ko: ['정리', '무심', '미련', '그리움', '재회 희망'],
   en: ['Moving On', 'Guarded', 'Lingering', 'Deep Longing', 'Hoping to Reunite'],
-  ms: ['Mula Reda', 'Dingin Luaran', 'Masih Terikat', 'Rindu Mendalam', 'Harapan Bertaut'],
+  id: ['Mulai Move On', 'Jaga Jarak', 'Gagal Move On', 'Kangen Berat', 'Pengen Balikan'],
   ja: ['整理', '無心', '未練', '恋しさ', '復縁希望'],
 };
 
@@ -1016,12 +1016,12 @@ const THERMOMETER_CALLOUTS = {
     'Still thinking of you at night',
     'Waiting for a sign to restart',
   ],
-  ms: [
-    'Memendam rasa jauh di dalam',
-    'Berlindung di sebalik sikap tenang',
-    'Diam-diam mencari jejak anda',
-    'Masih mengingati anda',
-    'Menunggu ruang untuk kembali',
+  id: [
+    'Memendam perasaan jauh di dalam',
+    'Pura-pura kuat di balik sikap dingin',
+    'Diam-diam masih kepoin jejakmu',
+    'Masih sering keingat kamu tiap malam',
+    'Menunggu celah aman buat mulai lagi',
   ],
   ja: [
     '感情を奥深くに押し込めている',
@@ -1046,11 +1046,11 @@ const YONGSIN_RX = {
       itemToClear: 'Dried flowers, stopped watches, or cluttered paper receipts near your bedside',
       vibe: 'Fresh, sunlit profile photo showing natural forward momentum',
     },
-    ms: {
-      color: 'Hijau Pudina & Hijau Zaitun',
-      direction: 'Tingkap menghadap Timur atau kafe berunsur kayu dan tumbuhan',
-      itemToClear: 'Bunga kering, jam terhenti, atau resit lama di tepi katil anda',
-      vibe: 'Gambar profil segar dengan cahaya semula jadi yang tenang',
+    id: {
+      color: 'Hijau Mint & Olive Green',
+      direction: 'Jendela menghadap Timur atau kafe bernuansa kayu dan tanaman hijau',
+      itemToClear: 'Bunga kering, jam mati, atau tumpukan struk lama di dekat tempat tidurmu',
+      vibe: 'Foto profil cerah dengan cahaya pagi alami yang segar',
     },
     ja: {
       color: 'フォレストミント・オリーブグリーン',
@@ -1072,11 +1072,11 @@ const YONGSIN_RX = {
       itemToClear: 'Crumpled old notes in dark drawers and clutter blocking your entryway',
       vibe: 'Warm-toned lighting that highlights effortless vitality',
     },
-    ms: {
-      color: 'Koral Ros & Merah Burgundy Hangat',
-      direction: 'Arah Selatan atau ruang dengan pencahayaan lampu hangat',
-      itemToClear: 'Nota lama yangonyok di dalam laci gelap serta kasut berselerak di pintu masuk',
-      vibe: 'Cahaya hangat yang menyerlahkan senyuman tenang dan aura hidup',
+    id: {
+      color: 'Rose Coral & Merah Burgundy Hangat',
+      direction: 'Arah Selatan atau lounge dengan pencahayaan lampu kuning hangat',
+      itemToClear: 'Catatan lama yang kusut di dalam laci gelap serta sepatu berantakan di pintu masuk',
+      vibe: 'Pencahayaan hangat yang memancarkan senyum tenang dan energi positif',
     },
     ja: {
       color: 'ローズコーラル・ウォームバーガンディ',
@@ -1098,11 +1098,11 @@ const YONGSIN_RX = {
       itemToClear: 'Chipped mugs and unused old gift boxes gathering dust',
       vibe: 'Grounded, unhurried calm that radiates emotional stability',
     },
-    ms: {
-      color: 'Ivori Lembut & Emas Champagne',
-      direction: 'Kawasan tengah yang biasa dikunjungi atau ruang rona kuning air yang tenang',
-      itemToClear: 'Cawan sumbing dan kotak hadiah lama yang berhabuk',
-      vibe: 'Ketenangan harian yang stabil dan matang tanpa kegelisahan',
+    id: {
+      color: 'Soft Ivory & Champagne Gold',
+      direction: 'Area favorit yang tenang seperti kafe bernuansa krem dan keramik hangat',
+      itemToClear: 'Gelas retak serta kotak kado lama berdebu yang tidak terpakai',
+      vibe: 'Ketenangan dewasa yang rapi, stabil, dan bebas kesan galau',
     },
     ja: {
       color: 'ソフトアイボリー・シャンパンゴールド',
@@ -1124,11 +1124,11 @@ const YONGSIN_RX = {
       itemToClear: 'Anxious chat screenshots in your phone gallery and smudges on your bedroom mirror',
       vibe: 'Clean, poised silhouette with understated confidence',
     },
-    ms: {
-      color: 'Putih Bersih & Perak Mutiara',
-      direction: 'Arah Barat atau ruang minimalis dengan pemandangan terbuka',
-      itemToClear: 'Tangkap layar mesej lama yang memenatkan dalam telefon serta cermin bilik yang kabur',
-      vibe: 'Gaya kemas dan elegan yang memancarkan keyakinan diri',
+    id: {
+      color: 'Putih Bersih & Silver Pearl',
+      direction: 'Arah Barat atau ruangan minimalis dengan pemandangan terbuka',
+      itemToClear: 'Screenshot chat lama yang menguras emosi di galeri HP serta cermin kamar yang buram',
+      vibe: 'Siluet rapi dan elegan yang memancarkan rasa percaya diri',
     },
     ja: {
       color: 'クリスプホワイト・シルバーパール',
@@ -1150,11 +1150,11 @@ const YONGSIN_RX = {
       itemToClear: 'Unwashed bedding and late-night notification triggers that fuel overthinking',
       vibe: 'Quiet, mysterious composure that invites curiosity rather than explaining everything',
     },
-    ms: {
-      color: 'Biru Malam (Midnight Navy) & Hitam Obsidian',
-      direction: 'Arah Utara, laluan tepi air, atau tingkap malam yang sunyi',
-      itemToClear: 'Cadar lama yang belum ditukar dan notifikasi lewat malam yang mencetuskan resah',
-      vibe: 'Ketenangan misteri yang membuat si dia tertanya-tanya perkembangan anda',
+    id: {
+      color: 'Midnight Navy & Hitam Obsidian',
+      direction: 'Arah Utara, area tepi air/pantai, atau jendela malam yang tenang',
+      itemToClear: 'Sprei lama yang belum diganti dan notifikasi akun kedua yang memicu overthinking tengah malam',
+      vibe: 'Ketenangan misterius yang bikin dia penasaran sama kabarmu sekarang',
     },
     ja: {
       color: 'ミッドナイトネイビー・オブシディアンブラック',
@@ -1166,18 +1166,18 @@ const YONGSIN_RX = {
 };
 
 const OPTIMAL_HOUR_SLOTS = [
-  { branchIdx: 0, ko: '자시 직전 밤 22:40 ~ 23:30', en: '10:40 PM – 11:30 PM', ms: '10:40 malam – 11:30 malam', ja: '夜 22:40〜23:30' },
-  { branchIdx: 1, ko: '밤 21:50 ~ 22:40', en: '9:50 PM – 10:40 PM', ms: '9:50 malam – 10:40 malam', ja: '夜 21:50〜22:40' },
-  { branchIdx: 2, ko: '아침 08:10 ~ 09:00', en: '8:10 AM – 9:00 AM', ms: '8:10 pagi – 9:00 pagi', ja: '朝 08:10〜09:00' },
-  { branchIdx: 3, ko: '저녁 20:15 ~ 21:15', en: '8:15 PM – 9:15 PM', ms: '8:15 malam – 9:15 malam', ja: '夜 20:15〜21:15' },
-  { branchIdx: 4, ko: '오후 17:30 ~ 18:30', en: '5:30 PM – 6:30 PM', ms: '5:30 petang – 6:30 petang', ja: '夕方 17:30〜18:30' },
-  { branchIdx: 5, ko: '오후 16:00 ~ 17:10', en: '4:00 PM – 5:10 PM', ms: '4:00 petang – 5:10 petang', ja: '午後 16:00〜17:10' },
-  { branchIdx: 6, ko: '오후 14:10 ~ 15:10', en: '2:10 PM – 3:10 PM', ms: '2:10 petang – 3:10 petang', ja: '午後 14:10〜15:10' },
-  { branchIdx: 7, ko: '점심 직후 12:30 ~ 13:20', en: '12:30 PM – 1:20 PM', ms: '12:30 tengah hari – 1:20 petang', ja: '昼 12:30〜13:20' },
-  { branchIdx: 8, ko: '오전 10:20 ~ 11:20', en: '10:20 AM – 11:20 AM', ms: '10:20 pagi – 11:20 pagi', ja: '午前 10:20〜11:20' },
-  { branchIdx: 9, ko: '오전 09:10 ~ 10:00', en: '9:10 AM – 10:00 AM', ms: '9:10 pagi – 10:00 pagi', ja: '午前 09:10〜10:00' },
-  { branchIdx: 10, ko: '저녁 19:20 ~ 20:10', en: '7:20 PM – 8:10 PM', ms: '7:20 malam – 8:10 malam', ja: '夜 19:20〜20:10' },
-  { branchIdx: 11, ko: '밤 21:10 ~ 22:10', en: '9:10 PM – 10:10 PM', ms: '9:10 malam – 10:10 malam', ja: '夜 21:10〜22:10' },
+  { branchIdx: 0, ko: '자시 직전 밤 22:40 ~ 23:30', en: '10:40 PM to 11:30 PM', id: '22.40 s/d 23.30 WIB (malam)', ja: '夜 22:40〜23:30' },
+  { branchIdx: 1, ko: '밤 21:50 ~ 22:40', en: '9:50 PM to 10:40 PM', id: '21.50 s/d 22.40 WIB (malam)', ja: '夜 21:50〜22:40' },
+  { branchIdx: 2, ko: '아침 08:10 ~ 09:00', en: '8:10 AM to 9:00 AM', id: '08.10 s/d 09.00 WIB (pagi)', ja: '朝 08:10〜09:00' },
+  { branchIdx: 3, ko: '저녁 20:15 ~ 21:15', en: '8:15 PM to 9:15 PM', id: '20.15 s/d 21.15 WIB (malam)', ja: '夜 20:15〜21:15' },
+  { branchIdx: 4, ko: '오후 17:30 ~ 18:30', en: '5:30 PM to 6:30 PM', id: '17.30 s/d 18.30 WIB (sore)', ja: '夕方 17:30〜18:30' },
+  { branchIdx: 5, ko: '오후 16:00 ~ 17:10', en: '4:00 PM to 5:10 PM', id: '16.00 s/d 17.10 WIB (sore)', ja: '午後 16:00〜17:10' },
+  { branchIdx: 6, ko: '오후 14:10 ~ 15:10', en: '2:10 PM to 3:10 PM', id: '14.10 s/d 15.10 WIB (siang)', ja: '午後 14:10〜15:10' },
+  { branchIdx: 7, ko: '점심 직후 12:30 ~ 13:20', en: '12:30 PM to 1:20 PM', id: '12.30 s/d 13.20 WIB (siang)', ja: '昼 12:30〜13:20' },
+  { branchIdx: 8, ko: '오전 10:20 ~ 11:20', en: '10:20 AM to 11:20 AM', id: '10.20 s/d 11.20 WIB (pagi)', ja: '午前 10:20〜11:20' },
+  { branchIdx: 9, ko: '오전 09:10 ~ 10:00', en: '9:10 AM to 10:00 AM', id: '09.10 s/d 10.00 WIB (pagi)', ja: '午前 09:10〜10:00' },
+  { branchIdx: 10, ko: '저녁 19:20 ~ 20:10', en: '7:20 PM to 8:10 PM', id: '19.20 s/d 20.10 WIB (malam)', ja: '夜 19:20〜20:10' },
+  { branchIdx: 11, ko: '밤 21:10 ~ 22:10', en: '9:10 PM to 10:10 PM', id: '21.10 s/d 22.10 WIB (malam)', ja: '夜 21:10〜22:10' },
 ];
 
 function buildActionRules(selfVoc, partnerVoc, breakupStatus, partnerTenGodGroup, goldenTime, locale) {
@@ -1255,35 +1255,35 @@ function buildActionRules(selfVoc, partnerVoc, breakupStatus, partnerTenGodGroup
     ];
   }
 
-  if (locale === 'ms') {
+  if (locale === 'id') {
     const r1Map = {
       recent: {
-        title: `Jangan hubungi ${pName} secara tergesa-gesa sekarang`,
-        visible: `${sName}, memandangkan perpisahan baru sahaja berlaku, emosi ${pName} masih menegang. Menghubungi sekarang hanya akan mengingatkan punca pertengkaran.`,
-        blur1: `berhenti memeriksa media sosialnya dan kekalkan ruang tenang sehingga Waktu Emas ${goldenTime.monthLabel}`,
-        mid: 'Barulah ',
-        blur2: `${pName} mula merasai kehilangan anda terlebih dahulu`,
+        title: `Jangan buru-buru chat ${pName} sekarang`,
+        visible: `${sName}, karena kalian baru saja putus, pertahanan emosi ${pName} masih kaku. Kalau kamu memaksa chat sekarang, dia malah cuma teringat alasan bertengkar kemarin.`,
+        blur1: `berhenti kepoin sosmed dia dan jaga jeda tenang sampai Golden Window ${goldenTime.monthLabel}`,
+        mid: 'Dengan begitu, ',
+        blur2: `${pName} justru bakal duluan merasa kehilangan kamu`,
       },
       still_talking: {
-        title: `Jangan beri layanan penuh seolah-olah tiada apa berlaku`,
-        visible: `${sName}, masih berhubung dengan ${pName} adalah petanda baik, tetapi jika anda sentiasa bersedia setiap masa, si dia akan menangguhkan keputusan untuk kembali.`,
-        blur1: `jarakkan sedikit masa balasan dan elakkan perbualan emosi lewat malam`,
-        mid: 'Barulah ',
-        blur2: `${pName} berasa bimbang kehilangan anda sepenuhnya`,
+        title: `Jangan kasih perhatian penuh seolah masih pacaran`,
+        visible: `${sName}, masih bisa chat sama ${pName} itu sinyal bagus, tapi kalau kamu selalu siap sedia kapan pun, dia malah menunda keputusan buat balikan resmi.`,
+        blur1: `beri jeda balas 1,5x lebih santai dan akhiri duluan obrolan baper lewat jam 11 malam`,
+        mid: 'Dengan begitu, ',
+        blur2: `${pName} bakal mulai takut kehilangan kamu beneran`,
       },
       long_no_contact: {
-        title: `Elakkan mesej panjang yang mengungkit kisah lama`,
-        visible: `${sName}, selepas lama menyepi, langkah pertama sangat menentukan. Mesej berat secara tiba-tiba akan membuat ${pName} membina semula dinding pertahanan.`,
-        blur1: `kemas kini aura profil anda dengan tenang sebelum ${goldenTime.monthLabel}`,
-        mid: 'Barulah ',
-        blur2: `satu baris sapaan ringkas pun mudah dibalas oleh ${pName}`,
+        title: `Hindari chat panjang yang tiba-tiba mengungkit masa lalu`,
+        visible: `${sName}, setelah lama lost contact, kalimat pertama menentukan segalanya. Chat curhat berat secara mendadak bakal bikin ${pName} langsung pasang tembok lagi.`,
+        blur1: `rapikan dulu vibe foto profilmu dengan segar sebelum masuk bulan ${goldenTime.monthLabel}`,
+        mid: 'Dengan begitu, ',
+        blur2: `satu kalimat sapaan ringan pun bakal dibalas ${pName} tanpa rasa curiga`,
       },
       blocked: {
-        title: `Jangan sesekali guna nombor atau akaun lain`,
-        visible: `${sName}, disekat memang menyakitkan, namun sekatan selalunya tanda si dia belum mampu mengawal emosinya sendiri—bukan kerana tiada langsung perasaan.`,
-        blur1: `hentikan sebarang cubaan menghubungi melalui jalan pintas sehingga Waktu Emas ${goldenTime.monthLabel}`,
-        mid: 'Barulah ',
-        blur2: `${pName} sendiri membuka sekatan untuk melihat perkembangan anda`,
+        title: `Jangan pernah pakai nomor kedua atau akun fake`,
+        visible: `${sName}, diblokir memang bikin sesak, tapi blokir biasanya tanda dia belum sanggup mengatur emosinya sendiri, bukan karena perasaannya nol.`,
+        blur1: `hentikan semua usaha menghubungi lewat jalur lain sampai Golden Window ${goldenTime.monthLabel}`,
+        mid: 'Dengan begitu, ',
+        blur2: `${pName} sendiri yang bakal membuka blokir untuk mengecek kabarmu`,
       },
     };
     const r1 = r1Map[breakupStatus] || r1Map.recent;
@@ -1291,13 +1291,13 @@ function buildActionRules(selfVoc, partnerVoc, breakupStatus, partnerTenGodGroup
       { num: '01', ...r1 },
       {
         num: '02',
-        title: `Sentuh kod psikologi Carta ${pName} tanpa menyalahkan`,
-        body: `Berdasarkan struktur Sepuluh Dewa (${partnerTenGodGroup}) dalam Saju ${pName}, tekanan untuk menentukan siapa betul atau salah hanya menutup pintu hati. Tunjukkan ketenangan hidup yang terurus supaya rasa ingin tahunya bangkit semula secara semula jadi.`,
+        title: `Sentuh kode psikologi Saju ${pName} tanpa menyalahkan`,
+        body: `Berdasarkan struktur Sepuluh Bintang (${partnerTenGodGroup}) di Saju ${pName}, berdebat soal siapa yang salah hanya menutup pintu hatinya. Tunjukkan keseharianmu yang tenang dan tertata supaya rasa penasarannya bangkit sendiri.`,
       },
       {
         num: '03',
-        title: `Kekalkan rentak tenang 20 minit apabila balasan tiba`,
-        body: `Apabila pintu komunikasi terbuka dalam tempoh ${goldenTime.rangeLabel}, jangan membalas dengan karangan panjang dalam masa seminit. Beri ruang 15–25 minit dan balas mengikut panjang ayat yang setara supaya pertemuan semula berlaku dengan lancar.`,
+        title: `Jaga jeda tenang 20 menit saat balasan pertamanya masuk`,
+        body: `Saat komunikasi terbuka di periode ${goldenTime.rangeLabel}, jangan langsung membalas panjang dalam 1 menit. Tarik napas 15 sampai 25 menit lalu balas dengan panjang kalimat yang seimbang supaya obrolan mengalir alami ke janji ketemu.`,
       },
     ];
   }
@@ -1421,11 +1421,11 @@ function buildSixChapters({
 
   const attractionSummary = matrix.attractions.length > 0
     ? matrix.attractions.map((a) => a.label).join(', ')
-    : (locale === 'ko' ? '오행 상호 보완 인력' : locale === 'ja' ? '五行の相互補完引力' : locale === 'ms' ? 'tarikan pelengkap Lima Unsur' : 'complementary Five-Element pull');
+    : (locale === 'ko' ? '오행 상호 보완 인력' : locale === 'ja' ? '五行の相互補完引力' : locale === 'id' ? 'tarikan saling melengkapi Lima Elemen' : 'complementary Five-Element pull');
 
   const collisionSummary = matrix.collisions.length > 0
     ? matrix.collisions.map((c) => c.label).join(', ')
-    : (locale === 'ko' ? '미세한 감정 속도 차이' : locale === 'ja' ? '繊細な感情速度のズレ' : locale === 'ms' ? 'perbezaan rentak emosi halus' : 'subtle emotional pacing shifts');
+    : (locale === 'ko' ? '미세한 감정 속도 차이' : locale === 'ja' ? '繊細な感情速度のズレ' : locale === 'id' ? 'perbedaan ritme emosi yang halus' : 'subtle emotional pacing shifts');
 
   // Next new-love window calculation (distinct from ex reunion golden time)
   const newLoveMonth = ((goldenTime.month + 1) % 12) + 1;
@@ -1544,114 +1544,114 @@ function buildSixChapters({
     ];
   }
 
-  if (locale === 'ms') {
+  if (locale === 'id') {
     return [
       {
         num: '01',
         code: 'Chapter 01',
-        title: 'Kecenderungan Dua Jiwa',
-        accentTitle: 'Kecenderungan Dua Jiwa',
+        title: 'Karakter Cinta Dua Hati',
+        accentTitle: 'Karakter Cinta Dua Hati',
         tocItems: [
-          'Sifat sebenar & gaya kasih sayang anda dalam cinta',
-          `Naluri tersembunyi ${partnerVoc.short} apabila bercinta`,
-          'Sebab metafizik Saju anda berdua tertarik kuat pada mulanya',
-          'Titik perbezaan rentak emosi yang mencetuskan keletihan',
+          'Karakter asli & gaya sayang kamu saat pacaran',
+          `Sifat tersembunyi ${partnerVoc.short} saat menghadapi tekanan`,
+          'Alasan Saju kenapa kalian langsung klik sejak awal',
+          'Titik perbedaan ritme emosi yang memicu kelelahan',
         ],
         paragraphs: [
-          `${selfVoc.short}, Tiang Hari anda ialah ${sDay.en} (${sDay.hanja}) berunsur ${sElMeta.ms}. Anda seorang yang berhati-hati sebelum membuka hati, tetapi sebaik sahaja mempercayai seseorang, anda memberi kesetiaan dan perhatian yang sangat mendalam.`,
-          `Sebaliknya, ${partnerVoc.short} membawa Tiang Hari ${pDay.en} (${pDay.hanja}) — ${dmMind.trait}. Apabila tertekan atau berlaku salah faham, si dia cenderung berdiam diri di dalam ruang sendiri berbanding meluahkan emosi serta-merta.`,
-          `Tarikan awal antara anda berdua bukan kebetulan. Matriks empat tiang menunjukkan ${matrix.attractions.length} titik Harmoni (合: ${attractionSummary}) yang saling melengkapkan unsur yang kurang dalam carta masing-masing.`,
-          `Namun, apabila anda memerlukan kepastian segera manakala ${partnerVoc.short} memerlukan ruang untuk menyejukkan fikiran, perbezaan rentak inilah yang menyebabkan salah faham terkumpul.`,
+          `${selfVoc.short}, Pilar Hari kamu adalah ${sDay.en} (${sDay.hanja}) berelemen ${sElMeta.id}. Kamu tipe yang hati-hati sebelum benar-benar membuka hati, tapi begitu percaya pada seseorang, kamu memberikan ketulusan dan kesetiaan yang luar biasa dalam.`,
+          `Sebaliknya, ${partnerVoc.short} membawa Pilar Hari ${pDay.en} (${pDay.hanja}), yaitu ${dmMind.trait}. Saat stres atau terjadi salah paham, dia cenderung menarik diri ke ruang diamnya sendiri dibanding langsung membicarakan perasaan.`,
+          `Chemistry kuat di awal pertemuan kalian bukan kebetulan. Matriks Empat Pilar menunjukkan ${matrix.attractions.length} titik Harmoni (合: ${attractionSummary}) yang saling mengisi kekosongan elemen di Saju masing-masing.`,
+          `Namun saat kamu butuh kepastian lewat obrolan langsung sedangkan ${partnerVoc.short} butuh waktu menyendiri untuk mendinginkan kepala, selisih ritme inilah yang pelan-pelan menumpuk jadi salah paham.`,
         ],
       },
       {
         num: '02',
         code: 'Chapter 02',
-        title: 'Punca Sebenar Perpisahan & Isi Hati Si Dia',
+        title: 'Alasan Sebenarnya Putus & Isi Hati Mantan',
         accentTitle: `Isi Hati ${partnerVoc.short}`,
         tocItems: [
-          `Had emosi yang tidak terluah oleh ${partnerVoc.short}`,
-          'Kenangan tentang anda yang sering muncul setiap malam',
-          'Maruah dan ketakutan yang menghalangnya menghubungi dahulu',
-          `Syarat utama menaikkan suhu hati (${thermometer.stageLabel})`,
+          `Kelelahan batin yang tidak sempat diucapkan ${partnerVoc.short}`,
+          'Kenangan tentangmu yang paling sering muncul tiap malam',
+          'Gengsi dan rasa takut yang menahannya chat duluan',
+          `Kunci utama menaikkan lagi termometer rindu (${thermometer.stageLabel})`,
         ],
         paragraphs: [
-          `Di sebalik alasan luaran, punca sebenar perpisahan lebih dekat kepada keletihan emosi berbanding hilangnya rasa sayang. Apabila struktur ${partnerTenGodGroup} dalam carta ${partnerVoc.short} tertekan, si dia memilih berundur kerana takut terus mengecewakan.`,
-          `Ketika ini, termometer hati ${partnerVoc.short} berada pada tahap '${thermometer.stageLabel}'. ${dmMind.outer}`,
-          `Sebab si dia masih belum menghantar mesej adalah kerana ${dmMind.hesitationBlur}. Kebarangkalian pertemuan semula sebanyak ${reunionProbability}% disokong kuat oleh ikatan Istana Pasangan yang masih aktif.`,
-          `Untuk mencairkan dinding pertahanannya, si dia memerlukan ${dmMind.coreNeed}—bukannya desakan emosi yang berat.`,
+          `Di balik alasan yang terucap di permukaan, akar perpisahan kalian sebenarnya lebih dekat ke kelelahan mental dibanding hilangnya rasa sayang. Saat energi ${partnerTenGodGroup} di Saju ${partnerVoc.short} tertekan, dia memilih mundur duluan karena takut terus mengecewakan ekspektasimu.`,
+          `Malam ini, termometer hati ${partnerVoc.short} berada di tahap '${thermometer.stageLabel}'. ${dmMind.outer}`,
+          `Kenapa dia belum berani chat duluan? Karena ${dmMind.hesitationBlur}. Peluang balikan sebesar ${reunionProbability}% ditopang kuat oleh tarikan Istana Pasangan kalian yang masih aktif.`,
+          `Untuk meluluhkan tembok pertahanannya, yang dia butuhkan bukanlah desakan emosional panjang, melainkan ${dmMind.coreNeed}.`,
         ],
       },
       {
         num: '03',
         code: 'Chapter 03',
-        title: 'Waktu Emas Pertemuan Semula & Skrip Mesej',
-        accentTitle: 'Senario Waktu Emas',
+        title: 'Golden Window Balikan & Skenario Chat Pertama',
+        accentTitle: 'Skenario Golden Window',
         tocItems: [
-          `Mengapa ${goldenTime.rangeLabel} ialah Waktu Emas anda`,
-          'Peluang si dia menghubungi dahulu vs masa terbaik anda memulakan',
-          'Mesej satu baris khusus untuk membuka pintu balasan',
-          '3 langkah perbualan sehingga janji temu bersemuka',
+          `Kenapa ${goldenTime.rangeLabel} adalah Golden Window terbaik kalian`,
+          'Peluang dia chat duluan vs momen terbaik kamu memulai',
+          'Contoh chat 1 baris yang dirancang pas untuk Pilar Hari dia',
+          '3 langkah obrolan santai sampai berhasil ngopi bareng lagi',
         ],
         paragraphs: [
-          `Hasil imbasan transit astronomi 90 hari mendapati tetingkap paling kuat untuk anda berdua ialah ${goldenTime.rangeLabel}. Dalam lima hari ini, tenaga ${goldenTime.triggerLabel} menyentuh terus Tiang Hari ${partnerVoc.short} (${pDay.hanja}) dan membangkitkan rasa rindu pada tahap maksimum.`,
-          `Terutamanya sekitar hari kemuncak ${goldenTime.peakDay.day}/${goldenTime.peakDay.month}, peluang ${partnerVoc.short} memeriksa profil anda atau menghantar isyarat halus sangat tinggi. Jika tiada mesej menjelang petang hari kemuncak, itulah detik terbaik untuk anda menghantar pembuka bicara.`,
-          `Hantarkan pada waktu ${openingLuckRx.optimalTimeSlot}: "${openingLuckRx.firstMessageScript}". Jika tetingkap ini dilepaskan, gelombang Harmoni seterusnya hanya tiba kira-kira ${goldenTime.nextChanceMonths} bulan lagi.`,
-          `Selepas si dia membalas: (1) bertukar 2–3 mesej santai, (2) hidupkan kemesraan ringan tanpa mengungkit kisah lama, dan (3) ajak minum kopi ringkas selama 30–40 minit. Simpan perbincangan serius sehingga bertemu mata.`,
+          `Hasil pemindaian transit astronomi 90 hari ke depan menunjukkan pintu terkuat kalian terbuka pada ${goldenTime.rangeLabel}. Selama 5 hari ini, energi ${goldenTime.triggerLabel} menyentuh langsung Pilar Hari ${partnerVoc.short} (${pDay.hanja}) dan mengangkat rasa kangennya ke titik puncak.`,
+          `Khususnya sekitar hari puncak ${goldenTime.peakDay.day}/${goldenTime.peakDay.month}, peluang ${partnerVoc.short} mengecek profilmu atau memberi kode halus sangat tinggi. Kalau sampai malam hari puncak dia masih gengsi memulai, itulah waktu paling tepat buat kamu mengirim satu kalimat pembuka.`,
+          `Kirimkan di jam terbaik ${openingLuckRx.optimalTimeSlot}: "${openingLuckRx.firstMessageScript}". Jika periode 5 hari ini terlewat begitu saja, gelombang Harmoni serupa berikutnya baru datang sekitar ${goldenTime.nextChanceMonths} bulan lagi.`,
+          `Begitu dia membalas: (1) balas santai 2 sampai 3 chat ringan soal kabar harian, (2) selipkan satu kalimat hangat yang membangkitkan keakraban lama tanpa membahas putus, lalu (3) ajak ngopi santai 30 sampai 40 menit di kafe yang nyaman. Simpan obrolan soal hubungan sampai kalian tatap muka langsung.`,
         ],
       },
       {
         num: '04',
         code: 'Chapter 04',
-        title: 'Peraturan Tindakan & Preskripsi Tuah (Yongsin)',
-        accentTitle: 'Peraturan & Tuah Pemulihan',
+        title: 'Aturan Sikap & Resep Hoki Lima Elemen (Yongsin)',
+        accentTitle: 'Aturan Sikap & Resep Hoki',
         tocItems: [
-          'Pantang larang utama mengikut status perpisahan semasa',
-          'Cara menyusun aura media sosial sebelum Waktu Emas',
-          `Preskripsi warna & ruang Unsur Pelindung (${yongMeta.ms} · ${yongMeta.hanja})`,
-          'Membangkitkan semula naluri mengejar dalam diri si dia',
+          'Pantangan terbesar sesuai kondisi putus kalian saat ini',
+          'Cara mengatur vibe Instagram & profil WA sebelum Golden Window',
+          `Resep warna & ruang Elemen Pelindung (${yongMeta.id} · ${yongMeta.hanja})`,
+          'Membangkitkan kembali insting mengejar di hati dia',
         ],
         paragraphs: [
-          `Elakkan sama sekali bertanya khabar melalui rakan bersama atau memuat naik status sindiran. Sebarang tekanan tidak langsung akan membuat ${partnerVoc.short} menutup pintu semula.`,
-          `Pastikan profil anda menampilkan ${openingLuckRx.vibe}—tenang, kemas, dan meninggalkan sedikit ruang misteri yang positif.`,
-          `Unsur Pelindung (Yongsin) carta anda ialah ${yongMeta.ms} (${yongMeta.hanja}). Bersihkan ${openingLuckRx.itemToClear}, gunakan sentuhan warna ${openingLuckRx.color}, dan luangkan masa di ${openingLuckRx.direction} untuk memulihkan daya tarikan semula jadi anda.`,
-          `Sebaik sahaja anda kembali tenang dan bersinar dengan rentak sendiri, kuasa tarikan dalam hubungan ini akan berpihak semula kepada anda.`,
+          `Hindari mencari tahu kabarnya lewat teman bersama atau mengunggah story sindiran galau. Tekanan tidak langsung seperti itu justru membuat ${partnerVoc.short} kembali mengunci diri.`,
+          `Pastikan foto profil dan story kamu memancarkan ${openingLuckRx.vibe}: tenang, terawat, dan menyisakan sedikit ruang penasaran yang positif.`,
+          `Elemen Pelindung (Yongsin) Sajumu adalah ${yongMeta.id} (${yongMeta.hanja}). Singkirkan ${openingLuckRx.itemToClear}, tambahkan aksen warna ${openingLuckRx.color}, dan luangkan waktu di ${openingLuckRx.direction} untuk memulihkan magnet pesona alamilah dirimu.`,
+          `Begitu kamu kembali bersinar dengan ritmemu sendiri tanpa terlihat hancur, daya tarik hubungan ini otomatis berbalik memihak padamu.`,
         ],
       },
       {
         num: '05',
         code: 'Chapter 05',
-        title: 'Cara Mengelakkan Luka Lama Berulang',
-        accentTitle: 'Penawar Pertembungan Carta',
+        title: 'Cara Memutus Siklus Agar Luka Lama Tidak Terulang',
+        accentTitle: 'Penawar Benturan Saju',
         tocItems: [
-          `Analisis ${matrix.collisions.length} titik geseran (沖) antara dua carta`,
-          'Mekanisme pertahanan bawah sedar ketika bertengkar',
-          'Preskripsi komunikasi 3 bulan pertama selepas kembali bersama',
-          'Prinsip menyayangi tanpa mengorbankan harga diri anda',
+          `Membedah ${matrix.collisions.length} titik gesekan (沖) di antara dua Saju`,
+          'Refleks pertahanan bawah sadar saat kalian mulai berdebat',
+          'Resep komunikasi 3 bulan pertama setelah resmi balikan',
+          'Prinsip mencintai tanpa mengorbankan harga dirimu sendiri',
         ],
         paragraphs: [
-          `Lebih penting daripada kembali bersama ialah memastikan anda tidak menangis kerana punca yang sama. Matriks anda menunjukkan titik geseran: ${collisionSummary}. Pada hari yang penat, nada suara ringkas mudah disalah erti sebagai tanda kurang sayang.`,
-          `Anda cenderung mahu menyelesaikan isu serta-merta, manakala ${partnerVoc.short} memerlukan masa bersendirian untuk menyusun kata-kata.`,
-          `Tetapkan satu peraturan mudah dalam 3 bulan pertama: apabila emosi memuncak, tetapkan masa khusus ("Kita bincang semula jam 10 malam ini") supaya tiada siapa berasa ditinggalkan tanpa kepastian.`,
-          `Jangan sesekali merendahkan nilai diri semata-mata mahu menjaga hati pasangan. Apabila anda menghargai batas diri, ${partnerVoc.short} juga akan lebih menghormati dan menjaga anda.`,
+          `Yang jauh lebih penting dari sekadar balikan adalah memastikan kamu tidak menangis lagi karena masalah yang sama. Matriks Saju kalian mencatat titik gesekan: ${collisionSummary}. Di hari yang lelah, balasan singkat mudah disalahartikan sebagai tanda cinta yang berkurang.`,
+          `Kamu cenderung ingin menyelesaikan masalah detik itu juga supaya tenang, sedangkan ${partnerVoc.short} butuh jeda setengah hari sendirian sebelum bisa bicara jernih.`,
+          `Sepakati satu aturan sederhana selama 3 bulan pertama setelah balikan: setiap kali emosi naik, sebutkan jam kembali ("Kita jeda dulu ya, lanjut ngobrol jam 10 malam ini") alih-alih diam tanpa kepastian. Satu kebiasaan ini meredam lebih dari 70% energi benturan Saju kalian.`,
+          `Jangan pernah menurunkan standar dan harga dirimu demi menjaga mood pasangan. Semakin tenang kamu menghargai batasanmu sendiri, semakin tulus pula ${partnerVoc.short} menghormati dan menjagamu.`,
         ],
       },
       {
         num: '06',
         code: 'Chapter 06',
-        title: 'Pertemuan Semula vs Cinta Baharu',
-        accentTitle: 'Kembali vs Cinta Baharu',
+        title: 'Balikan vs Cinta Baru: Keputusan Terbaik untuk Hatimu',
+        accentTitle: 'Balikan vs Cinta Baru',
         tocItems: [
-          'Tenaga jodoh baharu yang bakal menghampiri carta anda',
-          'Masa terbaik pintu cinta baharu terbuka',
-          'Ciri pasangan yang paling serasi dan menenangkan anda',
-          'Keputusan akhir yang paling melindungi kebahagiaan anda',
+          'Sinyal jodoh baru yang juga sedang mendekat ke Sajumu',
+          'Bulan terbaik pintu cinta baru mulai terbuka',
+          'Tipe pasangan yang paling menenangkan Istana Pasanganmu',
+          'Resep penutup: kapan bertahan dan kapan melangkah maju',
         ],
         paragraphs: [
-          `${selfVoc.short}, walaupun peluang kembali bersama ${partnerVoc.short} adalah ${reunionProbability}%, carta Saju anda juga menyimpan laluan jodoh baharu yang matang dan menghargai anda.`,
-          `Jika anda memilih untuk melangkah ke hadapan, pintu jodoh baharu mula aktif sekitar bulan ke-${newLoveMonth} melalui rangkaian kerja atau kenalan yang dipercayai.`,
-          `Pasangan yang paling menenangkan anda ialah seseorang yang kaya dengan unsur ${partnerIdealEl.ms} (${partnerIdealEl.hanja})—stabil emosi, tidak mengelak masalah, dan pandai menenangkan hati melalui komunikasi lembut.`,
-          `Preskripsi akhir: gunakan Waktu Emas ${goldenTime.rangeLabel} dengan tenang tanpa penyesalan. Jika ${partnerVoc.short} melangkah separuh jalan ke arah anda, mulakan bab baharu yang lebih matang; jika si dia masih mengelak, lepaskan dengan bangga kerana kebahagiaan anda sendiri jauh lebih berharga.`,
+          `${selfVoc.short}, meskipun peluang balikan dengan ${partnerVoc.short} masih kuat di angka ${reunionProbability}%, kamu tidak pernah terjebak hanya pada satu jalan. Sajumu juga menyimpan jalur jodoh baru yang dewasa dan siap menghargaimu.`,
+          `Jika kamu memilih membuka lembaran baru, energi pertemuan baru mulai aktif sekitar bulan ke-${newLoveMonth} lewat kolaborasi kerja, komunitas, atau kenalan sahabat tepercaya.`,
+          `Sosok yang paling menenangkan batinmu adalah seseorang yang kaya akan elemen ${partnerIdealEl.id} (${partnerIdealEl.hanja}): stabil secara emosi, tidak suka ghosting saat ada masalah, dan menenangkan lewat komunikasi hangat.`,
+          `Resep akhir untukmu: ikuti panduan ini dengan tenang sampai Golden Window ${goldenTime.rangeLabel} dan ketuk pintunya satu kali saja tanpa penyesalan. Kalau ${partnerVoc.short} melangkah menyambutmu, bangun babak kedua yang lebih dewasa; kalau dia masih menghindar, lepaskan dengan kepala tegak dan sambut kebahagiaan barumu di bulan ke-${newLoveMonth}.`,
         ],
       },
     ];
@@ -1893,14 +1893,14 @@ export function buildReunionReport(input = {}) {
     : 'recent';
 
   const selfResolved = resolvePersonChart(input.self || {}, {
-    name: locale === 'ko' ? '김민지' : locale === 'ja' ? '美咲' : locale === 'ms' ? 'Aisyah' : 'Minji',
+    name: locale === 'ko' ? '김민지' : locale === 'ja' ? '美咲' : locale === 'id' ? 'Nadia' : 'Minji',
     year: 1998,
     month: 5,
     day: 15,
   });
 
   const partnerResolved = resolvePersonChart(input.partner || {}, {
-    name: locale === 'ko' ? '박준호' : locale === 'ja' ? '蓮' : locale === 'ms' ? 'adam' : 'Junho',
+    name: locale === 'ko' ? '박준호' : locale === 'ja' ? '蓮' : locale === 'id' ? 'Dimas' : 'Junho',
     year: 1996,
     month: 11,
     day: 22,
@@ -2001,13 +2001,13 @@ export function buildReunionReport(input = {}) {
         tailVisible: ` 망설이는 거야. 사주 일간(${partnerResolved.chart.pillars.day.stem.hanja})과 배우자궁(${pSpouseBranch.hanja})을 봐도 감정을 쉽게 들키지 않으려 애쓰는 사람이라, 네가 정확한 타이밍에 작은 틈을 보여주길 기다리고 있어.`,
       };
     }
-    if (locale === 'ms') {
+    if (locale === 'id') {
       return {
-        heading: `Ruang Anda Dalam Hati ${partnerVoc.short}`,
-        tempHeading: `Suhu Rindu Dalam Hati ${partnerVoc.short}`,
-        leadVisible: `${partnerVoc.short} kelihatan tenang di luar, namun sebenarnya belum dapat melupakan anda sepenuhnya. ${dmMind.outer} Si dia belum menghubungi bukan kerana tiada hati, tetapi kerana `,
+        heading: `Posisi Kamu di Dalam Hati ${partnerVoc.short}`,
+        tempHeading: `Suhu Rindu di Dalam Hati ${partnerVoc.short}`,
+        leadVisible: `${partnerVoc.short} kelihatan santai di permukaan, tapi sebenarnya belum benar-benar bisa melepas kamu. ${dmMind.outer} Dia belum menghubungi duluan bukan karena sudah tidak sayang, melainkan karena `,
         hesitationBlur: dmMind.hesitationBlur,
-        tailVisible: `. Berdasarkan Tiang Hari (${partnerResolved.chart.pillars.day.stem.hanja}) dan Istana Pasangan (${pSpouseBranch.hanja}), si dia sukar merendahkan ego tanpa isyarat masa yang tepat.`,
+        tailVisible: `. Dilihat dari Pilar Hari (${partnerResolved.chart.pillars.day.stem.hanja}) dan Istana Pasangannya (${pSpouseBranch.hanja}), dia tipe yang menjaga gengsi dan menunggu celah waktu yang tepat.`,
       };
     }
     if (locale === 'ja') {
@@ -2087,7 +2087,7 @@ export function buildReunionReport(input = {}) {
   const calTypeLabel = (cal) => {
     if (locale === 'ko') return cal === 'lunar' ? '음력' : '양력';
     if (locale === 'ja') return cal === 'lunar' ? '旧暦' : '陽暦';
-    if (locale === 'ms') return cal === 'lunar' ? 'Lunar' : 'Solar';
+    if (locale === 'id') return cal === 'lunar' ? 'Imlek' : 'Masehi';
     return cal === 'lunar' ? 'Lunar' : 'Solar';
   };
 
@@ -2101,7 +2101,7 @@ export function buildReunionReport(input = {}) {
       return '오행 보완 인연줄';
     }
     if (locale === 'ja') return `紅縁の糸（引力${matrix.attractions.length}箇所）`;
-    if (locale === 'ms') return `Benang Merah (${matrix.attractions.length} Titik Tarikan)`;
+    if (locale === 'id') return `Benang Merah (${matrix.attractions.length} Titik Tarikan)`;
     return `Red-Thread Bond (${matrix.attractions.length} Harmonic Locks)`;
   })();
 

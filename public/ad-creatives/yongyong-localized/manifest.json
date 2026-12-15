@@ -1,6 +1,6 @@
 {
   "packName": "Yongyong Real-World Winning Ad Formats : Culturally Localized Global Pack",
-  "generatedAt": "2026-12-14T17:50:12.654Z",
+  "generatedAt": "2026-12-15T02:43:44.962Z",
   "pureOdariPackPreserved": true,
   "constitutionCompliance": {
     "zeroUnicodeEmojis": true,
@@ -9,7 +9,7 @@
     "zeroAngleQuotes": true
   },
   "postersCount": 12,
-  "videosCount": 3,
+  "videosCount": 4,
   "posters": [
     {
       "id": "yy_01_spouse_face_us_en",
@@ -25,17 +25,17 @@
       "fileSizeBytes": 1104651
     },
     {
-      "id": "yy_01_spouse_face_my_ms",
+      "id": "yy_01_spouse_face_id_id",
       "format": "A_SPOUSE_FACE",
-      "market": "my_ms",
-      "lang": "ms",
+      "market": "id_id",
+      "lang": "id",
       "yongyongReference": "Yongyong #1 Global Winner : Future Spouse Portrait & Spec Sheet (/bot/880039/intro)",
-      "path": "/ad-creatives/yongyong-localized/yy_01_spouse_face_my_ms.png",
-      "file": "public/ad-creatives/yongyong-localized/yy_01_spouse_face_my_ms.png",
+      "path": "/ad-creatives/yongyong-localized/yy_01_spouse_face_id_id.png",
+      "file": "public/ad-creatives/yongyong-localized/yy_01_spouse_face_id_id.png",
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 1100626
+      "fileSizeBytes": 1094885
     },
     {
       "id": "yy_01_spouse_face_jp_ja",
@@ -64,17 +64,17 @@
       "fileSizeBytes": 1014912
     },
     {
-      "id": "yy_02_meetcute_novel_my_ms",
+      "id": "yy_02_meetcute_novel_id_id",
       "format": "B_MEETCUTE_NOVEL",
-      "market": "my_ms",
-      "lang": "ms",
+      "market": "id_id",
+      "lang": "id",
       "yongyongReference": "Yongyong Long-Running Meet-Cute Novel Ad (Dec 11 tall & quiet hook : /sera)",
-      "path": "/ad-creatives/yongyong-localized/yy_02_meetcute_novel_my_ms.png",
-      "file": "public/ad-creatives/yongyong-localized/yy_02_meetcute_novel_my_ms.png",
+      "path": "/ad-creatives/yongyong-localized/yy_02_meetcute_novel_id_id.png",
+      "file": "public/ad-creatives/yongyong-localized/yy_02_meetcute_novel_id_id.png",
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 1022295
+      "fileSizeBytes": 1016948
     },
     {
       "id": "yy_02_meetcute_novel_jp_ja",
@@ -103,17 +103,17 @@
       "fileSizeBytes": 676873
     },
     {
-      "id": "yy_03_hidden_mind_my_ms",
+      "id": "yy_03_hidden_mind_id_id",
       "format": "C_HIDDEN_MIND",
-      "market": "my_ms",
-      "lang": "ms",
+      "market": "id_id",
+      "lang": "id",
       "yongyongReference": "Yongyong Nov 10 Longest-Running Bullet Winner (The night you fight : /bot/880063/intro)",
-      "path": "/ad-creatives/yongyong-localized/yy_03_hidden_mind_my_ms.png",
-      "file": "public/ad-creatives/yongyong-localized/yy_03_hidden_mind_my_ms.png",
+      "path": "/ad-creatives/yongyong-localized/yy_03_hidden_mind_id_id.png",
+      "file": "public/ad-creatives/yongyong-localized/yy_03_hidden_mind_id_id.png",
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 677789
+      "fileSizeBytes": 679099
     },
     {
       "id": "yy_03_hidden_mind_jp_ja",
@@ -139,20 +139,20 @@
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 358586
+      "fileSizeBytes": 359425
     },
     {
-      "id": "yy_04_dm_reaction_my_ms",
+      "id": "yy_04_dm_reaction_id_id",
       "format": "D_DM_REACTION",
-      "market": "my_ms",
-      "lang": "ms",
+      "market": "id_id",
+      "lang": "id",
       "yongyongReference": "Yongyong Hyesuss & Creator Big-Luck Viral DM Proof + 30% Code",
-      "path": "/ad-creatives/yongyong-localized/yy_04_dm_reaction_my_ms.png",
-      "file": "public/ad-creatives/yongyong-localized/yy_04_dm_reaction_my_ms.png",
+      "path": "/ad-creatives/yongyong-localized/yy_04_dm_reaction_id_id.png",
+      "file": "public/ad-creatives/yongyong-localized/yy_04_dm_reaction_id_id.png",
       "width": 1080,
       "height": 1920,
       "aspectRatio": "9:16",
-      "fileSizeBytes": 357436
+      "fileSizeBytes": 351111
     },
     {
       "id": "yy_04_dm_reaction_jp_ja",
@@ -180,7 +180,7 @@
       "height": 960,
       "aspectRatio": "9:16",
       "durationSeconds": 8.8,
-      "fileSizeBytes": 1673351
+      "fileSizeBytes": 1663545
     },
     {
       "id": "video_yy_02_meetcute_novel_us_en",
@@ -193,7 +193,7 @@
       "height": 960,
       "aspectRatio": "9:16",
       "durationSeconds": 8.8,
-      "fileSizeBytes": 1679654
+      "fileSizeBytes": 1701040
     },
     {
       "id": "video_yy_03_hidden_mind_us_en",
@@ -206,7 +206,20 @@
       "height": 960,
       "aspectRatio": "9:16",
       "durationSeconds": 8.8,
-      "fileSizeBytes": 1234083
+      "fileSizeBytes": 1234107
+    },
+    {
+      "id": "video_yy_01_spouse_face_id_id",
+      "sourceCreativeId": "yy_01_spouse_face_id_id",
+      "format": "A_SPOUSE_FACE",
+      "market": "id_id",
+      "path": "/ad-creatives/yongyong-localized/video_yy_01_spouse_face_id_id.webm",
+      "file": "public/ad-creatives/yongyong-localized/video_yy_01_spouse_face_id_id.webm",
+      "width": 540,
+      "height": 960,
+      "aspectRatio": "9:16",
+      "durationSeconds": 8.8,
+      "fileSizeBytes": 1636014
     }
   ]
 }
