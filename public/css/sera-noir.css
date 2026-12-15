@@ -378,13 +378,14 @@ body.sr-body {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
 
-.sr-section-eyebrow {
-  display: block;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #e24958;
-  margin-bottom: 4px;
+.sr-section-eyebrow,
+.sr-intro-eyebrow,
+.sr-feature-kicker,
+.sr-eyebrow,
+.sr-pure-quote-kicker,
+.sr-qa-hero-eyebrow,
+.sr-dict-cat {
+  display: none !important;
 }
 
 .sr-intro-calligraphy {
@@ -582,10 +583,10 @@ body.sr-body {
 }
 
 .sr-review-card {
-  background: #171113;
-  border: none;
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 16px;
-  padding: 18px;
+  padding: 18px 20px;
 }
 
 .sr-review-top {
@@ -593,7 +594,7 @@ body.sr-body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 13px;
 }
 
 .sr-review-author {
@@ -613,21 +614,16 @@ body.sr-body {
 .sr-review-user {
   font-size: 14.5px;
   font-weight: 700;
-  color: #ffffff;
+  color: #f4f4f5;
 }
 
 .sr-ilju-match-badge {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: rgba(25, 165, 110, 0.22);
-  color: #7ce8b8;
+  display: none !important;
 }
 
 .sr-review-ilju-sub {
   font-size: 12.5px;
-  color: var(--sr-text-muted);
+  color: #8e8e95;
   margin-top: 2px;
 }
 
@@ -640,21 +636,22 @@ body.sr-body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 14px;
-  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #f4f4f5;
 }
 
 .sr-review-date {
-  font-size: 11.5px;
-  color: #7c6b6e;
+  font-size: 12px;
+  color: #8e8e95;
   margin-top: 2px;
 }
 
 .sr-review-body {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.66;
-  color: #e4d9da;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #e4e4e7;
 }
 
 .sr-review-pager {
@@ -2737,12 +2734,12 @@ mark.sr-hl {
 }
 
 .sr-circle-close-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.08);
-  color: #e4d4d6;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.065);
+  color: rgba(255, 255, 255, 0.82);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2822,9 +2819,9 @@ mark.sr-hl {
 }
 
 .sr-pkg-card {
-  background: #1d1517;
-  border: 1.5px solid transparent;
-  border-radius: 14px;
+  background: #222327;
+  border: none !important;
+  border-radius: 16px;
   padding: 15px 16px;
   display: flex;
   align-items: center;
@@ -2834,8 +2831,8 @@ mark.sr-hl {
 }
 
 .sr-pkg-card.is-selected {
-  background: #231215;
-  border-color: #e0202d;
+  background: #1e1d1a;
+  border: 1px solid rgba(212, 195, 145, 0.2) !important;
 }
 
 .sr-pkg-main {

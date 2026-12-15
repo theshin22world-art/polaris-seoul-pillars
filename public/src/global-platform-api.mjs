@@ -1455,7 +1455,7 @@ function fulfillOrderAndUnlockVault({
     : botId.includes('reunion')
     ? '/assets/yongyong/reunion_hero.png'
     : botId.includes('marriage')
-    ? '/assets/yongyong/marriage_hero.png'
+    ? '/assets/yongyong/marriage_couple_title.jpg'
     : '/assets/sera/hero_match.jpg';
 
   vault.items = [

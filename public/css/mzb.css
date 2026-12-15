@@ -1,4 +1,4 @@
-/* MZ법사 정통사주 (Bot 880066) — 1:1 Pixel-Accurate Korean Dark Shamanic Noir Stylesheet */
+/* MZ법사 정통사주 (Bot 880066) · 1:1 Pixel-Accurate Korean Dark Shamanic Noir Stylesheet */
 
 :root {
   --bg: #0a0204;
@@ -83,25 +83,25 @@ button, input, textarea {
 
 .icon-btn {
   pointer-events: auto;
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(14, 6, 8, 0.52);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.065);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  color: #fff;
+  color: rgba(255, 255, 255, 0.85);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.16s ease, background 0.2s ease;
   text-decoration: none;
 }
 
 .icon-btn:hover {
-  background: rgba(28, 12, 16, 0.78);
-  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 .icon-btn:active {
@@ -361,8 +361,8 @@ button, input, textarea {
   gap: 6px;
   padding: 5px 14px;
   border-radius: 999px;
-  background: rgba(240, 20, 46, 0.12);
-  border: 1px solid rgba(240, 20, 46, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  border: none !important;
   font-size: 14.5px;
   font-weight: 700;
   color: #fff;
@@ -370,7 +370,7 @@ button, input, textarea {
 }
 
 .rv-rating-pill .star {
-  color: var(--red);
+  color: #facc15;
 }
 
 .rv-desc {
@@ -387,10 +387,10 @@ button, input, textarea {
 }
 
 .rv-card {
-  border-radius: 22px;
-  background: rgba(245, 236, 230, 0.055);
-  border: 1px solid rgba(245, 236, 230, 0.085);
-  padding: 18px 18px 19px;
+  border-radius: 16px;
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 18px 20px;
 }
 
 .rv-card-top {
@@ -407,11 +407,11 @@ button, input, textarea {
 }
 
 .rv-avatar {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
-  background: #070304;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0f0f12;
+  border: none !important;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -420,15 +420,15 @@ button, input, textarea {
 }
 
 .rv-name {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
-  color: #fff;
+  color: #f4f4f5;
   margin-bottom: 2px;
 }
 
 .rv-ilju {
   font-size: 12.5px;
-  color: rgba(245, 236, 230, 0.52);
+  color: #8e8e95;
 }
 
 .rv-meta-right {
@@ -438,29 +438,29 @@ button, input, textarea {
 .rv-score {
   font-size: 14.5px;
   font-weight: 700;
-  color: #fff;
+  color: #f4f4f5;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 4px;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
 .rv-score .star {
-  color: var(--red);
+  color: #facc15;
   font-size: 15px;
 }
 
 .rv-date {
   font-size: 12px;
-  color: rgba(245, 236, 230, 0.44);
+  color: #8e8e95;
 }
 
 .rv-body {
   margin: 0;
   font-size: 14.5px;
   line-height: 1.62;
-  color: rgba(245, 236, 230, 0.9);
+  color: #e4e4e7;
   word-break: keep-all;
 }
 
@@ -1484,8 +1484,8 @@ button, input, textarea {
 /* Wealth Scale Card & Crisis SVG Line Chart Card */
 .dark-feature-card {
   margin: 0 18px 36px;
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: #1a191d;
+  border: none !important;
   border-radius: 20px;
   padding: 26px 20px;
 }
@@ -1568,8 +1568,8 @@ button, input, textarea {
 }
 
 .cred-tile {
-  background: rgba(245, 236, 230, 0.045);
-  border: 1px solid rgba(245, 236, 230, 0.1);
+  background: #1c1b1f;
+  border: none !important;
   border-radius: 16px;
   padding: 18px 14px;
   text-align: center;
@@ -1600,18 +1600,14 @@ button, input, textarea {
 }
 
 .toc-card {
-  background: #120608;
-  border: 1px solid rgba(245, 236, 230, 0.12);
+  background: #1c1b1f;
+  border: none !important;
   border-radius: 18px;
   padding: 18px 18px 16px;
 }
 
 .toc-ch-badge {
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: var(--red);
-  margin-bottom: 5px;
+  display: none !important;
 }
 
 .toc-ch-title {
@@ -1665,17 +1661,17 @@ button, input, textarea {
   flex-shrink: 0;
   padding: 7px 13px;
   border-radius: 999px;
-  background: rgba(255, 200, 30, 0.12);
-  border: 1px solid rgba(255, 200, 30, 0.35);
-  color: var(--gold);
+  background: rgba(255, 255, 255, 0.08);
+  border: none !important;
+  color: #f4f4f5;
   font-size: 12.5px;
   font-weight: 700;
   text-decoration: none;
 }
 
 .full-ch-article {
-  background: #130609;
-  border: 1px solid rgba(255, 200, 30, 0.22);
+  background: #1c1b1f;
+  border: none !important;
   border-radius: 20px;
   padding: 24px 20px;
   margin-bottom: 18px;
@@ -1716,9 +1712,9 @@ button, input, textarea {
 .pager-circle-btn {
   width: 38px;
   height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.065);
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -1757,7 +1753,8 @@ button, input, textarea {
 .paywall-sheet {
   width: 100%;
   max-width: 448px;
-  background: #1f2023;
+  background: #141417;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 22px 22px 0 0;
   padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.85);
@@ -1789,17 +1786,17 @@ button, input, textarea {
   justify-content: space-between;
   gap: 10px;
   padding: 15px 16px;
-  border-radius: 13px;
-  background: #27292d;
-  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: #222327;
+  border: none !important;
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition: background 0.16s ease;
 }
 
 .pw-pkg.is-selected {
-  background: #222834;
-  border-color: #3975d6;
+  background: #1e1d1a;
+  border: 1px solid rgba(212, 195, 145, 0.2) !important;
 }
 
 .pw-pkg-title-row {
@@ -1909,21 +1906,21 @@ button, input, textarea {
 
 .pw-inline-input {
   flex: 1;
-  height: 38px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: #16171a;
+  height: 40px;
+  border-radius: 11px;
+  border: none !important;
+  background: #222327;
   padding: 0 12px;
   font-size: 13.5px;
   color: #fff;
 }
 
 .pw-inline-apply {
-  height: 38px;
-  padding: 0 14px;
-  border-radius: 8px;
-  border: none;
-  background: #3975d6;
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 11px;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.1);
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -1972,8 +1969,8 @@ button, input, textarea {
 .btn-cardpay {
   height: 48px;
   border-radius: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: #232529;
+  border: none !important;
+  background: #222327;
   color: #ffffff;
   font-size: 15px;
   font-weight: 700;

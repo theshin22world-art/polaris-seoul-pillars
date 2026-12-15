@@ -1,5 +1,5 @@
-// 나를 지키는 재회사주 (Guardian Reunion Saju — Bot 880063 & /reunion)
-// Interactive 4-Stage Clinic Funnel Controller (intro -> 8-step form -> handwriting clipboard loading -> result + 6-chapter prescription)
+// 나를 지키는 재회사주 (Guardian Reunion Saju · Bot 880063 & /reunion)
+// Interactive 4-Stage Clinic Funnel Controller (intro, 8-step form, handwriting clipboard loading, result + 6-chapter prescription)
 
 import { buildReunionReport } from '/src/reunion-engine.mjs';
 
@@ -24,9 +24,9 @@ const UI_I18N = {
     reviewsTitle: '먼저 처방전을 받은 분들의 기록',
     reviewsBadge: '실제 2인 명식 분석',
     reviews: [
-      { author: '정*아 님 · 임술일주', tag: '재회 골든타임 적중', text: '차단당한 상태라 반포기였는데 처방전에 나온 골든타임 셋째 날 밤에 진짜로 차단이 풀리고 먼저 안부 카톡이 왔어요. 소름 돋았습니다.' },
-      { author: '김*연 님 · 정묘일주', tag: '속마음 온도계 · 그리움', text: '그 사람 일간이 경금이라 자존심 때문에 명분이 필요하다는 문장이 너무 정확했어요. 알려준 첫 연락 한 줄 그대로 보냈더니 10분 만에 답장 왔어요.' },
-      { author: '박*현 님 · 갑자일주', tag: '충·합 매트릭스 처방', text: '무조건 잡으라는 뻔한 말이 아니라 둘의 사주에서 어디가 충(沖)인지, 새 인연은 언제 오는지까지 짚어줘서 제 마음을 지킬 수 있었습니다.' },
+      { name: '정*아 님', ilju: '임술일주', date: '2026.12.14', text: '차단당한 상태라 반포기였는데 처방전에 나온 골든타임 셋째 날 밤에 진짜로 차단이 풀리고 먼저 안부 카톡이 왔어요. 소름 돋았습니다.' },
+      { name: '김*연 님', ilju: '정묘일주', date: '2026.12.14', text: '그 사람 일간이 경금이라 자존심 때문에 명분이 필요하다는 문장이 너무 정확했어요. 알려준 첫 연락 한 줄 그대로 보냈더니 10분 만에 답장 왔어요.' },
+      { name: '박*현 님', ilju: '갑자일주', date: '2026.12.13', text: '무조건 잡으라는 뻔한 말이 아니라 둘의 사주에서 어디가 충(沖)인지, 새 인연은 언제 오는지까지 짚어줘서 제 마음을 지킬 수 있었습니다.' },
     ],
     introCta: '재회 가능성 진단 시작하기',
     prevBtn: '이전',
@@ -112,7 +112,7 @@ const UI_I18N = {
     newLoveBubble2: '너와 잘 맞는 새 인연도<br/>이미 보여.',
     timerLabel: '할인 종료까지',
     ctaUnlock: '재회 처방전 받기',
-    ctaJumpUnlocked: '전체 6챕터 처방전 읽기 ↓',
+    ctaJumpUnlocked: '전체 6챕터 처방전 읽기',
     vaultBanner: '✓ 모든 블러 해제 완료 · 내 보관함에 영구 저장됨',
     pwBadge: '심야 명리 클리닉 정밀 처방전',
     pwTitle: '나를 지키는 재회사주 전체 처방전 열기',
@@ -136,20 +136,20 @@ const UI_I18N = {
     badgeCategory: 'Reunion Saju',
     introTitle: 'Guardian Reunion Saju',
     introSubtitle: 'The Red Thread You Thought Was Broken',
-    introWhisper: '“Exhausted from sleepless nights checking your phone?<br/>From the exact warmth left in their Spouse Palace to your 5-day Golden Window,<br/>I will read both charts honestly—so your heart stays protected.”',
+    introWhisper: '“Exhausted from sleepless nights checking your phone?<br/>From the exact warmth left in their Spouse Palace to your 5-day Golden Window,<br/>I will read both charts honestly so your heart stays protected.”',
     introClinicCaption: 'Midnight Myeongri Clinic · Astronomical 2-Chart Cross-Analysis',
     feat1Title: '5-Stage Ex Heart Thermometer',
     feat1Desc: 'Even behind a cold exterior, their Day Master and Spouse Palace reveal whether they sit in Moving On, Guarded, Lingering, Deep Longing, or Hoping to Reunite.',
     feat2Title: '90-Day Transit Scan: Your 5-Day Golden Window',
-    feat2Desc: 'Pinpoints the exact 5 consecutive days when solar-lunar transits unlock their Day Pillar—plus the exact one-line message to send.',
+    feat2Desc: 'Pinpoints the exact 5 consecutive days when solar-lunar transits unlock their Day Pillar, plus the exact one-line message to send.',
     feat3Title: 'Cross-Pillar Attraction (合) & Clash (沖) Detox',
-    feat3Desc: 'Maps every harmonic lock and friction clash across all 8 characters so you never repeat the same wound—or know when new love is better.',
+    feat3Desc: 'Maps every harmonic lock and friction clash across all 8 characters so you never repeat the same wound, or know when new love is better.',
     reviewsTitle: 'Verified Reader Notes',
     reviewsBadge: '2-Person Astronomical Chart',
     reviews: [
-      { author: 'Hannah K. · Im-Sul Day Pillar', tag: 'Golden Window Match', text: 'I was blocked and ready to give up, yet right inside the 5-day Golden Window my ex unblocked and replied to the low-pressure opener.' },
-      { author: 'Claire L. · Jeong-Myo Day Pillar', tag: 'Thermometer: Deep Longing', text: 'Reading that a Gyeong-Metal Day Master needs a practical pretext instead of an emotional paragraph explained every single silence.' },
-      { author: 'Maya S. · Gap-Ja Day Pillar', tag: 'Clash Matrix Clarity', text: 'Seeing the exact branch clashes between our Month and Day pillars gave me peace—and concrete rules for not losing myself again.' },
+      { name: 'E*ma', ilju: 'Ren-Xu Day Pillar', date: '2026.12.14', text: 'I was blocked and ready to give up, yet right inside the 5-day Golden Window my ex unblocked and replied to the low-pressure opener.' },
+      { name: 'C*aire', ilju: 'Ding-Mao Day Pillar', date: '2026.12.14', text: 'Reading that a Gyeong-Metal Day Master needs a practical pretext instead of an emotional paragraph explained every single silence.' },
+      { name: 'M*ya', ilju: 'Jia-Zi Day Pillar', date: '2026.12.13', text: 'Seeing the exact branch clashes between our Month and Day pillars gave me peace and concrete rules for not losing myself again.' },
     ],
     introCta: 'Start Reunion Diagnosis',
     prevBtn: 'Back',
@@ -174,7 +174,7 @@ const UI_I18N = {
     step5Q: (p) => `What is ${p}'s date of birth?`,
     step5Sub: 'Used to calculate their exact Day Master & Spouse Palace.',
     step6Q: (p) => `Do you know ${p}'s birth time?`,
-    step6Sub: 'Tap Birth time unknown if unsure—3-pillar cross-matching remains accurate.',
+    step6Sub: 'Tap Birth time unknown if unsure. 3-pillar cross-matching remains accurate.',
     step7Q: (_pWa, p) => `Where do things stand\nwith ${p} right now?`,
     step7Sub: 'Your action rules and first-text script adapt to this status.',
     statusChoices: [
@@ -213,7 +213,7 @@ const UI_I18N = {
     calFootTitle: 'Do Not Miss This 5-Day Opening',
     calFootBody: (p, trigHtml, nextHtml) =>
       `Across these five days, ${trigHtml} enters ${p}'s Spouse Palace and stirs deep nostalgia for past love. If this window passes untouched, the next comparable transit arrives in ${nextHtml} months.`,
-    rulesLeadQuote: 'The stronger the urge to text, take one slow breath.<br/>Right now is not for pouring everything out—<br/>it is for reclaiming your calm gravity.',
+    rulesLeadQuote: 'The stronger the urge to text, take one slow breath.<br/>Right now is not for pouring everything out.<br/>It is for reclaiming your calm gravity.',
     ruleBadge: 'Action Rule',
     ch5Eyebrow: 'CHAPTER 05',
     ch5Title: 'Five-Element Luck Rx',
@@ -237,12 +237,12 @@ const UI_I18N = {
     globalPriceLbl: 'Full 6-Chapter Rx',
     globalPriceVal: '$17.90',
     ctaUnlock: 'Unlock Full Prescription · $17.90',
-    ctaJumpUnlocked: 'Read Full 6-Chapter Prescription ↓',
+    ctaJumpUnlocked: 'Read Full 6-Chapter Prescription',
     vaultBanner: '✓ Full Prescription Unlocked · Saved to Your Reading Vault',
     pwBadge: 'Midnight Myeongri Clinic · Instant Access',
     pwTitle: 'Unlock Your Complete Reunion Prescription',
     pwDesc: 'Instantly unblur your exact 5-day Golden Window dates, Day-Master opener script, action rules, and all 6 in-depth chapters.',
-    pwSingleName: 'Guardian Reunion Saju — Complete 6-Chapter Rx',
+    pwSingleName: 'Guardian Reunion Saju (Complete 6-Chapter Rx)',
     pwSingleSub: 'Dual Chart Matrix + Golden Calendar + 1-Line Opener + 6 Chapters',
     pwSingleOrig: '$29.00',
     pwSingleNow: '$17.90',
@@ -272,9 +272,9 @@ const UI_I18N = {
     reviewsTitle: 'Cerita Pembaca yang Sudah Membuka Resep',
     reviewsBadge: 'Analisis Silang 2 Saju',
     reviews: [
-      { author: 'Nadia P. · Pilar Hari Im-Sul', tag: 'Golden Window Akurat', text: 'WA aku sempat diblokir dan hampir nyerah, tapi tepat malam ke-3 Golden Window di hasil Saju ini, blokirannya dibuka dan dia chat duluan nanya kabar.' },
-      { author: 'Rania S. · Pilar Hari Jeong-Myo', tag: 'Termometer: Kangen Berat', text: 'Penjelasan kalau mantan berelemen Logam butuh alasan praktis dan bukan chat curhat panjang beneran kena banget sama sifat aslinya.' },
-      { author: ' Tasya K. · Pilar Hari Gap-Ja', tag: 'Matriks Benturan Jelas', text: 'Melihat titik benturan di antara dua Saju kami bikin hati jauh lebih tenang dan tahu batasan jelas buat jaga harga diri sendiri.' },
+      { name: 'N*dia', ilju: 'Pilar Hari Ren-Xu', date: '2026.12.14', text: 'WA aku sempat diblokir dan hampir nyerah, tapi tepat malam ke-3 Golden Window di hasil Saju ini, blokirannya dibuka dan dia chat duluan nanya kabar.' },
+      { name: 'R*nia', ilju: 'Pilar Hari Ding-Mao', date: '2026.12.14', text: 'Penjelasan kalau mantan berelemen Logam butuh alasan praktis dan bukan chat curhat panjang beneran kena banget sama sifat aslinya.' },
+      { name: 'T*sya', ilju: 'Pilar Hari Jia-Zi', date: '2026.12.13', text: 'Melihat titik benturan di antara dua Saju kami bikin hati jauh lebih tenang dan tahu batasan jelas buat jaga harga diri sendiri.' },
     ],
     introCta: 'Mulai Cek Peluang Balikan Sekarang',
     prevBtn: 'Kembali',
@@ -397,9 +397,9 @@ const UI_I18N = {
     reviewsTitle: '先に処方箋を受け取った方の記録',
     reviewsBadge: '2人命式・精密照合',
     reviews: [
-      { author: 'M.S様 · 壬戌日柱', tag: 'ゴールデンタイム的中', text: 'ブロックされて諦めかけていましたが、処方箋に出たゴールデンタイム3日目の夜に本当に解除されて相手から連絡が来ました。鳥肌が立ちました。' },
-      { author: 'Y.K様 · 丁卯日柱', tag: '心の温度計：恋しさ', text: '相手が庚金の日干だから感情論ではなく自然な口実が必要という言葉が図星でした。処方された一行を送ったら10分で返信が来ました。' },
-      { author: 'A.H様 · 甲子日柱', tag: '冲・合マトリックス', text: 'ただ復縁を煽るのではなく、二人の命式のどこが衝突しやすいか、新しいご縁がいつ来るかまで教えてくれて心が救われました。' },
+      { name: '佐*美咲', ilju: '壬戌日柱', date: '2026.12.14', text: 'ブロックされて諦めかけていましたが、処方箋に出たゴールデンタイム3日目の夜に本当に解除されて相手から連絡が来ました。鳥肌が立ちました。' },
+      { name: '高*結衣', ilju: '丁卯日柱', date: '2026.12.14', text: '相手が庚金の日干だから感情論ではなく自然な口実が必要という言葉が図星でした。処方された一行を送ったら10分で返信が来ました。' },
+      { name: '田*葵', ilju: '甲子日柱', date: '2026.12.13', text: 'ただ復縁を煽るのではなく、二人の命式のどこが衝突しやすいか、新しいご縁がいつ来るかまで教えてくれて心が救われました。' },
     ],
     introCta: '復縁の可能性を診断する',
     prevBtn: '戻る',
@@ -793,13 +793,28 @@ function renderIntroStage() {
 
   const listEl = document.getElementById('introReviewsList');
   if (listEl) {
+    const avatars = [
+      `<svg width="24" height="24" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="20" r="10" fill="#a8e6b8"/><circle cx="15" cy="18" r="1.5" fill="#18181b"/><circle cx="21" cy="18" r="1.5" fill="#18181b"/><path d="M15 23 Q18 25 21 23" stroke="#18181b" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`,
+      `<svg width="24" height="24" viewBox="0 0 36 36" aria-hidden="true"><circle cx="10" cy="15" r="3.8" fill="#c5946e"/><circle cx="26" cy="15" r="3.8" fill="#c5946e"/><circle cx="18" cy="19" r="10" fill="#d9ab84"/><ellipse cx="18" cy="21" rx="6.5" ry="5" fill="#f4dec9"/><circle cx="15" cy="18" r="1.5" fill="#18181b"/><circle cx="21" cy="18" r="1.5" fill="#18181b"/></svg>`,
+      `<svg width="24" height="24" viewBox="0 0 36 36" aria-hidden="true"><circle cx="11" cy="12" r="3.6" fill="#f7c8c2"/><circle cx="25" cy="12" r="3.6" fill="#f7c8c2"/><circle cx="18" cy="20" r="10.2" fill="#ffd9d4"/><ellipse cx="18" cy="22.2" rx="4.4" ry="3" fill="#f4a9a0"/><circle cx="14.5" cy="18.2" r="1.5" fill="#18181b"/><circle cx="21.5" cy="18.2" r="1.5" fill="#18181b"/></svg>`,
+    ];
+    const starSvg = `<svg width="15" height="15" viewBox="0 0 20 20" fill="#FACC15" aria-hidden="true"><path d="M10 1.6L12.45 6.85L18.2 7.55L13.95 11.5L15.08 17.2L10 14.38L4.92 17.2L6.05 11.5L1.8 7.55L7.55 6.85L10 1.6Z"/></svg>`;
     listEl.innerHTML = t.reviews
       .map(
-        (rv) => `
+        (rv, idx) => `
         <article class="ru-review-item">
           <div class="ru-review-top">
-            <span class="ru-review-author">${escapeHtml(rv.author)}</span>
-            <span class="ru-review-tag">♥ ${escapeHtml(rv.tag)}</span>
+            <div class="ru-review-user">
+              <span class="ru-review-avatar">${avatars[idx % avatars.length]}</span>
+              <div>
+                <div class="ru-review-author">${escapeHtml(rv.name)}</div>
+                <div class="ru-review-ilju">${escapeHtml(rv.ilju)}</div>
+              </div>
+            </div>
+            <div class="ru-review-right">
+              <div class="ru-review-score">${starSvg}<span>5.0</span></div>
+              <div class="ru-review-date">${escapeHtml(rv.date)}</div>
+            </div>
           </div>
           <p class="ru-review-text">${escapeHtml(rv.text)}</p>
         </article>`
@@ -1219,7 +1234,7 @@ function renderThermometerHtml(thermo) {
   const stageOffsets = [68, 34, 0, -36, -72];
   const calloutOffsetY = stageOffsets[thermo.stageIdx] ?? 0;
 
-  // Stages displayed top (idx 4) -> bottom (idx 0)
+  // Stages displayed top (idx 4) down to bottom (idx 0)
   const topDownStages = [...thermo.stages].map((lbl, idx) => ({ lbl, idx })).reverse();
 
   return `

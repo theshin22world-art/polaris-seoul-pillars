@@ -1,5 +1,5 @@
 /* ==========================================================================
-   나를 지키는 재회사주 (Bot 880063 & /reunion) — Midnight Navy Starry Clinic
+   나를 지키는 재회사주 (Bot 880063 & /reunion) · Midnight Navy Starry Clinic
    Colors: #0A0D22 Midnight Navy | #F3EAEC Soft Ivory | #FF5C7A Coral-Crimson
            #F6EDE4 Cream Parchment | #7A0E25 Stitched Red Leather
    ========================================================================== */
@@ -136,21 +136,20 @@ body.ru-body {
 }
 
 .ru-icon-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.065);
   color: var(--ru-text-main);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s;
 }
 .ru-icon-btn:hover {
-  background: rgba(255, 92, 122, 0.18);
-  border-color: rgba(255, 92, 122, 0.45);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .ru-brand-pill {
@@ -163,26 +162,25 @@ body.ru-body {
 }
 
 .ru-reenter-btn {
-  padding: 5px 9px;
+  padding: 5px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 118, 140, 0.45);
-  background: rgba(184, 23, 56, 0.22);
+  border: none !important;
+  background: rgba(255, 255, 255, 0.08);
   color: #ffd7df;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: background 0.2s;
 }
 .ru-reenter-btn:hover {
-  background: rgba(255, 92, 122, 0.32);
-  border-color: #ff7e95;
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .ru-locale-bar {
   display: inline-flex;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: none !important;
   border-radius: 999px;
   padding: 2px;
 }
@@ -322,13 +320,13 @@ body.ru-body {
 }
 
 .ru-nurse-whisper-card {
-  background: linear-gradient(160deg, rgba(36, 20, 46, 0.78), rgba(16, 20, 48, 0.92));
-  border: 1px solid rgba(255, 120, 146, 0.28);
+  background: #1a1b26;
+  border: none !important;
   border-radius: 18px;
   padding: 20px 18px;
   text-align: center;
   margin-bottom: 18px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  box-shadow: none;
 }
 
 .ru-whisper-quote {
@@ -339,10 +337,7 @@ body.ru-body {
 }
 
 .ru-whisper-meta {
-  margin-top: 12px;
-  font-size: 11.5px;
-  color: #e796a8;
-  letter-spacing: 0.02em;
+  display: none !important;
 }
 
 .ru-feature-stack {
@@ -353,10 +348,10 @@ body.ru-body {
 }
 
 .ru-feature-card {
-  background: var(--ru-bg-card-soft);
-  border: 1px solid var(--ru-border-navy);
-  border-radius: 16px;
-  padding: 16px;
+  background: #1a1b26;
+  border: none !important;
+  border-radius: 18px;
+  padding: 18px;
   overflow: hidden;
 }
 
@@ -364,18 +359,13 @@ body.ru-body {
   width: 100%;
   height: 132px;
   object-fit: cover;
-  border-radius: 11px;
+  border-radius: 12px;
   margin-bottom: 12px;
-  border: 1px solid rgba(255, 160, 178, 0.18);
+  border: none !important;
 }
 
 .ru-feature-num {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 800;
-  color: #ff7389;
-  letter-spacing: 0.08em;
-  margin-bottom: 5px;
+  display: none !important;
 }
 
 .ru-feature-title {
@@ -413,50 +403,85 @@ body.ru-body {
 }
 
 .ru-reviews-badge {
-  font-size: 11px;
-  color: #f3a4b5;
-  background: rgba(255, 92, 122, 0.14);
-  border: 1px solid rgba(255, 92, 122, 0.3);
-  padding: 3px 9px;
-  border-radius: 999px;
+  display: none !important;
 }
 
 .ru-reviews-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .ru-review-item {
-  background: rgba(18, 23, 50, 0.85);
-  border: 1px solid rgba(255, 168, 184, 0.14);
-  border-radius: 14px;
-  padding: 14px 15px;
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px;
+  padding: 18px 20px;
 }
 
 .ru-review-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 7px;
-  font-size: 12px;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.ru-review-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.ru-review-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #0f0f12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .ru-review-author {
+  font-size: 14.5px;
   font-weight: 700;
-  color: #f7dde3;
+  color: #f4f4f5;
+  margin-bottom: 2px;
 }
 
-.ru-review-tag {
-  color: #ff8095;
-  font-size: 11px;
+.ru-review-ilju {
+  font-size: 12.5px;
+  color: #8e8e95;
+}
+
+.ru-review-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.ru-review-score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #f4f4f5;
+}
+
+.ru-review-date {
+  font-size: 12px;
+  color: #8e8e95;
+  margin-top: 2px;
 }
 
 .ru-review-text {
   margin: 0;
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.62;
-  color: var(--ru-text-muted);
+  color: #e4e4e7;
 }
 
 .ru-sticky-cta-wrap {
@@ -1014,13 +1039,13 @@ body.ru-body {
   text-align: center;
   padding: 0 22px 18px;
 }
-.ru-ch-eyebrow {
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: #ff5c5c;
-  text-transform: uppercase;
-  margin-bottom: 6px;
+.ru-ch-eyebrow,
+.ru-parchment-kicker,
+.ru-cal-eyebrow,
+.ru-toc-eyebrow,
+.ru-sheet-badge,
+.ru-badge-row {
+  display: none !important;
 }
 .ru-ch-title {
   margin: 0 0 6px;
@@ -1897,7 +1922,7 @@ body.ru-body {
   width: 100%;
   max-width: 448px;
   background: #121633;
-  border-top: 1.5px solid rgba(255, 116, 140, 0.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 24px 24px 0 0;
   padding: 26px 20px calc(26px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.65);
@@ -1907,13 +1932,21 @@ body.ru-body {
   position: absolute;
   top: 16px;
   right: 16px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.065);
+  color: rgba(255, 255, 255, 0.82);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+}
+
+.ru-sheet-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 .ru-sheet-badge {
@@ -1953,18 +1986,18 @@ body.ru-body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 14px;
-  border-radius: 14px;
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.03);
+  padding: 15px 16px;
+  border-radius: 16px;
+  border: none !important;
+  background: #222327;
   cursor: pointer;
 }
 .ru-pkg-card input {
   display: none;
 }
 .ru-pkg-card.is-selected {
-  border-color: #ff667d;
-  background: rgba(184, 23, 56, 0.22);
+  border: 1px solid rgba(212, 195, 145, 0.2) !important;
+  background: #1e1d1a;
 }
 
 .ru-pkg-name {

@@ -9,7 +9,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="운명의 결혼사주 : 사주가 점지한 나의 배우자" />
   <meta property="og:description" content="어떤 사람과 언제 결혼하게 될지, 실제 사주 명식과 배우자궁으로 정밀 해독합니다." />
-  <meta property="og:image" content="/assets/yongyong/marriage_hero.png" />
+  <meta property="og:image" content="/assets/yongyong/marriage_couple_title.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,7 +49,7 @@
         <path d="M15 18L9 12L15 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
       </symbol>
       <symbol id="mgIconClose" viewBox="0 0 24 24">
-        <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
       </symbol>
     </defs>
   </svg>
@@ -80,20 +80,22 @@
     <section class="mg-stage is-active" id="stageIntro" data-stage="intro">
       <div class="mg-hero-frame">
         <div class="mg-hero-art-box">
-          <img
-            src="/assets/yongyong/marriage_hero.png"
-            alt="운명의 결혼사주"
-            class="mg-hero-img"
-            id="mgIntroHeroImg"
-          />
+          <video
+            class="mg-hero-video mg-hero-img"
+            id="mgIntroHeroVideo"
+            poster="/assets/yongyong/marriage_vid_01_rain.jpg"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+          >
+            <source src="/assets/yongyong/marriage_encounter.webm" type="video/webm" />
+          </video>
           <div class="mg-hero-vignette"></div>
         </div>
 
         <div class="mg-hero-copy">
-          <div class="mg-eyebrow-pill">
-            <svg width="11" height="11" viewBox="0 0 16 16"><use href="#mgIconDiamond"></use></svg>
-            <span id="introBadgeText">정통 명리 배우자궁 정밀 해독</span>
-          </div>
           <h1 class="mg-gold-title mg-hero-h1" id="introMainTitle">운명의 결혼사주</h1>
           <div class="mg-vn-bubble mg-intro-bubble" id="introWhisperBubble">
             "어떤 사람이랑 결혼할지 궁금해?"
@@ -103,7 +105,6 @@
 
       <div class="mg-pad-section">
         <div class="mg-sec-header">
-          <span class="mg-sec-kicker" id="introCarouselKicker">6 CHAPTER PREVIEW</span>
           <h2 class="mg-gold-title mg-sec-h2" id="introCarouselTitle">사주에 기록된 내 결혼의 모든 것</h2>
           <p class="mg-sec-sub" id="introCarouselSub">카드를 좌우로 넘기거나 터치해 6가지 핵심 풀이를 확인해 보세요</p>
         </div>
@@ -153,7 +154,7 @@
 
     <section class="mg-stage" id="stageForm" data-stage="form">
       <div class="mg-form-salon-strip">
-        <img src="/assets/yongyong/marriage_hero.png" alt="" class="mg-form-strip-img" />
+        <img src="/assets/yongyong/marriage_vid_02_cafe.jpg" alt="" class="mg-form-strip-img" />
         <div class="mg-form-strip-fade"></div>
         <div class="mg-vn-bubble mg-form-bubble" id="formCounselorBubble">
           차근차근 알려줘. 배우자궁을 정확히 짚어줄게.
@@ -212,10 +213,6 @@
       <button type="button" class="mg-sheet-close" id="btnCloseMarriageSheet" aria-label="Close">
         <svg width="18" height="18" viewBox="0 0 24 24"><use href="#mgIconClose"></use></svg>
       </button>
-      <div class="mg-eyebrow-pill">
-        <svg width="11" height="11" viewBox="0 0 16 16"><use href="#mgIconDiamond"></use></svg>
-        <span id="mgPwBadge">즉시 블러 해제 · 보관함 영구 저장</span>
-      </div>
       <h3 class="mg-gold-title mg-sheet-title" id="mgPwTitle">운명의 결혼사주 전 6장 완본 열기</h3>
       <p class="mg-sheet-desc" id="mgPwDesc">점지된 배우자의 외모·직업·연소득·성씨 초성부터 정확한 결혼 적기 연월과 6장 전체 정밀 본문이 0.5초 만에 열립니다.</p>
 

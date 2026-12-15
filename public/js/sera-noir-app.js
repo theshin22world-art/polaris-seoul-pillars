@@ -49,7 +49,7 @@
   const SVG_SPARK =
     '<svg class="sr-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path></svg>';
   const SVG_STAR_RED =
-    '<svg class="sr-svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="#ff3b4e" stroke="#ff3b4e" stroke-width="1.4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+    '<svg class="sr-svg-icon" width="15" height="15" viewBox="0 0 20 20" fill="#FACC15" aria-hidden="true"><path d="M10 1.6L12.45 6.85L18.2 7.55L13.95 11.5L15.08 17.2L10 14.38L4.92 17.2L6.05 11.5L1.8 7.55L7.55 6.85L10 1.6Z"/></svg>';
 
   // 4 Ivory 3D-Shaded Chess Pieces for Prophetic Four-Pillars Card (Pawn, Queen, Knight, Rook)
   const CHESS_SVGS = [
@@ -62,12 +62,12 @@
   // Cute 12-Zodiac Animal Circular SVG Avatars for Review Cards (Original 130100 Benchmark)
   function buildZodiacAvatarSvg(idx) {
     const palettes = [
-      { bg: '#20261e', body: '#9be189', ear: '#76c464' }, // Snake / Mint
-      { bg: '#271e19', body: '#c88d65', ear: '#9e6844' }, // Monkey / Warm Brown
-      { bg: '#232327', body: '#e5e6eb', ear: '#f4b3be' }, // Mouse / White
-      { bg: '#281d20', body: '#f7c6d0', ear: '#ec96a8' }, // Rabbit / Rose
-      { bg: '#262119', body: '#f2cf7e', ear: '#d1a447' }, // Tiger / Gold
-      { bg: '#1b2429', body: '#9ec9f2', ear: '#6fa4d8' }, // Dragon / Sky
+      { bg: '#0f0f12', body: '#9be189', ear: '#76c464' },
+      { bg: '#0f0f12', body: '#c88d65', ear: '#9e6844' },
+      { bg: '#0f0f12', body: '#e5e6eb', ear: '#f4b3be' },
+      { bg: '#0f0f12', body: '#f7c6d0', ear: '#ec96a8' },
+      { bg: '#0f0f12', body: '#f2cf7e', ear: '#d1a447' },
+      { bg: '#0f0f12', body: '#9ec9f2', ear: '#6fa4d8' },
     ];
     const p = palettes[idx % palettes.length];
     return `<svg width="40" height="40" viewBox="0 0 44 44" fill="none" aria-hidden="true" style="border-radius:50%;flex-shrink:0;">
@@ -494,7 +494,7 @@
       const isActingCue = spec && spec.mode === 'acting' && typeof spec.tapAt === 'number';
       v.loop = isActingCue ? false : Boolean(!spec || spec.loop);
 
-      // Hold frozen cue frame across shared steps (Step 1->2 on chess, Step 5->6->7 on armsfold)
+      // Hold frozen cue frame across shared steps (Steps 1 to 2 on chess, Steps 5 to 7 on armsfold)
       if (isActingCue && isRepeatSameClip && spec.holdOnRepeat && state.pausedAtCue === vkey) {
         try {
           v.currentTime = spec.tapAt;

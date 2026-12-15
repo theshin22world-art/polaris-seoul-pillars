@@ -1,5 +1,5 @@
-// MZ법사 정통사주 (Bot 880066) — Interactive 5-Stage Funnel Controller
-// Stages: intro -> form (8-step monk chat + live Manse-ryeok) -> loading ([ 경고 ]) -> result -> paywall + unlocked 10-chapter reader
+// MZ법사 정통사주 (Bot 880066) · Interactive 5-Stage Funnel Controller
+// Stages: intro, form (8-step monk chat + live Manse-ryeok), loading ([ 경고 ]), result, paywall + unlocked 10-chapter reader
 
 import { calculateSaju } from '/src/saju-engine.mjs';
 import { ELEMENT_META, parseKoreanName, buildMzbReport } from '/src/mzb-engine.mjs';
@@ -38,6 +38,7 @@ const REVIEWS_DATA = [
 
 function renderReviewCardHtml(r) {
   const avatar = ZODIAC_AVATARS[r.animal] || ZODIAC_AVATARS.tiger;
+  const starSvg = `<svg width="15" height="15" viewBox="0 0 20 20" fill="#FACC15" aria-hidden="true"><path d="M10 1.6L12.45 6.85L18.2 7.55L13.95 11.5L15.08 17.2L10 14.38L4.92 17.2L6.05 11.5L1.8 7.55L7.55 6.85L10 1.6Z"/></svg>`;
   return `
     <article class="rv-card">
       <div class="rv-card-top">
@@ -49,7 +50,7 @@ function renderReviewCardHtml(r) {
           </div>
         </div>
         <div class="rv-meta-right">
-          <div class="rv-score"><span class="star">★</span><span>${escapeHtml(r.score)}</span></div>
+          <div class="rv-score">${starSvg}<span>${escapeHtml(r.score)}</span></div>
           <div class="rv-date">${escapeHtml(r.date)}</div>
         </div>
       </div>
@@ -919,7 +920,7 @@ function renderAskStep(step) {
     return;
   }
 
-  // STEP 7: Concern (maxlength=200, live counter, rolling 3s tip, 스킵하기 <-> 알려주기)
+  // STEP 7: Concern (maxlength=200, live counter, rolling 3s tip, 스킵하기 or 알려주기)
   if (step === 7) {
     const tips = [
       '자평진전, 궁통보감 등 고서에 기반해 풀이해요!',
@@ -1216,7 +1217,7 @@ function renderResultStage() {
     </div>
   `;
 
-  // 9. 危機 (Crisis & Risk SVG Line Chart 2026~2029 — 6 Dynamic Branch Clash Pairs)
+  // 9. 危機 (Crisis & Risk SVG Line Chart 2026~2029 · 6 Dynamic Branch Clash Pairs)
   const pts = rep.crisis.points;
   const xs = [44, 134, 226, 316];
   const scoreToY = (sc) => Math.round(132 - ((sc - 25) / 75) * 96);
@@ -1259,7 +1260,7 @@ function renderResultStage() {
         .join('')}
     </svg>
     <div class="warning-seals-row">
-      ${rep.crisis.seals.map((s) => `<div class="warn-seal-chip">⚠ ${escapeHtml(s)}</div>`).join('')}
+      ${rep.crisis.seals.map((s) => `<div class="warn-seal-chip">${escapeHtml(s)}</div>`).join('')}
     </div>
   `;
 

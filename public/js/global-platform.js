@@ -78,9 +78,7 @@
     en: {
       loginBtn: 'Sign In',
       couponPillPrefix: 'OFF',
-      authEyebrow: 'GLOBAL MEMBER & BIRTH VAULT',
       authTitle: 'Sign In & Sync Your Birth Chart',
-      demoKicker: 'INSTANT PRE-SEEDED US PROFILE',
       orCustom: 'OR SIGN IN / CREATE PROFILE',
       nameLabel: 'Full Name / Nickname',
       emailLabel: 'Email (Receipt & Vault Sync)',
@@ -92,7 +90,6 @@
       male: 'Male',
       cityLabel: 'Birth / Local Timezone City',
       saveLoginBtn: 'Sign In & Claim $3.00 Welcome Coupon',
-      acctEyebrow: 'VIBIVI GLOBAL MEMBER CENTER',
       acctTitle: 'My Account, Coupons & Vault',
       tabProfile: 'Profile',
       tabCoupons: 'Coupons',
@@ -106,7 +103,6 @@
       savedPayTitle: 'Saved Payment Methods',
       noOrders: 'No captured payments yet. Unlock any reading to view official receipts.',
       openReadingBtn: 'Open Unlocked Reading',
-      chkEyebrow: 'INSTANT AUTO-UNLOCK CHECKOUT',
       chkTitle: 'Select Your Reading Package',
       couponAppliedMsg: 'Coupon Auto-Applied',
       gatewayLabel: 'Payment Method (0.5s Instant Screen Unlock)',
@@ -126,9 +122,7 @@
     id: {
       loginBtn: 'Masuk',
       couponPillPrefix: 'Diskon',
-      authEyebrow: 'AKUN MEMBER & BRANKAS SAJU',
       authTitle: 'Masuk & Simpan Profil Tanggal Lahir',
-      demoKicker: 'PROFIL DEMO INDONESIA SIAP PAKAI',
       orCustom: 'ATAU MASUK / DAFTAR BARU',
       nameLabel: 'Nama Lengkap / Panggilan',
       emailLabel: 'Email (Tanda Terima & Brankas Bacaan)',
@@ -140,7 +134,6 @@
       male: 'Laki-laki',
       cityLabel: 'Kota & Zona Waktu (WIB / WITA)',
       saveLoginBtn: 'Masuk & Klaim Kupon Rp 20.000',
-      acctEyebrow: 'PUSAT MEMBER VIBIVI INDONESIA',
       acctTitle: 'Akun Saya, Kupon & Brankas',
       tabProfile: 'Profil',
       tabCoupons: 'Kupon',
@@ -154,7 +147,6 @@
       savedPayTitle: 'Metode Pembayaran Tersimpan',
       noOrders: 'Belum ada riwayat pembayaran. Buka bacaan untuk melihat bukti resmi.',
       openReadingBtn: 'Buka Laporan Lengkap Sekarang',
-      chkEyebrow: 'PEMBAYARAN BUKA INSTAN 0,5 DETIK',
       chkTitle: 'Pilih Paket Takdir Cinta & Saju Korea',
       couponAppliedMsg: 'Kupon Diskon Otomatis Aktif',
       gatewayLabel: 'Metode Pembayaran (QRIS · GoPay · OVO · DANA · ShopeePay · Kartu · PayPal)',
@@ -174,9 +166,7 @@
     ja: {
       loginBtn: 'ログイン',
       couponPillPrefix: '割引',
-      authEyebrow: '会員ログイン・四柱命式データ同期',
       authTitle: 'ログインして初回限定クーポンを受け取る',
-      demoKicker: '日本向けプリセット会員データ',
       orCustom: 'または新規登録・SNSログイン',
       nameLabel: 'お名前・ニックネーム',
       emailLabel: 'メールアドレス（鑑定書・領収書送付）',
@@ -188,7 +178,6 @@
       male: '男性',
       cityLabel: '出生地・タイムゾーン',
       saveLoginBtn: 'ログインして ¥400 OFF クーポン取得',
-      acctEyebrow: 'VIBIVI 会員マイページ',
       acctTitle: '会員情報・クーポン・購入履歴',
       tabProfile: '会員情報',
       tabCoupons: 'クーポン',
@@ -202,7 +191,6 @@
       savedPayTitle: '登録済みのお支払い方法',
       noOrders: 'まだ決済履歴がありません。',
       openReadingBtn: '解放済み鑑定書を開く',
-      chkEyebrow: '0.5秒即時アンロック決済',
       chkTitle: '鑑定プランの選択',
       couponAppliedMsg: '割引クーポン自動適用中',
       gatewayLabel: 'お支払い方法（PayPal・PayPay・カード）',
@@ -222,9 +210,7 @@
     ko: {
       loginBtn: '로그인',
       couponPillPrefix: '쿠폰',
-      authEyebrow: '용용사주 · 글로벌 통합 멤버십',
       authTitle: '3초 로그인하고 사주 명식·쿠폰 연동하기',
-      demoKicker: '사전 세팅된 한국 기준 회원 프로필',
       orCustom: '또는 간편 로그인 / 직접 입력',
       nameLabel: '이름 / 닉네임',
       emailLabel: '이메일 (영수증 및 보관함 연동)',
@@ -236,7 +222,6 @@
       male: '남성',
       cityLabel: '출생 도시 · 표준시',
       saveLoginBtn: '로그인 및 2,000원 즉시 할인쿠폰 받기',
-      acctEyebrow: '내 사주 명식 · 쿠폰 · 결제 통합 관리',
       acctTitle: '내 정보 & 보관함',
       tabProfile: '내 정보',
       tabCoupons: '쿠폰함',
@@ -250,7 +235,6 @@
       savedPayTitle: '등록된 간편결제 수단',
       noOrders: '아직 결제 내역이 없습니다.',
       openReadingBtn: '해금된 리포트 바로 열기',
-      chkEyebrow: '0.5초 즉시 자동 해금 결제',
       chkTitle: '사주 리포트 열람 패키지 선택',
       couponAppliedMsg: '보유 할인쿠폰 자동 적용됨',
       gatewayLabel: '결제 수단 선택 (복붙 없이 0.5초 즉시 열람)',
@@ -470,6 +454,30 @@
       en: '1-Minute Free Personality & Signal Check',
       id: 'Cek Sinyal Cinta & Karakter Gratis (1 Menit)',
       ja: 'まずは無料で1分恋愛シグナル診断',
+    },
+    {
+      sel: '[data-open-quiz="gwansang"] .yy-free-link-title',
+      en: 'Free Facial Aura & Fortune Check',
+      id: 'Tes Aura Wajah & Keberuntungan Gratis',
+      ja: '無料観相・生まれ持った福運テスト',
+    },
+    {
+      sel: '[data-open-quiz="gwansang"] .yy-free-link-desc',
+      en: 'Discover what fortune and magnetic charm your features carry in 60 seconds.',
+      id: 'Lihat keberuntungan alami dan daya tarik yang tertulis di fitur wajahmu.',
+      ja: '目元や輪郭の印象から、初年・中年・晩年の福運スコアをチェック。',
+    },
+    {
+      sel: '[data-open-quiz="signal"] .yy-free-link-title',
+      en: 'Free Relationship Signal Sensitivity Test',
+      id: 'Tes Kepekaan Sinyal Hubungan Gratis',
+      ja: '無料・恋愛シグナル感度チェック',
+    },
+    {
+      sel: '[data-open-quiz="signal"] .yy-free-link-desc',
+      en: 'Check how sharply you read texting tempo and mixed romantic signals.',
+      id: 'Ukur seberapa peka kamu membaca ritme chat dan sinyal emosi pasangan.',
+      ja: '連絡のテンポや感情のサインに対するあなたの感度を1分で診断。',
     },
     {
       sel: '#yySectionResume .yy-eyebrow',
@@ -948,11 +956,11 @@
       </div>
       <div class="gp-right-pills">
         <button type="button" class="gp-pill-btn is-coupon" id="gpBtnOpenCoupons" title="Coupon Wallet">
-          <span aria-hidden="true">🎟️</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
           <span class="gp-pill-text">${escapeHtml(couponText)}</span>
         </button>
         <button type="button" class="gp-pill-btn" id="gpBtnMemberAction" title="Member Account">
-          <span aria-hidden="true">👤</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
           <span class="gp-pill-text">${escapeHtml(memberLabel)}</span>
         </button>
       </div>
@@ -1383,7 +1391,7 @@
               ? state.orders
                   .map(
                     (ord) => `
-                <div style="padding:11px;border-radius:11px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);margin-bottom:8px;">
+                <div style="padding:13px 14px;border-radius:14px;background:rgba(255,255,255,0.045);margin-bottom:8px;">
                   <div style="display:flex;justify-content:space-between;gap:8px;">
                     <strong style="font-size:13px;color:#fff;">${escapeHtml(ord.title)}</strong>
                     <strong style="font-size:13px;color:#f2cc7a;white-space:nowrap;">${escapeHtml(
@@ -1471,19 +1479,19 @@
       { id: 'apple', label: 'Continue with Apple' },
     ];
 
+    const CLOSE_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>`;
+
     bd.innerHTML = `
       <div class="gp-sheet">
         <div class="gp-sheet-head">
           <div class="gp-sheet-title-wrap">
-            <div class="gp-sheet-eyebrow">${escapeHtml(t.authEyebrow)}</div>
             <h3 class="gp-sheet-title">${escapeHtml(t.authTitle)}</h3>
           </div>
-          <button type="button" class="gp-close-btn" data-gp-close="gpAuthBackdrop" aria-label="Close">×</button>
+          <button type="button" class="gp-close-btn" data-gp-close="gpAuthBackdrop" aria-label="Close">${CLOSE_SVG}</button>
         </div>
         <div class="gp-sheet-body">
           <button type="button" class="gp-demo-preset-btn" id="gpBtnPresetLogin">
             <div>
-              <div class="gp-demo-kicker">${escapeHtml(t.demoKicker)}</div>
               <div class="gp-demo-main">${escapeHtml(mkt.demoButtonLabel || '1-Click Demo Member')}</div>
               ${
                 preset
@@ -1491,7 +1499,7 @@
                   : ''
               }
             </div>
-            <span style="font-size:16px;font-weight:900;color:#f2cc7a;">OK</span>
+            <span style="font-size:13px;font-weight:800;color:#f2cc7a;">OK</span>
           </button>
 
           <div class="gp-social-stack">
@@ -1708,14 +1716,14 @@
           </div>
 
           <div class="gp-card">
-            <div style="font-size:12.5px;font-weight:800;color:var(--gp-gold);margin-bottom:8px;">${escapeHtml(t.savedPayTitle)}</div>
+            <div style="font-size:13px;font-weight:800;color:#ffffff;margin-bottom:10px;">${escapeHtml(t.savedPayTitle)}</div>
             ${methods
               .map(
                 (pm) => `
-                <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:12.5px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:11px;background:rgba(0,0,0,0.22);margin-bottom:6px;font-size:12.5px;">
                   <div>
                     <strong style="color:#fff;">${escapeHtml(pm.label)}</strong>
-                    <div style="font-size:11px;color:var(--gp-muted);">${escapeHtml(pm.detail || '')}</div>
+                    <div style="font-size:11px;color:var(--gp-muted);margin-top:2px;">${escapeHtml(pm.detail || '')}</div>
                   </div>
                   ${pm.isDefault ? '<span class="gp-badge is-green">PRIMARY</span>' : ''}
                 </div>`
@@ -1776,7 +1784,7 @@
             <button type="button" class="gp-promo-apply-btn" id="gpBtnSwitchAccount" style="flex:1;">
               ${loc === 'ko' ? '다른 계정 로그인' : 'Switch Account'}
             </button>
-            <button type="button" class="gp-promo-apply-btn" id="gpBtnLogout" style="border-color:rgba(255,255,255,0.16);color:#a69fa8;background:transparent;">
+            <button type="button" class="gp-promo-apply-btn" id="gpBtnLogout" style="color:#8e8e95;background:rgba(255,255,255,0.05);">
               ${escapeHtml(t.signOutBtn)}
             </button>
           </div>
@@ -1858,14 +1866,15 @@
         : `<div class="gp-card" style="text-align:center;color:var(--gp-muted);font-size:13px;">${escapeHtml(t.noOrders)}</div>`;
     }
 
+    const CLOSE_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>`;
+
     bd.innerHTML = `
       <div class="gp-sheet">
         <div class="gp-sheet-head">
           <div class="gp-sheet-title-wrap">
-            <div class="gp-sheet-eyebrow">${escapeHtml(t.acctEyebrow)}</div>
             <h3 class="gp-sheet-title">${escapeHtml(t.acctTitle)}</h3>
           </div>
-          <button type="button" class="gp-close-btn" data-gp-close="gpAccountBackdrop" aria-label="Close">×</button>
+          <button type="button" class="gp-close-btn" data-gp-close="gpAccountBackdrop" aria-label="Close">${CLOSE_SVG}</button>
         </div>
 
         <div class="gp-tabs" role="tablist">
@@ -2085,6 +2094,8 @@
       gateways: [{ id: 'paypal', name: 'PayPal Express', subtitle: 'ViBiVi Science Lab', isPayPal: true }],
     };
 
+    const CLOSE_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>`;
+
     // 0.5-Second Green Capture Checkmark Screen
     if (capturedOrder) {
       bd.innerHTML = `
@@ -2092,7 +2103,6 @@
           <div class="gp-sheet-body">
             <div class="gp-capture-success">
               <div class="gp-check-circle">✓</div>
-              <div class="gp-sheet-eyebrow" style="color:#4ade80;">CAPTURED · 0.5S AUTO-UNLOCK</div>
               <h3 style="margin:6px 0 8px;font-size:19px;font-weight:900;color:#fff;">${escapeHtml(t.unlockedSuccessTitle)}</h3>
               <p style="margin:0;font-size:12.5px;color:var(--gp-muted);line-height:1.55;">
                 Order ID: <strong style="color:#fff;">${escapeHtml(capturedOrder.orderId)}</strong><br/>
@@ -2177,10 +2187,9 @@
           <div class="gp-sheet">
             <div class="gp-sheet-head">
               <div class="gp-sheet-title-wrap">
-                <div class="gp-sheet-eyebrow">PAYPAL OFFICIAL CHECKOUT</div>
                 <h3 class="gp-sheet-title">${escapeHtml(t.ppTitle)}</h3>
               </div>
-              <button type="button" class="gp-close-btn" id="gpPpBackTopBtn" aria-label="Close">×</button>
+              <button type="button" class="gp-close-btn" id="gpPpBackTopBtn" aria-label="Close">${CLOSE_SVG}</button>
             </div>
             <div class="gp-sheet-body">
               <div class="gp-pp-sheet">
@@ -2218,7 +2227,7 @@
                 }
 
                 <div style="margin-top:10px;padding:9px 11px;border-radius:10px;background:#f3f4f6;font-size:11.5px;color:#374151;">
-                  🛡️ ${escapeHtml(t.ppProtection)}
+                  ${escapeHtml(t.ppProtection)}
                 </div>
 
                 <div id="gpPayPalSdkError" style="display:none;margin-top:10px;padding:9px 11px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:12px;font-weight:700;"></div>
@@ -2344,10 +2353,9 @@
         <div class="gp-sheet">
           <div class="gp-sheet-head">
             <div class="gp-sheet-title-wrap">
-              <div class="gp-sheet-eyebrow">PAYPAL EXPRESS CHECKOUT</div>
               <h3 class="gp-sheet-title">${escapeHtml(t.ppTitle)}</h3>
             </div>
-            <button type="button" class="gp-close-btn" id="gpPpBackTopBtn" aria-label="Close">×</button>
+            <button type="button" class="gp-close-btn" id="gpPpBackTopBtn" aria-label="Close">${CLOSE_SVG}</button>
           </div>
           <div class="gp-sheet-body">
             <div class="gp-pp-sheet">
@@ -2389,7 +2397,7 @@
               }
 
               <div style="margin-top:10px;padding:9px 11px;border-radius:10px;background:#f3f4f6;font-size:11.5px;color:#374151;">
-                🛡️ ${escapeHtml(t.ppProtection)}
+                ${escapeHtml(t.ppProtection)}
               </div>
 
               <button type="button" class="gp-pp-approve-btn" id="gpBtnApprovePayPal">
@@ -2420,10 +2428,9 @@
       <div class="gp-sheet">
         <div class="gp-sheet-head">
           <div class="gp-sheet-title-wrap">
-            <div class="gp-sheet-eyebrow">${escapeHtml(t.chkEyebrow)}</div>
             <h3 class="gp-sheet-title">${escapeHtml(state.checkoutOpts?.title || t.chkTitle)}</h3>
           </div>
-          <button type="button" class="gp-close-btn" data-gp-close="gpCheckoutBackdrop" aria-label="Close">×</button>
+          <button type="button" class="gp-close-btn" data-gp-close="gpCheckoutBackdrop" aria-label="Close">${CLOSE_SVG}</button>
         </div>
 
         <div class="gp-sheet-body">
@@ -2465,7 +2472,7 @@
           ${
             activeCoupon && chosenDiscount > 0
               ? `<div class="gp-coupon-applied-bar">
-                  <span>🎟️ ${escapeHtml(t.couponAppliedMsg)}: <strong>${escapeHtml(activeCoupon.code)}</strong></span>
+                  <span>${escapeHtml(t.couponAppliedMsg)}: <strong>${escapeHtml(activeCoupon.code)}</strong></span>
                   <strong>-${escapeHtml(formatMoney(chosenDiscount, mkt.currency, loc))}</strong>
                 </div>`
               : ''

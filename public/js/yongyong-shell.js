@@ -92,12 +92,12 @@ const PRODUCT_CATALOG = [
     id: 'marriage-destiny',
     title: '운명의 결혼사주',
     category: '결혼',
-    tag: '오픈 예정',
-    comingSoon: true,
-    subtitle: '어떤 사람과 언제 결혼하게 될지, 운명의 짝을 알려드립니다',
-    keywords: '결혼사주 배우자 혼인 결혼운 두근두근 몽룡 남편 아내',
-    url: '#coming-soon',
-    thumb: '/assets/sera/spouse_female.jpg',
+    tag: '인기 TOP 4',
+    comingSoon: false,
+    subtitle: '어떤 사람과 언제 결혼하게 될지, 배우자의 얼굴 인상 · 직업 · 혼인 적기 정밀 해독',
+    keywords: '결혼사주 배우자 혼인 결혼운 배우자궁 남편 아내 적기',
+    url: '/bot/880039/intro',
+    thumb: '/assets/yongyong/marriage_couple_title.jpg',
   },
   {
     id: 'jamidusu-10yr',
@@ -167,130 +167,210 @@ const PRODUCT_CATALOG = [
   },
 ];
 
+const HOME_ZODIAC_AVATARS = [
+  `<svg width="24" height="24" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="20" r="10" fill="#a8e6b8"/><circle cx="15" cy="18" r="1.5" fill="#18181b"/><circle cx="21" cy="18" r="1.5" fill="#18181b"/><path d="M15 23 Q18 25 21 23" stroke="#18181b" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`,
+  `<svg width="24" height="24" viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="14" cy="9" rx="2.6" ry="6" fill="#f4eef5"/><ellipse cx="22" cy="9" rx="2.6" ry="6" fill="#f4eef5"/><circle cx="18" cy="21" r="9.5" fill="#f8f4fa"/><circle cx="14.5" cy="20" r="1.5" fill="#18181b"/><circle cx="21.5" cy="20" r="1.5" fill="#18181b"/><circle cx="18" cy="22.8" r="1.2" fill="#e87a96"/></svg>`,
+  `<svg width="24" height="24" viewBox="0 0 36 36" aria-hidden="true"><circle cx="10" cy="15" r="3.8" fill="#c5946e"/><circle cx="26" cy="15" r="3.8" fill="#c5946e"/><circle cx="18" cy="19" r="10" fill="#d9ab84"/><ellipse cx="18" cy="21" rx="6.5" ry="5" fill="#f4dec9"/><circle cx="15" cy="18" r="1.5" fill="#18181b"/><circle cx="21" cy="18" r="1.5" fill="#18181b"/></svg>`,
+  `<svg width="24" height="24" viewBox="0 0 36 36" aria-hidden="true"><circle cx="11" cy="12" r="3.6" fill="#f7c8c2"/><circle cx="25" cy="12" r="3.6" fill="#f7c8c2"/><circle cx="18" cy="20" r="10.2" fill="#ffd9d4"/><ellipse cx="18" cy="22.2" rx="4.4" ry="3" fill="#f4a9a0"/><circle cx="14.5" cy="18.2" r="1.5" fill="#18181b"/><circle cx="21.5" cy="18.2" r="1.5" fill="#18181b"/></svg>`,
+  `<svg width="24" height="24" viewBox="0 0 36 36" aria-hidden="true"><circle cx="10" cy="11" r="4.2" fill="#efe6d8"/><circle cx="26" cy="11" r="4.2" fill="#efe6d8"/><circle cx="18" cy="19" r="10.5" fill="#f7efe2"/><circle cx="14.2" cy="18" r="1.5" fill="#18181b"/><circle cx="21.8" cy="18" r="1.5" fill="#18181b"/><circle cx="18" cy="21" r="1.3" fill="#d4746a"/></svg>`,
+  `<svg width="24" height="24" viewBox="0 0 36 36" aria-hidden="true"><path d="M12,11 L10,6 L15,9 M24,11 L26,6 L21,9" fill="#e6c47a"/><circle cx="18" cy="19.5" r="10" fill="#9ec6d8"/><circle cx="14.2" cy="18" r="1.5" fill="#13222b"/><circle cx="21.8" cy="18" r="1.5" fill="#13222b"/></svg>`,
+];
+
+const GOLD_STAR_SVG = `<svg width="15" height="15" viewBox="0 0 20 20" fill="#FACC15" aria-hidden="true"><path d="M10 1.6L12.45 6.85L18.2 7.55L13.95 11.5L15.08 17.2L10 14.38L4.92 17.2L6.05 11.5L1.8 7.55L7.55 6.85L10 1.6Z"/></svg>`;
+
 // 12 Curated Authentic Korean Saju Reviews (4 pages x 3 cards)
 const CURATED_REVIEWS = [
   {
-    avatar: '🌱',
-    name: '류*호 님',
+    avatarIdx: 0,
+    name: '이*정 님',
+    nameEn: 'E*ma',
+    nameId: 'N*dia',
+    nameJa: '佐*美咲',
     ilju: '정사일주',
-    ago: '2일 전',
+    iljuEn: 'Ding-Si Day Pillar',
+    iljuId: 'Pilar Hari Ding-Si',
+    iljuJa: '丁巳日柱',
+    date: '2026.12.14',
     text: '이런 결제 절대 안 하는 편이라 속는 셈 치고 해보자 하고 했는데 생각보다 섬세하고 꼼꼼하게 제 성향을 다 잘 짚어주는 것 같아요!! 돈이 아깝지 않을 만큼 정보도 많고 조언도 좋아서 친구들한테 추천하러 갑니다.',
-    prodName: 'MZ 총운',
-    prodUrl: '/bot/880066/intro',
-    prodThumb: '/img/eave.webp',
+    textEn: 'I rarely pay for readings, yet every single trait in my Day Pillar felt uncannily accurate and practical. Worth every cent and already shared with my closest friend.',
+    textId: 'Jarang banget beli bacaan seperti ini, tapi analisis karakter dan waktunya detail serta akurat banget. Langsung aku rekomendasikan ke sahabatku.',
+    textJa: '普段こうした課金はしないのですが、性格の癖から転機の時期まで驚くほど丁寧に当たっていて大満足です。友人にも早速勧めました。',
   },
   {
-    avatar: '🐰',
-    name: '신*민 님',
-    ilju: '정묘일주',
-    ago: '2일 전',
-    text: '정말 잘 맞아요. 솔직히 처음에는 해볼지 말지 고민을 많이 했는데 해보길 잘 했던 것 같아요!! 작년에 이직하면서 힘들었던 시기까지 정확히 짚어내서 읽다가 소름 돋았어요.',
-    prodName: 'MZ 법사 정통사주',
-    prodUrl: '/bot/880066/intro',
-    prodThumb: '/img/silent.jpg',
+    avatarIdx: 2,
+    name: '복*이 님',
+    nameEn: 'C*aire',
+    nameId: 'R*nia',
+    nameJa: '高*結衣',
+    ilju: '병신일주',
+    iljuEn: 'Bing-Shen Day Pillar',
+    iljuId: 'Pilar Hari Bing-Shen',
+    iljuJa: '丙申日柱',
+    date: '2026.12.14',
+    text: '여태 봐왔던 사주와 완전 다른 흐름으로 읽어주셔서 신선했어요. 말투 자체가 다정하고 친근감 있게 느껴져 읽는 동안 편안했고, 확실하게 날짜까지 언급되어 불안했던 마음이 안정되는 효과가 있네요.',
+    textEn: 'Completely refreshing compared to generic astrology. The tone felt warm and personal, and having exact dates mapped out immediately calmed my timeline anxiety.',
+    textId: 'Berbeda jauh dari ramalan biasa. Bahasanya hangat, nyaman dibaca, dan tanggal spesifiknya bikin hati yang tadinya cemas jadi jauh lebih tenang.',
+    textJa: '今まで見てきた四柱推命とは全く違う切り口で新鮮でした。語り口も親しみやすく、具体的な日付まで示されるので不安だった気持ちが落ち着きました。',
   },
   {
-    avatar: '🌙',
-    name: '김*연 님',
-    ilju: '정축일주',
-    ago: '3일 전',
-    text: '모르는 한자나 사주 단어가 나와도 쉽게 풀어서 설명이 바로 나오는 게 너무 좋네요! 내 도화살이 언제 강해지는지 월별로 정리되어 있어서 썸 타는 시기에 진짜 큰 도움이 됐어요^^',
-    prodName: '홍련의 연애사주',
-    prodUrl: '/sera.html',
-    prodThumb: '/assets/sera/hero_match.jpg',
+    avatarIdx: 3,
+    name: '아* 님',
+    nameEn: 'M*ya',
+    nameId: 'T*sya',
+    nameJa: '田*葵',
+    ilju: '정해일주',
+    iljuEn: 'Ding-Hai Day Pillar',
+    iljuId: 'Pilar Hari Ding-Hai',
+    iljuJa: '丁亥日柱',
+    date: '2026.12.14',
+    text: '모르는 한자나 사주 단어가 나와도 쉽게 풀어서 구체적으로 이유를 들어가며 제 사주를 풀이해줘서 정말 좋았어요.',
+    textEn: 'Loved how every Four-Pillars term was explained clearly with concrete reasons tied directly to my natal chart.',
+    textId: 'Setiap istilah Saju dijelaskan dengan alasan konkret yang nyambung langsung sama tanggal lahirku, jadi mudah banget dipahami.',
+    textJa: '難しい四柱の専門用語も具体的な理由を添えて分かりやすく解説してくれるので、納得感がとても高かったです。',
   },
   {
-    avatar: '🔥',
+    avatarIdx: 1,
     name: '박*서 님',
+    nameEn: 'H*nnah',
+    nameId: 'D*nda',
+    nameJa: '鈴*陽菜',
     ilju: '정미일주',
-    ago: '3일 전',
+    iljuEn: 'Ding-Wei Day Pillar',
+    iljuId: 'Pilar Hari Ding-Wei',
+    iljuJa: '丁未日柱',
+    date: '2026.12.13',
     text: '전남친이랑 헤어진 이유를 제가 말하지도 않았는데 사주 원국 감정선 분석에서 그대로 말해서 깜짝 놀랐어요. 연락 올 가능성이 높은 달까지 딱 찍어줘서 마음이 한결 차분해졌습니다.',
-    prodName: '나를 지키는 재회사주',
-    prodUrl: '/bot/880063/intro',
-    prodThumb: '/assets/yongyong/reunion_hero.png',
+    textEn: 'It described the exact emotional friction behind my breakup without me typing a word, and pinpointed the exact window for reconnection.',
+    textId: 'Alasan putus sama mantan bisa kebaca persis dari analisis emosi Saju tanpa aku ceritakan, lengkap dengan bulan peluang komunikasinya.',
+    textJa: '元彼と別れた理由を何も書いていないのに命式の感情分析でそのまま言い当てられて驚きました。連絡が来やすい月も明確で心が落ち着きました。',
   },
   {
-    avatar: '✨',
-    name: '이*진 님',
-    ilju: '정해일주',
-    ago: '4일 전',
-    text: '자미두수는 처음 봤는데 일반 사주랑 또 다르게 12궁으로 직장궁, 부처궁을 세밀하게 쪼개서 보여주니까 향후 10년 계획을 어떻게 세워야 할지 머릿속이 맑아지는 느낌이에요.',
-    prodName: '자미두수 10년 대운 (오픈 예정)',
-    prodUrl: '#coming-soon',
-    comingSoon: true,
-    prodThumb: '/img/mountain.jpg',
-  },
-  {
-    avatar: '🗝️',
-    name: '최*원 님',
-    ilju: '정유일주',
-    ago: '4일 전',
-    text: '올해 사업 확장할지 말지 밤잠 설쳤는데 MZ법사 재물운 파트에서 상반기 문서운이랑 하반기 현금흐름 주의를 정확히 짚어주네요. 오프라인 철학관 10만 원짜리보다 훨씬 알찹니다.',
-    prodName: 'MZ 법사 정통사주',
-    prodUrl: '/bot/880066/intro',
-    prodThumb: '/assets/yongyong/mzb_hero.png',
-  },
-  {
-    avatar: '🍒',
-    name: '정*아 님',
-    ilju: '정사일주',
-    ago: '5일 전',
-    text: '헤어진 지 한 달째 연락할까 말까 손 떨렸는데 나를 지키는 재회사주에서 지금은 먼저 연락하면 주도권 뺏긴다고 딱 잡아줘서 버텼어요. 진짜 찍어준 주간에 먼저 카톡 왔습니다!',
-    prodName: '나를 지키는 재회사주',
-    prodUrl: '/bot/880063/intro',
-    prodThumb: '/assets/yongyong/reunion_hero.png',
-  },
-  {
-    avatar: '💍',
+    avatarIdx: 4,
     name: '한*주 님',
+    nameEn: 'S*phia',
+    nameId: 'A*ya',
+    nameJa: '伊*凛',
     ilju: '정묘일주',
-    ago: '5일 전',
-    text: '결혼 적기랑 미래 배우자 직업군 묘사가 지금 만나고 있는 남자친구랑 90% 이상 일치해서 둘이 같이 보면서 소리 질렀어요. 부모님 인사드리기 좋은 달까지 챙겨줘서 든든해요.',
-    prodName: '운명의 결혼사주 (오픈 예정)',
-    prodUrl: '#coming-soon',
-    comingSoon: true,
-    prodThumb: '/assets/sera/spouse_female.jpg',
+    iljuEn: 'Ding-Mao Day Pillar',
+    iljuId: 'Pilar Hari Ding-Mao',
+    iljuJa: '丁卯日柱',
+    date: '2026.12.13',
+    text: '결혼 적기랑 미래 배우자 직업군 묘사가 지금 만나고 있는 남자친구랑 90% 이상 일치해서 둘이 같이 보면서 놀랐어요. 부모님 인사드리기 좋은 달까지 챙겨줘서 든든해요.',
+    textEn: 'The marriage window and future spouse career matched my current partner over 90%. Reading it together gave us real confidence.',
+    textId: 'Waktu nikah dan deskripsi karier calon pasangan cocok lebih dari 90% dengan pacarku sekarang. Baca berdua bikin makin yakin.',
+    textJa: '婚期と将来の結婚相手の職種描写が今付き合っている彼と90%以上一致していて二人で驚きました。挨拶に良い時期まで分かり心強いです。',
   },
   {
-    avatar: '🦢',
-    name: '윤*희 님',
-    ilju: '정축일주',
-    ago: '6일 전',
-    text: '임신 준비하면서 마음이 조급했는데 삼신할매 임신사주에서 몸을 따뜻하게 해야 하는 오행 달과 아기 기운이 강해지는 시기를 따뜻하게 알려주셔서 위로도 받고 희망이 생겼어요.',
-    prodName: '삼신할매 임신사주 (오픈 예정)',
-    prodUrl: '#coming-soon',
-    comingSoon: true,
-    prodThumb: '/img/cranes.png',
-  },
-  {
-    avatar: '🌌',
-    name: '송*현 님',
-    ilju: '정미일주',
-    ago: '1주 전',
-    text: '재회 고민으로 잠 못 자다가 나를 지키는 재회사주를 봤는데, 두 사람 일지 충이 풀리는 달과 절대 보내면 안 되는 카톡 문장까지 짚어줘서 자존감도 지키고 마음도 정리됐어요.',
-    prodName: '나를 지키는 재회사주',
-    prodUrl: '/bot/880063/intro',
-    prodThumb: '/assets/yongyong/reunion_hero.png',
-  },
-  {
-    avatar: '🍑',
-    name: '강*나 님',
-    ilju: '정해일주',
-    ago: '1주 전',
-    text: '홍련 언니 말투가 처음엔 팩폭이라 뜨끔했는데 읽다 보니 구구절절 맞는 말이라 정신이 번쩍 들었어요. 내가 왜 그동안 나쁜 남자한테만 끌렸는지 오행으로 딱 정리해 줍니다.',
-    prodName: '홍련의 연애사주',
-    prodUrl: '/sera.html',
-    prodThumb: '/assets/sera/closeup_gaze.jpg',
-  },
-  {
-    avatar: '🐯',
-    name: '조*성 님',
+    avatarIdx: 5,
+    name: '최*원 님',
+    nameEn: 'R*chel',
+    nameId: 'C*tra',
+    nameJa: '渡*さくら',
     ilju: '정유일주',
-    ago: '1주 전',
-    text: '첫 가입 2,000원 쿠폰 받아서 바로 MZ법사 봤는데 가성비 미쳤습니다. 내 일간이 왜 사람들에게 친절하면서도 속으로는 외로움을 타는지 첫 문단부터 간파당했어요.',
-    prodName: 'MZ 법사 정통사주',
-    prodUrl: '/bot/880066/intro',
-    prodThumb: '/img/eave.webp',
+    iljuEn: 'Ding-You Day Pillar',
+    iljuId: 'Pilar Hari Ding-You',
+    iljuJa: '丁酉日柱',
+    date: '2026.12.12',
+    text: '올해 커리어 전환할지 밤잠 설쳤는데 재물운 파트에서 상반기 문서운이랑 하반기 현금흐름 주의를 정확히 짚어주네요. 오프라인 철학관보다 훨씬 알찹니다.',
+    textEn: 'Was losing sleep over a career pivot, and the wealth chapters nailed my first-half contract luck and second-half cashflow timing.',
+    textId: 'Sempat galau soal pindah karier tahun ini, tapi bagian finansialnya menjelaskan momen kontrak dan arus kas dengan sangat tajam.',
+    textJa: '今年の転職で悩んでいましたが、財運パートで上半期の契約運と下半期のキャッシュフロー注意点を的確に示してくれて本当に役立ちました。',
+  },
+  {
+    avatarIdx: 0,
+    name: '정*아 님',
+    nameEn: 'O*ivia',
+    nameId: 'V*na',
+    nameJa: '山*美月',
+    ilju: '정사일주',
+    iljuEn: 'Ding-Si Day Pillar',
+    iljuId: 'Pilar Hari Ding-Si',
+    iljuJa: '丁巳日柱',
+    date: '2026.12.12',
+    text: '헤어진 지 한 달째 연락할까 말까 손 떨렸는데 나를 지키는 재회사주에서 지금은 먼저 연락하면 주도권 뺏긴다고 딱 잡아줘서 버텼어요. 진짜 찍어준 주간에 먼저 연락 왔습니다!',
+    textEn: 'Held back from texting during a vulnerable week thanks to the Reunion Saju action rules, and he reached out first inside the exact predicted week.',
+    textId: 'Hampir saja chat duluan, untung ditahan oleh aturan sikap di Saju Balikan. Benar saja, di minggu yang diprediksi malah dia yang menghubungi duluan.',
+    textJa: '別れて1ヶ月で連絡しそうになりましたが、復縁四柱推命の行動ルール通り待っていたら本当に示された週に相手から連絡が来ました。',
+  },
+  {
+    avatarIdx: 2,
+    name: '신*민 님',
+    nameEn: 'L*cas',
+    nameId: 'R*za',
+    nameJa: '中*蓮',
+    ilju: '갑자일주',
+    iljuEn: 'Jia-Zi Day Pillar',
+    iljuId: 'Pilar Hari Jia-Zi',
+    iljuJa: '甲子日柱',
+    date: '2026.12.11',
+    text: '솔직히 처음에는 해볼지 말지 고민을 많이 했는데 해보길 잘 했던 것 같아요. 작년에 이직하면서 힘들었던 시기까지 정확히 짚어내서 읽다가 소름 돋았어요.',
+    textEn: 'Hesitated at first, yet it pinpointed the exact rough patch from last year’s job switch and laid out a clear 2027 roadmap.',
+    textId: 'Awalnya ragu mau coba, ternyata masa sulit waktu pindah kerja tahun lalu kebaca akurat banget. Puas banget sama hasilnya.',
+    textJa: '最初は迷いましたが受けて大正解でした。昨年の転職で苦しかった時期まで正確に言い当てられて鳥肌が立ちました。',
+  },
+  {
+    avatarIdx: 3,
+    name: '송*현 님',
+    nameEn: 'C*loe',
+    nameId: 'S*lsa',
+    nameJa: '小*莉子',
+    ilju: '기미일주',
+    iljuEn: 'Ji-Wei Day Pillar',
+    iljuId: 'Pilar Hari Ji-Wei',
+    iljuJa: '己未日柱',
+    date: '2026.12.11',
+    text: '두 사람 일지 충이 풀리는 달과 보내면 안 되는 문장까지 짚어줘서 자존감도 지키고 마음도 깔끔하게 정리됐어요.',
+    textEn: 'Knowing which month our Day-Branch clash resolves and what never to text saved my self-respect and peace of mind.',
+    textId: 'Tahu bulan kapan benturan Saju kami mereda dan kalimat apa yang harus dihindari bikin harga diri tetap terjaga dan hati tenang.',
+    textJa: '二人の日支の衝突が解ける月と送ってはいけない文面まで教えてくれたおかげで、自尊心を守りながら気持ちを整理できました。',
+  },
+  {
+    avatarIdx: 1,
+    name: '강*나 님',
+    nameEn: 'G*ace',
+    nameId: 'M*chelle',
+    nameJa: '加*彩花',
+    ilju: '을해일주',
+    iljuEn: 'Yi-Hai Day Pillar',
+    iljuId: 'Pilar Hari Yi-Hai',
+    iljuJa: '乙亥日柱',
+    date: '2026.12.10',
+    text: '세라 말투가 처음엔 직설적이라 뜨끔했는데 읽다 보니 구구절절 맞는 말이라 정신이 번쩍 들었어요. 내가 왜 그동안 나쁜 인연에 끌렸는지 오행으로 딱 정리해 줍니다.',
+    textEn: 'Sera’s direct tone hit hard at first, then every paragraph made total sense. Finally understood why my Five Elements kept attracting draining partners.',
+    textId: 'Gaya bicara Sera awalnya blak-blakan banget, tapi makin dibaca makin kena semuanya. Akhirnya paham kenapa selama ini sering ketemu orang yang salah.',
+    textJa: '最初は直球の語り口にドキッとしましたが、読むほど図星ばかりで目が覚めました。なぜ今まで合わない相手に惹かれていたのか五行で腑に落ちました。',
+  },
+  {
+    avatarIdx: 4,
+    name: '윤*희 님',
+    nameEn: 'E*ena',
+    nameId: 'P*tri',
+    nameJa: '吉*真央',
+    ilju: '신유일주',
+    iljuEn: 'Xin-You Day Pillar',
+    iljuId: 'Pilar Hari Xin-You',
+    iljuJa: '辛酉日柱',
+    date: '2026.12.10',
+    text: '배우자궁 용신 오행이랑 처음 마주치는 장소 신호가 너무 구체적이라 필요한 부분들 캡처해 두면서 정독했어요.',
+    textEn: 'The Spouse Palace guardian element and meeting-spot signals were so specific that I screenshotted key sections to keep.',
+    textId: 'Elemen pelindung Istana Pasangan dan sinyal lokasi pertemuannya spesifik banget sampai aku screenshot bagian pentingnya.',
+    textJa: '配偶者宮の守護用神や出会いの場所のサインがとても具体的で、大切な部分をスクショしながら熟読しました。',
+  },
+  {
+    avatarIdx: 5,
+    name: '조*성 님',
+    nameEn: 'D*niel',
+    nameId: 'K*vin',
+    nameJa: '佐*木翔',
+    ilju: '무진일주',
+    iljuEn: 'Wu-Chen Day Pillar',
+    iljuId: 'Pilar Hari Wu-Chen',
+    iljuJa: '戊辰日柱',
+    date: '2026.12.09',
+    text: '첫 가입 할인 쿠폰 받아서 바로 봤는데 구성이 정말 탄탄합니다. 내 일간이 왜 사람들에게 친절하면서도 속으로는 선을 긋는지 첫 문단부터 간파당했어요.',
+    textEn: 'Used the welcome voucher and was blown away by the depth. The opening paragraph immediately nailed how I appear warm outside yet keep strict inner boundaries.',
+    textId: 'Pakai kupon member baru dan isinya benar-benar padat. Paragraf pertama langsung menebak sifatku yang ramah di luar tapi tegas menjaga jarak di dalam.',
+    textJa: '初回クーポンを使って鑑定しましたが内容の濃さに驚きました。誰にでも親切に見えて実は心の中で線を引く性格を最初の段落で見抜かれました。',
   },
 ];
 
@@ -331,7 +411,7 @@ const FREE_QUIZZES = {
           badge: '민감도 94% · 초정밀 감정 안테나형',
           headline: '상대의 0.1초 숨결 변화도 눈치채는 ‘불꽃 감응형’',
           desc: '타인의 미세한 텐션 변화를 누구보다 빠르게 읽는 섬세한 기운을 타고났어요. 다만 상대의 무심함을 애정 식음으로 오해해 혼자 에너지를 소모하기 쉬워요. 내 사주 속 진짜 인연이 들어오는 정확한 달을 알면 불안이 확신으로 바뀝니다.',
-          ctaLabel: '홍련의 연애사주로 내 인연 시기 확인하기 →',
+          ctaLabel: '홍련의 연애사주로 내 인연 시기 확인하기',
           ctaUrl: '/sera.html',
         };
       }
@@ -340,7 +420,7 @@ const FREE_QUIZZES = {
           badge: '민감도 68% · 밀당 밸런스 조율형',
           headline: '다정하지만 선은 지키는 ‘외유내강 미러링형’',
           desc: '상대가 다가오는 만큼 마음을 여는 안정적인 감각을 지녔어요. 다만 결정적인 순간에 서로 눈치만 보다 타이밍을 놓치거나 이별 후 후회가 남기 쉬우니, 내 자존감을 지키는 인연 타이밍을 미리 확인해 두세요.',
-          ctaLabel: '나를 지키는 재회사주로 인연 흐름 보기 →',
+          ctaLabel: '나를 지키는 재회사주로 인연 흐름 보기',
           ctaUrl: '/bot/880063/intro',
         };
       }
@@ -348,7 +428,7 @@ const FREE_QUIZZES = {
         badge: '민감도 38% · 마이웨이 직진 매력형',
         headline: '밀당보다 솔직함이 무기인 ‘쿨톤 자석형’',
         desc: '사소한 연락 템포에 흔들리지 않는 단단한 자존감이 오히려 이성에게 강한 호기심을 유발합니다. 올해 내 도화살이 가장 강하게 스파크를 일으키는 정확한 날짜를 잡아 승부수를 던져보세요.',
-        ctaLabel: '홍련의 연애사주로 내 도화살 디데이 보기 →',
+        ctaLabel: '홍련의 연애사주로 내 도화살 디데이 보기',
         ctaUrl: '/sera.html',
       };
     },
@@ -388,7 +468,7 @@ const FREE_QUIZZES = {
         badge: `종합 관상 복 점수 ${score}점 · 귀인 재복상(貴人財福相)`,
         headline: '초년보다 중·후반으로 갈수록 재물과 귀인이 붙는 상',
         desc: '눈빛의 도화 기운과 하관의 식복이 조화를 이루어 사람으로 인해 큰 기회가 열리는 복상입니다. 관상의 복이 실제로 터지는 해는 사주 원국의 대운(大運)과 만날 때 결정됩니다.',
-        ctaLabel: 'MZ 법사 정통사주로 내 대운 폭발 시기 보기 →',
+        ctaLabel: 'MZ 법사 정통사주로 내 대운 폭발 시기 보기',
         ctaUrl: '/bot/880066/intro',
       };
     },
@@ -829,59 +909,48 @@ function initCategoryTabs() {
 }
 
 // ============================================================================
-// 4. Reviews Section (3 visible cards, 12 curated reviews, (1/4)..(4/4))
+// 4. Reviews Section (3 visible cards, 12 curated reviews, unified 사진 5 card)
 // ============================================================================
 function renderReviews() {
   const listEl = document.getElementById('yyReviewList');
   const pageLabel = document.getElementById('yyReviewPageLabel');
   if (!listEl) return;
 
-  const meta = STEM_META[currentPersona.stemHanja] || STEM_META['丁'];
+  const loc = window.GlobalPlatform?.getLocale?.() || document.documentElement.dataset.gpLocale || 'ko';
   const totalPages = Math.ceil(CURATED_REVIEWS.length / 3);
   const start = currentReviewPage * 3;
   const slice = CURATED_REVIEWS.slice(start, start + 3);
 
   listEl.innerHTML = slice
-    .map(
-      (r) => `
+    .map((r) => {
+      const name = loc === 'en' ? r.nameEn : loc === 'id' ? r.nameId : loc === 'ja' ? r.nameJa : r.name;
+      const ilju = loc === 'en' ? r.iljuEn : loc === 'id' ? r.iljuId : loc === 'ja' ? r.iljuJa : r.ilju;
+      const body = loc === 'en' ? r.textEn : loc === 'id' ? r.textId : loc === 'ja' ? r.textJa : r.text;
+      const avatarSvg = HOME_ZODIAC_AVATARS[r.avatarIdx % HOME_ZODIAC_AVATARS.length];
+      return `
       <article class="yy-review-card">
         <div class="yy-review-top">
           <div class="yy-review-user">
-            <div class="yy-review-avatar" aria-hidden="true">${r.avatar}</div>
+            <div class="yy-review-avatar" aria-hidden="true">${avatarSvg}</div>
             <div>
-              <p class="yy-review-name">${r.name}</p>
-              <div class="yy-review-meta">
-                <span>${r.ilju} · ${r.ago}</span>
-                <span class="yy-same-ilgan-badge">나와 같은 ${meta.koName} 일간</span>
-              </div>
+              <p class="yy-review-name">${name}</p>
+              <div class="yy-review-meta">${ilju}</div>
             </div>
           </div>
-          <span class="yy-stars" aria-label="별점 5점 만점">★★★★★</span>
+          <div class="yy-review-right">
+            <div class="yy-review-score-row">${GOLD_STAR_SVG}<span>5.0</span></div>
+            <div class="yy-review-date">${r.date}</div>
+          </div>
         </div>
-
-        <p class="yy-review-text">${r.text}</p>
-
-        <a href="${r.prodUrl}" class="yy-review-prod-link" ${r.comingSoon ? 'data-coming-soon="true" data-soon-title="' + r.prodName.replace(' (오픈 예정)', '') + '"' : 'data-save-history="' + r.prodName + '"'}>
-          <span class="yy-review-prod-left">
-            <span class="yy-review-prod-thumb">
-              <img src="${r.prodThumb}" alt="${r.prodName}" />
-            </span>
-            <span class="yy-review-prod-name">${r.prodName}</span>
-          </span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </a>
+        <p class="yy-review-text">${body}</p>
       </article>
-    `
-    )
+    `;
+    })
     .join('');
 
   if (pageLabel) {
     pageLabel.textContent = `(${currentReviewPage + 1}/${totalPages})`;
   }
-
-  bindImageFallbacks(listEl);
 }
 
 function initReviewPagination() {
@@ -935,7 +1004,7 @@ function claimCoupon2000() {
   localStorage.setItem('yy_coupon_amount', '2000');
   syncCouponUI();
   closeModal('yyCouponModal');
-  showToast('🎉 2,000원 첫 가입 할인 쿠폰이 발급되었어요!');
+  showToast('2,000원 첫 가입 할인 쿠폰이 발급되었어요!');
 }
 
 function initCouponAndKakaoSave() {
@@ -949,7 +1018,7 @@ function initCouponAndKakaoSave() {
   if (floatBar) {
     floatBar.addEventListener('click', () => {
       if (localStorage.getItem(STORAGE_KEYS.COUPON) === '1') {
-        showToast('결제 시 2,000원 할인이 자동으로 적용됩니다 ✨');
+        showToast('결제 시 2,000원 할인이 자동으로 적용됩니다.');
         openModal('yyCouponModal');
       } else {
         openModal('yyCouponModal');
@@ -1314,6 +1383,14 @@ function getVaultItems() {
       url: reunionUnlocked ? '/bot/880063/result?step=full' : '/bot/880063/intro',
       thumb: '/assets/yongyong/reunion_hero.png',
     },
+    {
+      botId: '880039',
+      title: '운명의 결혼사주',
+      status: localStorage.getItem('gp_unlocked_marriage-destiny') === '1' || localStorage.getItem('marriage_unlocked_880039') === '1' ? '구매 완료 · 전권 열람' : '추천 핵심',
+      date: 'TOP 4',
+      url: localStorage.getItem('gp_unlocked_marriage-destiny') === '1' || localStorage.getItem('marriage_unlocked_880039') === '1' ? '/bot/880039/result?unlocked=1' : '/bot/880039/intro',
+      thumb: '/assets/yongyong/marriage_couple_title.jpg',
+    },
   ];
   return defaults;
 }
@@ -1351,7 +1428,7 @@ function renderVault() {
             <span class="yy-resume-badge">${item.status}</span>
           </div>
           <div style="font-size:12.5px;color:var(--dragon-muted);">${currentPersona.name}님 (${dotDate}) · ${item.date}</div>
-          <div style="font-size:12px;color:#ff8566;font-weight:700;margin-top:6px;">리포트 바로 열기 →</div>
+          <div style="font-size:12px;color:#ff8566;font-weight:700;margin-top:6px;">리포트 바로 열기</div>
         </div>
       </a>
     `
@@ -1411,7 +1488,7 @@ function initModalsAndNavigation() {
     });
   });
 
-  // Logo -> Home top
+  // Logo returns to Home top
   const logoBtn = document.getElementById('yyLogoHomeBtn');
   if (logoBtn) {
     logoBtn.addEventListener('click', () => {
@@ -1421,7 +1498,7 @@ function initModalsAndNavigation() {
     });
   }
 
-  // Day-Master Pill & 내 정보 Edit -> Profile Switcher Modal
+  // Day-Master Pill & 내 정보 Edit opens Profile Switcher Modal
   const pillBtn = document.getElementById('yyDayMasterPill');
   const myEditBtn = document.getElementById('yyMyEditProfileBtn');
   const closeProfBtn = document.getElementById('yyCloseProfileModalBtn');
@@ -1597,6 +1674,7 @@ function bootYongyongShell() {
   initSearchOverlay();
   initModalsAndNavigation();
   loadAndRenderPersona();
+  window.addEventListener('gp:locale-change', () => renderReviews());
 }
 
 if (document.readyState === 'loading') {

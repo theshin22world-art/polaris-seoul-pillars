@@ -69,18 +69,18 @@ const I18N = {
     reviewsTitle: '리뷰',
     reviewsVerified: '실제 사주 명식 열람 후기',
     reviews: [
-      { name: '김*윤 님', ilju: '계사일주 · 29세', zodiac: 5, tag: '배우자 인상 적중', text: '배우자궁이 정관이라 예의 바르고 법조·재무 쪽 사람 만난다고 나왔는데 지금 결혼 전제로 만나는 분이 딱 회계사예요. 눈매 묘사까지 똑같아서 놀랐습니다.' },
-      { name: '박*현 님', ilju: '갑자일주 · 32세', zodiac: 0, tag: '결혼 적기 해독', text: '막연히 서른 넘어서 불안했는데 제 일주와 세운이 육합으로 묶이는 연도와 달을 콕 집어줘서 조급함이 싹 사라졌어요.' },
-      { name: '이*서 님', ilju: '정묘일주 · 27세', zodiac: 3, tag: '스쳐가는 인연 필터', text: '5장 스쳐가는 인연 첫 번째 카드에 제가 작년에 호되게 데였던 전남친 특징이 그대로 적혀 있어서 소름 돋았습니다.' },
-      { name: '최*아 님', ilju: '신유일주 · 31세', zodiac: 9, tag: '경제력 레이더', text: '상대방 연소득 구간이랑 부동산·예적금 자산 성향까지 내 용신이랑 연결해 풀어주니 훨씬 현실적이고 신뢰가 갔어요.' },
-      { name: '정*원 님', ilju: '무진일주 · 34세', zodiac: 4, tag: '남성 명식 정재 풀이', text: '남자 사주로 봤는데 배우자 외모 분위기랑 2살 연하 나이대, 처음 만나는 장소 힌트까지 구체적이라 만족스럽습니다.' },
-      { name: '한*지 님', ilju: '을해일주 · 28세', zodiac: 11, tag: '시간 미상 정밀도', text: '태어난 시간을 몰라서 모름으로 넣었는데 억지 시주를 끼워 넣지 않고 삼주와 월령 기준으로 정직하게 분석해줘서 좋았어요.' },
-      { name: '윤*희 님', ilju: '병오일주 · 30세', zodiac: 6, tag: '고민 맞춤 처방', text: '5단계에 지금 만나는 사람과 결혼해도 될지 적었더니 제 일지 충 시기와 대화 복구 기준을 딱 짚어줘서 큰 도움이 됐어요.' },
-      { name: '강*석 님', ilju: '경신일주 · 35세', zodiac: 8, tag: '가정 책임감 지수', text: '결혼은 조건보다 책임감이라는 말에 공감합니다. 5가지 책임감 게이지랑 주의해야 할 달 처방이 아주 실용적이에요.' },
-      { name: '서*연 님', ilju: '기미일주 · 29세', zodiac: 7, tag: '성씨 초성 힌트', text: '용신 오행음으로 짚어준 성씨 초성이랑 직무 세미나 만남 신호가 너무 선명해서 다가올 가을이 기다려집니다.' },
-      { name: '조*민 님', ilju: '임인일주 · 33세', zodiac: 2, tag: '음력 변환 정확', text: '음력 생일이라 다른 곳에선 일주가 틀리게 나올 때가 있었는데 여긴 만세력 앱이랑 여덟 글자가 100% 일치하네요.' },
-      { name: '송*주 님', ilju: '신축일주 · 30세', zodiac: 1, tag: '연애 함정 교정', text: '혼자 참다가 한 번에 문 닫는 제 연애 패턴을 정통으로 맞혔어요. 나를 살리는 배우자 오행 결을 꼭 기억하려구요.' },
-      { name: '오*람 님', ilju: '갑술일주 · 31세', zodiac: 10, tag: '전 6장 소장 가치', text: '분량도 알차고 겁주는 말 대신 언제 조심하고 어떤 사람을 골라야 하는지 명확하게 정리된 결혼 지침서 같아요.' },
+      { name: '김*윤 님', ilju: '계사일주', zodiac: 5, date: '2026.12.14', text: '배우자궁이 정관이라 예의 바르고 법조·재무 쪽 사람 만난다고 나왔는데 지금 결혼 전제로 만나는 분이 딱 회계사예요. 눈매 묘사까지 똑같아서 놀랐습니다.' },
+      { name: '박*현 님', ilju: '갑자일주', zodiac: 0, date: '2026.12.14', text: '막연히 서른 넘어서 불안했는데 제 일주와 세운이 육합으로 묶이는 연도와 달을 콕 집어줘서 조급함이 싹 사라졌어요.' },
+      { name: '이*서 님', ilju: '정묘일주', zodiac: 3, date: '2026.12.14', text: '5장 스쳐가는 인연 첫 번째 카드에 제가 작년에 호되게 데였던 전남친 특징이 그대로 적혀 있어서 소름 돋았습니다.' },
+      { name: '최*아 님', ilju: '신유일주', zodiac: 9, date: '2026.12.13', text: '상대방 연소득 구간이랑 부동산·예적금 자산 성향까지 내 용신이랑 연결해 풀어주니 훨씬 현실적이고 신뢰가 갔어요.' },
+      { name: '정*원 님', ilju: '무진일주', zodiac: 4, date: '2026.12.13', text: '남자 사주로 봤는데 배우자 외모 분위기랑 2살 연하 나이대, 처음 만나는 장소 힌트까지 구체적이라 만족스럽습니다.' },
+      { name: '한*지 님', ilju: '을해일주', zodiac: 11, date: '2026.12.13', text: '태어난 시간을 몰라서 모름으로 넣었는데 억지 시주를 끼워 넣지 않고 삼주와 월령 기준으로 정직하게 분석해줘서 좋았어요.' },
+      { name: '윤*희 님', ilju: '병오일주', zodiac: 6, date: '2026.12.12', text: '5단계에 지금 만나는 사람과 결혼해도 될지 적었더니 제 일지 충 시기와 대화 복구 기준을 딱 짚어줘서 큰 도움이 됐어요.' },
+      { name: '강*석 님', ilju: '경신일주', zodiac: 8, date: '2026.12.12', text: '결혼은 조건보다 책임감이라는 말에 공감합니다. 5가지 책임감 게이지랑 주의해야 할 달 처방이 아주 실용적이에요.' },
+      { name: '서*연 님', ilju: '기미일주', zodiac: 7, date: '2026.12.11', text: '용신 오행음으로 짚어준 성씨 초성이랑 직무 세미나 만남 신호가 너무 선명해서 다가올 가을이 기다려집니다.' },
+      { name: '조*민 님', ilju: '임인일주', zodiac: 2, date: '2026.12.11', text: '음력 생일이라 다른 곳에선 일주가 틀리게 나올 때가 있었는데 여긴 만세력 앱이랑 여덟 글자가 100% 일치하네요.' },
+      { name: '송*주 님', ilju: '신축일주', zodiac: 1, date: '2026.12.10', text: '혼자 참다가 한 번에 문 닫는 제 연애 패턴을 정통으로 맞혔어요. 나를 살리는 배우자 오행 결을 꼭 기억하려구요.' },
+      { name: '오*람 님', ilju: '갑술일주', zodiac: 10, date: '2026.12.09', text: '분량도 알차고 겁주는 말 대신 언제 조심하고 어떤 사람을 골라야 하는지 명확하게 정리된 결혼 지침서 같아요.' },
     ],
     introCta: '내 결혼사주 확인하기',
     formBubble: '차근차근 알려줘. 네 배우자궁을 정확히 읽어줄게.',
@@ -225,18 +225,18 @@ const I18N = {
     reviewsTitle: 'Reader Reviews',
     reviewsVerified: 'Verified Natal Chart Readings',
     reviews: [
-      { name: 'Hannah K.', ilju: 'Gye-Sa Day Pillar · 29', zodiac: 5, tag: 'Spouse Vibe Match', text: 'My chart showed a Jeonggwan Spouse Palace pointing to law or CPA finance with calm eyes. My current fiance is literally a CPA matching every detail.' },
-      { name: 'Claire L.', ilju: 'Gap-Ja Day Pillar · 32', zodiac: 0, tag: 'Exact Timing Clarity', text: 'Seeing the exact year and month when annual transits lock in Six-Harmony with my Day Branch completely erased my timeline anxiety.' },
-      { name: 'Maya S.', ilju: 'Jeong-Myo Day Pillar · 27', zodiac: 3, tag: 'Passing Lover Filter', text: 'Card 01 in the Passing Lovers carousel described my last draining ex down to his stonewalling habit after arguments. Unreal accuracy.' },
-      { name: 'Rachel T.', ilju: 'Sin-Yu Day Pillar · 31', zodiac: 9, tag: 'Wealth Radar', text: 'Connecting my Yongsin guardian element to my future partner’s USD income band and 5-axis asset style felt super grounded and practical.' },
-      { name: 'Daniel W.', ilju: 'Mu-Jin Day Pillar · 34', zodiac: 4, tag: 'Male Chart Precision', text: 'Ran my chart as a male reader. The 2-years-younger age band, facial aura, and first-initial meeting clue were remarkably specific.' },
-      { name: 'Sophia M.', ilju: 'Eul-Hae Day Pillar · 28', zodiac: 11, tag: 'Honest 3-Pillar Mode', text: 'I did not know my birth hour and loved that the engine calculated pure 3-pillar astronomy instead of inventing a fake midnight pillar.' },
-      { name: 'Elena P.', ilju: 'Byeong-O Day Pillar · 30', zodiac: 6, tag: 'Custom Question Rx', text: 'Typed a question about my current boyfriend in Step 5 and Chapter 6 answered with exact conflict-recovery benchmarks tailored to my Day Branch.' },
-      { name: 'Marcus J.', ilju: 'Gyeong-Sin Day Pillar · 35', zodiac: 8, tag: 'Responsibility Gauge', text: 'Marriage comes down to follow-through, not just spark. The 5 responsibility gauges and caution month prescription are pure gold.' },
-      { name: 'Olivia C.', ilju: 'Gi-Mi Day Pillar · 29', zodiac: 7, tag: 'Initial & Spot Clue', text: 'The five-element initial hint and sunlit workshop meeting signal gave me concrete places to actually show up this fall.' },
-      { name: 'Lucas H.', ilju: 'Im-In Day Pillar · 33', zodiac: 2, tag: 'Lunar Conversion', text: 'Tested my Korean lunar birthday and every single Hanja character matched professional astronomical Manse-ryeok calendars 100%.' },
-      { name: 'Chloe B.', ilju: 'Sin-Chuk Day Pillar · 30', zodiac: 1, tag: 'Dating Blind Spot', text: 'Called out my exact habit of staying silent until I abruptly shut the door. Keeping the guardian element advice close.' },
-      { name: 'Grace N.', ilju: 'Gap-Sul Day Pillar · 31', zodiac: 10, tag: 'Full 6-Chapter Depth', text: 'Zero fear-mongering, zero fluff. Reads like an executive blueprint for choosing the right life partner.' },
+      { name: 'E*ma', ilju: 'Gui-Si Day Pillar', zodiac: 5, date: '2026.12.14', text: 'My chart showed a Jeonggwan Spouse Palace pointing to law or CPA finance with calm eyes. My current fiance is literally a CPA matching every detail.' },
+      { name: 'C*aire', ilju: 'Jia-Zi Day Pillar', zodiac: 0, date: '2026.12.14', text: 'Seeing the exact year and month when annual transits lock in Six-Harmony with my Day Branch completely erased my timeline anxiety.' },
+      { name: 'M*ya', ilju: 'Ding-Mao Day Pillar', zodiac: 3, date: '2026.12.14', text: 'Card 01 in the Passing Lovers carousel described my last draining ex down to his stonewalling habit after arguments. Unreal accuracy.' },
+      { name: 'R*chel', ilju: 'Xin-You Day Pillar', zodiac: 9, date: '2026.12.13', text: 'Connecting my Yongsin guardian element to my future partner’s USD income band and 5-axis asset style felt super grounded and practical.' },
+      { name: 'D*niel', ilju: 'Wu-Chen Day Pillar', zodiac: 4, date: '2026.12.13', text: 'Ran my chart as a male reader. The 2-years-younger age band, facial aura, and first-initial meeting clue were remarkably specific.' },
+      { name: 'S*phia', ilju: 'Yi-Hai Day Pillar', zodiac: 11, date: '2026.12.13', text: 'I did not know my birth hour and loved that the engine calculated pure 3-pillar astronomy instead of inventing a fake midnight pillar.' },
+      { name: 'E*ena', ilju: 'Bing-Wu Day Pillar', zodiac: 6, date: '2026.12.12', text: 'Typed a question about my current boyfriend in Step 5 and Chapter 6 answered with exact conflict-recovery benchmarks tailored to my Day Branch.' },
+      { name: 'M*rcus', ilju: 'Geng-Shen Day Pillar', zodiac: 8, date: '2026.12.12', text: 'Marriage comes down to follow-through, not just spark. The 5 responsibility gauges and caution month prescription are pure gold.' },
+      { name: 'O*ivia', ilju: 'Ji-Wei Day Pillar', zodiac: 7, date: '2026.12.11', text: 'The five-element initial hint and sunlit workshop meeting signal gave me concrete places to actually show up this fall.' },
+      { name: 'L*cas', ilju: 'Ren-Yin Day Pillar', zodiac: 2, date: '2026.12.11', text: 'Tested my Korean lunar birthday and every single Hanja character matched professional astronomical Manse-ryeok calendars 100%.' },
+      { name: 'C*loe', ilju: 'Xin-Chou Day Pillar', zodiac: 1, date: '2026.12.10', text: 'Called out my exact habit of staying silent until I abruptly shut the door. Keeping the guardian element advice close.' },
+      { name: 'G*ace', ilju: 'Jia-Xu Day Pillar', zodiac: 10, date: '2026.12.09', text: 'Zero fear-mongering, zero fluff. Reads like an executive blueprint for choosing the right life partner.' },
     ],
     introCta: 'Check My Marriage Saju',
     formBubble: 'Share your birth details step by step. I will decode your Spouse Palace.',
@@ -381,18 +381,18 @@ const I18N = {
     reviewsTitle: 'Ulasan Pembaca Indonesia',
     reviewsVerified: 'Analisis Saju Terverifikasi',
     reviews: [
-      { name: 'Nadia P.', ilju: 'Pilar Hari Gye-Sa · 28', zodiac: 5, tag: 'Aura Calon Suami Akurat', text: 'Saju aku nunjukin Istana Pasangan Jeonggwan di bidang finansial/audit dengan tatapan tenang. Tunanganku sekarang beneran auditor di SCBD!' },
-      { name: 'Rania S.', ilju: 'Pilar Hari Gap-Ja · 31', zodiac: 0, tag: 'Tahun Nikah Jelas', text: 'Tadinya sempat cemas soal umur, tapi begitu tahu tahun dan bulan spesifik saat Harmoni Enam menyentuh Istana Pasanganku, hati langsung lega banget.' },
-      { name: 'Tasya K.', ilju: 'Pilar Hari Jeong-Myo · 26', zodiac: 3, tag: 'Filter Cinta Singgah', text: 'Kartu pertama di bagian Cinta Singgah mendeskripsikan sifat mantan toxic aku tahun lalu sampai kebiasaan ngilangnya persis banget, merinding!' },
-      { name: 'Dinda M.', ilju: 'Pilar Hari Sin-Yu · 30', zodiac: 9, tag: 'Radar Finansial', text: 'Estimasi penghasilan tahunan dalam Rupiah dan radar 5 aset yang dikaitkan dengan elemen pelindung Yongsin realistis dan detail banget.' },
-      { name: 'Reza A.', ilju: 'Pilar Hari Mu-Jin · 33', zodiac: 4, tag: 'Saju Pria Akurat', text: 'Nyobain buat Saju cowok, selisih usia 2 tahun lebih muda plus petunjuk inisial nama dan ketemu di kafe daerah Senopati beneran spesifik.' },
-      { name: 'Alya N.', ilju: 'Pilar Hari Eul-Hae · 27', zodiac: 11, tag: 'Mode 3 Pilar Jujur', text: 'Aku nggak tahu jam lahir dan suka banget sistem ini ngitung jujur 3 pilar tanpa ngarang jam tengah malam palsu.' },
-      { name: 'Citra W.', ilju: 'Pilar Hari Byeong-O · 29', zodiac: 6, tag: 'Jawaban Pertanyaan Khusus', text: 'Nulis pertanyaan soal pacar sekarang di Langkah 5, dan Bab 6 ngasih tolok ukur super jelas buat ngecek kesiapan nikahnya.' },
-      { name: 'Dimas H.', ilju: 'Pilar Hari Gyeong-Sin · 34', zodiac: 8, tag: 'Skor Tanggung Jawab', text: 'Pernikahan bukan cuma soal baper tapi komitmen. Skor 5 pilar tanggung jawab keluarga dan bulan rawan konflik ngebantu banget.' },
-      { name: 'Vina L.', ilju: 'Pilar Hari Gi-Mi · 28', zodiac: 7, tag: 'Inisial & Lokasi Ketemu', text: 'Petunjuk inisial nama dan suasana pertemuan lewat proyek kerja kreatif bikin aku semangat buka hati tahun ini.' },
-      { name: 'Kevin T.', ilju: 'Pilar Hari Im-In · 32', zodiac: 2, tag: 'Kalender Imlek Presisi', text: 'Tanggal lahir kalender Imlek aku dikonversi akurat dan ke-8 karakter Hanjanya cocok 100% sama kalender BaZi profesional.' },
-      { name: 'Salsa F.', ilju: 'Pilar Hari Sin-Chuk · 29', zodiac: 1, tag: 'Pola Hubungan Kena', text: 'Tepat banget negur kebiasaanku yang suka mendam perasaan sendiri lalu tiba-tiba menjauh kalau capek.' },
-      { name: 'Michelle G.', ilju: 'Pilar Hari Gap-Sul · 30', zodiac: 10, tag: '6 Bab Super Lengkap', text: 'Nggak ada kalimat nakut-nakutin, semuanya panduan praktis dan dewasa buat milih pasangan seumur hidup.' },
+      { name: 'N*dia', ilju: 'Pilar Hari Gui-Si', zodiac: 5, date: '2026.12.14', text: 'Saju aku nunjukin Istana Pasangan Jeonggwan di bidang finansial/audit dengan tatapan tenang. Tunanganku sekarang beneran auditor di SCBD!' },
+      { name: 'R*nia', ilju: 'Pilar Hari Jia-Zi', zodiac: 0, date: '2026.12.14', text: 'Tadinya sempat cemas soal umur, tapi begitu tahu tahun dan bulan spesifik saat Harmoni Enam menyentuh Istana Pasanganku, hati langsung lega banget.' },
+      { name: 'T*sya', ilju: 'Pilar Hari Ding-Mao', zodiac: 3, date: '2026.12.14', text: 'Kartu pertama di bagian Cinta Singgah mendeskripsikan sifat mantan toxic aku tahun lalu sampai kebiasaan ngilangnya persis banget, merinding!' },
+      { name: 'D*nda', ilju: 'Pilar Hari Xin-You', zodiac: 9, date: '2026.12.13', text: 'Estimasi penghasilan tahunan dalam Rupiah dan radar 5 aset yang dikaitkan dengan elemen pelindung Yongsin realistis dan detail banget.' },
+      { name: 'R*za', ilju: 'Pilar Hari Wu-Chen', zodiac: 4, date: '2026.12.13', text: 'Nyobain buat Saju cowok, selisih usia 2 tahun lebih muda plus petunjuk inisial nama dan ketemu di kafe daerah Senopati beneran spesifik.' },
+      { name: 'A*ya', ilju: 'Pilar Hari Yi-Hai', zodiac: 11, date: '2026.12.13', text: 'Aku nggak tahu jam lahir dan suka banget sistem ini ngitung jujur 3 pilar tanpa ngarang jam tengah malam palsu.' },
+      { name: 'C*tra', ilju: 'Pilar Hari Bing-Wu', zodiac: 6, date: '2026.12.12', text: 'Nulis pertanyaan soal pacar sekarang di Langkah 5, dan Bab 6 ngasih tolok ukur super jelas buat ngecek kesiapan nikahnya.' },
+      { name: 'D*mas', ilju: 'Pilar Hari Geng-Shen', zodiac: 8, date: '2026.12.12', text: 'Pernikahan bukan cuma soal baper tapi komitmen. Skor 5 pilar tanggung jawab keluarga dan bulan rawan konflik ngebantu banget.' },
+      { name: 'V*na', ilju: 'Pilar Hari Ji-Wei', zodiac: 7, date: '2026.12.11', text: 'Petunjuk inisial nama dan suasana pertemuan lewat proyek kerja kreatif bikin aku semangat buka hati tahun ini.' },
+      { name: 'K*vin', ilju: 'Pilar Hari Ren-Yin', zodiac: 2, date: '2026.12.11', text: 'Tanggal lahir kalender Imlek aku dikonversi akurat dan ke-8 karakter Hanjanya cocok 100% sama kalender BaZi profesional.' },
+      { name: 'S*lsa', ilju: 'Pilar Hari Xin-Chou', zodiac: 1, date: '2026.12.10', text: 'Tepat banget negur kebiasaanku yang suka mendam perasaan sendiri lalu tiba-tiba menjauh kalau capek.' },
+      { name: 'M*chelle', ilju: 'Pilar Hari Jia-Xu', zodiac: 10, date: '2026.12.09', text: 'Nggak ada kalimat nakut-nakutin, semuanya panduan praktis dan dewasa buat milih pasangan seumur hidup.' },
     ],
     introCta: 'Cek Saju Pernikahan & Jodohku',
     formBubble: 'Ceritakan data lahirmu satu per satu supaya kubacakan Istana Pasanganmu.',
@@ -537,18 +537,18 @@ const I18N = {
     reviewsTitle: 'レビュー',
     reviewsVerified: '実際の四柱命式・鑑定レビュー',
     reviews: [
-      { name: 'M.K様', ilju: '癸巳日柱 · 29歳', zodiac: 5, tag: '相手の雰囲気が的中', text: '配偶者宮が正官で法曹や会計系、穏やかな目元の人と出ましたが、今結婚前提でお付き合いしている彼がまさに税理士で驚きました。' },
-      { name: 'Y.S様', ilju: '甲子日柱 · 32歳', zodiac: 0, tag: '婚期が明確に', text: '漠然と焦りがありましたが、私の日支と歳運が支合で結ばれる年と月をピンポイントで示してくれて心がすっと軽くなりました。' },
-      { name: 'A.T様', ilju: '丁卯日柱 · 27歳', zodiac: 3, tag: '悪縁フィルター', text: '第5章の通り過ぎるご縁1枚目に、去年散々振り回された元彼の特徴と音信不通の癖がそのまま書かれていて鳥肌が立ちました。' },
-      { name: 'R.N様', ilju: '辛酉日柱 · 31歳', zodiac: 9, tag: '資産レーダー', text: 'お相手の年収レンジや不動産・預貯金の資産バランスまで私の守護用神と結びつけて解説してくれるのでとても現実的です。' },
-      { name: 'K.H様', ilju: '戊辰日柱 · 34歳', zodiac: 4, tag: '男性命式も精密', text: '男性として鑑定しましたが、2歳年下の年齢層や顔立ちの雰囲気、イニシャルと出会いの場所まで具体的で納得感がありました。' },
-      { name: 'E.M様', ilju: '乙亥日柱 · 28歳', zodiac: 11, tag: '時間不明でも誠実', text: '出生時間がわからず不明を選びましたが、適当な時柱を作らず三柱と月令で誠実に計算してくれる点が信頼できます。' },
-      { name: 'S.I様', ilju: '丙午日柱 · 30歳', zodiac: 6, tag: '個別相談の処方', text: 'ステップ5で今の彼と結婚していいか入力したら、第6章で具体的な見極め基準と注意月を教えてくれて本当に助かりました。' },
-      { name: 'T.O様', ilju: '庚申日柱 · 35歳', zodiac: 8, tag: '責任感ゲージ', text: '結婚はときめき以上に責任感という言葉に共感。5項目の責任感スコアと衝突を避ける処方がとても実用的です。' },
-      { name: 'H.Y様', ilju: '己未日柱 · 29歳', zodiac: 7, tag: 'イニシャル手がかり', text: '用神の五行から導かれたイニシャルと学びの場での出会いシグナルがはっきり分かったので、この秋行動してみます。' },
-      { name: 'N.W様', ilju: '壬寅日柱 · 33歳', zodiac: 2, tag: '旧暦変換も正確', text: '旧暦生まれですが、プロの萬歳暦カレンダーと八字が完全に一致していて計算精度の高さに驚きました。' },
-      { name: 'C.F様', ilju: '辛丑日柱 · 30歳', zodiac: 1, tag: '恋愛の癖を修正', text: '一人で我慢して急に心を閉ざす私のパターンを図星で指摘されました。守護用神のアドバイスを大切にします。' },
-      { name: 'M.A様', ilju: '甲戌日柱 · 31歳', zodiac: 10, tag: '全6章の保存版', text: '不安を煽るのではなく、いつ注意してどんな人を選ぶべきかが明確に整理された一生モノの結婚指南書です。' },
+      { name: '佐*美咲', ilju: '癸巳日柱', zodiac: 5, date: '2026.12.14', text: '配偶者宮が正官で法曹や会計系、穏やかな目元の人と出ましたが、今結婚前提でお付き合いしている彼がまさに税理士で驚きました。' },
+      { name: '高*結衣', ilju: '甲子日柱', zodiac: 0, date: '2026.12.14', text: '漠然と焦りがありましたが、私の日支と歳運が支合で結ばれる年と月をピンポイントで示してくれて心がすっと軽くなりました。' },
+      { name: '田*葵', ilju: '丁卯日柱', zodiac: 3, date: '2026.12.14', text: '第5章の通り過ぎるご縁1枚目に、去年散々振り回された元彼の特徴と音信不通の癖がそのまま書かれていて鳥肌が立ちました。' },
+      { name: '鈴*陽菜', ilju: '辛酉日柱', zodiac: 9, date: '2026.12.13', text: 'お相手の年収レンジや不動産・預貯金の資産バランスまで私の守護用神と結びつけて解説してくれるのでとても現実的です。' },
+      { name: '中*蓮', ilju: '戊辰日柱', zodiac: 4, date: '2026.12.13', text: '男性として鑑定しましたが、2歳年下の年齢層や顔立ちの雰囲気、イニシャルと出会いの場所まで具体的で納得感がありました。' },
+      { name: '伊*凛', ilju: '乙亥日柱', zodiac: 11, date: '2026.12.13', text: '出生時間がわからず不明を選びましたが、適当な時柱を作らず三柱と月令で誠実に計算してくれる点が信頼できます。' },
+      { name: '渡*さくら', ilju: '丙午日柱', zodiac: 6, date: '2026.12.12', text: 'ステップ5で今の彼と結婚していいか入力したら、第6章で具体的な見極め基準と注意月を教えてくれて本当に助かりました。' },
+      { name: '山*翔', ilju: '庚申日柱', zodiac: 8, date: '2026.12.12', text: '結婚はときめき以上に責任感という言葉に共感。5項目の責任感スコアと衝突を避ける処方がとても実用的です。' },
+      { name: '小*莉子', ilju: '己未日柱', zodiac: 7, date: '2026.12.11', text: '用神の五行から導かれたイニシャルと学びの場での出会いシグナルがはっきり分かったので、この秋行動してみます。' },
+      { name: '加*大輝', ilju: '壬寅日柱', zodiac: 2, date: '2026.12.11', text: '旧暦生まれですが、プロの萬歳暦カレンダーと八字が完全に一致していて計算精度の高さに驚きました。' },
+      { name: '吉*真央', ilju: '辛丑日柱', zodiac: 1, date: '2026.12.10', text: '一人で我慢して急に心を閉ざす私のパターンを図星で指摘されました。守護用神のアドバイスを大切にします。' },
+      { name: '松*彩花', ilju: '甲戌日柱', zodiac: 10, date: '2026.12.09', text: '不安を煽るのではなく、いつ注意してどんな人を選ぶべきかが明確に整理された一生モノの結婚指南書です。' },
     ],
     introCta: '私の結婚四柱推命を確認する',
     formBubble: '順番に教えてね。あなたの配偶者宮を正確に読み解くわ。',
@@ -1044,7 +1044,8 @@ function renderChrome() {
   }
 
   // Fallback Paywall Sheet Copy
-  document.getElementById('mgPwBadge').textContent = t.pwBadge;
+  const pwBadgeEl = document.getElementById('mgPwBadge');
+  if (pwBadgeEl) pwBadgeEl.textContent = t.pwBadge;
   document.getElementById('mgPwTitle').textContent = t.pwTitle;
   document.getElementById('mgPwDesc').textContent = t.pwDesc;
   document.getElementById('mgPwSingleName').textContent = t.pwSingleName;
@@ -1096,6 +1097,7 @@ function renderPaginatedReviews(listEl, indicatorEl, pageNum) {
   const totalPages = Math.ceil(t.reviews.length / perPage);
   const p = Math.max(1, Math.min(totalPages, pageNum));
   const slice = t.reviews.slice((p - 1) * perPage, p * perPage);
+  const starSvg = `<svg width="15" height="15" viewBox="0 0 20 20" fill="#FACC15" aria-hidden="true"><path d="M10 1.6L12.45 6.85L18.2 7.55L13.95 11.5L15.08 17.2L10 14.38L4.92 17.2L6.05 11.5L1.8 7.55L7.55 6.85L10 1.6Z"/></svg>`;
 
   indicatorEl.textContent = `${p} / ${totalPages}`;
   listEl.innerHTML = slice
@@ -1110,7 +1112,10 @@ function renderPaginatedReviews(listEl, indicatorEl, pageNum) {
               <div class="mg-review-ilju">${escapeHtml(rv.ilju)}</div>
             </div>
           </div>
-          <span class="mg-review-tag">${escapeHtml(rv.tag)}</span>
+          <div class="mg-review-right">
+            <div class="mg-review-score">${starSvg}<span>5.0</span></div>
+            <div class="mg-review-date">${escapeHtml(rv.date || '2026.12.14')}</div>
+          </div>
         </div>
         <p class="mg-review-body">${escapeHtml(rv.text)}</p>
       </article>`
@@ -1120,14 +1125,17 @@ function renderPaginatedReviews(listEl, indicatorEl, pageNum) {
 
 function renderIntroStage() {
   const t = I18N[state.locale];
-  document.getElementById('introBadgeText').textContent = t.introBadge;
+  const badgeEl = document.getElementById('introBadgeText');
+  if (badgeEl) badgeEl.textContent = t.introBadge;
   document.getElementById('introMainTitle').textContent = t.introTitle;
   document.getElementById('introWhisperBubble').textContent = t.introWhisper;
-  document.getElementById('introCarouselKicker').textContent = t.introCarouselKicker;
+  const kickerEl = document.getElementById('introCarouselKicker');
+  if (kickerEl) kickerEl.textContent = t.introCarouselKicker;
   document.getElementById('introCarouselTitle').textContent = t.introCarouselTitle;
   document.getElementById('introCarouselSub').textContent = t.introCarouselSub;
   document.getElementById('introReviewsTitle').textContent = t.reviewsTitle;
-  document.getElementById('introReviewsVerified').textContent = t.reviewsVerified;
+  const verEl = document.getElementById('introReviewsVerified');
+  if (verEl) verEl.textContent = t.reviewsVerified;
   document.getElementById('introCtaLabel').textContent = t.introCta;
 
   const ringEl = document.getElementById('introCarouselRing');
@@ -1560,7 +1568,7 @@ function renderResultStage() {
   root.innerHTML = `
     <div class="mg-scene0-hero">
       <div class="mg-scene0-art">
-        <img src="/assets/yongyong/marriage_hero.png" alt="${escapeHtml(t.brandTitle)}" />
+        <img src="/assets/yongyong/marriage_vid_03_walk.jpg" alt="${escapeHtml(t.brandTitle)}" />
         <div class="mg-scene0-fade"></div>
         <div class="mg-scene0-bubbles">
           <div class="mg-vn-bubble">${escapeHtml(report.scene0.bubble1)}</div>
@@ -2111,6 +2119,7 @@ export function unlockFullReport(receipt = null) {
       locale: state.locale,
       receipt: receipt || { ts: new Date().toISOString() },
       url: buildPreservedStageUrl('result', true),
+      thumb: '/assets/yongyong/marriage_couple_title.jpg',
       savedAt: new Date().toISOString(),
     };
     const filtered = Array.isArray(vault) ? vault.filter((x) => x.botId !== 'marriage-destiny') : [];

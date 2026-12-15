@@ -5,13 +5,13 @@
    ========================================================================== */
 
 :root {
-  --gp-bg: #121014;
-  --gp-surface: #1b181f;
-  --gp-surface-2: #25212b;
-  --gp-border: rgba(255, 255, 255, 0.1);
-  --gp-border-gold: rgba(242, 204, 122, 0.42);
-  --gp-text: #f7f4f0;
-  --gp-muted: #a69fa8;
+  --gp-bg: #141417;
+  --gp-surface: #222327;
+  --gp-surface-2: #2a2b30;
+  --gp-border: rgba(255, 255, 255, 0.08);
+  --gp-border-gold: rgba(212, 195, 145, 0.2);
+  --gp-text: #f4f4f5;
+  --gp-muted: #8e8e95;
   --gp-gold: #f2cc7a;
   --gp-accent: #ec4e27;
   --gp-crimson: #e0202d;
@@ -33,8 +33,8 @@
   width: 100%;
   min-height: 38px;
   padding: 5px 10px;
-  background: linear-gradient(90deg, #0d0b0f 0%, #171219 55%, #0d0b0f 100%);
-  border-bottom: 1px solid rgba(242, 204, 122, 0.2);
+  background: #121215;
+  border-bottom: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -74,7 +74,7 @@
   max-width: calc(100vw - 24px);
   border-radius: 999px;
   padding: 6px 10px;
-  border: 1px solid rgba(242, 204, 122, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
   z-index: 9500;
 }
@@ -83,7 +83,7 @@
   display: inline-flex;
   align-items: center;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: none !important;
   border-radius: 999px;
   padding: 2px;
   gap: 1px;
@@ -92,9 +92,9 @@
 
 .gp-lang-btn {
   appearance: none;
-  border: none;
+  border: none !important;
   background: transparent;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.56);
   font-family: var(--gp-font);
   font-size: 10.5px;
   font-weight: 800;
@@ -111,9 +111,9 @@
 }
 
 .gp-lang-btn.is-active {
-  background: linear-gradient(135deg, #f2cc7a 0%, #d8a248 100%);
-  color: #150e04;
-  box-shadow: 0 1px 6px rgba(242, 204, 122, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  box-shadow: none;
 }
 
 .gp-right-pills {
@@ -125,33 +125,31 @@
 
 .gp-pill-btn {
   appearance: none;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #f7f4f0;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.065);
+  color: #f4f4f5;
   font-family: var(--gp-font);
   font-size: 11px;
   font-weight: 700;
-  padding: 4px 8px;
+  padding: 5px 10px;
   border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   white-space: nowrap;
   max-width: 145px;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition: background 0.16s ease;
 }
 
 .gp-pill-btn:hover {
-  border-color: rgba(242, 204, 122, 0.55);
-  background: rgba(242, 204, 122, 0.12);
+  background: rgba(255, 255, 255, 0.11);
 }
 
 .gp-pill-btn.is-coupon {
-  border-color: rgba(242, 204, 122, 0.42);
-  background: rgba(242, 204, 122, 0.11);
+  background: rgba(242, 204, 122, 0.12);
   color: var(--gp-gold);
 }
 
@@ -206,7 +204,7 @@
   max-width: 448px;
   max-height: 91dvh;
   background: var(--gp-bg);
-  border-top: 1px solid rgba(242, 204, 122, 0.28);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 22px 22px 0 0;
   display: flex;
   flex-direction: column;
@@ -217,7 +215,7 @@
 
 @media (min-width: 520px) {
   .gp-sheet {
-    border: 1px solid rgba(242, 204, 122, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 20px;
   }
 }
@@ -227,13 +225,13 @@
 }
 
 .gp-sheet-head {
-  padding: 15px 18px 12px;
-  border-bottom: 1px solid var(--gp-border);
+  padding: 18px 20px 10px;
+  border-bottom: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.02);
+  gap: 12px;
+  background: transparent;
 }
 
 .gp-sheet-title-wrap {
@@ -241,30 +239,26 @@
 }
 
 .gp-sheet-eyebrow {
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gp-gold);
-  margin-bottom: 2px;
+  display: none !important;
 }
 
 .gp-sheet-title {
   margin: 0;
-  font-size: 17px;
+  font-size: 18.5px;
   font-weight: 800;
   color: #ffffff;
-  line-height: 1.28;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
 .gp-close-btn {
   appearance: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.065);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
@@ -272,14 +266,16 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: background 0.16s ease, color 0.16s ease;
 }
 
 .gp-close-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 .gp-sheet-body {
-  padding: 16px 18px 22px;
+  padding: 12px 20px 24px;
   overflow-y: auto;
   flex: 1;
 }
@@ -289,10 +285,10 @@
    ========================================================================== */
 .gp-demo-preset-btn {
   width: 100%;
-  padding: 13px 14px;
-  border-radius: 14px;
-  border: 1.5px solid rgba(242, 204, 122, 0.65);
-  background: linear-gradient(135deg, rgba(242, 204, 122, 0.18) 0%, rgba(236, 78, 39, 0.14) 100%);
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 195, 145, 0.2) !important;
+  background: #1d1c19;
   color: #ffffff;
   cursor: pointer;
   text-align: left;
@@ -301,33 +297,29 @@
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 14px;
-  transition: transform 0.14s ease, border-color 0.16s ease;
+  transition: transform 0.14s ease, background 0.16s ease;
 }
 
 .gp-demo-preset-btn:hover {
-  border-color: #f2cc7a;
+  background: #23211d;
   transform: translateY(-1px);
 }
 
 .gp-demo-kicker {
-  font-size: 10.5px;
-  font-weight: 800;
-  color: var(--gp-gold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  display: none !important;
 }
 
 .gp-demo-main {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 800;
   color: #ffffff;
-  margin-top: 2px;
+  margin-top: 0;
 }
 
 .gp-demo-sub {
-  font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.72);
-  margin-top: 2px;
+  font-size: 12px;
+  color: var(--gp-muted);
+  margin-top: 3px;
 }
 
 .gp-social-stack {
@@ -341,8 +333,8 @@
   appearance: none;
   width: 100%;
   height: 44px;
-  border-radius: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  border: none !important;
   font-family: var(--gp-font);
   font-size: 13.5px;
   font-weight: 800;
@@ -361,35 +353,30 @@
 .gp-social-btn.is-kakao {
   background: #fee500;
   color: #191600;
-  border-color: #fee500;
 }
 
 .gp-social-btn.is-line {
   background: #06c755;
   color: #ffffff;
-  border-color: #06c755;
 }
 
 .gp-social-btn.is-whatsapp {
   background: #1fa855;
   color: #ffffff;
-  border-color: #1fa855;
 }
 
 .gp-social-btn.is-google {
   background: #ffffff;
   color: #18181b;
-  border-color: #ffffff;
 }
 
 .gp-social-btn.is-apple {
-  background: #201e24;
+  background: #222327;
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .gp-social-btn.is-email {
-  background: rgba(255, 255, 255, 0.08);
+  background: #222327;
   color: #ffffff;
 }
 
@@ -433,20 +420,21 @@
 .gp-input,
 .gp-select {
   width: 100%;
-  height: 40px;
-  padding: 0 11px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  height: 42px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: none !important;
   background: var(--gp-surface);
   color: #ffffff;
   font-family: var(--gp-font);
   font-size: 13.5px;
   outline: none;
+  transition: background 0.16s ease;
 }
 
 .gp-input:focus,
 .gp-select:focus {
-  border-color: var(--gp-gold);
+  background: var(--gp-surface-2);
 }
 
 .gp-primary-btn {
@@ -475,70 +463,75 @@
 .gp-tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
-  padding: 8px 14px;
-  background: rgba(0, 0, 0, 0.25);
-  border-bottom: 1px solid var(--gp-border);
+  gap: 6px;
+  padding: 4px 18px 10px;
+  background: transparent;
+  border-bottom: none;
 }
 
 .gp-tab-btn {
   appearance: none;
-  border: 1px solid transparent;
+  border: none !important;
   background: transparent;
-  color: var(--gp-muted);
+  color: rgba(255, 255, 255, 0.52);
   font-family: var(--gp-font);
-  font-size: 12px;
-  font-weight: 800;
-  padding: 7px 4px;
-  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 4px;
+  border-radius: 10px;
   cursor: pointer;
   text-align: center;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.gp-tab-btn:hover {
+  color: rgba(255, 255, 255, 0.84);
 }
 
 .gp-tab-btn.is-active {
-  background: var(--gp-surface-2);
-  color: var(--gp-gold);
-  border-color: rgba(242, 204, 122, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: none !important;
 }
 
 .gp-card {
   background: var(--gp-surface);
-  border: 1px solid var(--gp-border);
-  border-radius: 14px;
-  padding: 14px;
+  border: none !important;
+  border-radius: 16px;
+  padding: 16px;
   margin-bottom: 12px;
 }
 
 .gp-badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 8px;
+  padding: 4px 9px;
   border-radius: 999px;
   font-size: 10.5px;
   font-weight: 800;
-  background: rgba(242, 204, 122, 0.16);
+  background: rgba(242, 204, 122, 0.14);
   color: var(--gp-gold);
-  border: 1px solid rgba(242, 204, 122, 0.32);
+  border: none !important;
 }
 
 .gp-badge.is-green {
-  background: rgba(34, 197, 94, 0.16);
+  background: rgba(34, 197, 94, 0.15);
   color: #4ade80;
-  border-color: rgba(34, 197, 94, 0.35);
+  border: none !important;
 }
 
 .gp-pillars-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .gp-pillar-cell {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  padding: 8px 4px;
+  background: rgba(0, 0, 0, 0.26);
+  border: none !important;
+  border-radius: 11px;
+  padding: 9px 4px;
   text-align: center;
 }
 
@@ -558,46 +551,51 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 12px 13px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(242, 204, 122, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border: 1px dashed rgba(242, 204, 122, 0.45);
-  margin-bottom: 9px;
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: var(--gp-surface);
+  border: none !important;
+  margin-bottom: 10px;
 }
 
 .gp-promo-bar {
   display: flex;
-  gap: 7px;
+  gap: 8px;
   margin-bottom: 14px;
 }
 
 .gp-promo-apply-btn {
   appearance: none;
-  padding: 0 15px;
-  height: 40px;
-  border-radius: 10px;
-  border: 1px solid var(--gp-border-gold);
-  background: rgba(242, 204, 122, 0.16);
-  color: var(--gp-gold);
-  font-weight: 800;
-  font-size: 12.5px;
+  padding: 0 16px;
+  height: 42px;
+  border-radius: 12px;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
   cursor: pointer;
   white-space: nowrap;
+  transition: background 0.16s ease;
+}
+
+.gp-promo-apply-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .gp-order-card {
   background: var(--gp-surface);
-  border: 1px solid var(--gp-border);
-  border-radius: 13px;
-  padding: 13px;
+  border: none !important;
+  border-radius: 16px;
+  padding: 15px 16px;
   margin-bottom: 10px;
 }
 
 .gp-order-meta {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--gp-muted);
-  line-height: 1.5;
+  line-height: 1.55;
   margin-top: 6px;
 }
 
@@ -605,16 +603,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 12px;
-  border-radius: 9px;
-  background: rgba(236, 78, 39, 0.16);
-  border: 1px solid rgba(236, 78, 39, 0.45);
-  color: #ff8a70;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: none !important;
+  color: #f4f4f5;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   margin-top: 8px;
+  transition: background 0.16s ease;
+}
+
+.gp-link-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
 }
 
 /* ==========================================================================
@@ -629,48 +632,48 @@
 
 .gp-tier-card {
   position: relative;
-  border-radius: 14px;
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  border: none !important;
   background: var(--gp-surface);
-  padding: 14px;
+  padding: 15px 16px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition: background 0.16s ease;
 }
 
 .gp-tier-card.is-selected {
-  border-color: var(--gp-gold);
-  background: linear-gradient(135deg, rgba(242, 204, 122, 0.13) 0%, rgba(27, 24, 31, 0.98) 100%);
-  box-shadow: 0 0 0 1px rgba(242, 204, 122, 0.28);
+  border: 1px solid rgba(212, 195, 145, 0.2) !important;
+  background: #1e1d1a;
+  box-shadow: none;
 }
 
 .gp-tier-float-badge {
   position: absolute;
   top: -9px;
-  left: 12px;
+  left: 14px;
   background: linear-gradient(90deg, #f2cc7a 0%, #e49f3e 100%);
   color: #1a1102;
   font-size: 9.5px;
   font-weight: 900;
   letter-spacing: 0.06em;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
 }
 
 .gp-tier-name {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 800;
   color: #ffffff;
 }
 
 .gp-tier-sub {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--gp-muted);
   margin-top: 3px;
-  line-height: 1.38;
+  line-height: 1.4;
 }
 
 .gp-tier-price-col {
@@ -696,10 +699,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 12px;
-  border-radius: 11px;
+  padding: 10px 13px;
+  border-radius: 12px;
   background: rgba(34, 197, 94, 0.11);
-  border: 1px solid rgba(34, 197, 94, 0.34);
+  border: none !important;
   color: #86efac;
   font-size: 12px;
   font-weight: 700;
@@ -709,25 +712,26 @@
 .gp-gw-list {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 7px;
+  gap: 8px;
   margin-bottom: 14px;
 }
 
 .gp-gw-item {
-  border-radius: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  border: none !important;
   background: var(--gp-surface);
-  padding: 10px 12px;
+  padding: 12px 14px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  transition: background 0.16s ease;
 }
 
 .gp-gw-item.is-selected {
-  border-color: #60a5fa;
-  background: rgba(0, 112, 186, 0.16);
+  border: none !important;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .gp-paypal-cta {
@@ -814,7 +818,7 @@
   padding: 8px 0;
   font-size: 13px;
   color: #374151;
-  border-bottom: 1px dashed #e5e7eb;
+  border-bottom: 1px solid #f3f4f6;
 }
 
 .gp-pp-approve-btn {
@@ -862,8 +866,8 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 10090;
-  background: rgba(18, 16, 20, 0.96);
-  border: 1px solid rgba(242, 204, 122, 0.45);
+  background: rgba(24, 24, 27, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   color: #ffffff;
   padding: 10px 16px;
   border-radius: 999px;

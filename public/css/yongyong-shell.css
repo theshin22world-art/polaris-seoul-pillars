@@ -4,11 +4,11 @@
    ========================================================================== */
 
 :root {
-  --dragon-background: #121212;
-  --dragon-surface: #2f2f2f;
-  --dragon-surface-2: #363636;
+  --dragon-background: #131315;
+  --dragon-surface: #222225;
+  --dragon-surface-2: #2a2a2e;
   --dragon-foreground: #ffffff;
-  --dragon-muted: #9a9a9a;
+  --dragon-muted: #8e8e95;
   --dragon-accent: #ec4e27;
   --dragon-accent-soft: #ff6b4a;
   --dragon-border: rgba(255, 255, 255, 0.08);
@@ -120,8 +120,8 @@ select {
 }
 
 .yy-daymaster-pill {
-  border: 1px solid rgba(255, 107, 74, 0.4);
-  background: rgba(255, 107, 74, 0.1);
+  border: none !important;
+  background: rgba(255, 107, 74, 0.12);
   color: #ff6b4a;
   border-radius: 999px;
   font-size: 12px;
@@ -133,12 +133,11 @@ select {
   align-items: center;
   gap: 4px;
   white-space: nowrap;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+  transition: background 0.18s ease, transform 0.12s ease;
 }
 
 .yy-daymaster-pill:hover {
-  background: rgba(255, 107, 74, 0.18);
-  border-color: rgba(255, 107, 74, 0.65);
+  background: rgba(255, 107, 74, 0.2);
 }
 
 .yy-daymaster-pill:active {
@@ -146,11 +145,11 @@ select {
 }
 
 .yy-search-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
   background: var(--dragon-surface);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: none !important;
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -223,7 +222,7 @@ select {
   padding: 10px 14px;
   border-radius: 12px;
   background: rgba(236, 78, 39, 0.12);
-  border: 1px solid rgba(236, 78, 39, 0.3);
+  border: none !important;
   display: none;
   align-items: center;
   justify-content: space-between;
@@ -310,6 +309,13 @@ select {
 
 .yy-hero-img.is-broken {
   opacity: 0;
+}
+
+.yy-hero-pill,
+.yy-hero-eyebrow,
+.yy-hero-badges,
+.yy-hero-badge-row {
+  display: none !important;
 }
 
 /* Rich fallback gradients for every hero theme */
@@ -431,13 +437,7 @@ select {
 }
 
 .yy-hero-eyebrow {
-  font-family: var(--font-serif);
-  font-size: 21px;
-  font-weight: 800;
-  color: #f3efe8;
-  letter-spacing: -0.02em;
-  margin-bottom: 2px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  display: none !important;
 }
 
 .yy-hero-title {
@@ -534,11 +534,19 @@ select {
 }
 
 .yy-eyebrow {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--dragon-muted);
-  margin: 0 0 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #e4e4e7;
+  margin: 0 0 8px;
   letter-spacing: -0.01em;
+}
+
+/* Hide AI-style over-title eyebrow kickers above section headings */
+.yy-section-head .yy-eyebrow,
+.yy-tab-panel > .yy-eyebrow,
+.yy-editorial-eyebrow,
+.yy-coupon-kicker {
+  display: none !important;
 }
 
 .yy-h2 {
@@ -561,8 +569,8 @@ select {
    1) 무료로 먼저 알아보기 Box (#191919, rounded 18px)
    ========================================================================== */
 .yy-free-box {
-  background: #191919;
-  border: 1px solid var(--dragon-border);
+  background: var(--dragon-surface);
+  border: none !important;
   border-radius: 18px;
   padding: 20px 18px;
 }
@@ -618,11 +626,11 @@ select {
    2) 이어서 보기 Personalized Card
    ========================================================================== */
 .yy-resume-card {
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--dragon-surface);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 16px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  border: none !important;
+  padding: 18px;
+  box-shadow: none;
 }
 
 .yy-resume-top {
@@ -677,7 +685,7 @@ select {
 .yy-resume-badge {
   background: rgba(125, 255, 192, 0.14);
   color: var(--dragon-mint);
-  border: 1px solid rgba(125, 255, 192, 0.35);
+  border: none !important;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
@@ -690,7 +698,7 @@ select {
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
   background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: none !important;
   border-radius: 12px;
   padding: 10px 8px;
   text-align: center;
@@ -734,13 +742,13 @@ select {
 
 .yy-resume-teaser {
   margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(236, 78, 39, 0.12);
-  border: 1px dashed rgba(236, 78, 39, 0.38);
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none !important;
   font-size: 13px;
   line-height: 1.45;
-  color: #ffe6de;
+  color: #f4f4f5;
 }
 
 .yy-resume-teaser strong {
@@ -792,19 +800,18 @@ select {
   height: 228px;
   border-radius: 16px;
   overflow: hidden;
-  background: #1d1d20;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--dragon-surface);
+  border: none !important;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   scroll-snap-align: start;
   isolation: isolate;
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.18s ease;
 }
 
 .yy-rail-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .yy-card-media {
@@ -846,7 +853,7 @@ select {
   padding: 3px 8px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: none !important;
   backdrop-filter: blur(4px);
   color: #ffffff;
   font-size: 10.5px;
@@ -876,11 +883,11 @@ select {
 }
 
 /* ==========================================================================
-   4) Inline Kakao Save Card (서연님, 보던 사주 저장해 둘까요?)
+   4) Inline Kakao Save Card (서연님, 보던 사주 저장해 둘까요? - 사진 4 whisper-thin primary card)
    ========================================================================== */
 .yy-kakao-save-card {
-  background: #1a1812;
-  border: 1px solid rgba(254, 229, 0, 0.24);
+  background: #1b1a17;
+  border: 1px solid rgba(212, 195, 145, 0.2);
   border-radius: 18px;
   padding: 20px 16px 16px;
 }
@@ -995,7 +1002,7 @@ select {
 }
 
 /* ==========================================================================
-   5) 실제 이용 후기 Section (★★★★★ 후기 19,512개)
+   5) 실제 이용 후기 Section (Unified to 사진 5)
    ========================================================================== */
 .yy-review-summary {
   display: inline-flex;
@@ -1007,7 +1014,7 @@ select {
 }
 
 .yy-stars {
-  color: #ffc940;
+  color: #facc15;
   letter-spacing: 0.5px;
   font-size: 12.5px;
 }
@@ -1019,44 +1026,43 @@ select {
 }
 
 .yy-review-card {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: #18181b;
   border-radius: 16px;
-  padding: 16px;
+  padding: 18px 20px;
 }
 
 .yy-review-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 11px;
+  gap: 10px;
+  margin-bottom: 13px;
 }
 
 .yy-review-user {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
 }
 
 .yy-review-avatar {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
-  background: #232326;
+  background: #0f0f12;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 17px;
   flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: none !important;
 }
 
 .yy-review-name {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 3px;
+  color: #f4f4f5;
+  margin: 0 0 2px;
 }
 
 .yy-review-meta {
@@ -1064,76 +1070,46 @@ select {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  font-size: 11.5px;
-  color: var(--dragon-muted);
+  font-size: 12.5px;
+  color: #8e8e95;
 }
 
-.yy-same-ilgan-badge {
-  background: rgba(236, 78, 39, 0.22);
-  color: #ff8668;
-  border-radius: 5px;
-  padding: 2px 6px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.yy-review-text {
-  margin: 0 0 13px;
-  font-size: 13.5px;
-  line-height: 1.56;
-  color: rgba(255, 255, 255, 0.9);
-  letter-spacing: -0.01em;
-}
-
-.yy-review-prod-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  transition: background 0.15s ease;
-}
-
-.yy-review-prod-link:hover {
-  background: rgba(0, 0, 0, 0.48);
-}
-
-.yy-review-prod-left {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.yy-review-prod-thumb {
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-  overflow: hidden;
-  background: #2f2f2f;
+.yy-review-right {
+  text-align: right;
   flex-shrink: 0;
 }
 
-.yy-review-prod-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.yy-review-score-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #f4f4f5;
 }
 
-.yy-review-prod-name {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
+.yy-review-date {
+  font-size: 12px;
+  color: #8e8e95;
+  margin-top: 2px;
+}
+
+.yy-review-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #e4e4e7;
+  letter-spacing: -0.01em;
 }
 
 .yy-review-more-btn {
   margin-top: 12px;
   width: 100%;
   height: 46px;
-  border-radius: 12px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: var(--dragon-surface);
+  border: none !important;
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
@@ -1146,7 +1122,7 @@ select {
 }
 
 .yy-review-more-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--dragon-surface-2);
 }
 
 .yy-review-more-count {
@@ -1170,18 +1146,17 @@ select {
   border-radius: 24px;
   overflow: hidden;
   background: #17171a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: none !important;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   isolation: isolate;
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.52);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .yy-editorial-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .yy-editorial-card.is-hidden {
@@ -1214,7 +1189,7 @@ select {
 
 .yy-tag-dark {
   background: rgba(0, 0, 0, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: none !important;
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
@@ -1259,8 +1234,8 @@ select {
    7) 사주·궁합 바로보기 & Footer
    ========================================================================== */
 .yy-quicklinks-card {
-  background: #191919;
-  border: 1px solid var(--dragon-border);
+  background: var(--dragon-surface);
+  border: none !important;
   border-radius: 18px;
   padding: 20px 18px;
   margin-top: 10px;
@@ -1465,8 +1440,8 @@ select {
 }
 
 .yy-panel-card {
-  background: #1d1d20;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: var(--dragon-surface);
+  border: none !important;
   border-radius: 18px;
   padding: 18px;
   margin-bottom: 14px;
@@ -1479,8 +1454,8 @@ select {
   gap: 14px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(236, 78, 39, 0.2), rgba(255, 214, 107, 0.08));
-  border: 1px solid rgba(236, 78, 39, 0.35);
+  background: rgba(236, 78, 39, 0.14);
+  border: none !important;
   margin: 12px 0 14px;
 }
 
@@ -1526,14 +1501,14 @@ select {
   gap: 14px;
   padding: 16px;
   border-radius: 18px;
-  background: #1f1f23;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--dragon-surface);
+  border: none !important;
   margin-bottom: 12px;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease, transform 0.15s ease;
 }
 
 .yy-counselor-card:hover {
-  border-color: rgba(236, 78, 39, 0.55);
+  background: var(--dragon-surface-2);
   transform: translateY(-1px);
 }
 
@@ -1715,23 +1690,24 @@ select {
 }
 
 .yy-search-top {
-  height: 64px;
-  padding: 10px 16px;
+  height: 68px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   gap: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .yy-search-input-wrap {
   flex: 1;
-  height: 42px;
-  border-radius: 12px;
+  height: 44px;
+  border-radius: 22px;
   background: var(--dragon-surface);
+  border: none !important;
   display: flex;
   align-items: center;
-  padding: 0 12px;
-  gap: 8px;
+  padding: 0 16px;
+  gap: 10px;
 }
 
 .yy-search-input {
@@ -1744,17 +1720,28 @@ select {
 }
 
 .yy-search-input::placeholder {
-  color: #8e8e8e;
+  color: #8e8e95;
 }
 
 .yy-search-close {
-  background: none;
-  border: none;
-  color: #bdbdbd;
-  font-size: 14px;
-  font-weight: 600;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.065);
+  border: none !important;
+  color: rgba(255, 255, 255, 0.82);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  padding: 6px 4px;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.yy-search-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 .yy-search-body {
@@ -1771,18 +1758,19 @@ select {
 }
 
 .yy-kw-chip {
-  background: #222225;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: var(--dragon-surface);
+  border: none !important;
   color: rgba(255, 255, 255, 0.88);
   border-radius: 999px;
-  padding: 6px 12px;
+  padding: 7px 13px;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.15s ease;
 }
 
 .yy-kw-chip:hover {
-  border-color: var(--dragon-accent);
+  background: var(--dragon-surface-2);
   color: #ffffff;
 }
 
@@ -1790,10 +1778,10 @@ select {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px;
-  border-radius: 14px;
-  background: #1b1b1e;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--dragon-surface);
+  border: none !important;
   margin-bottom: 10px;
 }
 
@@ -1829,39 +1817,38 @@ select {
 .yy-select {
   width: 100%;
   height: 44px;
-  border-radius: 11px;
-  background: #262629;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: #2a2a2e;
+  border: none !important;
   color: #ffffff;
-  padding: 0 12px;
+  padding: 0 13px;
   font-size: 14px;
   outline: none;
 }
 
 .yy-input:focus,
 .yy-select:focus {
-  border-color: var(--dragon-accent);
+  background: #323237;
 }
 
 .yy-quiz-opt {
   width: 100%;
   text-align: left;
-  padding: 13px 14px;
-  border-radius: 12px;
-  background: #28282c;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 14px 15px;
+  border-radius: 14px;
+  background: #2b2b30;
+  border: none !important;
   color: #ffffff;
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.45;
   margin-bottom: 9px;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease;
 }
 
 .yy-quiz-opt:hover {
-  background: rgba(236, 78, 39, 0.18);
-  border-color: var(--dragon-accent);
+  background: rgba(236, 78, 39, 0.2);
 }
 
 /* Toast Notification */
