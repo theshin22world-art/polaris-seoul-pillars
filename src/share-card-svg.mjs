@@ -39,7 +39,7 @@ export function renderShareCardSvg(chart, ownerName = 'YOUR CHART') {
 
   <rect x="90" y="96" width="38" height="38" fill="none" stroke="#B91C1C" stroke-width="2.5"/>
   <text x="109" y="122" text-anchor="middle" font-size="20" font-weight="700" fill="#B91C1C">印</text>
-  <text x="146" y="122" font-size="22" font-weight="700" letter-spacing="5" fill="#0A0A0A">SEOUL PILLARS</text>
+  <text x="146" y="122" font-size="22" font-weight="700" letter-spacing="5" fill="#0A0A0A">SOUL BY SEOUL</text>
   <text x="990" y="121" text-anchor="end" font-size="16" font-weight="600" letter-spacing="2" fill="#737373">SOLAR LON ${esc(chart.meta.solarLongitude)} DEG</text>
   <line x1="90" y1="164" x2="990" y2="164" stroke="#E5E5E5" stroke-width="1.5"/>
 
@@ -63,6 +63,6 @@ export function renderShareCardSvg(chart, ownerName = 'YOUR CHART') {
   <text x="90" y="1114" font-size="26" fill="#262626">to verify whether our charts lock into Cheon-Ji Harmony.</text>
 
   <rect x="90" y="1168" width="900" height="76" fill="#0A0A0A"/>
-  <text x="540" y="1215" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="4" fill="#FFFFFF">SEOULPILLARS : KASI EPHEMERIS CALIBRATED</text>
+  <text x="540" y="1215" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="4" fill="#FFFFFF">SOULBYSEOUL.COM : KASI EPHEMERIS CALIBRATED</text>
 </svg>`;
 }

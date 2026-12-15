@@ -1,4 +1,4 @@
-// Cloudflare Workers Static Assets Entrypoint for SEOUL PILLARS (polaris-seoul-pillars)
+// Cloudflare Workers Static Assets Entrypoint for Soul by Seoul (soulbyseoul.com / polaris-seoul-pillars)
 // Works seamlessly with Cloudflare Workers Git Builds (`npx wrangler deploy` -> polaris-seoul-pillars.*.workers.dev)
 
 import { onRequest } from './functions/api/[[path]].js';
@@ -8,7 +8,7 @@ const GALLERY_HTML = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SEOUL PILLARS | PC & Mobile Full Screenshots</title>
+  <title>Soul by Seoul (soulbyseoul.com) | PC &amp; Mobile Full Screenshots</title>
   <style>
     body { margin: 0; padding: 32px 20px; background: #FFFFFF; color: #0A0A0A; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     .wrap { max-width: 1200px; margin: 0 auto; }
@@ -27,9 +27,10 @@ const GALLERY_HTML = `<!DOCTYPE html>
 <body>
   <div class="wrap">
     <div class="bar">
-      <h1>SEOUL PILLARS (북극성) 전체 화면 디자인 검수 갤러리</h1>
+      <h1>Soul by Seoul (soulbyseoul.com) 전체 화면 디자인 검수 갤러리</h1>
       <div class="links">
         <a class="btn" href="/">실제 작동 홈페이지 열기 (Solo)</a>
+        <a class="btn alt" href="/ads-v2">감성 미스터리 광고 V2 (/ads-v2)</a>
         <a class="btn alt" href="/?hook=h4">커플 홍연 궁합 모드 열기</a>
         <a class="btn alt" href="/guides/index.html">영문 SEO 가이드 12편</a>
         <a class="btn alt" href="/ceo-deck">대표 10초 직관 결정 보드</a>
@@ -93,6 +94,8 @@ export default {
         mappedAsset = '/legal';
       } else if (p === '/ad-kit') {
         mappedAsset = '/ad-kit';
+      } else if (p === '/ads-v2' || p === '/ads-gallery' || p === '/ads-emotional-v2') {
+        mappedAsset = '/ads-emotional-v2/index.html';
       } else if (p === '/spiderweb') {
         mappedAsset = '/spiderweb';
       }

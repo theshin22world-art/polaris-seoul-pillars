@@ -477,27 +477,27 @@ const FREE_QUIZZES = {
 
 const LEGAL_DOCS = {
   terms: {
-    title: '용용사주 이용약관 안내',
+    title: 'Soul by Seoul 이용약관 안내',
     html: `
-      <p><strong>제1조 (목적)</strong><br/>본 약관은 퍼블릭보이드 주식회사(이하 "회사")가 제공하는 용용사주 AI 운세·명리 리포트 서비스의 이용 조건 및 절차를 규정합니다.</p>
-      <p><strong>제2조 (디지털 콘텐츠 제공 및 보관)</strong><br/>구매하신 사주·궁합 리포트는 생성 즉시 열람 가능하며, 보관함 및 카카오 연동 계정을 통해 재열람하실 수 있습니다.</p>
-      <p><strong>제3조 (청약철회 및 환불)</strong><br/>전자상거래법에 따라 열람이 개시되지 않은 미열람 리포트는 결제 후 7일 이내 100% 환불이 가능하며, 오류 발생 시 고객센터로 문의해 주시면 즉시 조치해 드립니다.</p>
+      <p><strong>제1조 (목적)</strong><br/>본 약관은 바이비바이 사이언스랩(ViBiVi Science Lab, 이하 "회사")이 운영하는 Soul by Seoul (soulbyseoul.com) 운세·명리 리포트 서비스의 이용 조건 및 절차를 규정합니다.</p>
+      <p><strong>제2조 (디지털 콘텐츠 제공 및 보관)</strong><br/>구매하신 사주·궁합 리포트는 결제 확인 즉시(0.5초 이내) 열람 가능하며, 보관함(My Vault) 및 계정 연동을 통해 재열람하실 수 있습니다.</p>
+      <p><strong>제3조 (청약철회 및 환불)</strong><br/>전자상거래법에 따라 열람이 개시되지 않은 미열람 리포트는 결제 후 7일 이내 100% 환불이 가능하며, 오류 발생 시 고객센터(wichonl@vibivi.co.kr)로 문의해 주시면 즉시 조치해 드립니다.</p>
     `,
   },
   privacy: {
-    title: '개인정보처리방침 요약',
+    title: 'Soul by Seoul 개인정보처리방침 요약',
     html: `
-      <p><strong>1. 수집하는 개인정보 항목</strong><br/>사주 명식 산출을 위한 이름(닉네임), 생년월일, 출생시각, 성별 및 리포트 알림용 연락처(선택).</p>
+      <p><strong>1. 수집하는 개인정보 항목</strong><br/>사주 명식 산출을 위한 이름(닉네임), 생년월일, 출생시각(선택), 성별 및 리포트 보관함 복원용 이메일/연락처.</p>
       <p><strong>2. 이용 목적</strong><br/>만세력 사주팔자·대운 계산, 개인화 일간 추천 제공, 구매 리포트 보관함 복원.</p>
-      <p><strong>3. 보관 및 파기</strong><br/>개인정보책임자 김은진 (hello@livehivecorp.com) · 이용자의 삭제 요청 또는 회원 탈퇴 시 지체 없이 파기합니다.</p>
+      <p><strong>3. 보관 및 파기</strong><br/>고객지원 및 개인정보 문의 (wichonl@vibivi.co.kr) · 이용자의 삭제 요청 시 지체 없이 영구 파기합니다.</p>
     `,
   },
   support: {
-    title: '고객센터 · 1:1 문의 안내',
+    title: 'Soul by Seoul 고객센터 · 1:1 문의 안내',
     html: `
-      <p><strong>퍼블릭보이드 주식회사 고객지원팀</strong></p>
-      <p>• 운영시간 : 평일 10:00 ~ 18:00 (점심 12:30 ~ 13:30)<br/>• 이메일 : <strong>hello@livehivecorp.com</strong><br/>• 대표전화 : 070-7694-7070</p>
-      <p>결제 내역 확인이나 리포트 다시보기가 필요하신 경우 이메일로 생년월일과 성함을 남겨주시면 빠르게 안내해 드립니다.</p>
+      <p><strong>Soul by Seoul (soulbyseoul.com) · ViBiVi Science Lab 고객지원팀</strong></p>
+      <p>• 운영시간 : 평일 10:00 ~ 18:00 (영업일 24시간 이내 답변)<br/>• 이메일 : <strong>wichonl@vibivi.co.kr</strong><br/>• 글로벌 약관 및 환불 안내 : <a href="/legal" style="color:#ffd66b;text-decoration:underline;">soulbyseoul.com/legal</a></p>
+      <p>결제 내역 확인이나 리포트 다시보기가 필요하신 경우 이메일로 주문번호 또는 구매자 이메일을 남겨주시면 빠르게 안내해 드립니다.</p>
     `,
   },
 };

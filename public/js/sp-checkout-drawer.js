@@ -370,7 +370,7 @@ function ensureModal() {
       </aside>
       <div class="sp-chk-main">
         <div class="sp-chk-topbar">
-          <span class="sp-chk-brand">seoul pillars</span>
+          <span class="sp-chk-brand">Soul by Seoul</span>
           <button type="button" class="sp-chk-close" id="spChkCloseBtn">
             <span id="spChkCloseText"></span>
             <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="1.3"/></svg>
@@ -382,7 +382,7 @@ function ensureModal() {
         </div>
         <div class="sp-chk-frame-wrap">
           <div class="sp-chk-loading" id="spChkLoading"></div>
-          <iframe class="sp-chk-iframe" id="spChkIframe" title="Seoul Pillars Embedded Checkout" allow="payment *"></iframe>
+          <iframe class="sp-chk-iframe" id="spChkIframe" title="Soul by Seoul Embedded Checkout" allow="payment *"></iframe>
         </div>
         <a class="sp-chk-express" id="spChkExpressLink" href="#" target="_blank" rel="noopener"></a>
         <div class="sp-chk-verify">

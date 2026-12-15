@@ -1,4 +1,4 @@
-// SEOUL PILLARS: 12 High-Intent English SEO Authority Guides + Sitemap + Robots Generator
+// Soul by Seoul (soulbyseoul.com): 12 High-Intent English SEO Authority Guides + Sitemap + Robots Generator
 // Generates static edge-cached HTML pages under work/app/public/guides/ with Rule-17 UTM attribution.
 // Zero emojis, zero em-dashes, zero text arrows, zero angle-bracket quotes (strictly GEMINI.md Sec 5 compliant).
 
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.resolve(__dirname, '..', 'public');
 const GUIDES_DIR = path.join(PUBLIC_DIR, 'guides');
-const SITE_ORIGIN = process.env.PUBLIC_SITE_ORIGIN || process.env.SITE_ORIGIN || 'https://polaris-seoul-pillars.theshin22world.workers.dev';
+const SITE_ORIGIN = process.env.PUBLIC_SITE_ORIGIN || process.env.SITE_ORIGIN || 'https://soulbyseoul.com';
 
 const GUIDES = [
   {
@@ -114,7 +114,7 @@ const GUIDES = [
       },
       {
         h: '02. Honest Uncertainty Bounds Instead of Fabricated Noon Defaults',
-        p: 'Many online calculators silently plug in 12:00 PM and corrupt your element ratios. Seoul Pillars marks unknown hours transparently and weights your six confirmed characters with astronomical precision.',
+        p: 'Many online calculators silently plug in 12:00 PM and corrupt your element ratios. Soul by Seoul marks unknown hours transparently and weights your six confirmed characters with astronomical precision.',
       },
     ],
   },
@@ -212,7 +212,7 @@ const GUIDES = [
     sections: [
       {
         h: '01. Dual Perspective Readings: Your Chart and Their Half-Price Mirror Link',
-        p: 'Every Seoul Pillars dossier generates a shareable coordinate link and 1080x1350 editorial card so your partner or close friend can compare their own Day Pillar dynamics directly.',
+        p: 'Every Soul by Seoul dossier generates a shareable coordinate link and 1080x1350 editorial card so your partner or close friend can compare their own Day Pillar dynamics directly.',
       },
       {
         h: '02. Instant On-Screen Unlock With Zero Waiting',
@@ -230,7 +230,8 @@ function renderGuideHtml(g) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${g.title} | SEOUL PILLARS</title>
+  <title>${g.title} | Soul by Seoul</title>
+  <meta property="og:site_name" content="Soul by Seoul">
   <meta name="description" content="${g.lead}">
   <link rel="canonical" href="${SITE_ORIGIN}/guides/${g.slug}.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -266,7 +267,7 @@ function renderGuideHtml(g) {
 <body>
   <div class="container">
     <div class="nav">
-      <a class="brand" href="${ctaHref}">seoul pillars</a>
+      <a class="brand" href="${ctaHref}">Soul by Seoul</a>
       <a class="nav-cta" href="${ctaHref}">60-Second Reading</a>
     </div>
     <div class="eyebrow">KOREAN FOUR PILLARS EDITORIAL ARCHIVE / ${g.keyword.toUpperCase()}</div>
@@ -303,7 +304,8 @@ export function buildAllSeoGuides() {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Korean Saju, Dohwasal &amp; Red-Thread Compatibility Guides | SEOUL PILLARS</title>
+  <title>Korean Saju, Dohwasal &amp; Red-Thread Compatibility Guides | Soul by Seoul</title>
+  <meta property="og:site_name" content="Soul by Seoul">
   <meta name="description" content="Twelve astronomical Korean Four Pillars (Saju) guides covering Dohwasal Peach Blossom magnetism, Hongyeon Red-Thread compatibility, 60-Gapja archetypes, and 2027 forecasts.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -330,7 +332,7 @@ export function buildAllSeoGuides() {
 <body>
   <div class="container">
     <div class="nav">
-      <a class="brand" href="/?utm_source=google&amp;utm_medium=organic&amp;utm_campaign=gem-seoulpillars-d1&amp;utm_content=seo-index">seoul pillars</a>
+      <a class="brand" href="/?utm_source=google&amp;utm_medium=organic&amp;utm_campaign=gem-seoulpillars-d1&amp;utm_content=seo-index">Soul by Seoul</a>
       <a class="cta" href="/?utm_source=google&amp;utm_medium=organic&amp;utm_campaign=gem-seoulpillars-d1&amp;utm_content=seo-index#diagnostic">60-Second Reading</a>
     </div>
     <div class="eyebrow">ORGANIC EDITORIAL INDEX / 12 GUIDES</div>

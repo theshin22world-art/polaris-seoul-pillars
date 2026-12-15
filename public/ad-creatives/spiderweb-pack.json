@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-15T02:45:29.961Z",
+  "generatedAt": "2026-12-15T14:42:44.919Z",
   "title": "Global K-Saju 100M KRW/Month Parallel DAG & Spiderweb Marketing Pack",
   "baseProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev",
-  "targetBrandDomain": "https://lunapillars.com",
+  "targetBrandDomain": "https://soulbyseoul.com",
   "revenueBlueprint": {
     "monthlyTargetKrw": 100000000,
     "monthlyTargetUsd": 72000,
@@ -48,14 +48,14 @@
   "parallelTracks": [
     {
       "trackId": "TRACK_01",
-      "name": "Track 1 : Brand Domain & Cloudflare Edge SSL (lunapillars.com)",
-      "status": "CEO_1CLICK_GATE",
-      "owner": "Odari Infra + CEO 20,900 KRW Approval",
-      "summary": "Cloudflare Workers production edge (polaris-seoul-pillars) is live with HTTPS. Custom brand domain lunapillars.com is queued in MuseGate Approvals (APR-20261215-001) for 1-click registration and instant DNS CNAME binding.",
+      "name": "Track 1 : Official Brand Domain & Cloudflare Edge SSL (soulbyseoul.com)",
+      "status": "DONE",
+      "owner": "Soul by Seoul Infra + Cloudflare Edge",
+      "summary": "Official brand Soul by Seoul and domain soulbyseoul.com confirmed. Cloudflare Workers production edge (polaris-seoul-pillars) serves EN, ID, JA, and KO seamlessly with zero route breaks.",
       "deliverables": [
-        "Cloudflare Edge Worker HTTPS live across EN, ID, JA, KO",
-        "Gabia lunapillars.com ticket staged in MuseGate Firewall (20,900 KRW)",
-        "Zero-downtime Worker route alias ready on DNS propagation"
+        "Official brand Soul by Seoul (soulbyseoul.com) applied across EN, ID, JA, KO",
+        "Cloudflare Edge Worker HTTPS live with full internal route compatibility",
+        "Emotional Mystery Ad V2 gallery live at /ads-v2 and /ads-gallery"
       ]
     },
     {
@@ -313,7 +313,7 @@
       "refNode": "sw_us_01",
       "relativePath": "/marriage?lang=en&utm_source=pinterest&utm_medium=spiderweb&utm_campaign=us_sw_pin_spouse_face&utm_content=pin_01_spouse_palace&ref_node=sw_us_01",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=en&utm_source=pinterest&utm_medium=spiderweb&utm_campaign=us_sw_pin_spouse_face&utm_content=pin_01_spouse_palace&ref_node=sw_us_01",
-      "brandDomainUrl": "https://lunapillars.com/marriage?lang=en&utm_source=pinterest&utm_medium=spiderweb&utm_campaign=us_sw_pin_spouse_face&utm_content=pin_01_spouse_palace&ref_node=sw_us_01"
+      "brandDomainUrl": "https://soulbyseoul.com/marriage?lang=en&utm_source=pinterest&utm_medium=spiderweb&utm_campaign=us_sw_pin_spouse_face&utm_content=pin_01_spouse_palace&ref_node=sw_us_01"
     },
     {
       "id": "US-02",
@@ -330,7 +330,7 @@
       "refNode": "sw_us_02",
       "relativePath": "/sera?lang=en&utm_source=pinterest&utm_medium=spiderweb&utm_campaign=us_sw_pin_meetcute_date&utm_content=pin_02_exact_date_novel&ref_node=sw_us_02",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=en&utm_source=pinterest&utm_medium=spiderweb&utm_campaign=us_sw_pin_meetcute_date&utm_content=pin_02_exact_date_novel&ref_node=sw_us_02",
-      "brandDomainUrl": "https://lunapillars.com/sera?lang=en&utm_source=pinterest&utm_medium=spiderweb&utm_campaign=us_sw_pin_meetcute_date&utm_content=pin_02_exact_date_novel&ref_node=sw_us_02"
+      "brandDomainUrl": "https://soulbyseoul.com/sera?lang=en&utm_source=pinterest&utm_medium=spiderweb&utm_campaign=us_sw_pin_meetcute_date&utm_content=pin_02_exact_date_novel&ref_node=sw_us_02"
     },
     {
       "id": "US-03",
@@ -347,7 +347,7 @@
       "refNode": "sw_us_03",
       "relativePath": "/reunion?lang=en&utm_source=pinterest&utm_medium=spiderweb&utm_campaign=us_sw_pin_reunion_window&utm_content=pin_03_ex_thermometer&ref_node=sw_us_03",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=en&utm_source=pinterest&utm_medium=spiderweb&utm_campaign=us_sw_pin_reunion_window&utm_content=pin_03_ex_thermometer&ref_node=sw_us_03",
-      "brandDomainUrl": "https://lunapillars.com/reunion?lang=en&utm_source=pinterest&utm_medium=spiderweb&utm_campaign=us_sw_pin_reunion_window&utm_content=pin_03_ex_thermometer&ref_node=sw_us_03"
+      "brandDomainUrl": "https://soulbyseoul.com/reunion?lang=en&utm_source=pinterest&utm_medium=spiderweb&utm_campaign=us_sw_pin_reunion_window&utm_content=pin_03_ex_thermometer&ref_node=sw_us_03"
     },
     {
       "id": "US-04",
@@ -364,7 +364,7 @@
       "refNode": "sw_us_04",
       "relativePath": "/mzb?lang=en&utm_source=reddit&utm_medium=spiderweb&utm_campaign=us_sw_reddit_kasi_accuracy&utm_content=rd_04_chatgpt_jeolgi_fix&ref_node=sw_us_04",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=en&utm_source=reddit&utm_medium=spiderweb&utm_campaign=us_sw_reddit_kasi_accuracy&utm_content=rd_04_chatgpt_jeolgi_fix&ref_node=sw_us_04",
-      "brandDomainUrl": "https://lunapillars.com/mzb?lang=en&utm_source=reddit&utm_medium=spiderweb&utm_campaign=us_sw_reddit_kasi_accuracy&utm_content=rd_04_chatgpt_jeolgi_fix&ref_node=sw_us_04"
+      "brandDomainUrl": "https://soulbyseoul.com/mzb?lang=en&utm_source=reddit&utm_medium=spiderweb&utm_campaign=us_sw_reddit_kasi_accuracy&utm_content=rd_04_chatgpt_jeolgi_fix&ref_node=sw_us_04"
     },
     {
       "id": "US-05",
@@ -381,7 +381,7 @@
       "refNode": "sw_us_05",
       "relativePath": "/reunion?lang=en&utm_source=reddit&utm_medium=spiderweb&utm_campaign=us_sw_reddit_nocontact_clash&utm_content=rd_05_clash_week_rx&ref_node=sw_us_05",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=en&utm_source=reddit&utm_medium=spiderweb&utm_campaign=us_sw_reddit_nocontact_clash&utm_content=rd_05_clash_week_rx&ref_node=sw_us_05",
-      "brandDomainUrl": "https://lunapillars.com/reunion?lang=en&utm_source=reddit&utm_medium=spiderweb&utm_campaign=us_sw_reddit_nocontact_clash&utm_content=rd_05_clash_week_rx&ref_node=sw_us_05"
+      "brandDomainUrl": "https://soulbyseoul.com/reunion?lang=en&utm_source=reddit&utm_medium=spiderweb&utm_campaign=us_sw_reddit_nocontact_clash&utm_content=rd_05_clash_week_rx&ref_node=sw_us_05"
     },
     {
       "id": "US-06",
@@ -398,7 +398,7 @@
       "refNode": "sw_us_06",
       "relativePath": "/marriage?lang=en&utm_source=reddit&utm_medium=spiderweb&utm_campaign=us_sw_reddit_passing_lovers&utm_content=rd_06_passing_vs_spouse&ref_node=sw_us_06",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=en&utm_source=reddit&utm_medium=spiderweb&utm_campaign=us_sw_reddit_passing_lovers&utm_content=rd_06_passing_vs_spouse&ref_node=sw_us_06",
-      "brandDomainUrl": "https://lunapillars.com/marriage?lang=en&utm_source=reddit&utm_medium=spiderweb&utm_campaign=us_sw_reddit_passing_lovers&utm_content=rd_06_passing_vs_spouse&ref_node=sw_us_06"
+      "brandDomainUrl": "https://soulbyseoul.com/marriage?lang=en&utm_source=reddit&utm_medium=spiderweb&utm_campaign=us_sw_reddit_passing_lovers&utm_content=rd_06_passing_vs_spouse&ref_node=sw_us_06"
     },
     {
       "id": "US-07",
@@ -415,7 +415,7 @@
       "refNode": "sw_us_07",
       "relativePath": "/sera?lang=en&utm_source=quora&utm_medium=spiderweb&utm_campaign=us_sw_quora_love_date&utm_content=qr_07_when_meet_partner&ref_node=sw_us_07",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=en&utm_source=quora&utm_medium=spiderweb&utm_campaign=us_sw_quora_love_date&utm_content=qr_07_when_meet_partner&ref_node=sw_us_07",
-      "brandDomainUrl": "https://lunapillars.com/sera?lang=en&utm_source=quora&utm_medium=spiderweb&utm_campaign=us_sw_quora_love_date&utm_content=qr_07_when_meet_partner&ref_node=sw_us_07"
+      "brandDomainUrl": "https://soulbyseoul.com/sera?lang=en&utm_source=quora&utm_medium=spiderweb&utm_campaign=us_sw_quora_love_date&utm_content=qr_07_when_meet_partner&ref_node=sw_us_07"
     },
     {
       "id": "US-08",
@@ -432,7 +432,7 @@
       "refNode": "sw_us_08",
       "relativePath": "/mzb?lang=en&utm_source=quora&utm_medium=spiderweb&utm_campaign=us_sw_quora_big_luck&utm_content=qr_08_wealth_daeun_curve&ref_node=sw_us_08",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=en&utm_source=quora&utm_medium=spiderweb&utm_campaign=us_sw_quora_big_luck&utm_content=qr_08_wealth_daeun_curve&ref_node=sw_us_08",
-      "brandDomainUrl": "https://lunapillars.com/mzb?lang=en&utm_source=quora&utm_medium=spiderweb&utm_campaign=us_sw_quora_big_luck&utm_content=qr_08_wealth_daeun_curve&ref_node=sw_us_08"
+      "brandDomainUrl": "https://soulbyseoul.com/mzb?lang=en&utm_source=quora&utm_medium=spiderweb&utm_campaign=us_sw_quora_big_luck&utm_content=qr_08_wealth_daeun_curve&ref_node=sw_us_08"
     },
     {
       "id": "US-09",
@@ -449,7 +449,7 @@
       "refNode": "sw_us_09",
       "relativePath": "/marriage?lang=en&utm_source=substack&utm_medium=spiderweb&utm_campaign=us_sw_substack_spouse_palace&utm_content=ed_09_korea_viral_marriage_saju&ref_node=sw_us_09",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=en&utm_source=substack&utm_medium=spiderweb&utm_campaign=us_sw_substack_spouse_palace&utm_content=ed_09_korea_viral_marriage_saju&ref_node=sw_us_09",
-      "brandDomainUrl": "https://lunapillars.com/marriage?lang=en&utm_source=substack&utm_medium=spiderweb&utm_campaign=us_sw_substack_spouse_palace&utm_content=ed_09_korea_viral_marriage_saju&ref_node=sw_us_09"
+      "brandDomainUrl": "https://soulbyseoul.com/marriage?lang=en&utm_source=substack&utm_medium=spiderweb&utm_campaign=us_sw_substack_spouse_palace&utm_content=ed_09_korea_viral_marriage_saju&ref_node=sw_us_09"
     },
     {
       "id": "US-10",
@@ -466,7 +466,7 @@
       "refNode": "sw_us_10",
       "relativePath": "/sera?lang=en&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=us_sw_tt_oct14_meetcute&utm_content=tt_10_pov_exact_date&ref_node=sw_us_10",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=en&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=us_sw_tt_oct14_meetcute&utm_content=tt_10_pov_exact_date&ref_node=sw_us_10",
-      "brandDomainUrl": "https://lunapillars.com/sera?lang=en&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=us_sw_tt_oct14_meetcute&utm_content=tt_10_pov_exact_date&ref_node=sw_us_10"
+      "brandDomainUrl": "https://soulbyseoul.com/sera?lang=en&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=us_sw_tt_oct14_meetcute&utm_content=tt_10_pov_exact_date&ref_node=sw_us_10"
     },
     {
       "id": "US-11",
@@ -483,7 +483,7 @@
       "refNode": "sw_us_11",
       "relativePath": "/reunion?lang=en&utm_source=instagram&utm_medium=spiderweb&utm_campaign=us_sw_ig_2am_clash_stop&utm_content=ig_11_stop_2am_text&ref_node=sw_us_11",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=en&utm_source=instagram&utm_medium=spiderweb&utm_campaign=us_sw_ig_2am_clash_stop&utm_content=ig_11_stop_2am_text&ref_node=sw_us_11",
-      "brandDomainUrl": "https://lunapillars.com/reunion?lang=en&utm_source=instagram&utm_medium=spiderweb&utm_campaign=us_sw_ig_2am_clash_stop&utm_content=ig_11_stop_2am_text&ref_node=sw_us_11"
+      "brandDomainUrl": "https://soulbyseoul.com/reunion?lang=en&utm_source=instagram&utm_medium=spiderweb&utm_campaign=us_sw_ig_2am_clash_stop&utm_content=ig_11_stop_2am_text&ref_node=sw_us_11"
     },
     {
       "id": "US-12",
@@ -500,7 +500,7 @@
       "refNode": "sw_us_12",
       "relativePath": "/mzb?lang=en&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=us_sw_tt_burnout_bigluck&utm_content=tt_12_2024_burnout_2027_peak&ref_node=sw_us_12",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=en&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=us_sw_tt_burnout_bigluck&utm_content=tt_12_2024_burnout_2027_peak&ref_node=sw_us_12",
-      "brandDomainUrl": "https://lunapillars.com/mzb?lang=en&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=us_sw_tt_burnout_bigluck&utm_content=tt_12_2024_burnout_2027_peak&ref_node=sw_us_12"
+      "brandDomainUrl": "https://soulbyseoul.com/mzb?lang=en&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=us_sw_tt_burnout_bigluck&utm_content=tt_12_2024_burnout_2027_peak&ref_node=sw_us_12"
     },
     {
       "id": "ID-01",
@@ -517,7 +517,7 @@
       "refNode": "sw_id_01",
       "relativePath": "/marriage?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_wajah_jodoh&utm_content=tt_01_spouse_palace_id&ref_node=sw_id_01",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_wajah_jodoh&utm_content=tt_01_spouse_palace_id&ref_node=sw_id_01",
-      "brandDomainUrl": "https://lunapillars.com/marriage?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_wajah_jodoh&utm_content=tt_01_spouse_palace_id&ref_node=sw_id_01"
+      "brandDomainUrl": "https://soulbyseoul.com/marriage?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_wajah_jodoh&utm_content=tt_01_spouse_palace_id&ref_node=sw_id_01"
     },
     {
       "id": "ID-02",
@@ -534,7 +534,7 @@
       "refNode": "sw_id_02",
       "relativePath": "/sera?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_sera_senopati&utm_content=tt_02_oct14_meetcute_id&ref_node=sw_id_02",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_sera_senopati&utm_content=tt_02_oct14_meetcute_id&ref_node=sw_id_02",
-      "brandDomainUrl": "https://lunapillars.com/sera?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_sera_senopati&utm_content=tt_02_oct14_meetcute_id&ref_node=sw_id_02"
+      "brandDomainUrl": "https://soulbyseoul.com/sera?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_sera_senopati&utm_content=tt_02_oct14_meetcute_id&ref_node=sw_id_02"
     },
     {
       "id": "ID-03",
@@ -551,7 +551,7 @@
       "refNode": "sw_id_03",
       "relativePath": "/reunion?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_tahan_chat_mantan&utm_content=tt_03_2am_clash_mantan_id&ref_node=sw_id_03",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_tahan_chat_mantan&utm_content=tt_03_2am_clash_mantan_id&ref_node=sw_id_03",
-      "brandDomainUrl": "https://lunapillars.com/reunion?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_tahan_chat_mantan&utm_content=tt_03_2am_clash_mantan_id&ref_node=sw_id_03"
+      "brandDomainUrl": "https://soulbyseoul.com/reunion?lang=id&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=id_sw_tt_tahan_chat_mantan&utm_content=tt_03_2am_clash_mantan_id&ref_node=sw_id_03"
     },
     {
       "id": "ID-04",
@@ -568,7 +568,7 @@
       "refNode": "sw_id_04",
       "relativePath": "/sera?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_sera&utm_content=x_04_merinding_sera_id&ref_node=sw_id_04",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_sera&utm_content=x_04_merinding_sera_id&ref_node=sw_id_04",
-      "brandDomainUrl": "https://lunapillars.com/sera?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_sera&utm_content=x_04_merinding_sera_id&ref_node=sw_id_04"
+      "brandDomainUrl": "https://soulbyseoul.com/sera?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_sera&utm_content=x_04_merinding_sera_id&ref_node=sw_id_04"
     },
     {
       "id": "ID-05",
@@ -585,7 +585,7 @@
       "refNode": "sw_id_05",
       "relativePath": "/reunion?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mantan&utm_content=x_05_termometer_mantan_id&ref_node=sw_id_05",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mantan&utm_content=x_05_termometer_mantan_id&ref_node=sw_id_05",
-      "brandDomainUrl": "https://lunapillars.com/reunion?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mantan&utm_content=x_05_termometer_mantan_id&ref_node=sw_id_05"
+      "brandDomainUrl": "https://soulbyseoul.com/reunion?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mantan&utm_content=x_05_termometer_mantan_id&ref_node=sw_id_05"
     },
     {
       "id": "ID-06",
@@ -602,7 +602,7 @@
       "refNode": "sw_id_06",
       "relativePath": "/mzb?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mzb&utm_content=x_06_chatgpt_meleset_mzb_id&ref_node=sw_id_06",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mzb&utm_content=x_06_chatgpt_meleset_mzb_id&ref_node=sw_id_06",
-      "brandDomainUrl": "https://lunapillars.com/mzb?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mzb&utm_content=x_06_chatgpt_meleset_mzb_id&ref_node=sw_id_06"
+      "brandDomainUrl": "https://soulbyseoul.com/mzb?lang=id&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=id_sw_x_menfess_mzb&utm_content=x_06_chatgpt_meleset_mzb_id&ref_node=sw_id_06"
     },
     {
       "id": "ID-07",
@@ -619,7 +619,7 @@
       "refNode": "sw_id_07",
       "relativePath": "/marriage?lang=id&utm_source=threads&utm_medium=spiderweb&utm_campaign=id_sw_threads_jaksel_nikah&utm_content=th_07_kapan_nikah_jaksel&ref_node=sw_id_07",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=id&utm_source=threads&utm_medium=spiderweb&utm_campaign=id_sw_threads_jaksel_nikah&utm_content=th_07_kapan_nikah_jaksel&ref_node=sw_id_07",
-      "brandDomainUrl": "https://lunapillars.com/marriage?lang=id&utm_source=threads&utm_medium=spiderweb&utm_campaign=id_sw_threads_jaksel_nikah&utm_content=th_07_kapan_nikah_jaksel&ref_node=sw_id_07"
+      "brandDomainUrl": "https://soulbyseoul.com/marriage?lang=id&utm_source=threads&utm_medium=spiderweb&utm_campaign=id_sw_threads_jaksel_nikah&utm_content=th_07_kapan_nikah_jaksel&ref_node=sw_id_07"
     },
     {
       "id": "ID-08",
@@ -636,7 +636,7 @@
       "refNode": "sw_id_08",
       "relativePath": "/sera?lang=id&utm_source=instagram&utm_medium=spiderweb&utm_campaign=id_sw_ig_poll_jodoh_id&utm_content=ig_08_poll_tanggal_vs_wajah&ref_node=sw_id_08",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=id&utm_source=instagram&utm_medium=spiderweb&utm_campaign=id_sw_ig_poll_jodoh_id&utm_content=ig_08_poll_tanggal_vs_wajah&ref_node=sw_id_08",
-      "brandDomainUrl": "https://lunapillars.com/sera?lang=id&utm_source=instagram&utm_medium=spiderweb&utm_campaign=id_sw_ig_poll_jodoh_id&utm_content=ig_08_poll_tanggal_vs_wajah&ref_node=sw_id_08"
+      "brandDomainUrl": "https://soulbyseoul.com/sera?lang=id&utm_source=instagram&utm_medium=spiderweb&utm_campaign=id_sw_ig_poll_jodoh_id&utm_content=ig_08_poll_tanggal_vs_wajah&ref_node=sw_id_08"
     },
     {
       "id": "ID-09",
@@ -653,7 +653,7 @@
       "refNode": "sw_id_09",
       "relativePath": "/marriage?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_4slide_jodoh&utm_content=lm8_09_4slide_istana_pasangan&ref_node=sw_id_09",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_4slide_jodoh&utm_content=lm8_09_4slide_istana_pasangan&ref_node=sw_id_09",
-      "brandDomainUrl": "https://lunapillars.com/marriage?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_4slide_jodoh&utm_content=lm8_09_4slide_istana_pasangan&ref_node=sw_id_09"
+      "brandDomainUrl": "https://soulbyseoul.com/marriage?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_4slide_jodoh&utm_content=lm8_09_4slide_istana_pasangan&ref_node=sw_id_09"
     },
     {
       "id": "ID-10",
@@ -670,7 +670,7 @@
       "refNode": "sw_id_10",
       "relativePath": "/mzb?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_5elemen_cuan&utm_content=lm8_10_4slide_5elemen_id&ref_node=sw_id_10",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_5elemen_cuan&utm_content=lm8_10_4slide_5elemen_id&ref_node=sw_id_10",
-      "brandDomainUrl": "https://lunapillars.com/mzb?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_5elemen_cuan&utm_content=lm8_10_4slide_5elemen_id&ref_node=sw_id_10"
+      "brandDomainUrl": "https://soulbyseoul.com/mzb?lang=id&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=id_sw_lemon8_5elemen_cuan&utm_content=lm8_10_4slide_5elemen_id&ref_node=sw_id_10"
     },
     {
       "id": "ID-11",
@@ -687,7 +687,7 @@
       "refNode": "sw_id_11",
       "relativePath": "/reunion?lang=id&utm_source=femaledaily_kaskus&utm_medium=spiderweb&utm_campaign=id_sw_fd_review_balikan&utm_content=fd_11_honest_review_reunion_id&ref_node=sw_id_11",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=id&utm_source=femaledaily_kaskus&utm_medium=spiderweb&utm_campaign=id_sw_fd_review_balikan&utm_content=fd_11_honest_review_reunion_id&ref_node=sw_id_11",
-      "brandDomainUrl": "https://lunapillars.com/reunion?lang=id&utm_source=femaledaily_kaskus&utm_medium=spiderweb&utm_campaign=id_sw_fd_review_balikan&utm_content=fd_11_honest_review_reunion_id&ref_node=sw_id_11"
+      "brandDomainUrl": "https://soulbyseoul.com/reunion?lang=id&utm_source=femaledaily_kaskus&utm_medium=spiderweb&utm_campaign=id_sw_fd_review_balikan&utm_content=fd_11_honest_review_reunion_id&ref_node=sw_id_11"
     },
     {
       "id": "ID-12",
@@ -704,7 +704,7 @@
       "refNode": "sw_id_12",
       "relativePath": "/mzb?lang=id&utm_source=kaskus_h2h&utm_medium=spiderweb&utm_campaign=id_sw_kaskus_mzb_pranikah&utm_content=kk_12_review_karakter_saju_id&ref_node=sw_id_12",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=id&utm_source=kaskus_h2h&utm_medium=spiderweb&utm_campaign=id_sw_kaskus_mzb_pranikah&utm_content=kk_12_review_karakter_saju_id&ref_node=sw_id_12",
-      "brandDomainUrl": "https://lunapillars.com/mzb?lang=id&utm_source=kaskus_h2h&utm_medium=spiderweb&utm_campaign=id_sw_kaskus_mzb_pranikah&utm_content=kk_12_review_karakter_saju_id&ref_node=sw_id_12"
+      "brandDomainUrl": "https://soulbyseoul.com/mzb?lang=id&utm_source=kaskus_h2h&utm_medium=spiderweb&utm_campaign=id_sw_kaskus_mzb_pranikah&utm_content=kk_12_review_karakter_saju_id&ref_node=sw_id_12"
     },
     {
       "id": "JP-01",
@@ -721,7 +721,7 @@
       "refNode": "sw_jp_01",
       "relativePath": "/marriage?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_spouse_face_spec&utm_content=x_01_marriage_birdskin&ref_node=sw_jp_01",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_spouse_face_spec&utm_content=x_01_marriage_birdskin&ref_node=sw_jp_01",
-      "brandDomainUrl": "https://lunapillars.com/marriage?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_spouse_face_spec&utm_content=x_01_marriage_birdskin&ref_node=sw_jp_01"
+      "brandDomainUrl": "https://soulbyseoul.com/marriage?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_spouse_face_spec&utm_content=x_01_marriage_birdskin&ref_node=sw_jp_01"
     },
     {
       "id": "JP-02",
@@ -738,7 +738,7 @@
       "refNode": "sw_jp_02",
       "relativePath": "/sera?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_sera_exact_date&utm_content=x_02_sera_no_comfort_date&ref_node=sw_jp_02",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_sera_exact_date&utm_content=x_02_sera_no_comfort_date&ref_node=sw_jp_02",
-      "brandDomainUrl": "https://lunapillars.com/sera?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_sera_exact_date&utm_content=x_02_sera_no_comfort_date&ref_node=sw_jp_02"
+      "brandDomainUrl": "https://soulbyseoul.com/sera?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_sera_exact_date&utm_content=x_02_sera_no_comfort_date&ref_node=sw_jp_02"
     },
     {
       "id": "JP-03",
@@ -755,7 +755,7 @@
       "refNode": "sw_jp_03",
       "relativePath": "/reunion?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_reunion_clash_week&utm_content=x_03_reunion_golden_5days&ref_node=sw_jp_03",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_reunion_clash_week&utm_content=x_03_reunion_golden_5days&ref_node=sw_jp_03",
-      "brandDomainUrl": "https://lunapillars.com/reunion?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_reunion_clash_week&utm_content=x_03_reunion_golden_5days&ref_node=sw_jp_03"
+      "brandDomainUrl": "https://soulbyseoul.com/reunion?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_reunion_clash_week&utm_content=x_03_reunion_golden_5days&ref_node=sw_jp_03"
     },
     {
       "id": "JP-04",
@@ -772,7 +772,7 @@
       "refNode": "sw_jp_04",
       "relativePath": "/mzb?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_chatgpt_setsuiri&utm_content=x_04_mzb_2024_2027_curve&ref_node=sw_jp_04",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_chatgpt_setsuiri&utm_content=x_04_mzb_2024_2027_curve&ref_node=sw_jp_04",
-      "brandDomainUrl": "https://lunapillars.com/mzb?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_chatgpt_setsuiri&utm_content=x_04_mzb_2024_2027_curve&ref_node=sw_jp_04"
+      "brandDomainUrl": "https://soulbyseoul.com/mzb?lang=ja&utm_source=twitter_x&utm_medium=spiderweb&utm_campaign=jp_sw_x_chatgpt_setsuiri&utm_content=x_04_mzb_2024_2027_curve&ref_node=sw_jp_04"
     },
     {
       "id": "JP-05",
@@ -789,7 +789,7 @@
       "refNode": "sw_jp_05",
       "relativePath": "/marriage?lang=ja&utm_source=note_com&utm_medium=spiderweb&utm_campaign=jp_sw_note_spouse_palace_seo&utm_content=nt_05_nisshi_marriage_guide&ref_node=sw_jp_05",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=ja&utm_source=note_com&utm_medium=spiderweb&utm_campaign=jp_sw_note_spouse_palace_seo&utm_content=nt_05_nisshi_marriage_guide&ref_node=sw_jp_05",
-      "brandDomainUrl": "https://lunapillars.com/marriage?lang=ja&utm_source=note_com&utm_medium=spiderweb&utm_campaign=jp_sw_note_spouse_palace_seo&utm_content=nt_05_nisshi_marriage_guide&ref_node=sw_jp_05"
+      "brandDomainUrl": "https://soulbyseoul.com/marriage?lang=ja&utm_source=note_com&utm_medium=spiderweb&utm_campaign=jp_sw_note_spouse_palace_seo&utm_content=nt_05_nisshi_marriage_guide&ref_node=sw_jp_05"
     },
     {
       "id": "JP-06",
@@ -806,7 +806,7 @@
       "refNode": "sw_jp_06",
       "relativePath": "/reunion?lang=ja&utm_source=ameba_note&utm_medium=spiderweb&utm_campaign=jp_sw_ameba_reunion_rx&utm_content=am_06_silent_night_rx&ref_node=sw_jp_06",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=ja&utm_source=ameba_note&utm_medium=spiderweb&utm_campaign=jp_sw_ameba_reunion_rx&utm_content=am_06_silent_night_rx&ref_node=sw_jp_06",
-      "brandDomainUrl": "https://lunapillars.com/reunion?lang=ja&utm_source=ameba_note&utm_medium=spiderweb&utm_campaign=jp_sw_ameba_reunion_rx&utm_content=am_06_silent_night_rx&ref_node=sw_jp_06"
+      "brandDomainUrl": "https://soulbyseoul.com/reunion?lang=ja&utm_source=ameba_note&utm_medium=spiderweb&utm_campaign=jp_sw_ameba_reunion_rx&utm_content=am_06_silent_night_rx&ref_node=sw_jp_06"
     },
     {
       "id": "JP-07",
@@ -823,7 +823,7 @@
       "refNode": "sw_jp_07",
       "relativePath": "/mzb?lang=ja&utm_source=ameba_blog&utm_medium=spiderweb&utm_campaign=jp_sw_ameba_mzb_review&utm_content=am_07_mzb_10chapters_review&ref_node=sw_jp_07",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=ja&utm_source=ameba_blog&utm_medium=spiderweb&utm_campaign=jp_sw_ameba_mzb_review&utm_content=am_07_mzb_10chapters_review&ref_node=sw_jp_07",
-      "brandDomainUrl": "https://lunapillars.com/mzb?lang=ja&utm_source=ameba_blog&utm_medium=spiderweb&utm_campaign=jp_sw_ameba_mzb_review&utm_content=am_07_mzb_10chapters_review&ref_node=sw_jp_07"
+      "brandDomainUrl": "https://soulbyseoul.com/mzb?lang=ja&utm_source=ameba_blog&utm_medium=spiderweb&utm_campaign=jp_sw_ameba_mzb_review&utm_content=am_07_mzb_10chapters_review&ref_node=sw_jp_07"
     },
     {
       "id": "JP-08",
@@ -840,7 +840,7 @@
       "refNode": "sw_jp_08",
       "relativePath": "/marriage?lang=ja&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=jp_sw_lemon8_future_spouse&utm_content=lm8_08_spouse_profile_5slides&ref_node=sw_jp_08",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/marriage?lang=ja&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=jp_sw_lemon8_future_spouse&utm_content=lm8_08_spouse_profile_5slides&ref_node=sw_jp_08",
-      "brandDomainUrl": "https://lunapillars.com/marriage?lang=ja&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=jp_sw_lemon8_future_spouse&utm_content=lm8_08_spouse_profile_5slides&ref_node=sw_jp_08"
+      "brandDomainUrl": "https://soulbyseoul.com/marriage?lang=ja&utm_source=lemon8&utm_medium=spiderweb&utm_campaign=jp_sw_lemon8_future_spouse&utm_content=lm8_08_spouse_profile_5slides&ref_node=sw_jp_08"
     },
     {
       "id": "JP-09",
@@ -857,7 +857,7 @@
       "refNode": "sw_jp_09",
       "relativePath": "/sera?lang=ja&utm_source=instagram&utm_medium=spiderweb&utm_campaign=jp_sw_ig_discover_sera10&utm_content=ig_09_meetcute_10scenes_jp&ref_node=sw_jp_09",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=ja&utm_source=instagram&utm_medium=spiderweb&utm_campaign=jp_sw_ig_discover_sera10&utm_content=ig_09_meetcute_10scenes_jp&ref_node=sw_jp_09",
-      "brandDomainUrl": "https://lunapillars.com/sera?lang=ja&utm_source=instagram&utm_medium=spiderweb&utm_campaign=jp_sw_ig_discover_sera10&utm_content=ig_09_meetcute_10scenes_jp&ref_node=sw_jp_09"
+      "brandDomainUrl": "https://soulbyseoul.com/sera?lang=ja&utm_source=instagram&utm_medium=spiderweb&utm_campaign=jp_sw_ig_discover_sera10&utm_content=ig_09_meetcute_10scenes_jp&ref_node=sw_jp_09"
     },
     {
       "id": "JP-10",
@@ -874,7 +874,7 @@
       "refNode": "sw_jp_10",
       "relativePath": "/reunion?lang=ja&utm_source=line_voom&utm_medium=spiderweb&utm_campaign=jp_sw_line_reunion_check&utm_content=ln_10_midnight_clinic_jp&ref_node=sw_jp_10",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/reunion?lang=ja&utm_source=line_voom&utm_medium=spiderweb&utm_campaign=jp_sw_line_reunion_check&utm_content=ln_10_midnight_clinic_jp&ref_node=sw_jp_10",
-      "brandDomainUrl": "https://lunapillars.com/reunion?lang=ja&utm_source=line_voom&utm_medium=spiderweb&utm_campaign=jp_sw_line_reunion_check&utm_content=ln_10_midnight_clinic_jp&ref_node=sw_jp_10"
+      "brandDomainUrl": "https://soulbyseoul.com/reunion?lang=ja&utm_source=line_voom&utm_medium=spiderweb&utm_campaign=jp_sw_line_reunion_check&utm_content=ln_10_midnight_clinic_jp&ref_node=sw_jp_10"
     },
     {
       "id": "JP-11",
@@ -891,7 +891,7 @@
       "refNode": "sw_jp_11",
       "relativePath": "/sera?lang=ja&utm_source=chiebukuro_qa&utm_medium=spiderweb&utm_campaign=jp_sw_qa_notime_accuracy&utm_content=qa_11_birth_time_unknown_jp&ref_node=sw_jp_11",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/sera?lang=ja&utm_source=chiebukuro_qa&utm_medium=spiderweb&utm_campaign=jp_sw_qa_notime_accuracy&utm_content=qa_11_birth_time_unknown_jp&ref_node=sw_jp_11",
-      "brandDomainUrl": "https://lunapillars.com/sera?lang=ja&utm_source=chiebukuro_qa&utm_medium=spiderweb&utm_campaign=jp_sw_qa_notime_accuracy&utm_content=qa_11_birth_time_unknown_jp&ref_node=sw_jp_11"
+      "brandDomainUrl": "https://soulbyseoul.com/sera?lang=ja&utm_source=chiebukuro_qa&utm_medium=spiderweb&utm_campaign=jp_sw_qa_notime_accuracy&utm_content=qa_11_birth_time_unknown_jp&ref_node=sw_jp_11"
     },
     {
       "id": "JP-12",
@@ -908,7 +908,7 @@
       "refNode": "sw_jp_12",
       "relativePath": "/mzb?lang=ja&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=jp_sw_tt_bigluck_graph_jp&utm_content=tt_12_line_friend_shock_jp&ref_node=sw_jp_12",
       "liveProdUrl": "https://polaris-seoul-pillars.theshin22world.workers.dev/mzb?lang=ja&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=jp_sw_tt_bigluck_graph_jp&utm_content=tt_12_line_friend_shock_jp&ref_node=sw_jp_12",
-      "brandDomainUrl": "https://lunapillars.com/mzb?lang=ja&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=jp_sw_tt_bigluck_graph_jp&utm_content=tt_12_line_friend_shock_jp&ref_node=sw_jp_12"
+      "brandDomainUrl": "https://soulbyseoul.com/mzb?lang=ja&utm_source=tiktok&utm_medium=spiderweb&utm_campaign=jp_sw_tt_bigluck_graph_jp&utm_content=tt_12_line_friend_shock_jp&ref_node=sw_jp_12"
     }
   ]
 }

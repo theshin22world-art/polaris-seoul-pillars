@@ -3,7 +3,7 @@
 
 export function buildBackupReceiptEmail({ name, archetypeTitle, score, reportUrl }) {
   return {
-    subject: `Your Seoul Pillars Archive: ${archetypeTitle} (${score}/100)`,
+    subject: `Your Soul by Seoul Archive: ${archetypeTitle} (${score}/100)`,
     text: [
       `${name},`,
       '',
@@ -12,7 +12,7 @@ export function buildBackupReceiptEmail({ name, archetypeTitle, score, reportUrl
       '',
       'Partner Viral Pass: Share the invite link at the bottom of your report with a partner or crush so they can unlock mutual Hongyeon Red-Thread compatibility at 50% off ($6.45).',
       '',
-      'SEOUL PILLARS ATELIER',
+      'SOUL BY SEOUL · soulbyseoul.com',
     ].join('\n'),
   };
 }
@@ -28,7 +28,7 @@ export function buildD1RecoveryEmail({ name, archetypeTitle, score, unlockUrl })
       '',
       `Unblur all 4 clinical sections in 0.5 seconds here: ${unlockUrl}`,
       '',
-      'SEOUL PILLARS ATELIER',
+      'SOUL BY SEOUL · soulbyseoul.com',
     ].join('\n'),
   };
 }
@@ -46,7 +46,7 @@ export function buildD3FinalPrivilegeEmail({ name, archetypeTitle, discountedUrl
       '',
       'Unlocks on screen in 0.5 seconds with permanent email backup.',
       '',
-      'SEOUL PILLARS ATELIER',
+      'SOUL BY SEOUL · soulbyseoul.com',
     ].join('\n'),
   };
 }

@@ -117,7 +117,7 @@
       unlockedSuccessTitle: 'Payment Captured! Unlocking Now...',
       partnerInitialLabel: 'Partner Initial & Signal',
       complianceFooter:
-        'For entertainment and self-reflection purposes only · 7-day unread refund policy · ViBiVi Science Lab',
+        'Soul by Seoul (soulbyseoul.com) · For entertainment and self-reflection purposes only · 7-day unread refund policy · ViBiVi Science Lab',
     },
     id: {
       loginBtn: 'Masuk',
@@ -161,7 +161,7 @@
       unlockedSuccessTitle: 'Pembayaran Berhasil! Membuka Laporan...',
       partnerInitialLabel: 'Inisial Nama & Sinyal Pertemuan',
       complianceFooter:
-        'Khusus untuk hiburan dan refleksi diri · Jaminan pengembalian dana 7 hari (belum dibaca) · ViBiVi Science Lab · For entertainment and self-reflection purposes only',
+        'Soul by Seoul (soulbyseoul.com) · Khusus untuk hiburan dan refleksi diri · Jaminan pengembalian dana 7 hari (belum dibaca) · ViBiVi Science Lab',
     },
     ja: {
       loginBtn: 'ログイン',
@@ -205,7 +205,7 @@
       unlockedSuccessTitle: '決済完了！鑑定書を解放しています...',
       partnerInitialLabel: '運命の相手のイニシャル・出会い',
       complianceFooter:
-        'エンターテインメントおよび自己省察を目的としています · 未閲覧7日間返金保証 · ViBiVi Science Lab · For entertainment and self-reflection purposes only',
+        'Soul by Seoul (soulbyseoul.com) · エンターテインメントおよび自己省察を目的としています · 未閲覧7日間返金保証 · ViBiVi Science Lab',
     },
     ko: {
       loginBtn: '로그인',
@@ -249,7 +249,7 @@
       unlockedSuccessTitle: '결제 승인 완료! 전체 본문을 여는 중...',
       partnerInitialLabel: '성씨 초성 힌트',
       complianceFooter:
-        '본 운세·명리 리포트는 자기 성찰 및 엔터테인먼트 참고용이며, 미열람 시 7일 이내 환불이 보장됩니다.',
+        'Soul by Seoul (soulbyseoul.com) · 본 운세·명리 리포트는 자기 성찰 및 엔터테인먼트 참고용이며, 미열람 시 7일 이내 환불이 보장됩니다 · ViBiVi Science Lab',
     },
   };
 
@@ -258,9 +258,21 @@
     // Home Shell (yongyong-home.html)
     {
       sel: '#yyLogoHomeBtn',
-      en: 'SEOUL PILLARS',
-      id: 'SEOUL PILLARS ID',
-      ja: 'ソウル四柱推命',
+      en: 'Soul by Seoul',
+      id: 'Soul by Seoul',
+      ja: 'Soul by Seoul',
+    },
+    {
+      sel: '#yyFooterToggleBtn span',
+      en: 'Soul by Seoul · soulbyseoul.com',
+      id: 'Soul by Seoul · soulbyseoul.com',
+      ja: 'Soul by Seoul · soulbyseoul.com',
+    },
+    {
+      sel: '.yy-copyright',
+      en: '2026 Soul by Seoul (soulbyseoul.com) · ViBiVi Science Lab. All rights reserved.',
+      id: '2026 Soul by Seoul (soulbyseoul.com) · ViBiVi Science Lab. Hak cipta dilindungi.',
+      ja: '2026 Soul by Seoul (soulbyseoul.com) · ViBiVi Science Lab. All rights reserved.',
     },
     {
       sel: '#yyCategoryNav .yy-cat-tab[data-cat="전체"]',
@@ -2773,8 +2785,64 @@
     // ③ USD 17.90 / 26.90 (Rp 149.000 / 219.000, ¥2,680 / ¥3,980) High-Margin 2-Tier Pricing
     updateGlobalPaywallLabels(loc);
 
-    // ⑤ PG & Ad-Account Compliance Footer
+    // ⑤ PG & Ad-Account Compliance Footer + Official Soul by Seoul Document Title Sync
     ensureComplianceFooter(loc);
+    syncBrandDocumentTitle(loc);
+  }
+
+  function syncBrandDocumentTitle(locale) {
+    const p = (window.location.pathname || '/').toLowerCase();
+    const titles = {
+      home: {
+        en: 'Soul by Seoul · Authentic Korean Saju, Love, Reunion & Fated Marriage (soulbyseoul.com)',
+        id: 'Soul by Seoul · Ramalan Saju Korea Asli, Jodoh, Balikan & Takdir Cinta (soulbyseoul.com)',
+        ja: 'Soul by Seoul · 韓国正統四柱推命・恋愛・復縁・運命の結婚相手 (soulbyseoul.com)',
+        ko: 'Soul by Seoul · 정통 K-사주·연애·재회·운명의 결혼 (soulbyseoul.com)',
+      },
+      sera: {
+        en: "Sera's Midnight Love Saju | Soul by Seoul",
+        id: 'Takdir Cinta Tengah Malam Sera | Soul by Seoul',
+        ja: 'セラの直球恋愛四柱推命 | Soul by Seoul',
+        ko: '세라의 직설 연애사주 | Soul by Seoul',
+      },
+      reunion: {
+        en: 'Late-Night Reunion & Hidden Heart Saju | Soul by Seoul',
+        id: 'Saju Balikan & Isi Hati Tersembunyi | Soul by Seoul',
+        ja: '私を守る復縁四柱推命・あの人の本音 | Soul by Seoul',
+        ko: '나를 지키는 재회사주 | Soul by Seoul',
+      },
+      marriage: {
+        en: 'Fated Marriage & Future Spouse Saju | Soul by Seoul',
+        id: 'Saju Pernikahan & Jodoh Sejati | Soul by Seoul',
+        ja: '運命の結婚四柱推命・未来の伴侶 | Soul by Seoul',
+        ko: '운명의 결혼사주 | Soul by Seoul',
+      },
+      mzb: {
+        en: 'Four Pillars Master Destiny Reading | Soul by Seoul',
+        id: 'Analisis Karakter & Takdir Saju Korea | Soul by Seoul',
+        ja: 'MZ法師 正統四柱推命 全10章 | Soul by Seoul',
+        ko: 'MZ 법사 정통사주 | Soul by Seoul',
+      },
+    };
+    let key = null;
+    if (p === '/' || p.includes('yongyong') || p === '/index.html') key = 'home';
+    else if (p.includes('sera') || p.includes('880058') || p.includes('880060') || p.includes('880064')) key = 'sera';
+    else if (p.includes('reunion') || p.includes('880063')) key = 'reunion';
+    else if (p.includes('marriage') || p.includes('880039') || p.includes('880005') || p.includes('880053')) key = 'marriage';
+    else if (p.includes('mzb') || p.includes('880066') || p.includes('880010')) key = 'mzb';
+
+    if (key && titles[key] && titles[key][locale]) {
+      document.title = titles[key][locale];
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', titles[key][locale]);
+      let ogSite = document.querySelector('meta[property="og:site_name"]');
+      if (!ogSite && document.head) {
+        ogSite = document.createElement('meta');
+        ogSite.setAttribute('property', 'og:site_name');
+        document.head.appendChild(ogSite);
+      }
+      if (ogSite) ogSite.setAttribute('content', 'Soul by Seoul');
+    }
   }
 
   async function setLocale(nextLocale) {

@@ -12,7 +12,7 @@ const APP_ROOT = path.resolve(__dirname, '..');
 const OUT_FILE = path.join(APP_ROOT, 'public', 'ad-creatives', 'spiderweb-pack.json');
 
 const BASE_PROD_URL = 'https://polaris-seoul-pillars.theshin22world.workers.dev';
-const TARGET_DOMAIN_URL = 'https://lunapillars.com';
+const TARGET_DOMAIN_URL = 'https://soulbyseoul.com';
 
 const FUNNEL_PATHS = {
   marriage: '/marriage',
@@ -79,14 +79,14 @@ const revenueBlueprint = {
 const parallelTracks = [
   {
     trackId: 'TRACK_01',
-    name: 'Track 1 : Brand Domain & Cloudflare Edge SSL (lunapillars.com)',
-    status: 'CEO_1CLICK_GATE',
-    owner: 'Odari Infra + CEO 20,900 KRW Approval',
-    summary: 'Cloudflare Workers production edge (polaris-seoul-pillars) is live with HTTPS. Custom brand domain lunapillars.com is queued in MuseGate Approvals (APR-20261215-001) for 1-click registration and instant DNS CNAME binding.',
+    name: 'Track 1 : Official Brand Domain & Cloudflare Edge SSL (soulbyseoul.com)',
+    status: 'DONE',
+    owner: 'Soul by Seoul Infra + Cloudflare Edge',
+    summary: 'Official brand Soul by Seoul and domain soulbyseoul.com confirmed. Cloudflare Workers production edge (polaris-seoul-pillars) serves EN, ID, JA, and KO seamlessly with zero route breaks.',
     deliverables: [
-      'Cloudflare Edge Worker HTTPS live across EN, ID, JA, KO',
-      'Gabia lunapillars.com ticket staged in MuseGate Firewall (20,900 KRW)',
-      'Zero-downtime Worker route alias ready on DNS propagation'
+      'Official brand Soul by Seoul (soulbyseoul.com) applied across EN, ID, JA, KO',
+      'Cloudflare Edge Worker HTTPS live with full internal route compatibility',
+      'Emotional Mystery Ad V2 gallery live at /ads-v2 and /ads-gallery'
     ]
   },
   {

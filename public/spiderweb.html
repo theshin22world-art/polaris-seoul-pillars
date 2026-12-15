@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>글로벌 K-사주 월 매출 1억 병렬 사령부 및 거미줄 마케팅 허브 | SEOUL PILLARS</title>
+  <title>글로벌 K-사주 월 매출 1억 병렬 사령부 및 거미줄 마케팅 허브 | Soul by Seoul (soulbyseoul.com)</title>
+  <meta property="og:site_name" content="Soul by Seoul" />
+  <meta property="og:title" content="Soul by Seoul · Global K-Saju Marketing Command (/spiderweb)" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -340,17 +342,18 @@
   <header class="topbar">
     <div class="topbar-in">
       <div class="title-col">
-        <h1>글로벌 K-사주 월 매출 1억 원 병렬 엔진 및 거미줄 마케팅 사령부</h1>
+        <h1>Soul by Seoul (soulbyseoul.com) · 글로벌 K-사주 월 매출 1억 원 거미줄 마케팅 사령부</h1>
         <p>4대 코어 퍼널 생년월일 무재입력 자동 연동(spiderweb-mesh.js) + 3개국 14대 현지 플랫폼 거미줄 시딩 원고 36종 즉시 출격 허브</p>
       </div>
       <div class="nav-actions">
-        <button type="button" class="btn" id="btnToggleDomain">[링크 기준: 현재 실서버 도메인]</button>
+        <button type="button" class="btn" id="btnToggleDomain">[링크 기준: soulbyseoul.com 공식 도메인]</button>
+        <a class="btn solid" href="/ads-v2" target="_blank">[신규 감성 미스터리 광고 V2 (/ads-v2)]</a>
         <a class="btn" href="/ad-kit" target="_blank">[9:16 광고 스튜디오 (/ad-kit)]</a>
         <a class="btn" href="/?lang=id" target="_blank">[인니 본진 ID]</a>
         <a class="btn" href="/marriage?lang=id" target="_blank">[결혼사주 ID]</a>
         <a class="btn" href="/sera?lang=id" target="_blank">[세라 연애 ID]</a>
         <a class="btn" href="/reunion?lang=id" target="_blank">[재회사주 ID]</a>
-        <a class="btn solid" href="/mzb?lang=id" target="_blank">[MZ법사 ID]</a>
+        <a class="btn" href="/mzb?lang=id" target="_blank">[MZ법사 ID]</a>
       </div>
     </div>
   </header>
@@ -467,7 +470,7 @@
       var activeSiteMarket = 'en';
       var activeVaultMarket = 'all';
       var activeVaultFunnel = 'all';
-      var useBrandDomain = false;
+      var useBrandDomain = true;
 
       var SVG_DOT = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="4" y="4" width="8" height="8" stroke="#0A0A0A" stroke-width="1.6"/></svg>';
 
@@ -491,7 +494,7 @@
 
       function resolveAssetUrl(item) {
         if (useBrandDomain) {
-          return item.brandDomainUrl || ('https://lunapillars.com' + item.relativePath);
+          return item.brandDomainUrl || ('https://soulbyseoul.com' + item.relativePath);
         }
         var origin = (window.location.origin && window.location.origin.indexOf('http') === 0)
           ? window.location.origin
@@ -669,10 +672,10 @@
       document.getElementById('btnToggleDomain').addEventListener('click', function () {
         useBrandDomain = !useBrandDomain;
         this.textContent = useBrandDomain
-          ? '[링크 기준: lunapillars.com 신규 도메인]'
+          ? '[링크 기준: soulbyseoul.com 공식 도메인]'
           : '[링크 기준: 현재 실서버 도메인]';
         renderCopyVault();
-        showToast(useBrandDomain ? '모든 시딩 링크가 lunapillars.com 기준으로 전환되었습니다.' : '모든 시딩 링크가 현재 실서버 도메인 기준으로 전환되었습니다.');
+        showToast(useBrandDomain ? '모든 시딩 링크가 soulbyseoul.com 공식 도메인 기준으로 전환되었습니다.' : '모든 시딩 링크가 현재 실서버 도메인 기준으로 전환되었습니다.');
       });
 
       fetch('/ad-creatives/spiderweb-pack.json', { cache: 'no-store' })

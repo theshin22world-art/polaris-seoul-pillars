@@ -386,7 +386,7 @@
         hour: prof.numericHour,
         minute: prof.minute,
         timeRaw: prof.birthTimeKnown ? (pad2(prof.numericHour) + ' : ' + pad2(prof.minute)) : '',
-        contact: (prof.contact && prof.contact.indexOf('@') > 0) ? prof.contact : (prevSr.contact || 'guest@lunapillars.com'),
+        contact: (prof.contact && prof.contact.indexOf('@') > 0) ? prof.contact : (prevSr.contact || 'guest@soulbyseoul.com'),
         updatedAt: prof.updatedAt
       });
       var srJson = JSON.stringify(srNext);

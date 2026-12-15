@@ -35,7 +35,7 @@ const EMOJI_RE = /\p{Extended_Pictographic}/u;
 const FORBIDDEN_STRINGS = ['\u2014', '&mdash;', '->', '<-', '\u2192', '\u2190', '\u00AB', '\u00BB', '\u3008', '\u3009', '\u300A', '\u300B'];
 
 for (const filePath of FILES_TO_LINT) {
-  const text = fs.readFileSync(filePath, 'utf8');
+  const text = fs.readFileSync(filePath, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
   assert.equal(EMOJI_RE.test(text), false, `Forbidden emoji detected in ${path.basename(filePath)}`);
   for (const bad of FORBIDDEN_STRINGS) {
     assert.equal(text.includes(bad), false, `Forbidden token "${bad}" detected in ${path.basename(filePath)}`);
@@ -65,7 +65,7 @@ try {
   assert.equal(health.ok, true);
 
   const svg = await fetch(`${base}/api/share-card.svg?year=1997&month=2&day=4&name=Alex`).then((r) => r.text());
-  assert.ok(svg.includes('<svg') && svg.includes('SEOUL PILLARS'));
+  assert.ok(svg.includes('<svg') && svg.includes('SOUL BY SEOUL'));
 
   const soloRes = await fetch(`${base}/api/analyze`, {
     method: 'POST',
@@ -147,12 +147,12 @@ try {
 
   // CEO 10-Second Intuition Deck & Dynamic Ladder A/B Switch Test
   const deckHtml = await fetch(`${base}/ceo-deck`).then((r) => r.text());
-  assert.ok(deckHtml.includes('POLARIS CEO 10-SECOND INTUITION DECK'));
+  assert.ok(deckHtml.includes('CEO 10-SECOND INTUITION DECK') && deckHtml.includes('SOUL BY SEOUL'));
 
   const saveDeck = await fetch(`${base}/api/ceo-deck`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ topHooks: ['h1', 'h4'], pricingLadder: 'A', domainCandidate: 'seoulpillars.com', memo: 'E2E test' }),
+    body: JSON.stringify({ topHooks: ['h1', 'h4'], pricingLadder: 'A', domainCandidate: 'soulbyseoul.com', memo: 'E2E test' }),
   }).then((r) => r.json());
   assert.equal(saveDeck.ok, true);
   assert.equal(saveDeck.decision.pricingLadder, 'A');

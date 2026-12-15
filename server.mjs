@@ -1,4 +1,4 @@
-// SEOUL PILLARS: Zero-Dependency Production HTTP & Funnel API Server
+// Soul by Seoul (soulbyseoul.com): Zero-Dependency Production HTTP & Funnel API Server
 // Supports instant static serving, server-side Saju diagnostic API, preview-lead capture (for D+1/D+3 recovery),
 // and checkout-intent creation (plugs into live Stripe/PG checkout session once PG tagged product is provisioned).
 
@@ -85,7 +85,7 @@ export function createAppServer() {
     const isRead = req.method === 'GET' || req.method === 'HEAD';
 
     if (isRead && url.pathname === '/health') {
-      return sendJson(res, 200, { ok: true, service: 'seoul-pillars', productTag: '[GEMINI-북극성]' });
+      return sendJson(res, 200, { ok: true, service: 'soul-by-seoul', domain: 'soulbyseoul.com', workerCompatible: 'polaris-seoul-pillars', productTag: '[GEMINI-북극성]' });
     }
 
     if (isRead && url.pathname === '/api/sera/motion-manifest') {
@@ -430,7 +430,7 @@ export function createAppServer() {
             updatedAt: new Date().toISOString(),
             topHooks: Array.isArray(body.topHooks) ? body.topHooks.slice(0, 5) : ['h1', 'h2'],
             pricingLadder: body.pricingLadder === 'A' ? 'A' : 'B',
-            domainCandidate: String(body.domainCandidate || 'seoulpillars.com'),
+            domainCandidate: String(body.domainCandidate || 'soulbyseoul.com'),
             memo: String(body.memo || '').slice(0, 300),
           };
           fs.writeFileSync(ceoDecisionPath, JSON.stringify(decision, null, 2) + '\n', 'utf8');
@@ -444,7 +444,7 @@ export function createAppServer() {
     // Serve /screenshots/*.png and /gallery for CEO design review inspection
     if (req.method === 'GET' && url.pathname === '/gallery') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SEOUL PILLARS Design Review Gallery</title>
+      return res.end(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soul by Seoul Design Review Gallery</title>
         <style>body{font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif;background:#FFFFFF;color:#0A0A0A;margin:0;padding:24px;}
         .nav{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid #0A0A0A;}
         .nav a{display:inline-block;padding:9px 14px;font-size:13px;font-weight:700;text-decoration:none;border:1px solid #0A0A0A;color:#0A0A0A;background:#FFFFFF;}
@@ -457,10 +457,11 @@ export function createAppServer() {
         <body>
         <div class="nav">
           <a class="primary" href="/">실제 작동 홈페이지 열기 (60초 퍼널)</a>
+          <a href="/ads-v2">신규 감성 미스터리 광고 V2 (/ads-v2)</a>
           <a href="/?hook=h4">커플 홍연 모드 직접 체험</a>
           <a href="/ceo-deck">대표 전용 10초 직관 결정 보드</a>
         </div>
-        <h1>SEOUL PILLARS (북극성) 전체 화면 디자인 검수 갤러리</h1>
+        <h1>Soul by Seoul (soulbyseoul.com) 전체 화면 디자인 검수 갤러리</h1>
         <p>상단 버튼을 누르면 실제 작동하는 라이브 홈페이지를 스마트폰과 PC에서 바로 체험하실 수 있으며, 아래는 처음부터 끝까지 촬영한 전체 화면 캡처본 3종입니다.</p>
         <div class="grid">
           <div class="col" style="width:360px;"><h2>01. Mobile Full Page (390 x 4692)</h2><img src="/screenshots/mobile-full-390.png" alt="Mobile Full"></div>
@@ -552,6 +553,8 @@ export function createAppServer() {
         mappedHtml = path.join(PUBLIC_DIR, 'legal.html');
       } else if (p === '/ad-kit') {
         mappedHtml = path.join(PUBLIC_DIR, 'ad-kit.html');
+      } else if (p === '/ads-v2' || p === '/ads-gallery' || p === '/ads-emotional-v2') {
+        mappedHtml = path.join(PUBLIC_DIR, 'ads-emotional-v2', 'index.html');
       } else if (p === '/spiderweb') {
         mappedHtml = path.join(PUBLIC_DIR, 'spiderweb.html');
       }
@@ -603,6 +606,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const port = Number(process.env.PORT) || 4173;
   const server = createAppServer();
   server.listen(port, '127.0.0.1', () => {
-    console.log(`SEOUL PILLARS server listening on http://127.0.0.1:${port}`);
+    console.log(`Soul by Seoul (soulbyseoul.com) server listening on http://127.0.0.1:${port}`);
   });
 }
